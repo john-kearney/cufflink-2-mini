@@ -1,0 +1,89 @@
+"""plato_loop: Using Plato's Key to Train, Fold, and Steer Looped Transformers on a Single GPU.
+
+Modules:
+  - keys: Closed-form Lexical & Executive Workspace Procrustes Keys + Euclidean Bisector Calibration
+  - traits: Zero-Token Transferable Model Quality Cartridges (.key) across architectures
+  - spacetime_distill:
+      1) SpaceTimeLoopUpgrader (Tool 2: Supervising silent loops in looped transformers via R*_{l(r)})
+      2) NormalToLoopedFolder (Tool 1: Folding any standard LLM's middle layers into a recurrent block)
+"""
+
+from .keys import PlatonicKey, bisector_critical_scale, fit_procrustes_key
+from .portable import (
+    BehaviorPatchHandle,
+    LayerTraitSlice,
+    PortableBehaviorModule,
+    attach_portable_behaviors,
+    compose_compiled_behaviors,
+    depth_frac_to_layer_idx,
+    get_decoder_layers,
+)
+from .spacetime_distill import (
+    FoldedRecurrentCore,
+    LoRALinear,
+    TokenSelectiveGate,
+    fold_standard_llm_layers,
+    spacetime_alignment_loss,
+)
+from .spectrometer import (
+    LineageComparisonVerdict,
+    SpectrometerProfile,
+    analyze_saved_spectrometer_json,
+    classify_xy_lineage,
+    compare_lineage_pair,
+    compute_spectrometer_profile_from_activations,
+    profile_hf_causal_lm,
+)
+from .traits import TraitCartridge
+from .translator_bus import (
+    ServingEconomicsReport,
+    ZeroPassPlatoBus,
+    apply_rms_norm_rows,
+    compute_serving_economics,
+)
+from .weight_crispr import (
+    CompiledLoRALayer,
+    DrugPrescription,
+    compile_prescription_to_lora_layers,
+    compute_pharmacology_atlas,
+    export_peft_lora_adapter,
+    fold_lora_permanently_into_linear_weights,
+    solve_associative_mlp_gate,
+)
+
+__all__ = [
+    "PlatonicKey",
+    "TraitCartridge",
+    "PortableBehaviorModule",
+    "LayerTraitSlice",
+    "BehaviorPatchHandle",
+    "attach_portable_behaviors",
+    "compose_compiled_behaviors",
+    "depth_frac_to_layer_idx",
+    "get_decoder_layers",
+    "LoRALinear",
+    "TokenSelectiveGate",
+    "FoldedRecurrentCore",
+    "bisector_critical_scale",
+    "fit_procrustes_key",
+    "fold_standard_llm_layers",
+    "spacetime_alignment_loss",
+    "DrugPrescription",
+    "CompiledLoRALayer",
+    "solve_associative_mlp_gate",
+    "compile_prescription_to_lora_layers",
+    "export_peft_lora_adapter",
+    "fold_lora_permanently_into_linear_weights",
+    "compute_pharmacology_atlas",
+    "ZeroPassPlatoBus",
+    "ServingEconomicsReport",
+    "compute_serving_economics",
+    "apply_rms_norm_rows",
+    "SpectrometerProfile",
+    "LineageComparisonVerdict",
+    "classify_xy_lineage",
+    "compute_spectrometer_profile_from_activations",
+    "compare_lineage_pair",
+    "analyze_saved_spectrometer_json",
+    "profile_hf_causal_lm",
+]

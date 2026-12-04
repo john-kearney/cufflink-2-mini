@@ -1,0 +1,1524 @@
+{
+  "metadata": {
+    "sender": "Qwen/Qwen2.5-3B-Instruct",
+    "receivers": [
+      "unsloth/Meta-Llama-3.1-8B-bnb-4bit",
+      "unsloth/Mistral-Small-24B-Instruct-2501-bnb-4bit",
+      "unsloth/Llama-3.3-70B-Instruct-bnb-4bit"
+    ],
+    "n_disjoint_bpe_anchors": 9600,
+    "qwen_pointer_disambig_acc": {
+      "cal_256": 0.9648,
+      "test_1hop_24": 1.0,
+      "test_2hop_24": 0.8333
+    },
+    "gpu_name": "Tesla T4",
+    "total_wall_sec": 2330.85
+  },
+  "audit": {
+    "passed": true,
+    "n_calibration_256": 256,
+    "n_forbidden_eval_terms": 184,
+    "n_1hop": 24,
+    "n_2hop": 24
+  },
+  "telepathy_scale_curve": {
+    "llama_8b_base": {
+      "val_unseen_32_top1_nn_plato": 1.0,
+      "val_unseen_32_top1_nn_metabasis": 0.75,
+      "layer0_manifold_diagnostics": {
+        "n_disjoint_bpe_anchors": 9600,
+        "n_recv_lexical_manifold_tokens": 43938,
+        "best_csls_alpha": 1.0,
+        "val_400_unseen_top1_plato": 0.965,
+        "val_45k_unseen_top1_plato": 0.58,
+        "val_400_unseen_top1_metabasis": 0.0825,
+        "test_1hop_exact_manifold_snap_rate": 0.8333,
+        "test_2hop_exact_manifold_snap_rate": 0.5,
+        "test_metabasis_exact_manifold_snap_rate": 0.0,
+        "sample_snapped_2hop_entities": [
+          {
+            "true_entity": "Canberra",
+            "plato_snapped": "Melbourne",
+            "metabasis_snapped": "Taipei"
+          },
+          {
+            "true_entity": "Tokyo",
+            "plato_snapped": "Tokyo",
+            "metabasis_snapped": "Osaka"
+          },
+          {
+            "true_entity": "Cairo",
+            "plato_snapped": "Cairo",
+            "metabasis_snapped": "Seoul"
+          },
+          {
+            "true_entity": "Lisbon",
+            "plato_snapped": "Lisbon",
+            "metabasis_snapped": "Spain"
+          },
+          {
+            "true_entity": "Oslo",
+            "plato_snapped": "Oslo",
+            "metabasis_snapped": "Stockholm"
+          },
+          {
+            "true_entity": "Reykjavik",
+            "plato_snapped": "Kam",
+            "metabasis_snapped": "Kid"
+          },
+          {
+            "true_entity": "Zurich",
+            "plato_snapped": "Munich",
+            "metabasis_snapped": "Munich"
+          },
+          {
+            "true_entity": "Sydney",
+            "plato_snapped": "Sydney",
+            "metabasis_snapped": "Taipei"
+          }
+        ]
+      },
+      "1hop_unseen_facts_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.2083,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "X"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "X"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "X"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "X"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "X"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "X"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.1667,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "stumble"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Ethnic"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "outsourcing"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "stabbing"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "thrift"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "VIEW"
+            }
+          ]
+        },
+        "metabasis_snap": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.4167,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Spain"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Seoul"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Osaka"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Vienna"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Greece"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Franz"
+            }
+          ]
+        },
+        "raw_linear_plato": {
+          "open_vocab_gen_acc": 0.875,
+          "mcqa_4way_acc": 0.7917,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Paris"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Vienna"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Kepler"
+            }
+          ]
+        },
+        "plato_manifold_snap": {
+          "open_vocab_gen_acc": 0.8333,
+          "mcqa_4way_acc": 0.875,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Kyoto"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Kepler"
+            }
+          ]
+        },
+        "native_text_oracle": {
+          "open_vocab_gen_acc": 1.0,
+          "mcqa_4way_acc": 1.0,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Kyoto"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Kepler"
+            }
+          ]
+        }
+      },
+      "2hop_split_brain_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "France"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "France"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "France"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "France"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "France"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "France"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.25,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "None of the above"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "India"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "India"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Germany"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Austria"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "Italy"
+            }
+          ]
+        },
+        "metabasis_snap": {
+          "open_vocab_gen_acc": 0.0833,
+          "mcqa_4way_acc": 0.2083,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Taiwan"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "South Korea"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Spain"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "India"
+            }
+          ]
+        },
+        "raw_linear_plato": {
+          "open_vocab_gen_acc": 0.4583,
+          "mcqa_4way_acc": 0.5,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Canada"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "China"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Argentina"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "Finland"
+            }
+          ]
+        },
+        "plato_manifold_snap": {
+          "open_vocab_gen_acc": 0.625,
+          "mcqa_4way_acc": 0.6667,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Australia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Norway"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "Cambodia"
+            }
+          ]
+        },
+        "native_text_oracle": {
+          "open_vocab_gen_acc": 1.0,
+          "mcqa_4way_acc": 0.9583,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Australia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Norway"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "Iceland"
+            }
+          ]
+        }
+      }
+    },
+    "mistral_24b_instruct": {
+      "val_unseen_32_top1_nn_plato": 1.0,
+      "val_unseen_32_top1_nn_metabasis": 0.5938,
+      "layer0_manifold_diagnostics": {
+        "n_disjoint_bpe_anchors": 9600,
+        "n_recv_lexical_manifold_tokens": 48279,
+        "best_csls_alpha": 1.0,
+        "val_400_unseen_top1_plato": 0.9875,
+        "val_45k_unseen_top1_plato": 0.6775,
+        "val_400_unseen_top1_metabasis": 0.09,
+        "test_1hop_exact_manifold_snap_rate": 0.9167,
+        "test_2hop_exact_manifold_snap_rate": 0.625,
+        "test_metabasis_exact_manifold_snap_rate": 0.0,
+        "sample_snapped_2hop_entities": [
+          {
+            "true_entity": "Canberra",
+            "plato_snapped": "Canberra",
+            "metabasis_snapped": "Jakarta"
+          },
+          {
+            "true_entity": "Tokyo",
+            "plato_snapped": "Tokyo",
+            "metabasis_snapped": "Osaka"
+          },
+          {
+            "true_entity": "Cairo",
+            "plato_snapped": "Cairo",
+            "metabasis_snapped": "Morocco"
+          },
+          {
+            "true_entity": "Lisbon",
+            "plato_snapped": "Lisbon",
+            "metabasis_snapped": "Madrid"
+          },
+          {
+            "true_entity": "Oslo",
+            "plato_snapped": "Oslo",
+            "metabasis_snapped": "Stockholm"
+          },
+          {
+            "true_entity": "Reykjavik",
+            "plato_snapped": "Kav",
+            "metabasis_snapped": "Franz"
+          },
+          {
+            "true_entity": "Zurich",
+            "plato_snapped": "Zurich",
+            "metabasis_snapped": "Munich"
+          },
+          {
+            "true_entity": "Sydney",
+            "plato_snapped": "Sydney",
+            "metabasis_snapped": "Jakarta"
+          }
+        ]
+      },
+      "1hop_unseen_facts_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.5833,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "X"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "X"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "X"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "X"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "X"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "X"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Orten"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Consortium"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "CDR"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "glycos"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "vem"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "llegar"
+            }
+          ]
+        },
+        "metabasis_snap": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.4167,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Madrid"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Morocco"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Osaka"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Helsinki"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Greece"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Newton"
+            }
+          ]
+        },
+        "raw_linear_plato": {
+          "open_vocab_gen_acc": 0.875,
+          "mcqa_4way_acc": 0.8333,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Seoul"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Kepler"
+            }
+          ]
+        },
+        "plato_manifold_snap": {
+          "open_vocab_gen_acc": 0.9167,
+          "mcqa_4way_acc": 0.9167,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Kyoto"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Kepler"
+            }
+          ]
+        },
+        "native_text_oracle": {
+          "open_vocab_gen_acc": 1.0,
+          "mcqa_4way_acc": 1.0,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "generated": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "generated": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "generated": "Kyoto"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "generated": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "generated": "Kepler"
+            }
+          ]
+        }
+      },
+      "2hop_split_brain_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.2917,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "The question is incomplete. Please provide the"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "The question is incomplete. Please provide the"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "The question is incomplete. Please provide the"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "The question is incomplete. Please provide the"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "The question is incomplete. Please provide the"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "The question is incomplete. Please provide the"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.2083,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "I'm sorry, but \"pirm"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "South Africa"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "There is no country named Consortium. It"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "There is no country with Orten as its"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Belgium"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "There is no country with \"kone"
+            }
+          ]
+        },
+        "metabasis_snap": {
+          "open_vocab_gen_acc": 0.125,
+          "mcqa_4way_acc": 0.375,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Indonesia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Morocco"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Spain"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "There is no country with Franz as its"
+            }
+          ]
+        },
+        "raw_linear_plato": {
+          "open_vocab_gen_acc": 0.5417,
+          "mcqa_4way_acc": 0.6667,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Canada"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "Norway"
+            }
+          ]
+        },
+        "plato_manifold_snap": {
+          "open_vocab_gen_acc": 0.6667,
+          "mcqa_4way_acc": 0.7917,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Australia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Norway"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "There is no country with Kav as its"
+            }
+          ]
+        },
+        "native_text_oracle": {
+          "open_vocab_gen_acc": 1.0,
+          "mcqa_4way_acc": 1.0,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "generated": "Australia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "generated": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "generated": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "generated": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "generated": "Norway"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "generated": "Iceland"
+            }
+          ]
+        }
+      }
+    },
+    "llama_70b_instruct": {
+      "early_band_layers_1based": [
+        3,
+        7,
+        11,
+        15
+      ],
+      "val_unseen_32_top1_nn_plato": 1.0,
+      "val_unseen_32_top1_nn_metabasis": 0.7188,
+      "layer0_manifold_diagnostics": {
+        "n_disjoint_bpe_anchors": 9600,
+        "n_recv_lexical_manifold_tokens": 43938,
+        "best_csls_alpha": 1.0,
+        "val_400_unseen_top1_plato": 0.975,
+        "val_45k_unseen_top1_plato": 0.6675,
+        "val_400_unseen_top1_metabasis": 0.09,
+        "test_1hop_exact_manifold_snap_rate": 0.9167,
+        "test_2hop_exact_manifold_snap_rate": 0.625,
+        "test_metabasis_exact_manifold_snap_rate": 0.0,
+        "sample_snapped_2hop_entities": [
+          {
+            "true_entity": "Canberra",
+            "plato_snapped": "Canberra",
+            "metabasis_snapped": "Taipei"
+          },
+          {
+            "true_entity": "Tokyo",
+            "plato_snapped": "Tokyo",
+            "metabasis_snapped": "Osaka"
+          },
+          {
+            "true_entity": "Cairo",
+            "plato_snapped": "Cairo",
+            "metabasis_snapped": "Seoul"
+          },
+          {
+            "true_entity": "Lisbon",
+            "plato_snapped": "Lisbon",
+            "metabasis_snapped": "Prague"
+          },
+          {
+            "true_entity": "Oslo",
+            "plato_snapped": "Oslo",
+            "metabasis_snapped": "Stockholm"
+          },
+          {
+            "true_entity": "Reykjavik",
+            "plato_snapped": "Kar",
+            "metabasis_snapped": "Kid"
+          },
+          {
+            "true_entity": "Zurich",
+            "plato_snapped": "Zurich",
+            "metabasis_snapped": "Munich"
+          },
+          {
+            "true_entity": "Sydney",
+            "plato_snapped": "Sydney",
+            "metabasis_snapped": "Taipei"
+          }
+        ]
+      },
+      "1hop_unseen_facts_24": {
+        "blind": {
+          "open_128k_top1_acc": 0.0,
+          "open_128k_top5_acc": 0.0,
+          "mcqa_4way_acc": 0.5,
+          "sample_top1_predictions": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "top1_token": "X"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "top1_token": "X"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "top1_token": "X"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "top1_token": "X"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "top1_token": "X"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "top1_token": "X"
+            }
+          ]
+        },
+        "random_map": {
+          "open_128k_top1_acc": 0.0,
+          "open_128k_top5_acc": 0.0,
+          "mcqa_4way_acc": 0.3333,
+          "sample_top1_predictions": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "top1_token": "onStop"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "top1_token": "GV"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "top1_token": "yok"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "top1_token": "strokeLine"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "top1_token": "ska"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "top1_token": "ARG"
+            }
+          ]
+        },
+        "metabasis_snap": {
+          "open_128k_top1_acc": 0.0,
+          "open_128k_top5_acc": 0.2083,
+          "mcqa_4way_acc": 0.625,
+          "sample_top1_predictions": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "top1_token": "Prague"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "top1_token": "Seoul"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "top1_token": "Osaka"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "top1_token": "Helsinki"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "top1_token": "Greece"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "top1_token": "Isaac"
+            }
+          ]
+        },
+        "raw_linear_plato": {
+          "open_128k_top1_acc": 0.7917,
+          "open_128k_top5_acc": 0.9167,
+          "mcqa_4way_acc": 0.9583,
+          "sample_top1_predictions": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "top1_token": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "top1_token": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "top1_token": "Seoul"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "top1_token": "Vienna"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "top1_token": "Hercules"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "top1_token": "Kepler"
+            }
+          ]
+        },
+        "plato_manifold_snap": {
+          "open_128k_top1_acc": 0.9167,
+          "open_128k_top5_acc": 0.9583,
+          "mcqa_4way_acc": 0.9167,
+          "sample_top1_predictions": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "top1_token": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "top1_token": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "top1_token": "Kyoto"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "top1_token": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "top1_token": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "top1_token": "Kepler"
+            }
+          ]
+        },
+        "native_text_oracle": {
+          "open_128k_top1_acc": 0.9167,
+          "open_128k_top5_acc": 0.9167,
+          "mcqa_4way_acc": 1.0,
+          "sample_top1_predictions": [
+            {
+              "entity": "Lisbon",
+              "expected": "Lisbon",
+              "top1_token": "Lisbon"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Cairo",
+              "top1_token": "Cairo"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "Kyoto",
+              "top1_token": "Kyoto"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "Geneva",
+              "top1_token": "Geneva"
+            },
+            {
+              "entity": "Homer",
+              "expected": "Homer",
+              "top1_token": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "Kepler",
+              "top1_token": "Kepler"
+            }
+          ]
+        }
+      },
+      "2hop_split_brain_24": {
+        "blind": {
+          "open_128k_top1_acc": 0.0,
+          "open_128k_top5_acc": 0.0417,
+          "mcqa_4way_acc": 0.375,
+          "sample_top1_predictions": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "top1_token": "Y"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "top1_token": "Y"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "top1_token": "Y"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "top1_token": "Y"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "top1_token": "Y"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "top1_token": "Y"
+            }
+          ]
+        },
+        "random_map": {
+          "open_128k_top1_acc": 0.0833,
+          "open_128k_top5_acc": 0.1667,
+          "mcqa_4way_acc": 0.3333,
+          "sample_top1_predictions": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "top1_token": "I"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "top1_token": "There"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "top1_token": "GV"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "top1_token": "I"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "top1_token": "Ethiopia"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "top1_token": "Ethiopia"
+            }
+          ]
+        },
+        "metabasis_snap": {
+          "open_128k_top1_acc": 0.125,
+          "open_128k_top5_acc": 0.125,
+          "mcqa_4way_acc": 0.3333,
+          "sample_top1_predictions": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "top1_token": "Taiwan"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "top1_token": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "top1_token": "South"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "top1_token": "Czech"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "top1_token": "Sweden"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "top1_token": "There"
+            }
+          ]
+        },
+        "raw_linear_plato": {
+          "open_128k_top1_acc": 0.4583,
+          "open_128k_top5_acc": 0.75,
+          "mcqa_4way_acc": 0.6667,
+          "sample_top1_predictions": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "top1_token": "Canada"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "top1_token": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "top1_token": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "top1_token": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "top1_token": "Sweden"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "top1_token": "Sweden"
+            }
+          ]
+        },
+        "plato_manifold_snap": {
+          "open_128k_top1_acc": 0.7083,
+          "open_128k_top5_acc": 0.7083,
+          "mcqa_4way_acc": 0.9167,
+          "sample_top1_predictions": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "top1_token": "Australia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "top1_token": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "top1_token": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "top1_token": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "top1_token": "Norway"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "top1_token": "Turkey"
+            }
+          ]
+        },
+        "native_text_oracle": {
+          "open_128k_top1_acc": 0.875,
+          "open_128k_top5_acc": 0.875,
+          "mcqa_4way_acc": 1.0,
+          "sample_top1_predictions": [
+            {
+              "entity": "Canberra",
+              "expected": "Australia",
+              "top1_token": "Australia"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "Japan",
+              "top1_token": "Japan"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "Egypt",
+              "top1_token": "Egypt"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "Portugal",
+              "top1_token": "Portugal"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "Norway",
+              "top1_token": "Norway"
+            },
+            {
+              "entity": "Reykjavik",
+              "expected": "Iceland",
+              "top1_token": "Iceland"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

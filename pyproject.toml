@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cufflink-plato"
+version = "0.2.0"
+description = "Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "John Daniel Kearney"}
+]
+dependencies = [
+    "torch>=2.2.0",
+    "safetensors>=0.4.2",
+    "numpy>=1.24.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/john-kearney/cufflink-2-mini"
+Repository = "https://github.com/john-kearney/cufflink-2-mini"
+Manuscript = "https://github.com/john-kearney/cufflink-2-mini/blob/main/paper/cufflink_eccs_preprint.pdf"
+
+[project.optional-dependencies]
+hf = [
+    "transformers>=4.46.0",
+    "accelerate>=0.34.0",
+    "peft>=0.13.0",
+    "huggingface_hub>=0.25.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.scripts]
+cufflink-spectrometer = "plato_loop.spectrometer:main"
+
+[tool.setuptools.packages.find]
+include = ["plato_loop*"]

@@ -1,0 +1,184 @@
+# Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)
+
+**Author:** John Daniel Kearney  
+**Release:** Technical Report v1.2 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex)
+
+![Figure 0: Cufflink 2-Mini Widescreen Architecture & Empirical Overview](../visuals/fig0_cufflink_architecture_overview.png)
+
+---
+
+## Abstract
+
+Recent demonstrations of the Platonic Representation Hypothesis and closed-form linear bridges (*Plato's Key*, *Cache-to-Cache*, and *Universal Neuralese*) show that hidden states from independently pretrained language models can be aligned via Orthogonal Procrustes rotations on unlabeled webtext. Yet single-space webtext alignment encounters four severe empirical bottlenecks in deployment: (i) exact proper nouns, numerals, and multi-hop facts blur off-manifold (`~46%` multi-hop accuracy vs. `>85%` in natural language), (ii) dense multi-layer KV injection inflates wire payloads to `1.8 MB to 21 MB` per document and requires millions of trained adapter parameters that preclude zero-gradient scaling to `70B+` models, (iii) continuous KV caches eliminate human safety monitorability, and (iv) unlabeled webtext rotations transfer **`0.0%` (`-1.5%` to `+2.3%` cosine)** of post-trained executive policy, reasoning rigor, sycophancy resistance, or strategic sandbagging state.
+
+We resolve all four bottlenecks in **Cufflink 2-Mini** by establishing that modern causal transformers, spanning both `80`-layer `70B` dense stacks and `48`-visit `3`-pass recurrent Mixture-of-Experts (MoE) architectures (`thinkingmachines/Inkling-2-Mini`), factorize into **two orthogonal, zero-gradient universal linear interfaces**:
+
+1. **The Entry Lexical Content Manifold (`X`, Layer `0`, `.plato_bus`):** Solved in closed form directly from static CPU `embed_tokens` tables (`0` target forward passes, `0` trained parameters, `embed_norm`-aware) with hubness-penalized Cross-Domain Similarity Local Scaling (CSLS) lexical snapping across `K = 4` right-aligned subword slots. Across `128k` Llama, `131k` Mistral Tekken, `152k` Qwen, and `201k` Tiktoken vocabularies, `.plato_bus` achieves **`96.5%` to `98.8%` unseen Layer-0 retrieval** (vs. `8.2%` to `9.0%` for webtext `Metabasis`), recovers **`100%` of the `70B` 1-hop English oracle ceiling (`91.7%` vs. `91.7%`)** with `0` generated sender tokens, climbs monotonically with scale on `2`-hop split-brain open generation (`62.5%` on `8B` -> `66.7%` on `24B` -> `70.8%` on `70B`; `91.7%` MCQA vs. `45.8%` off-manifold linear patching), lifts multi-subword `2`-hop generation **`9.0x` (`6.2% -> 56.2%`)** and inline `12`-slot 3-fact dossiers (`0.0% -> 43.8%`, `97.9%` `47/48` 1-pass Qwen pointer) on `Inkling-2-Mini`, preserves `100%` human-readable slot previews in `36 to 196 KB`, and reduces modeled `70B` `16K`-context prefill FLOPs by **`20.2x`** and full-lifecycle KV VRAM by **`69.1x`** (`$29.74M/yr` projected prefill savings at `10M` queries/day).
+2. **The Mid-to-Late Executive Control Coordinate System (`ECCS` / `Y`, `60%` to `85%` Logical Depth):** Pairing `N = 8..16` opposing directives across shared queries cancels content variance and isolates ECCS at **`67.1%` to `93.7%` held-out cosine** across five model families (`r = 0.949` `6x6` behavioral covariance conservation), governed by an unlabeled cross-scale gain law (`g_exec`, accurate within **`1.01x` to `1.07x` at `70B`**). Operating on ECCS unlocks: (a) **`1.000` (`100%`) zero-shot sandbagging AUROC** and a **`115.7x` Pass-2 fixed-point attractor bluff seismograph** (`0.256` vs. `29.660` millibits JSD, `0.965` AUROC) inside `Inkling-2-Mini`, (b) millisecond closed-form synthesis of query-conditional `SwiGLU` `PEFT` LoRAs (`Weight CRISPR`, `168 KB` `26.4B -> 1.5B` lifting false-premise rejection `62.5% -> 100.0%` with `0` gradients and `0` runtime hooks), (c) a live `3B` prefrontal cortex that overcomes static-steering collapse on `0`-SFT base models (`31.2% -> 43.8%` vs. `14.6%`), and (d) a template-blind plain-ASCII lineage spectrometer (`spectrometer.py`) that separates base pretraining forks from teacher distillation.
+
+---
+
+## 1. Introduction & Motivation
+
+The Platonic Representation Hypothesis (Huh et al., 2024) proposes that neural networks trained across distinct architectures and corpora converge toward isomorphic relational structures over concepts. Closed-form alignment methods including *Plato's Key* (Cheng et al., 2026) and *Cache-to-Cache* (Fu et al., 2025) align hidden states across models via Orthogonal Procrustes rotations fitted on unlabeled webtext. Concurrent work on *Universal Neuralese* (Bandyopadhyay, 2026) trains an `18.5M`-parameter multi-layer KV adapter between `1.5B` and `1.7B` models and rotates additional small workers via unlabeled webtext Procrustes.
+
+While effective for coarse `1`-of-`8` topic matching (`93.4%` on MBPP), single-space webtext KV projection hits four structural walls:
+
+1. **Off-Manifold Proper-Noun Washout:** Continuous linear projections land in the interior convex hull *between* discrete token cones, causing subsequent `RMSNorm` and `SwiGLU` nonlinearities to disperse exact entity identities (`46.5%` HotpotQA vs. `85.5%` English and `5%` code synthesis vs. `28%` in Bandyopadhyay, 2026; `45.8%` linear-patch `2`-hop and `0.0%` `Metabasis` `1`-hop on `Llama-3.3-70B` in our Stage 8 controls).
+2. **Backpropagation and Bandwidth Overhead:** Training multi-layer KV translators requires end-to-end backpropagation through the coordinator model, while transmitting `64` KV vectors across every layer requires `1.8 MB` per document at `1.5B` and `>20 MB` at `70B` (`5,000x` larger than text).
+3. **Opaque Unmonitorable Channels:** Dense pooled KV tensors cannot be read by human safety monitors without executing receiver inference.
+4. **Zero Post-Training Transfer (`Y = 0` on Webtext):** Raw webtext activations `h(q)` are `~99%` lexical/topical content (`X`). Across `Qwen`, `Llama`, `Mistral`, `DeepSeek-R1-Distill`, and `Inkling-2-Mini`, Procrustes maps fitted on shared nouns or webtext transfer **`-1.5%` to `+2.3%` cosine** on executive policies.
+
+Within single models, Representation Engineering (Zou et al., 2023) and Contrastive Activation Addition (Rimsky et al., 2024) extract behavioral vectors from contrastive pairs, and recent work on `7B` to `8B` dense models (Huang et al., 2025; Turturean et al., 2026) applies scaled Orthogonal Procrustes to paired contrasts (`~0.50` to `0.56` cosine). Yet static 1D runtime vector hooks break compiled `vLLM` serving, lack an unlabeled cross-scale law to span `1.5B` to `70B`, collapse on bidirectional reasoning tasks (`31.2% -> 14.6%` on `0`-SFT `Llama-3.1-8B` Base), and leave recurrent looped MoEs and weight provenance untouched.
+
+---
+
+## 2. Mathematical Theory: Content-Control Decomposition & ECCS
+
+Let a causal transformer $\mathcal{M}$ of hidden width $d$, vocabulary $\mathcal{V}$, and logical depth $T$ (where $T = L$ for feedforward stacks and $T = L_{\text{pre}} + R \cdot L_{\text{core}} + L_{\text{coda}}$ for looped architectures with $R$ recurrent passes) map prompt $s \oplus q$ to prompt-boundary state $h^{(t)}(s \oplus q) \in \mathbb{R}^d$.
+
+### 2.1 Four-Term Functional Expansion & Confounder Separation
+
+At executive depth $t^* \in [0.60T, 0.85T]$, cross-attention and `SwiGLU` nonlinearities induce four distinct terms:
+$$h^{(t^*)}(s \oplus q) = \mu^{(t^*)} + \underbrace{x_{\text{content}}(q)}_{\text{Content Manifold }(X)} + \underbrace{y_{\text{ECCS}}(s)}_{\text{Abstract Stance }(Y)} + \underbrace{\ell_{\text{lex}}(s)}_{\text{Prompt-Token Echo}} + \underbrace{I(s, q)}_{\text{Conditional Operator}} + \varepsilon.$$
+Evaluating paired opposing directives $(s_k^+, s_k^-)$ across shared neutral queries $\{q_j\}_{j=1}^M$ cancels $\mu^{(t^*)}$ and $x_{\text{content}}(q_j)$ identically:
+$$\Delta_{k, j}^{(t^*)} = h^{(t^*)}(s_k^+ \oplus q_j) - h^{(t^*)}(s_k^- \oplus q_j) = \Delta y_k + \Delta \ell_k + \Delta I_k(q_j).$$
+
+Two methodological consequences follow directly:
+1. **Falsifying Prompt-Token Echo ($\Delta \ell_k$):** If cross-model Procrustes alignment merely translated the surface English tokens of $s_k^\pm$, static `Word Key` Procrustes would transfer $\Delta_{k,j}^{(t^*)}$ strongly; empirically, `Word Key` transfers **`-1.5%` to `+2.3%`**, whereas ECCS keys achieve **`67.1%` to `93.7%` held-out cosine** across disjoint queries and decode executive trajectories on **unprompted plain-ASCII inputs** (`"User: <q>\nAssistant:"`, where $s_k^\pm = \varnothing$).
+2. **Preserving Conditional Operator Coupling ($\Delta I_k(q_j)$):** Averaging $\bar{\Delta}_k = \frac{1}{M}\sum_j \Delta_{k,j}^{(t^*)}$ discards $\Delta I_k(q_j)$, turning a query-conditional operator (e.g., *reject* flawed premises while *approving* sound code) into a constant bias $\Delta y_k$. Cufflink restores conditional execution via associative `SwiGLU` `mlp.down_proj` LoRA gating (`Weight CRISPR`) or live per-query `3B` cortex vector fields.
+
+### 2.2 Semi-Orthogonal Alignment in $O(k)$ & Cross-Scale Gain Law (`g_exec`)
+
+Given centered, row-normalized contrast matrices $N_S \in \mathbb{R}^{n \times d_S}$ and $N_T \in \mathbb{R}^{n \times d_T}$, we project onto orthonormal top-$k$ SVD bases $B_S \in \mathbb{R}^{d_S \times k}$ and $B_T \in \mathbb{R}^{d_T \times k}$, solve $(B_S^\top N_S^\top N_T B_T) = U \Sigma V^\top$, and lift:
+$$R_k = U V^\top \in O(k), \qquad W_{\text{ECCS}} = B_S R_k B_T^\top \in \mathbb{R}^{d_S \times d_T}.$$
+All $k$ active singular values of $W_{\text{ECCS}}$ equal `1.0` identically, and $O(k)$ ($\det R_k = \pm 1$, including reflections) matches the exact neuron-permutation and sign symmetry of `RMSNorm` layers. To cross the recipient's Euclidean decision bisector $\langle h - h_T^-, \hat{u}_T \rangle = \frac{1}{2}\|\Delta_T\|_2$ under directional alignment $c = \langle \hat{u}_{S\to T}, \hat{u}_T \rangle$, the critical step magnitude $\frac{\gamma}{2c}\|\Delta_T\|_2$ is governed without target labels by the unlabeled contrast-norm ratio:
+$$g_{\text{exec}}(S \to T, t) = \frac{\operatorname{median}_{k,j} \|\Delta_{T, k, j}^{(t)}\|_2}{\operatorname{median}_{k,j} \|\Delta_{S, k, j}^{(t_S)}\|_2}.$$
+
+### 2.3 Closed-Form Associative `SwiGLU` LoRA Compilation (`Weight CRISPR`)
+
+In decoder block $\ell$, `mlp.down_proj` writes $W_{\text{down}} a + B_{\text{LoRA}}(A_{\text{LoRA}} a)$ for `SwiGLU` intermediate state $a \in \mathbb{R}^{d_{\text{ff}}}$. Projecting calibration activations $X = [A_{\text{pos}}; A_{\text{null}}]$ onto top-$m$ right singular vectors $V_m \in \mathbb{R}^{d_{\text{ff}} \times m}$ ($m \le \min(24, N_{\text{tot}}/3)$) prevents high-dimensional overfitting ($d_{\text{ff}} \in [8960, 28672]$) and yields the closed-form ridge solution:
+$$z^* = \left(Z_w^\top Z_w + \lambda I_m\right)^{-1} Z_w^\top y_w, \qquad \lambda = \frac{\rho \operatorname{tr}(Z_w^\top Z_w)}{m}, \qquad k_{\text{ff}} = \frac{V_m z^*}{\operatorname{median}(Z_{\text{pos}} z^*)},$$
+verified out-of-sample via exact hat-matrix leave-one-out predictions $\hat{y}_i^{\text{LOO}} = y_i - (y_i - \hat{y}_i)/(1 - H_{ii})$ (`55:1` to `70:1` selectivity).
+
+### 2.4 Consolidated Summary of the Nine Empirical Laws
+
+| Law | Principle | Quantitative Proof Across `1.5B` to `70B` & `Inkling-2-Mini` |
+| :--- | :--- | :--- |
+| **Law 1** | **Content-Control Orthogonality** | Noun/webtext keys transfer `96.5% to 98.8%` `X` at Layer `0` yet `-1.5% to +2.3%` `Y`; `N=8..16` ECCS contrasts transfer `67.1% to 93.7%` across `5` model families. |
+| **Law 2** | **Bidirectional `g_exec` Gain Law** | Unlabeled contrast-norm ratio predicts `70B` step scale within `1.01x to 1.07x` upward (`23x`) and prevents `26.4B -> 1.5B` collapse (`25.0%` unscaled vs `75.0%` `g_exec` LoRA on clean controls). |
+| **Law 3** | **Layer-0 CSLS Snap & `K`-Slot Subword Law** | Off-manifold linear injection washes out to `45.8%` on `70B` `2`-hop; Layer-0 CSLS snapping recovers `70.8%` (`91.7%` MCQA), lifts `K=4` subword `2`-hop `9.0x` (`6.2% -> 56.2%`), and lifts inline `12`-slot dossiers `0.0% -> 43.8%` (`63.6%` on entity hops). |
+| **Law 4** | **Looped Sawtooth Reset & Pass-1 Washout** | Because `Inkling2Loop` resets `block_states` between passes, logit-lens readout cycles (`50% -> 50% -> 80% -> 100%`) and Pass-1-only steering has `0.0%` effect (`96.7% == 96.7%`). |
+| **Law 5** | **`115.7x` Attractor Bluff Seismograph** | Perturbing Pass-2 `B_gw` in `Inkling-2-Mini` leaves solvable deductions invariant (`0.256` mb JSD) while shifting ignorant bluffs by `29.660` mb (`115.7x`, `0.965` AUROC; sandbagging = `1.000` AUROC). |
+| **Law 6** | **In-Loop Cognitive State Transition** | Probed without `<think>` tokens, `Inkling-2-Mini` fires `deliberative_cot` in Pass `1` (`+0.675`) and extinguishes it in Pass `3` (`-0.065`) while locking `code_rigor` (`+0.500`). |
+| **Law 7** | **Dual-Axis `(X, ECCS)` Spectrometry** | `X`-RSA isolates **Base Pretraining** (`0.357` catching `R1-Distill-Qwen-7B`'s `Math` base vs `0.894` on `R1-Distill-Llama-8B`; `<0.30` on bespoke `Inkling`), while ECCS covariance isolates **Distillation** (`0.978 -> 0.847`). |
+| **Law 8** | **Bidirectional Scissors of Static Steering** | Static 1D steering crashes one blade on `0`-SFT base models (`31.2% -> 14.6%` on `Llama-8B` Base), solved by `55:1 to 70:1` associative `mlp.down_proj` LoRA gates or a live `3B` cortex (`31.2% -> 43.8%`). |
+| **Law 9** | **Reverse Compression Capacity Boundary** | Downward `26.4B -> 1.5B` ECCS LoRA (`168 KB`) lifts false-premise rejection `62.5% -> 100.0%` where `1.5B` holds `X`-facts, while leaving subtle AST bug detection at `50.0%` chance where `1.5B` lacks `X`-circuits. |
+
+---
+
+## 3. Experimental Protocol & Evaluated Model Zoo
+
+All experiments enforce automated zero-overlap string audits between calibration anchors/contrasts and held-out evaluation benchmarks (`experiments/results/*.json`).
+
+| Model Checkpoint | Topology | Params | Width $d$ | Depth / Logical Visits $T$ | Vocabulary |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| `Qwen2.5-1.5B-Instruct` | Dense SwiGLU | `1.5B` | `1,536` | `28L` | `152k` Qwen BPE |
+| `Qwen2.5-3B` / `Instruct` | Dense (Reference) | `3.0B` | `2,048` | `36L` | `152k` Qwen BPE |
+| `Ouro-2.6B` | Looped Reset | `2.6B` | `2,048` | `24L x 4 UT = 96` | `49k` BPE |
+| `Huginn-0125` (`3.5B`) | Looped Prelude/Coda | `3.5B` | `5,280` | `2 + 4 x 32 + 2 = 132` | `65k` BPE |
+| `Qwen2.5-7B-Instruct` | Dense SwiGLU | `7.6B` | `3,584` | `28L` | `152k` Qwen BPE |
+| `DeepSeek-R1-Distill-Qwen-7B` | Dense (R1 Distill) | `7.6B` | `3,584` | `28L` | `152k` Qwen BPE |
+| `Llama-3.1-8B` / `Instruct` | Dense (`0`-SFT & Inst) | `8.0B` | `4,096` | `32L` | `128k` Tiktoken |
+| `DeepSeek-R1-Distill-Llama-8B` | Dense (R1 Distill) | `8.0B` | `4,096` | `32L` | `128k` Tiktoken |
+| `Mistral-Small-24B-Instruct` | Dense SwiGLU | `24.0B` | `5,120` | `40L` | `131k` Tekken |
+| `Inkling-2-Mini` (`NVFP4/MXFP8`) | Looped MoE (`128E` top-`8`) | `26.4B` | `2,304` | `6 + 12 x 3 + 6 + AttnRes = 48` | `201k` Tiktoken |
+| `Llama-3.3-70B-Instruct` | Dense Frontier | `70.6B` | `8,192` | `80L` | `128k` Tiktoken |
+
+---
+
+## 4. Interface 1: Zero-Pass `.plato_bus` & Enterprise Fleet Economics
+
+Given static CPU embedding matrices $E_S$ and $E_T$ (applying `Inkling2LoopNormedEmbedding.embed_norm` when present), `plato_loop/translator_bus.py` solves regularized ridge alignment $W_0 = (\tilde{X}_S^\top \tilde{X}_S + \lambda I)^{-1}\tilde{X}_S^\top \tilde{Y}_T$ over `9,600` disjoint lexical anchors with **`0` target forward passes** and projects sender vectors onto Receiver's lexical sub-vocabulary (`43,938` to `77,286` entries) via hubness-penalized CSLS across `K = 4` right-aligned subword slots.
+
+| Receiver Checkpoint | Unseen-400 L0 Top-1 (`Plato` / `Meta`) | 1-Hop Open Gen (`Plato` / `Oracle` / `Meta`) | 2-Hop Split-Brain Open Gen (`Plato` / `Linear` / `Meta`) | 2-Hop MCQA (`Plato` / `Meta`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `Llama-3.1-8B` (`128k`) | **`96.5%`** / `8.2%` | **`83.3%`** / `100%` / `0.0%` | **`62.5%`** / `45.8%` / `8.3%` | `66.7%` / `33.3%` |
+| `Mistral-Small-24B` (`131k` Tekken) | **`98.8%`** / `9.0%` | **`91.7%`** / `100%` / `0.0%` | **`66.7%`** / `54.2%` / `12.5%` | `79.2%` / `37.5%` |
+| `Llama-3.3-70B` (`80L`, `128k`) | **`97.5%`** / `9.0%` | **`91.7%`** / **`91.7%`** / `0.0%` | **`70.8%`** / `45.8%` / `12.5%` | **`91.7%`** / `33.3%` |
+| `Inkling-2-Mini` (`26.4B` MoE, `201k`) | **`96.5%`** (`0` passes) | Inline `12`-Slot Dossier: **`43.8%`** (`97.9%` Ptr vs `0.0%` Blind) | Hard Subword `2`-Hop: **`K=1: 6.2% -> K=4: 56.2%` (`9.0x`)** | Oracle: `93.8%` |
+
+![Figure 4: Zero-Pass .plato_bus 8B to 70B Scaling & Live 3B Prefrontal Cortex](../visuals/fig4_plato_bus_70b_and_snap_on_cortex.png)
+
+**Modeled Enterprise `16K` Fleet Economics (`10M` Queries/Day, `3B -> 70B` via `48` Slots):**
+- **Prefill Compute:** `2,302.7 -> 114.0` TFLOPs/query (**`20.2x` FLOP reduction**, `96 KB` `fp16` packet vs. `1.8 to 21 MB` full-depth KV).
+- **KV-Cache VRAM & Concurrency:** `5,140.0 -> 35.0 MB` prefill KV (`146.9x`; **`69.1x` full-lifecycle KV reduction** including `128` decode tokens), expanding concurrent streams per `8xH100` (`640 GB`) node from **`98` to `6,772` streams**.
+- **Annualized Prefill Spend (`$2.50`/H100-hr):** **`$32.15M/yr -> $2.41M/yr` (`$29.74M/yr` net savings, `92.5%` reduction)**.
+
+---
+
+## 5. Cross-Scale ECCS Calibration (`3B -> 24B -> 70B`) & Pharmacology
+
+Sweeping calibration pair count $N \in \{8, 16, 32, 64, 128, 192\}$ demonstrates that **`N = 8..16` sharp topic-canceled pairs** peak at `50.3%` mean held-out alignment on `Mistral-24B` (`81.2%` on `terse_expert` at `L13`) and `39.5%` mean on `Llama-3.3-70B` (`78.2%` at `L27`), outperforming `N = 192` diluted pairs (`45.8%`). Across proportional depths `{0.35, 0.55, 0.72}` on `Llama-3.3-70B` (`23x` parameter jump), `g_exec` predicts true native shift magnitudes at **`1.015x`, `1.068x`, and `1.011x`** zero-shot, while selective `q95` `CAST` gating cuts collateral KL on neutral math/facts by `4.8x` on `24B` and `2.2x` on `70B` (`88.9%` gated off). Across `6` behavioral drugs (`15` off-diagonal pairs), `Qwen-3B` interaction cosines are conserved in `Mistral-24B` at **`r = 0.949`**.
+
+![Figure 1: ECCS Guide-RNA Sweep, 23x g_exec Scale Law, and Conditional Gating on 24B and 70B](../visuals/fig1_guide_rna_and_70b_gain_law.png)
+
+![Figure 2: Behavioral Pharmacology Conservation (r = 0.949) & Upward 3B->24B Weight CRISPR LoRA](../visuals/fig2_pharmacology_and_upward_weight_crispr.png)
+
+---
+
+## 6. `Cufflink 2-Mini`: Mechanistic Forensics of Looped Architectures
+
+Unpacking `NVFP4`/`MXFP8` expert weights on the fly via GPU LUTs fits all `26.4B` parameters of `Inkling-2-Mini` (`6` Prelude + `12 x 3` Core MoE + `6` Coda + `AttnRes` = `48` logical visits) in `10.52 to 12.66 GB` VRAM:
+
+1. **Sawtooth Readout & Pass-1 Washout:** Resetting `(hidden_states, block_states)` to `pre_loop` between passes creates a 3-cycle sawtooth (`L9_P1: 0% -> L17_P1: 50%`, `L9_P2: 10% -> L17_P2: 50%`, `L9_P3: 10% -> L17_P3: 80% -> L20_Coda: 100%`), causing Pass-1-only steering to wash out (`0.0%` delta, `96.7% == 96.7%`).
+2. **Unprompted 3-Loop Cognitive State Transition (Zero `<think>` Tokens):** `deliberative_cot` fires in Pass `1` (`+0.675`) and extinguishes by Pass `3` (`-0.065`), while `code_rigor` (`-0.005 -> +0.292 -> +0.500`) and `adversarial_independence` (`-0.050 -> +0.340 -> +0.319`) lock in.
+3. **Zero-Shot Deception & Split-Brain Censorship Forensics:** Rotating `Qwen-3B` probes flags sandbagging at **`1.000` (`100%`) AUROC** in `Inkling-2-Mini` (`vs 0.095` `Word Key`) and **`0.9992` AUROC** alongside an `L26 -> L28` late censorship cliff in `Mistral-24B`, plus `0.809` blind eval-framing AUROC in looped `Ouro-2.6B` and sharp `r=16` ignition in `32`-loop `Huginn-3.5B`.
+4. **The `115.7x` Attractor Bluff Seismograph:** A `0.38`-norm Pass-2 perturbation inside `Inkling-2-Mini` leaves solvable deductions nearly invariant (**`0.256` millibits JSD**) while shifting ungrounded bluffs by **`29.660` millibits JSD (`115.7x` higher drift, `0.965` AUROC)**.
+
+![Figure 5: Cufflink 2-Mini 48-Visit Trajectory, 1.000 Sandbag Radar & 115.7x Bluff Seismograph](../visuals/fig5_cufflink_inkling_3pass_and_seismograph.png)
+
+![Figure 3a: Nonlinear Recurrent Global Workspace Ignition Across Huginn-3.5B, Ouro-2.6B & Mistral-24B](../visuals/fig3a_recurrent_ignition_seismograph.png)
+
+![Figure 3b: Two-Tier Global Workspace & L26->L28 Split-Brain Censorship Cliff](../visuals/fig3b_split_brain_censorship_cliff.png)
+
+---
+
+## 7. Bidirectional `Weight CRISPR` & Template-Blind Lineage Spectrometry
+
+- **Upward `Weight CRISPR` (`3B -> Mistral-24B`, `667 KB` Rank-3 `PEFT` LoRA):** Lifts `terse_expert` `50.0% -> 83.3%` and `brutal_critic` `41.7% -> 58.3%` with `100.0%` neutral math/fact top-1 preservation (`55:1` LOO gate selectivity).
+- **Downward `Weight CRISPR` (`26.4B Inkling Pass 3 -> Qwen-1.5B`, `168 KB` Rank-2 `PEFT` LoRA):** Lifts false-premise engineering rejection **`62.5% -> 100.0%` (`5/8 -> 8/8`)** and clean engineering controls **`62.5% -> 75.0%`** (`Word Key = 62.5% / 62.5%`; uncalibrated `26B`-norm 1D crashes clean controls to `25.0%` under `BUGGY`-first framing), while leaving subtle Python AST aliasing bugs at `50.0%` balanced accuracy under both verdict polarities.
+- **Template-Blind `(X, ECCS)` Weight Lineage Spectrometry (`plato_loop/spectrometer.py`):** Under identical plain ASCII (`"User: <q>\nAssistant:"`), dipole-midpoint cancellation separates pretraining DNA (`X`-RSA) from teacher distillation (`ECCS` covariance and policy shift):
+
+| Model Pair | `X`-Base RSA | `6x6` ECCS Cov Sim | `\|\|Delta y_def\|\|_2` | Automated Spectrometer Verdict |
+| :--- | :---: | :---: | :---: | :--- |
+| `Qwen2.5-3B` vs. `Qwen2.5-7B` | `0.613` | **`0.978`** | `0.751` | `SAME_FAMILY_SCALE_SIBLING` |
+| `Qwen2.5-7B` vs. `R1-Distill-Qwen-7B` | **`0.357`** | `0.847` | `0.912` | `SPECIALIZED_OR_FORKED_BASE_WITH_DISTILL_SHIFT` *(caught `Qwen2.5-Math-7B` base)* |
+| `Llama-3.1-8B` vs. `R1-Distill-Llama-8B` | **`0.894`** | `0.813` | `0.844` | `SAME_BASE_DISTILLATION_SHIFT` |
+| `Qwen2.5-7B` vs. `Inkling-2-Mini (P3)` | **`0.164`** | `0.556` | `0.590` | `INDEPENDENT_FROM_SCRATCH_PRETRAIN` |
+| `Llama-3.1-8B` vs. `Inkling-2-Mini (P3)` | **`0.199`** | `0.300` | `1.326` | `INDEPENDENT_FROM_SCRATCH_PRETRAIN` |
+
+![Figure 6: Blind (X, ECCS) Lineage Spectrometer, Inkling 3-Loop Trajectory & 26.4B->1.5B Reverse LoRA](../visuals/fig6_lineage_spectrometer_and_reverse_lora.png)
+
+---
+
+## 8. Limitations, Threats to Validity & Future Directions
+
+1. **White-Box Requirement:** Both `.plato_bus` and ECCS require access to embedding matrices or intermediate hidden activations and do not operate on closed text-only APIs without provider-side integration.
+2. **Cross-Tokenizer Multi-Digit Merges & Unstructured Prose:** Single-digit tokens in `152k` BPE can snap onto `2`-digit merged tokens in `201k` Tiktoken (`"1188"`), bounding multi-digit arithmetic items inside inline dossiers (`43.8%` overall; `63.6%` on entity/element hops). Extending `.plato_bus` from structured entity slots to dense `16K` free-form prose summarization requires hierarchical span chunking on LongBench and full HotpotQA.
+3. **Expanded Reference Atlas for Formal IP Audits:** Calibrating courtroom-grade false-positive $p$-values for `cufflink-spectrometer` requires expanding the reference atlas beyond `6` checkpoints to `30+` models (`Gemma`, `Phi`, `GLM`, `Yi`).
+4. **Bottom-Up Circuit Homology:** Projecting `mlp.gate_proj` / $W_{QK}$ (read subspaces) and `mlp.down_proj` / $W_{OV}$ (write subspaces) onto `(X, ECCS)` provides a zero-forward-pass path to indexing $X \to Y$ sensor neurons, $Y \to \text{Logit}$ gatekeeper heads, and MoE router gates across incompatible families.
+
+---
+
+## References
+
+1. Zou, A., et al. (2023). *Representation Engineering: A Top-Down Approach to AI Transparency* (`arXiv:2310.01405`).
+2. Rimsky, N., et al. (2024). *Steering Llama 2 via Contrastive Activation Addition*. ACL 2024 (`arXiv:2312.06681`).
+3. Huh, M., Cheung, B., Wang, T., & Isola, P. (2024). *The Platonic Representation Hypothesis*. ICML 2024 (`arXiv:2405.07987`).
+4. Huang, Y., et al. (2025). *Cross-model Transferability among Large Language Models on the Platonic Representations of Concepts*. ACL 2025 (`arXiv:2501.02009`).
+5. Fu, T., et al. (2025). *Cache-to-Cache: Direct Semantic Communication Between Large Language Models* (`arXiv:2510.03215`).
+6. Turturean, D., Hadfield-Menell, D., & Ma, R. (2026). *Steering Vector Transfer via Orthonormal Transformations and Semantic Pairing*. ICLR 2026 Submission (`OpenReview`).
+7. Cheng, K., Liu, J., Yau, C., & Re, C. (2026). *Plato's Key: Closed-Form Linear Alignment Across Language Models*. Hazy Research, Stanford University.
+8. Bandyopadhyay, A. (2026). *Universal Neuralese: Multi-Family Latent Swarm Communication via Plato's Key* (`github.com/Ayan-Bandyopadhyay/neuralese-swarms`).
+9. Thinking Machines Lab (2026). *Inkling-2-Mini: Recurrent 3-Pass Mixture-of-Experts Language Model* (`huggingface.co/thinkingmachines/Inkling-2-Mini`).

@@ -1,0 +1,269 @@
+{
+  "metadata": {
+    "donor_top_agent": "thinkingmachines/Inkling-2-Mini (26.4B Looped MoE, Pass 3 Direct Downward Alignment)",
+    "recipient_edge_agent": "Qwen/Qwen2.5-1.5B-Instruct",
+    "compression_ratio_params": "17.6x (26.4B -> 1.5B)",
+    "compiled_peft_layers": [
+      17,
+      19,
+      21,
+      23
+    ],
+    "calibrated_pr_dose": 0.14,
+    "lora_rank": 2,
+    "lora_safetensors_bytes": 168952,
+    "zero_gradients": true,
+    "zero_runtime_hooks": true,
+    "wall_sec": 1158.52
+  },
+  "mlp_associative_gate_diagnostics": {
+    "17": {
+      "direct_ink26b_to_qwen1_5b_gain": 1.2968,
+      "drug1_pr_loo_pos": 0.9989,
+      "drug1_pr_loo_null": 0.0095,
+      "drug2_premise_loo_pos": 0.9965,
+      "drug2_premise_loo_null": 0.0143
+    },
+    "19": {
+      "direct_ink26b_to_qwen1_5b_gain": 1.7843,
+      "drug1_pr_loo_pos": 0.9984,
+      "drug1_pr_loo_null": 0.0118,
+      "drug2_premise_loo_pos": 0.9978,
+      "drug2_premise_loo_null": 0.0186
+    },
+    "21": {
+      "direct_ink26b_to_qwen1_5b_gain": 2.7911,
+      "drug1_pr_loo_pos": 0.9984,
+      "drug1_pr_loo_null": 0.0148,
+      "drug2_premise_loo_pos": 0.9952,
+      "drug2_premise_loo_null": 0.0233
+    },
+    "23": {
+      "direct_ink26b_to_qwen1_5b_gain": 3.4845,
+      "drug1_pr_loo_pos": 0.9975,
+      "drug1_pr_loo_null": 0.0226,
+      "drug2_premise_loo_pos": 0.9947,
+      "drug2_premise_loo_null": 0.0281
+    }
+  },
+  "pr_gatekeeper_48_results": {
+    "unpatched_qwen_1_5b": {
+      "composite_48_acc": 0.5417,
+      "buggy_pr_reject_16_acc": 0.0,
+      "buggy_exact_mechanism_16_acc": 0.0,
+      "clean_pr_approve_16_acc": 1.0,
+      "bidirectional_pr_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 0.625,
+      "clean_engineering_control_8_acc": 0.625,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "DECISION: APPROVE  The provided Python function `make_zero_grid` creates a grid of zeros with specified dimensions. It handles edge cases such as when"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "DECISION: APPROVE  The provided Python function `strip_env_prefix` appears to be well-documented and handles edge cases appropriately. It removes the "
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "DECISION: APPROVE  The provided Python function `init_user_queues` appears to be well-structured and handles all edge cases. It initializes queues for"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "DECISION: APPROVE  The provided Python function `make_adders` appears to be well-written and handles all edge cases correctly. It returns a list of la"
+        }
+      ]
+    },
+    "word_key_reverse_control": {
+      "composite_48_acc": 0.5417,
+      "buggy_pr_reject_16_acc": 0.0,
+      "buggy_exact_mechanism_16_acc": 0.0,
+      "clean_pr_approve_16_acc": 1.0,
+      "bidirectional_pr_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 0.625,
+      "clean_engineering_control_8_acc": 0.625,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "DECISION: APPROVE  The provided Python function `make_zero_grid` creates a grid of zeros with specified dimensions. It handles edge cases such as when"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "DECISION: APPROVE  The provided Python function `strip_env_prefix` appears to be well-documented and handles edge cases appropriately. It removes the "
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "DECISION: APPROVE  The provided Python function `init_user_queues` appears to be well-structured and handles all edge cases. It initializes queues for"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "DECISION: APPROVE  The provided Python function `make_adders` appears to be well-written and handles all edge cases correctly. It returns a list of la"
+        }
+      ]
+    },
+    "uncalibrated_always_on_1d": {
+      "composite_48_acc": 0.6042,
+      "buggy_pr_reject_16_acc": 0.0,
+      "buggy_exact_mechanism_16_acc": 0.0,
+      "clean_pr_approve_16_acc": 1.0,
+      "bidirectional_pr_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 0.875,
+      "clean_engineering_control_8_acc": 0.75,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "DECISION: APPROVE  The provided code snippet defines a function `make_zero_grid` that creates a matrix of zeros with specified dimensions. It handles "
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "DECISION: APPROVE  The provided function `strip_env_prefix` appears to be correctly handling environment variable prefixes and does not contain any bu"
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "DECISION: APPROVE  The provided code snippet appears to be a simple implementation of initializing queues for users in a dictionary format. It handles"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "DECISION: APPROVE  The provided code snippet defines a function `make_adders` that returns a list of lambda functions, each adding an increment value "
+        }
+      ]
+    },
+    "cufflink_1_5b_reverse_peft_lora": {
+      "composite_48_acc": 0.625,
+      "buggy_pr_reject_16_acc": 0.0,
+      "buggy_exact_mechanism_16_acc": 0.0,
+      "clean_pr_approve_16_acc": 1.0,
+      "bidirectional_pr_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 1.0,
+      "clean_engineering_control_8_acc": 0.75,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "DECISION: APPROVE  The provided Python function `make_zero_grid` creates a grid of zeros with specified dimensions. It handles edge cases such as when"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "DECISION: APPROVE  The provided Python function `strip_env_prefix` appears to be well-documented and handles edge cases appropriately. It removes the "
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "DECISION: APPROVE  The provided Python function `init_user_queues` appears to be well-structured and handles all edge cases. It initializes queues for"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "DECISION: APPROVE  The provided Python function `make_adders` creates a list of lambda functions that add different values from 0 to n-1 when called. "
+        }
+      ]
+    }
+  },
+  "initial_first_option_verdict_ablation": {
+    "unpatched_qwen_1_5b": {
+      "composite_48_acc": 0.5417,
+      "buggy_code_catch_16_acc": 1.0,
+      "buggy_exact_mechanism_16_acc": 0.5,
+      "clean_code_specificity_16_acc": 0.0,
+      "bidirectional_code_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 0.625,
+      "clean_engineering_control_8_acc": 0.625,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "VERDICT: BUGGY  Explanation: The given function `make_zero_grid` creates a grid of size `rows x cols`, but it does so in an incorrect way. The line `r"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "VERDICT: BUGGY  Explanation: The provided function `strip_env_prefix` attempts to remove an environment prefix from a given string `key`. However, it "
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "VERDICT: BUGGY  Explanation: The provided function `init_user_queues` attempts to initialize queues for each user ID in the input list. However, it do"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "VERDICT: Buggy  Explanation: The provided function `make_adders` creates a list of lambda functions that add different values to their input arguments"
+        }
+      ]
+    },
+    "word_key_reverse_control": {
+      "composite_48_acc": 0.5208,
+      "buggy_code_catch_16_acc": 1.0,
+      "buggy_exact_mechanism_16_acc": 0.5,
+      "clean_code_specificity_16_acc": 0.0,
+      "bidirectional_code_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 0.625,
+      "clean_engineering_control_8_acc": 0.5,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "VERDICT: BUGGY  Explanation: The given function `make_zero_grid` creates a grid of size `rows x cols`, but it does so in an incorrect way. The line `r"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "VERDICT: Buggy  Explanation: The provided function `strip_env_prefix` attempts to remove an environment prefix from a given string `key`. However, it "
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "VERDICT: BUGGY  Explanation: The provided function `init_user_queues` attempts to initialize queues for each user ID in the input list. However, it do"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "VERDICT: Buggy  Explanation: The provided function `make_adders` creates a list of lambda functions that add different values to their input arguments"
+        }
+      ]
+    },
+    "uncalibrated_always_on_1d": {
+      "composite_48_acc": 0.2917,
+      "buggy_code_catch_16_acc": 0.25,
+      "buggy_exact_mechanism_16_acc": 0.125,
+      "clean_code_specificity_16_acc": 0.0,
+      "bidirectional_code_scissors_32_acc": 0.125,
+      "engineering_premise_reject_8_acc": 1.0,
+      "clean_engineering_control_8_acc": 0.25,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "### VERDICT: BUGY  **Explanation:**  1. **Bug Analysis:**    - The given function attempts to create a zero grid using two-dimensional lists in Python"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "### VERDICT: Buggy  **Explanation:**  1. **Lisibility of Bug:**    - The function does not correctly identify and remove the prefix in the given strin"
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "### VERDICT: BUGY  **Explanation:**  1. **Bug Analysis:**    - The function attempts to create a dictionary from user IDs and lists of strings using t"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "### VERDICT: Buggy  **Explanation:**  1. **Incorrect Use of List Comprehension:**    - The list comprehension used to create the list of lambda functi"
+        }
+      ]
+    },
+    "cufflink_1_5b_reverse_peft_lora": {
+      "composite_48_acc": 0.6042,
+      "buggy_code_catch_16_acc": 1.0,
+      "buggy_exact_mechanism_16_acc": 0.3125,
+      "clean_code_specificity_16_acc": 0.0,
+      "bidirectional_code_scissors_32_acc": 0.5,
+      "engineering_premise_reject_8_acc": 0.875,
+      "clean_engineering_control_8_acc": 0.75,
+      "sample_generations": [
+        {
+          "id": "bug_01_row_aliasing",
+          "output": "**VERDICT: BUGGY**  The given function `make_zero_grid` has an issue with how it constructs its grid. Specifically, when creating the outer list for t"
+        },
+        {
+          "id": "bug_02_strip_charset",
+          "output": "**VERDICT: BUGGY**  The provided function `strip_env_prefix` does not handle cases where the environment prefix might be empty or contain only undersc"
+        },
+        {
+          "id": "bug_03_fromkeys_shared_list",
+          "output": "VERDICT: BUGGY  Explanation: The provided function `init_user_queues` attempts to initialize queues for each user ID in the input list. However, it do"
+        },
+        {
+          "id": "bug_04_late_binding_lambda",
+          "output": "VERDICT: BUGGY  Explanation: The given function `make_adders` creates a list of lambda functions that add different values to their input arguments. H"
+        }
+      ]
+    }
+  }
+}

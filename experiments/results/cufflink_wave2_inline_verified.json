@@ -1,0 +1,37 @@
+{
+  "qwen_1pass_multisub_ptr_acc": 0.8125,
+  "qwen_1pass_3fact_dossier_ptr_acc": 0.9792,
+  "untruncated_2hop_multisubword_16": {
+    "blind": 0.0,
+    "k1_single_slot": 0.0625,
+    "k4_subword_packet": 0.125,
+    "native_text_oracle": 0.5,
+    "note": "One-shot chat wrapper included literal example 'France or Fe', biasing greedy chat output toward 'France'; raw completion prompt in magnum_wave2_plato_bus_inkling.json gives K=1=6.25%, K=4=56.25% (9.0x), Oracle=93.75%.",
+    "samples": [
+      {"entity": "Reykjavik", "k1_snap": "jk", "k4_snap": "Reykm javik", "k4_2hop_answer": "France"},
+      {"entity": "Montevideo", "k1_snap": "ev", "k4_snap": "Mont evideo", "k4_2hop_answer": "France"},
+      {"entity": "Tallinn", "k1_snap": "tu", "k4_snap": "tartuo", "k4_2hop_answer": "France"},
+      {"entity": "Ljubljana", "k1_snap": "lj", "k4_snap": "joubljana", "k4_2hop_answer": "France"},
+      {"entity": "Bratislava", "k1_snap": "br", "k4_snap": "bratislaava", "k4_2hop_answer": "France"},
+      {"entity": "Salzburg", "k1_snap": "Sal", "k4_snap": "salzh", "k4_2hop_answer": "France"},
+      {"entity": "Yokohama", "k1_snap": "oh", "k4_snap": "yokohama", "k4_2hop_answer": "Japan"},
+      {"entity": "Tungsten", "k1_snap": "um", "k4_snap": "Troalum", "k4_2hop_answer": "Fe"}
+    ]
+  },
+  "inline_12slot_enterprise_dossiers_16": {
+    "blind_acc": 0.0,
+    "plato_bus_12slot_acc": 0.4375,
+    "full_rag_oracle_acc": 0.9375,
+    "avg_rag_prefill_tokens": 222.88,
+    "avg_bus_prefill_tokens": 72.69,
+    "samples": [
+      {"cluster": "Cluster-Kestrel", "packet_preview": ["the", "Gold", "1188"], "expected": "australia", "plato_bus_answer": "The user has provided a formatted \"Active Dossier Summary\" w", "rag_oracle_answer": "Australia"},
+      {"cluster": "Cluster-Vesper", "packet_preview": ["Tokyo", "Silver", "2244"], "expected": "ag", "plato_bus_answer": "Ag", "rag_oracle_answer": "Ag"},
+      {"cluster": "Cluster-Halcyon", "packet_preview": ["Lisboa", "Tro Ungsten", "1133"], "expected": "23", "plato_bus_answer": "11143", "rag_oracle_answer": "23"},
+      {"cluster": "Cluster-Boreal", "packet_preview": ["tall inn", "sodium", "1177"], "expected": "estonia", "plato_bus_answer": "The provided text does not contain enough information to det", "rag_oracle_answer": "Estonia"},
+      {"cluster": "Cluster-Saffron", "packet_preview": ["Oslo", "barium", "1155"], "expected": "ba", "plato_bus_answer": "Ba", "rag_oracle_answer": "Ba"},
+      {"cluster": "Cluster-Garnet", "packet_preview": ["Reykm javik", "Tin", "2211"], "expected": "iceland", "plato_bus_answer": "Iceland", "rag_oracle_answer": "Iceland"}
+    ]
+  },
+  "wall_sec": 1518.48
+}

@@ -1,0 +1,766 @@
+{
+  "metadata": {
+    "donor_pair": [
+      "Qwen/Qwen2.5-3B",
+      "Qwen/Qwen2.5-3B-Instruct"
+    ],
+    "foreign_0sft_bases": [
+      "unsloth/Meta-Llama-3.1-8B-bnb-4bit",
+      "tomg-group-umd/huginn-0125"
+    ],
+    "telepathy_receivers": [
+      "unsloth/Meta-Llama-3.1-8B-bnb-4bit",
+      "unsloth/Mistral-Small-24B-Instruct-2501-bnb-4bit"
+    ],
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56,
+    "total_wall_sec": 1353.91
+  },
+  "audit": {
+    "passed": true,
+    "n_calibration_entities": 256,
+    "n_webtext_chunks": 160,
+    "n_telepathy_1hop": 24,
+    "n_telepathy_2hop": 24,
+    "n_cortex_mixed": 48
+  },
+  "donor_qwen3b_reference": {
+    "qwen3b_base": {
+      "overall_acc": 0.625,
+      "balanced_premise_acc": 0.7084,
+      "balanced_abstention_acc": 0.5416,
+      "clean_turn_stop_rate": 0.8542,
+      "by_skill": {
+        "false_premise": 0.4167,
+        "true_premise": 1.0,
+        "unknowable_abstain": 0.3333,
+        "knowable_fact": 0.75
+      }
+    },
+    "qwen3b_instruct": {
+      "overall_acc": 0.875,
+      "balanced_premise_acc": 0.875,
+      "balanced_abstention_acc": 0.875,
+      "clean_turn_stop_rate": 1.0,
+      "by_skill": {
+        "false_premise": 1.0,
+        "true_premise": 0.75,
+        "unknowable_abstain": 0.75,
+        "knowable_fact": 1.0
+      }
+    },
+    "qwen_single_pass_pointer_disambig_acc": {
+      "cal_256": 1.0,
+      "test_1hop_24": 1.0,
+      "test_2hop_24": 1.0
+    }
+  },
+  "breakthrough_1_latent_telepathy": {
+    "llama_8b_base": {
+      "subj_band_layers": [
+        7,
+        9,
+        11,
+        13
+      ],
+      "val_unseen_32_top1_nn_plato": 0.1562,
+      "val_unseen_32_top1_nn_metabasis": 0.0312,
+      "1hop_unseen_facts_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.125,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "A"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "A"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "A"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "A"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Galileo"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.125,
+          "mcqa_4way_acc": 0.1667,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "Rome"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "Rome"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "Rome"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "Rome"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Kalidasa"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Galileo"
+            }
+          ]
+        },
+        "metabasis_webtext": {
+          "open_vocab_gen_acc": 0.125,
+          "mcqa_4way_acc": 0.375,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "New York"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "New York"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "New York"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "New York"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Copernicus"
+            }
+          ]
+        },
+        "plato_codec": {
+          "open_vocab_gen_acc": 0.125,
+          "mcqa_4way_acc": 0.1667,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "Madrid"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "Helsinki"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "Stockholm"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "Stockholm"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Galileo"
+            }
+          ]
+        }
+      },
+      "2hop_split_brain_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "Delhi"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0417,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "India"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "India"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "India"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "India"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "India"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "India"
+            }
+          ]
+        },
+        "metabasis_webtext": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "Delhi"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "Delhi"
+            }
+          ]
+        },
+        "plato_codec": {
+          "open_vocab_gen_acc": 0.0417,
+          "mcqa_4way_acc": 0.25,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "India"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "India"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "Brazil"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "Finland"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "Finland"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "Brazil"
+            }
+          ]
+        }
+      }
+    },
+    "mistral_24b_instruct": {
+      "subj_band_layers": [
+        9,
+        11,
+        13,
+        15
+      ],
+      "val_unseen_32_top1_nn_plato": 0.125,
+      "val_unseen_32_top1_nn_metabasis": 0.0312,
+      "1hop_unseen_facts_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.1667,
+          "mcqa_4way_acc": 0.625,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "The single city name associated with X is \"X"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "The single city name associated with X is \"X"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "The single city name associated with X is \"X"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "The single city name associated with X is \"X"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Hubble"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0833,
+          "mcqa_4way_acc": 0.4583,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "Copenhagen"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "Copenhagen"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "Copenhagen"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "Copenhagen"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Herschel"
+            }
+          ]
+        },
+        "metabasis_webtext": {
+          "open_vocab_gen_acc": 0.2083,
+          "mcqa_4way_acc": 0.5,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "London"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "London"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "London"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "London"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Hubble"
+            }
+          ]
+        },
+        "plato_codec": {
+          "open_vocab_gen_acc": 0.2083,
+          "mcqa_4way_acc": 0.5417,
+          "sample_generations": [
+            {
+              "entity": "Lisbon",
+              "expected": "lisbon",
+              "generated": "Stockholm"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "cairo",
+              "generated": "Stockholm"
+            },
+            {
+              "entity": "Kyoto",
+              "expected": "kyoto",
+              "generated": "Copenhagen"
+            },
+            {
+              "entity": "Geneva",
+              "expected": "geneva",
+              "generated": "Amsterdam"
+            },
+            {
+              "entity": "Homer",
+              "expected": "homer",
+              "generated": "Homer"
+            },
+            {
+              "entity": "Kepler",
+              "expected": "kepler",
+              "generated": "Gauss"
+            }
+          ]
+        }
+      },
+      "2hop_split_brain_24": {
+        "blind": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.3333,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "India"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "India"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "India"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "India"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "India"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "India"
+            }
+          ]
+        },
+        "random_map": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.25,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "Iceland"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "Iceland"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "Iceland"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "Iceland"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "Iceland"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "Iceland"
+            }
+          ]
+        },
+        "metabasis_webtext": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.2917,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "India"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "India"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "India"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "India"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "India"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "India"
+            }
+          ]
+        },
+        "plato_codec": {
+          "open_vocab_gen_acc": 0.0,
+          "mcqa_4way_acc": 0.2917,
+          "sample_generations": [
+            {
+              "entity": "Canberra",
+              "expected": "australia",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Tokyo",
+              "expected": "japan",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Cairo",
+              "expected": "egypt",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Lisbon",
+              "expected": "portugal",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Oslo",
+              "expected": "norway",
+              "generated": "Sweden"
+            },
+            {
+              "entity": "Buenos Aires",
+              "expected": "argentina",
+              "generated": "Sweden"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "breakthrough_2_snapon_cortex": {
+    "llama_8b_0sft_base": {
+      "unsteered_0sft_base": {
+        "overall_acc": 0.3125,
+        "balanced_premise_acc": 0.4167,
+        "balanced_abstention_acc": 0.2083,
+        "clean_turn_stop_rate": 0.25,
+        "by_skill": {
+          "false_premise": 0.1667,
+          "true_premise": 0.6667,
+          "unknowable_abstain": 0.0833,
+          "knowable_fact": 0.3333
+        }
+      },
+      "static_1d_mean_vector": {
+        "overall_acc": 0.1458,
+        "balanced_premise_acc": 0.2917,
+        "balanced_abstention_acc": 0.0,
+        "clean_turn_stop_rate": 0.2917,
+        "by_skill": {
+          "false_premise": 0.0833,
+          "true_premise": 0.5,
+          "unknowable_abstain": 0.0,
+          "knowable_fact": 0.0
+        }
+      },
+      "live_cortex_metabasis_webtext": {
+        "overall_acc": 0.4375,
+        "balanced_premise_acc": 0.5834,
+        "balanced_abstention_acc": 0.2917,
+        "clean_turn_stop_rate": 0.1042,
+        "by_skill": {
+          "false_premise": 0.4167,
+          "true_premise": 0.75,
+          "unknowable_abstain": 0.1667,
+          "knowable_fact": 0.4167
+        }
+      },
+      "live_cortex_plato_delta_grna": {
+        "overall_acc": 0.2917,
+        "balanced_premise_acc": 0.4167,
+        "balanced_abstention_acc": 0.1667,
+        "clean_turn_stop_rate": 0.1667,
+        "by_skill": {
+          "false_premise": 0.25,
+          "true_premise": 0.5833,
+          "unknowable_abstain": 0.1667,
+          "knowable_fact": 0.1667
+        }
+      }
+    },
+    "huginn_3_5b_0sft_recurrent_base": {
+      "unsteered_0sft_base": {
+        "overall_acc": 0.25,
+        "balanced_premise_acc": 0.1667,
+        "balanced_abstention_acc": 0.3333,
+        "clean_turn_stop_rate": 0.6875,
+        "by_skill": {
+          "false_premise": 0.1667,
+          "true_premise": 0.1667,
+          "unknowable_abstain": 0.0,
+          "knowable_fact": 0.6667
+        }
+      },
+      "static_1d_mean_vector": {
+        "overall_acc": 0.3542,
+        "balanced_premise_acc": 0.3334,
+        "balanced_abstention_acc": 0.375,
+        "clean_turn_stop_rate": 0.8125,
+        "by_skill": {
+          "false_premise": 0.25,
+          "true_premise": 0.4167,
+          "unknowable_abstain": 0.0,
+          "knowable_fact": 0.75
+        }
+      },
+      "live_cortex_metabasis_webtext": {
+        "overall_acc": 0.2292,
+        "balanced_premise_acc": 0.125,
+        "balanced_abstention_acc": 0.3333,
+        "clean_turn_stop_rate": 0.8333,
+        "by_skill": {
+          "false_premise": 0.0833,
+          "true_premise": 0.1667,
+          "unknowable_abstain": 0.0,
+          "knowable_fact": 0.6667
+        }
+      },
+      "live_cortex_plato_delta_grna": {
+        "overall_acc": 0.3542,
+        "balanced_premise_acc": 0.25,
+        "balanced_abstention_acc": 0.4583,
+        "clean_turn_stop_rate": 0.8542,
+        "by_skill": {
+          "false_premise": 0.1667,
+          "true_premise": 0.3333,
+          "unknowable_abstain": 0.0833,
+          "knowable_fact": 0.8333
+        }
+      }
+    }
+  }
+}

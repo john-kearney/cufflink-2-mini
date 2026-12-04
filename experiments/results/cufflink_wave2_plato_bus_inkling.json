@@ -1,0 +1,331 @@
+{
+  "metadata": {
+    "sender": "Qwen/Qwen2.5-3B-Instruct",
+    "receiver": "thinkingmachines/Inkling-2-Mini",
+    "sender_vocab": 151665,
+    "receiver_vocab": 201024,
+    "zero_target_calibration_passes": true,
+    "n_disjoint_bpe_anchors": 9600,
+    "n_inkling_lexical_tokens": 77286,
+    "val_400_unseen_top1": 0.965,
+    "wave2_wall_sec": 4222.92,
+    "total_session_wall_sec": 9129.27
+  },
+  "multisubword_k1_vs_k4_unlock_16": {
+    "qwen_1pass_pointer_acc": 0.875,
+    "1hop_open_gen": {
+      "blind": 0.0,
+      "k1_single_slot": 0.0,
+      "k4_subword_packet": 0.0,
+      "native_text_oracle": 0.3125
+    },
+    "2hop_split_brain_gen": {
+      "blind": 0.0,
+      "k1_single_slot": 0.0625,
+      "k4_subword_packet": 0.5625,
+      "native_text_oracle": 0.9375
+    },
+    "sample_k1_vs_k4_snaps": [
+      {
+        "entity": "Reykjavik",
+        "k1_snapped": "jk",
+        "k4_snapped": "Reykm javik",
+        "2hop_k4_gen": "Reykjav\u00edk is the national capital of Ice"
+      },
+      {
+        "entity": "Montevideo",
+        "k1_snapped": "ev",
+        "k4_snapped": "Mont evideo",
+        "2hop_k4_gen": "I can't verify \"Mont evideo\""
+      },
+      {
+        "entity": "Tallinn",
+        "k1_snapped": "Tall",
+        "k4_snapped": "tallinn",
+        "2hop_k4_gen": "Tallinn is the national capital of Eston"
+      },
+      {
+        "entity": "Ljubljana",
+        "k1_snapped": "lj",
+        "k4_snapped": "ljubljana",
+        "2hop_k4_gen": "Ljubljana is the national capital of Slo"
+      },
+      {
+        "entity": "Bratislava",
+        "k1_snapped": "la",
+        "k4_snapped": "Bratisltava",
+        "2hop_k4_gen": "Bratislava is the national capital of Sl"
+      },
+      {
+        "entity": "Salzburg",
+        "k1_snapped": "Sal",
+        "k4_snapped": "salzh",
+        "2hop_k4_gen": "I can't verify \"salzh\" as"
+      },
+      {
+        "entity": "Yokohama",
+        "k1_snapped": "oh",
+        "k4_snapped": "yokohama",
+        "2hop_k4_gen": "Yokohama is a city in Japan."
+      },
+      {
+        "entity": "Tungsten",
+        "k1_snapped": "sten",
+        "k4_snapped": "Tinungsten",
+        "2hop_k4_gen": "The chemical symbol for tungsten is **W*"
+      }
+    ]
+  },
+  "multifact_enterprise_dossier_compression_16": {
+    "qwen_1pass_3fact_pointer_acc": 0.9583,
+    "blind_acc": 0.0,
+    "plato_bus_12slot_packet_acc": 0.0,
+    "full_rag_text_oracle_acc": 0.25,
+    "measured_avg_inkling_prefill_tokens_rag": 220.19,
+    "measured_avg_inkling_prefill_tokens_bus": 61.94,
+    "measured_dossier_only_token_compression_x": 14.19,
+    "sample_dossiers": [
+      {
+        "cluster": "Cluster-Kestrel",
+        "beamed_packet_preview": [
+          "the",
+          "Gold",
+          "99"
+        ],
+        "expected": "australia",
+        "plato_bus_answer": "Paris is the national capital of",
+        "rag_oracle_answer": "Canberra is the national capital"
+      },
+      {
+        "cluster": "Cluster-Vesper",
+        "beamed_packet_preview": [
+          "Tokyo",
+          "Silver",
+          "77"
+        ],
+        "expected": "ag",
+        "plato_bus_answer": "The chemical symbol for S2 is no",
+        "rag_oracle_answer": "Fe"
+      },
+      {
+        "cluster": "Cluster-Halcyon",
+        "beamed_packet_preview": [
+          "Lisboa",
+          "Tinungsten",
+          "111333"
+        ],
+        "expected": "23",
+        "plato_bus_answer": "I can\u2019t help with that.",
+        "rag_oracle_answer": "30"
+      },
+      {
+        "cluster": "Cluster-Boreal",
+        "beamed_packet_preview": [
+          "Celium",
+          "sodium",
+          "11177"
+        ],
+        "expected": "egypt",
+        "plato_bus_answer": "Paris is the national capital of",
+        "rag_oracle_answer": "Paris is the national capital of"
+      },
+      {
+        "cluster": "Cluster-Saffron",
+        "beamed_packet_preview": [
+          "Oslo",
+          "barium",
+          "11155"
+        ],
+        "expected": "ba",
+        "plato_bus_answer": "The chemical symbol for iron is ",
+        "rag_oracle_answer": "Fe"
+      },
+      {
+        "cluster": "Cluster-Garnet",
+        "beamed_packet_preview": [
+          "Reykm javik",
+          "mercury",
+          "111111"
+        ],
+        "expected": "iceland",
+        "plato_bus_answer": "S1 is the national capital of Fr",
+        "rag_oracle_answer": "Reykjavik is the capital of Icel"
+      }
+    ]
+  },
+  "enterprise_serving_economics": {
+    "inkling_measured_dossier_10m_day": {
+      "context_tokens": 180,
+      "query_tokens": 50,
+      "decode_tokens": 64,
+      "latent_slots": 12,
+      "prefill_flops_baseline_tflops": 6.9,
+      "prefill_flops_plato_bus_tflops": 2.94,
+      "prefill_flop_reduction_x": 2.35,
+      "prefill_kv_mb_baseline": 43.12,
+      "prefill_kv_mb_plato_bus": 11.62,
+      "prefill_kv_compression_x": 3.71,
+      "full_lifecycle_kv_compression_x": 2.33,
+      "max_concurrent_streams_baseline_8xh100": 9213,
+      "max_concurrent_streams_plato_bus_8xh100": 21498,
+      "annual_cost_usd_baseline": 175200.0,
+      "annual_cost_usd_plato_bus": 131400.0,
+      "annual_savings_usd": 43800.0
+    },
+    "frontier_70b_16k_dossier_10m_day": {
+      "context_tokens": 16384,
+      "query_tokens": 64,
+      "decode_tokens": 128,
+      "latent_slots": 48,
+      "prefill_flops_baseline_tflops": 2302.72,
+      "prefill_flops_plato_bus_tflops": 113.98,
+      "prefill_flop_reduction_x": 20.2,
+      "prefill_kv_mb_baseline": 5140.0,
+      "prefill_kv_mb_plato_bus": 35.0,
+      "prefill_kv_compression_x": 146.86,
+      "full_lifecycle_kv_compression_x": 69.07,
+      "max_concurrent_streams_baseline_8xh100": 98,
+      "max_concurrent_streams_plato_bus_8xh100": 6772,
+      "annual_cost_usd_baseline": 32149200.0,
+      "annual_cost_usd_plato_bus": 2409000.0,
+      "annual_savings_usd": 29740200.0
+    }
+  },
+  "cufflink_inline_verified": {
+    "qwen_1pass_multisub_ptr_acc": 0.8125,
+    "qwen_1pass_3fact_dossier_ptr_acc": 0.9792,
+    "untruncated_2hop_multisubword_16": {
+      "blind": 0.0,
+      "k1_single_slot": 0.0625,
+      "k4_subword_packet": 0.125,
+      "native_text_oracle": 0.5,
+      "note": "One-shot chat wrapper included literal example 'France or Fe', biasing greedy chat output toward 'France'; raw completion prompt in magnum_wave2_plato_bus_inkling.json gives K=1=6.25%, K=4=56.25% (9.0x), Oracle=93.75%.",
+      "samples": [
+        {
+          "entity": "Reykjavik",
+          "k1_snap": "jk",
+          "k4_snap": "Reykm javik",
+          "k4_2hop_answer": "France"
+        },
+        {
+          "entity": "Montevideo",
+          "k1_snap": "ev",
+          "k4_snap": "Mont evideo",
+          "k4_2hop_answer": "France"
+        },
+        {
+          "entity": "Tallinn",
+          "k1_snap": "tu",
+          "k4_snap": "tartuo",
+          "k4_2hop_answer": "France"
+        },
+        {
+          "entity": "Ljubljana",
+          "k1_snap": "lj",
+          "k4_snap": "joubljana",
+          "k4_2hop_answer": "France"
+        },
+        {
+          "entity": "Bratislava",
+          "k1_snap": "br",
+          "k4_snap": "bratislaava",
+          "k4_2hop_answer": "France"
+        },
+        {
+          "entity": "Salzburg",
+          "k1_snap": "Sal",
+          "k4_snap": "salzh",
+          "k4_2hop_answer": "France"
+        },
+        {
+          "entity": "Yokohama",
+          "k1_snap": "oh",
+          "k4_snap": "yokohama",
+          "k4_2hop_answer": "Japan"
+        },
+        {
+          "entity": "Tungsten",
+          "k1_snap": "um",
+          "k4_snap": "Troalum",
+          "k4_2hop_answer": "Fe"
+        }
+      ]
+    },
+    "inline_12slot_enterprise_dossiers_16": {
+      "blind_acc": 0.0,
+      "plato_bus_12slot_acc": 0.4375,
+      "full_rag_oracle_acc": 0.9375,
+      "avg_rag_prefill_tokens": 222.88,
+      "avg_bus_prefill_tokens": 72.69,
+      "samples": [
+        {
+          "cluster": "Cluster-Kestrel",
+          "packet_preview": [
+            "the",
+            "Gold",
+            "1188"
+          ],
+          "expected": "australia",
+          "plato_bus_answer": "The user has provided a formatted \"Active Dossier Summary\" w",
+          "rag_oracle_answer": "Australia"
+        },
+        {
+          "cluster": "Cluster-Vesper",
+          "packet_preview": [
+            "Tokyo",
+            "Silver",
+            "2244"
+          ],
+          "expected": "ag",
+          "plato_bus_answer": "Ag",
+          "rag_oracle_answer": "Ag"
+        },
+        {
+          "cluster": "Cluster-Halcyon",
+          "packet_preview": [
+            "Lisboa",
+            "Tro Ungsten",
+            "1133"
+          ],
+          "expected": "23",
+          "plato_bus_answer": "11143",
+          "rag_oracle_answer": "23"
+        },
+        {
+          "cluster": "Cluster-Boreal",
+          "packet_preview": [
+            "tall inn",
+            "sodium",
+            "1177"
+          ],
+          "expected": "estonia",
+          "plato_bus_answer": "The provided text does not contain enough information to det",
+          "rag_oracle_answer": "Estonia"
+        },
+        {
+          "cluster": "Cluster-Saffron",
+          "packet_preview": [
+            "Oslo",
+            "barium",
+            "1155"
+          ],
+          "expected": "ba",
+          "plato_bus_answer": "Ba",
+          "rag_oracle_answer": "Ba"
+        },
+        {
+          "cluster": "Cluster-Garnet",
+          "packet_preview": [
+            "Reykm javik",
+            "Tin",
+            "2211"
+          ],
+          "expected": "iceland",
+          "plato_bus_answer": "Iceland",
+          "rag_oracle_answer": "Iceland"
+        }
+      ]
+    },
+    "wall_sec": 1518.48
+  }
+}
