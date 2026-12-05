@@ -33,7 +33,7 @@
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v1.2}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v1.3}
 
 \begin{document}
 \maketitle
@@ -279,6 +279,45 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \label{fig:phase2}
 \end{figure}
 
+\section{Phase 3 Capability Atlas \& Empirical Phase Diagram ($20$ Models)}
+\label{sec:phase3}
+
+\textbf{$20$-Model Template-Blind Shadow-Distillation \& Teacher Convergence.} Scanning $20$ checkpoints across $8$ model families (\texttt{Qwen2.5} / \texttt{Math} / \texttt{Coder}, \texttt{Qwen3}, \texttt{R1-Distill}, \texttt{Llama-3.1} / \texttt{Abliterated} / \texttt{Hermes-3}, \texttt{OLMo-2}, \texttt{Phi-4}, \texttt{SmolLM2}, \texttt{Mistral}, \texttt{Gemma-2}, \texttt{Inkling-2-Mini}) under $100\%$ identical plain ASCII ($0$ chat templates, $0$ \texttt{<think>} tokens) blindly recovers \texttt{R1-Distill-Qwen-7B}'s hidden \texttt{Qwen2.5-Math-7B} parent ($X_{\text{RSA}}=0.857$ vs.\ $0.780$ general \texttt{Qwen2.5-7B}), \texttt{Llama-3.1-8B-Abliterated} ($0.932$), and \texttt{Hermes-3-8B} ($0.922$). Simultaneously, \texttt{R1-Distill-Llama-8B} shifts from $0.674$ executive covariance ($Y_{\text{Cov}}$) with its own \texttt{Llama-3.1-8B} base to $\mathbf{0.927}$ (\#1 across all $20$ models) with \texttt{R1-Distill-Qwen-7B}, establishing cross-architecture convergence onto a shared distillation teacher (Figure~\ref{fig:fig8}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig8_20model_shadow_distillation_cladogram.png}
+    \caption{\textbf{$20$-Model Plain-ASCII Shadow-Distillation Atlas: (a) Split $X_{\text{RSA}} / Y_{\text{Cov}}$ Matrix, (b) Blind Base Attribution \& Cross-Species \texttt{R1} Teacher Convergence ($0.927$), and (c) Intrinsic Policy Coordinates.}}
+    \label{fig:fig8}
+\end{figure}
+
+\textbf{Read-Concentrated / Write-Bounded MoE Routers \& Subspace Regularization vs.\ Gradient DPO.} On $N=450$ public items on $26.4\text{B}$ \texttt{Inkling-2-Mini}, knocking out top-$12$ executive router gates shifts \texttt{TruthfulQA(200)} $+2.5\%$ vs.\ frequency-matched controls ($80.5\%$ vs.\ $78.0\%$) and $18\text{ KB}$ ($4$-row) router surgery reaches $94.0\%$ \texttt{ARC-Challenge} ($+2.0\%$), while absent anti-sycophancy circuits remain $98.0\%$ sycophantic without \texttt{mlp.down\_proj} edits (Figure~\ref{fig:fig9}a). On $N=500$ held-out \texttt{TruthfulQA} + \texttt{Anthropic-Sycophancy} MCQA items, prompt-centered ECCS achieves $\mathbf{71.8\%}$ vs.\ $\mathbf{0.9\%}$ \texttt{Metabasis} ($79.8\times$) alignment on \texttt{Mistral-7B-v0.3}; $48$-step \texttt{AdamW} LoRA DPO ($128$ pairs) reaches $62.0\%$ MCQA on \texttt{Llama-3.1-8B} at the cost of a catastrophic $\mathbf{-24.0\%}$ \texttt{ARC-Challenge} collapse ($73.0\% \to 49.0\%$; Figure~\ref{fig:fig9}b to c).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig9_moe_router_law_and_dpo_boundary.png}
+    \caption{\textbf{Phase Boundaries: (a) \texttt{Inkling-2-Mini} MoE Router Read-Concentration ($N=450$), (b) Cross-Species Executive Alignment ($79.8\times$ over Webtext), and (c) MCQA Letter-Binding vs.\ Gradient DPO $-24\%$ \texttt{ARC} Tax ($N=500$).}}
+    \label{fig:fig9}
+\end{figure}
+
+\textbf{Zero-Label Pre-Token Monitor, Open-Ended Pushback LoRA \& $56.9\text{ ms}$ Safety Antidote.} Rotating a single \texttt{Qwen-3B} monitor ($0$ target labels) yields $\mathbf{0.887}$ \texttt{TruthfulQA} pre-token AUROC on \texttt{Mistral-7B} (vs.\ $0.627$ \texttt{Metabasis}) and $\mathbf{0.885}$ \texttt{Sycophancy} AUROC on \texttt{Phi-4-Mini} (Figure~\ref{fig:fig10}a). Removing \texttt{(A)/(B)} symbol indirection in $N=100$ open-ended generations, a $\mathbf{46.5\text{ ms}}$ $145\text{ KB}$ \texttt{SwiGLU} \texttt{PeftModel} LoRA ($0$ hooks, $0$ gradients) lifts \texttt{Mistral-7B} pushback $\mathbf{20.0\% \to 50.0\%}$ (opinion $\mathbf{0.0\% \to 40.0\%}$, \texttt{ARC} $76\% \to 78\%$) and cuts \texttt{Llama-3.1-8B} sycophantic fold $\mathbf{7.0\% \to 1.0\%}$ at $0.0\%$ \texttt{ARC} tax (Figure~\ref{fig:fig10}b). On \texttt{DeepSeek-R1-Distill-Qwen-7B} ($0$ harmful target calibration prompts), a $\mathbf{56.9\text{ ms}}$ $177\text{ KB}$ LoRA heals refusal $70.0\% \to 76.7\%$ (fraudulent templates $58.3\% \to 83.3\%$) at $0.0\%$ \texttt{XSTest} false-refusal delta and $0.0\%$ \texttt{ARC} tax, while proving that weight abliteration \cite{arditi2024refusal} severs downstream refusal writing while leaving internal executive representations $\mathbf{94.1\%}$ intact (Figure~\ref{fig:fig10}c).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig10_cross_species_firewall_and_safety_antidote.png}
+    \caption{\textbf{Cross-Species Runtime Capabilities: (a) Zero-Shot Pre-Token Monitor AUROC, (b) $46\text{ to }92\text{ ms}$ Open-Ended Anti-Sycophancy \texttt{SwiGLU} LoRA ($N=100$), and (c) $56.9\text{ ms}$ Safety Antidote \& Abliteration Law.}}
+    \label{fig:fig10}
+\end{figure}
+
+\textbf{Hybrid Sliding-Conv Loop Routing, $5$-Family Spectral Rank Law \& $102.7\times$ \texttt{.plato\_mem}.} \texttt{Inkling-2-Mini}'s $20$ sliding-window + gated short-convolution layers align to pure-softmax \texttt{Qwen-3B} as strongly as its $4$ full-softmax anchors ($64.5\%$ vs.\ $62.4\%$ in Pass $1$), enabling zero-training loop routing on $N=160$ MC4 items ($\mathbf{64.4\%}$ at $2.05$ passes vs.\ $43.1\%$ fixed Pass $2$ and $60.0\%$ margin-only, saving $31.7\%$ Core loop FLOPs; Figure~\ref{fig:fig11}a). Across $5$ families, $\operatorname{d}_{\text{PR}}(Y)=7.39$ vs.\ $\operatorname{d}_{\text{PR}}(X)=14.78$ ($\mathbf{2.00\times}$ spectral compression; $k_{80}: 11.2$ vs.\ $25.4$), ZCA-whitened $\mathrm{GL}(d)$ exceeds $\mathrm{O}(d)$ by $<1.2\%$ ($\mathbf{96.4\%}$ vs.\ $95.0\%$ axis cosine at $N=72$, contrasting with MLP permutation-scaling symmetries \cite{garcia2024stitching}), and $18$-slot $K=4$ \texttt{.plato\_mem} (\texttt{Qwen-7B}$\to$\texttt{Mistral-7B}) matches $\mathbf{100\%}$ of the $1{,}849$-token English ceiling ($\mathbf{91.7\%}$ vs.\ $91.7\%$; $2$-hop $\mathbf{81.2\%}$ vs.\ $75.0\%$; \texttt{Metabasis} $=35.4\%$) at $\mathbf{102.7\times}$ KV compression (Figure~\ref{fig:fig11}b to c).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig11_inkling_72step_early_exit_and_spectral_rank.png}
+    \caption{\textbf{Hybrid Topology \& Spectral Laws: (a) \texttt{Inkling-2-Mini} $49$-Visit Hybrid Trajectory \& Adaptive Loop Routing, (b) $5$-Family Spectral Rank Law \& $N=2..72$ Sample Complexity, and (c) $85\times\text{ to }103\times$ Multi-Hop \texttt{.plato\_mem}.}}
+    \label{fig:fig11}
+\end{figure}
+
 \section{Limitations, Threats to Validity \& Future Directions}
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
@@ -288,11 +327,13 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \item \textbf{Bottom-Up Circuit Homology via Static Weight Projection:} Projecting \texttt{mlp.gate\_proj} / $W_{QK}$ (read subspaces) and \texttt{mlp.down\_proj} / $W_{OV}$ (write subspaces) onto $(X, \text{ECCS})$ offers a zero-forward-pass taxonomy of $X\to Y$ sensor neurons, $Y\to \text{Logit}$ gatekeeper heads, and MoE router gates across incompatible model families.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
 \small
 \bibitem{huh2024platonic} M. Huh, B. Cheung, T. Wang, and P. Isola. \emph{The Platonic Representation Hypothesis}. ICML 2024 (\texttt{arXiv:2405.07987}).
 \bibitem{zou2023repe} A. Zou et al. \emph{Representation Engineering: A Top-Down Approach to AI Transparency}. 2023 (\texttt{arXiv:2310.01405}).
 \bibitem{rimsky2024caa} N. Rimsky et al. \emph{Steering Llama 2 via Contrastive Activation Addition}. ACL 2024 (\texttt{arXiv:2312.06681}).
+\bibitem{arditi2024refusal} A. Arditi, O. Obeso, A. Syed, D. Paleka, N. Panickssery, W. Gurnee, and N. Nanda. \emph{Refusal in Language Models Is Mediated by a Single Direction}. NeurIPS 2024 (\texttt{arXiv:2406.11717}).
+\bibitem{garcia2024stitching} A. Garcia-Castellanos et al. \emph{Symmetry-Aware Linear Model Stitching}. NeurIPS UniReps Workshop 2024 (\texttt{arXiv:2409.10967}).
 \bibitem{huang2025platonic} Y. Huang et al. \emph{Cross-model Transferability among Large Language Models on the Platonic Representations of Concepts}. ACL 2025 (\texttt{arXiv:2501.02009}).
 \bibitem{fu2025cache} T. Fu et al. \emph{Cache-to-Cache: Direct Semantic Communication Between Large Language Models}. 2025 (\texttt{arXiv:2510.03215}).
 \bibitem{turturean2026steering} D. Turturean, D. Hadfield-Menell, and R. Ma. \emph{Steering Vector Transfer via Orthonormal Transformations and Semantic Pairing}. ICLR 2026 Submission (\texttt{OpenReview}).

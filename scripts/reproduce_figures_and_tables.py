@@ -606,7 +606,22 @@ def main() -> None:
     fig0 = render_fig0_architecture_overview(results_dir, visuals_dir)
     fig7 = render_fig7_phase2_weight_space_and_edge(results_dir, visuals_dir)
     synced = sync_numbered_figure_suite(visuals_dir)
-    print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures)")
+    from scripts.render_overnight_atlas_figures import (
+        render_fig8_20model_cladogram,
+        render_fig9_moe_router_and_dpo_boundary,
+        render_fig10_firewall_and_safety_antidote,
+        render_fig11_inkling_72step_and_spectral_rank,
+    )
+    extra_rendered: list[str] = []
+    if (results_dir / "moonshot1_20model_lineage_atlas.json").exists():
+        extra_rendered.append(render_fig8_20model_cladogram(results_dir, visuals_dir).name)
+    if (results_dir / "moonshot2_moe_router_surgery_n450.json").exists():
+        extra_rendered.append(render_fig9_moe_router_and_dpo_boundary(results_dir, visuals_dir).name)
+    if (results_dir / "app2_cross_species_firewall_and_open_antisyco.json").exists():
+        extra_rendered.append(render_fig10_firewall_and_safety_antidote(results_dir, visuals_dir).name)
+    if (results_dir / "app3_inkling_72step_and_early_exit.json").exists() and (results_dir / "app4_spectral_rank_and_multihop_plato_mem.json").exists():
+        extra_rendered.append(render_fig11_inkling_72step_and_spectral_rank(results_dir, visuals_dir).name)
+    print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures, + {len(extra_rendered)} overnight atlas figures: {extra_rendered})")
 
     if args.print_tables:
         print()

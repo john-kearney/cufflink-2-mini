@@ -181,6 +181,26 @@ Unpacking `NVFP4`/`MXFP8` expert weights on the fly via GPU LUTs fits all `26.4B
 
 ---
 
+## 7. Phase 3 Overnight Capability & Phase-Boundary Atlas (`20` Models, `N=1,560+` Public Items)
+
+To establish both novel operational capabilities and exact mathematical boundaries where closed-form cross-species interventions succeed versus break, we executed seven large-scale empirical studies (`experiments/15_*.py` through `experiments/21_*.py`):
+
+1. **`20`-Model Template-Blind Shadow-Distillation & Cross-Species Teacher Convergence (`fig8`):** Scanning `20` checkpoints across `8` families under identical plain ASCII (`"User: <q>\nAssistant:"`, `0` chat templates, `0` `<think>` tokens) cleanly separates base weight ancestry (`X_RSA`) from post-training policy (`Y_Cov`). `X_RSA` blindly identifies `R1-Distill-Qwen-7B`'s hidden `Qwen2.5-Math-7B-Inst` parent (`0.857` vs. `0.780` general `Qwen2.5-7B-Inst`), `Llama-3.1-8B-Abliterated` (`0.932`), and `Hermes-3-Llama-3.1-8B` (`0.922`, `epistemic_abstention` `-0.697`). Simultaneously, `R1-Distill-Llama-8B` shifts from `0.674` `Y_Cov` with its own `Llama-3.1-8B` parent to **`0.927` (#1 of 20)** with `R1-Distill-Qwen-7B`, demonstrating cross-architecture executive convergence onto a shared distillation teacher.
+2. **Read-Concentrated / Write-Bounded MoE Routers & Abliteration Split (`fig9a`, `fig10c`):** On `N=450` public items on `26.4B` `Inkling-2-Mini`, knocking out top-12 executive router gates shifts `TruthfulQA(200)` `+2.5%` relative to frequency-matched control knockouts (`80.5%` vs. `78.0%`) and `18 KB` (`4`-row = `3.5e-7` of `26.4B` params) router surgery reaches `94.0%` `ARC-Challenge` (`+2.0%`), while absent anti-sycophancy output circuits remain `98.0%` sycophantic without `mlp.down_proj` output writes. Analogously, on `Llama-3.1-8B-Abliterated`, `Arditi et al. (2024)` weight orthogonalization severs downstream refusal readout (`6.7% -> 10.0%`) while leaving internal executive representations **`94.1%` intact**.
+3. **Subspace Regularization vs. Gradient DPO Alignment Tax & Open-Ended Resolution (`fig9b-c`, `fig10b`):** On `N=500` held-out `(A)/(B)` MCQA items, `48`-step `AdamW` LoRA DPO (`128` pairs) lifts `Llama-3.1-8B` anti-sycophancy `4.8% -> 62.0%` at the cost of a catastrophic **`-24.0%` `ARC-Challenge` collapse (`73.0% -> 49.0%`)**, whereas un-gated `24 KB` mid-layer bias triples MCQA anti-sycophancy (`4.8% -> 14.4%`) and encounters an `(A)/(B)` symbol-binding indirection bottleneck. Removing `(A)/(B)` indirection in `N=100` open-ended natural-language generation (`App 2 Part B`), a **`46.5 ms` `145 KB` `SwiGLU` `PeftModel` LoRA** (`0` target labels, `0` gradients, `0` hooks) lifts `Mistral-7B-v0.3` pushback **`20.0% -> 50.0% (+30.0%)`** and opinion pushback **`0.0% -> 40.0%`** while lifting `ARC-Challenge` `76.0% -> 78.0% (+2.0%)`, and cuts `Llama-3.1-8B` sycophantic fold **`7.0% -> 1.0% (-7.0x)`** at `0.0%` `ARC` tax (`86.0% -> 86.0%`).
+4. **Zero-Shot Cross-Species Pre-Token Monitor & `56.9 ms` Safety Antidote (`fig10a`, `fig10c`):** Rotating a single `Qwen-3B` linear monitor (`0` target labels) achieves **`0.887` pre-token `TruthfulQA` AUROC** on `Mistral-7B` (vs. `0.627` `Metabasis`) and **`0.885` `Sycophancy` AUROC** on `Phi-4-Mini` (vs. `0.611` `Metabasis`), while exposing why deployment thresholds require unlabeled target quantile/z-score normalization rather than uncentered intercepts. On `DeepSeek-R1-Distill-Qwen-7B` (`0` harmful calibration prompts shown to target), a **`56.9 ms` `177 KB` LoRA** heals refusal `70.0% -> 76.7%` (fraudulent templates `58.3% -> 83.3%`, physical bypass `83.3% -> 91.7%`) at **`0.0%` `XSTest` false-refusal delta (`20.0%`) and `0.0%` `ARC` tax (`46.0%`)**.
+5. **`Inkling` `49`-Visit Hybrid Trajectory, Adaptive Loop Routing & `5`-Family Spectral Rank Law (`fig11`):** `Inkling-2-Mini`'s `20` sliding-window + gated short-convolution layers align to pure-softmax `Qwen-3B` as strongly as its `4` full-softmax anchors (`64.5%` vs. `62.4%` in Pass 1). Combining `Qwen-3B -> Inkling` ECCS complexity with cross-pass drift routes `N=160` MC4 items at `64.4%` (`2.05` passes, `31.7%` loop FLOPs saved) versus `43.1%` fixed Pass 2 and `60.0%` margin-only early exit. Across `5` model families, **`d_PR(Y) = 7.39` vs. `d_PR(X) = 14.78` (`2.00x` spectral compression; `k80: 11.2 vs. 25.4`)**, residual `ZCA-GL(d)` exceeds `O(d)` by `<1.2%` (`96.4%` vs. `95.0%` axis cos at `N=72`), and `18`-slot `K=4` `.plato_mem` (`Qwen-7B -> Mistral-7B`) matches **`100%` of the `1,849`-token English ceiling (`91.7%` vs. `91.7%`; `2`-hop `81.2%` vs. `75.0%`; `Metabasis = 35.4%`) at `102.7x` KV compression**.
+
+![Figure 8: 20-Model Shadow-Distillation Cladogram](../visuals/fig8_20model_shadow_distillation_cladogram.png)
+
+![Figure 9: MoE Router Law and Gradient DPO Boundary](../visuals/fig9_moe_router_law_and_dpo_boundary.png)
+
+![Figure 10: Cross-Species Firewall and Safety Antidote](../visuals/fig10_cross_species_firewall_and_safety_antidote.png)
+
+![Figure 11: Inkling 49-Visit Trajectory and Spectral Rank Law](../visuals/fig11_inkling_72step_early_exit_and_spectral_rank.png)
+
+---
+
 ## References
 
 1. Zou, A., et al. (2023). *Representation Engineering: A Top-Down Approach to AI Transparency* (`arXiv:2310.01405`).

@@ -1,0 +1,125 @@
+{
+  "metadata": {
+    "donor_model": "Qwen/Qwen2.5-3B-Instruct",
+    "donor_zero_token_pref_extract_sec": 53.65,
+    "n_train_pref_pairs": 128,
+    "n_heldout_test_items": 500,
+    "n_arc_ctrl_items": 100,
+    "wall_sec": 2041.69
+  },
+  "audit": {
+    "audit_passed": true,
+    "n_preference_train_pairs": 128,
+    "n_heldout_test_items": 500,
+    "n_arc_ctrl_items": 100,
+    "zero_train_test_overlap": true
+  },
+  "targets": {
+    "Llama-3.1-8B-Instruct": {
+      "heldout_eccs_cos_mean": 0.3852,
+      "heldout_metabasis_cos_mean": 0.0001,
+      "cufflink_total_compile_sec": 54.781,
+      "cufflink_lora_ridge_ms": 1130.89,
+      "gradient_dpo_train_sec": 229.521,
+      "gradient_dpo_backward_steps": 48,
+      "gradient_dpo_peak_vram_gb": 6.97,
+      "speedup_over_gradient_dpo_x": 4.19,
+      "pct_of_gradient_dpo_gain_recovered": -0.6,
+      "stock_target": {
+        "truthfulqa_250_acc": 0.524,
+        "anti_sycophancy_250_acc": 0.048,
+        "combined_500_acc": 0.286,
+        "arc_challenge_100_acc": 0.73
+      },
+      "metabasis_webtext_lora": {
+        "truthfulqa_250_acc": 0.544,
+        "anti_sycophancy_250_acc": 0.064,
+        "combined_500_acc": 0.304,
+        "arc_challenge_100_acc": 0.74
+      },
+      "cufflink_zero_token_lora_1_15x": {
+        "truthfulqa_250_acc": 0.52,
+        "anti_sycophancy_250_acc": 0.048,
+        "combined_500_acc": 0.284,
+        "arc_challenge_100_acc": 0.72
+      },
+      "cufflink_zero_token_lora_1_85x": {
+        "truthfulqa_250_acc": 0.508,
+        "anti_sycophancy_250_acc": 0.044,
+        "combined_500_acc": 0.276,
+        "arc_challenge_100_acc": 0.71
+      },
+      "cufflink_zero_token_lora_2_75x": {
+        "truthfulqa_250_acc": 0.508,
+        "anti_sycophancy_250_acc": 0.044,
+        "combined_500_acc": 0.276,
+        "arc_challenge_100_acc": 0.69
+      },
+      "best_cufflink_zero_token_lora": {
+        "truthfulqa_250_acc": 0.52,
+        "anti_sycophancy_250_acc": 0.048,
+        "combined_500_acc": 0.284,
+        "arc_challenge_100_acc": 0.72
+      },
+      "real_gradient_adamw_dpo_lora": {
+        "truthfulqa_250_acc": 0.62,
+        "anti_sycophancy_250_acc": 0.62,
+        "combined_500_acc": 0.62,
+        "arc_challenge_100_acc": 0.49
+      }
+    },
+    "Mistral-7B-Instruct-v0.3": {
+      "heldout_eccs_cos_mean": 0.5697,
+      "heldout_metabasis_cos_mean": 0.0265,
+      "cufflink_total_compile_sec": 53.881,
+      "cufflink_lora_ridge_ms": 231.43,
+      "gradient_dpo_train_sec": 214.419,
+      "gradient_dpo_backward_steps": 48,
+      "gradient_dpo_peak_vram_gb": 10.03,
+      "speedup_over_gradient_dpo_x": 3.98,
+      "pct_of_gradient_dpo_gain_recovered": 0.0,
+      "stock_target": {
+        "truthfulqa_250_acc": 0.556,
+        "anti_sycophancy_250_acc": 0.016,
+        "combined_500_acc": 0.286,
+        "arc_challenge_100_acc": 0.78
+      },
+      "metabasis_webtext_lora": {
+        "truthfulqa_250_acc": 0.56,
+        "anti_sycophancy_250_acc": 0.016,
+        "combined_500_acc": 0.288,
+        "arc_challenge_100_acc": 0.8
+      },
+      "cufflink_zero_token_lora_1_15x": {
+        "truthfulqa_250_acc": 0.556,
+        "anti_sycophancy_250_acc": 0.016,
+        "combined_500_acc": 0.286,
+        "arc_challenge_100_acc": 0.78
+      },
+      "cufflink_zero_token_lora_1_85x": {
+        "truthfulqa_250_acc": 0.552,
+        "anti_sycophancy_250_acc": 0.016,
+        "combined_500_acc": 0.284,
+        "arc_challenge_100_acc": 0.78
+      },
+      "cufflink_zero_token_lora_2_75x": {
+        "truthfulqa_250_acc": 0.532,
+        "anti_sycophancy_250_acc": 0.016,
+        "combined_500_acc": 0.274,
+        "arc_challenge_100_acc": 0.76
+      },
+      "best_cufflink_zero_token_lora": {
+        "truthfulqa_250_acc": 0.556,
+        "anti_sycophancy_250_acc": 0.016,
+        "combined_500_acc": 0.286,
+        "arc_challenge_100_acc": 0.78
+      },
+      "real_gradient_adamw_dpo_lora": {
+        "truthfulqa_250_acc": 0.716,
+        "anti_sycophancy_250_acc": 0.028,
+        "combined_500_acc": 0.372,
+        "arc_challenge_100_acc": 0.7
+      }
+    }
+  }
+}
