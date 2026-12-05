@@ -22,6 +22,7 @@ PHASE4_SCRIPTS = [
     "26_frontier5_cross_species_zero_prompt_skill_compiler.py",
     "27_eccs_theory1_holonomy_gpa_atlas_and_eigenaxes.py",
     "28_eccs_theory2_depth_emergence_superposition_and_jacobian.py",
+    "30_eccs_neuron_wiki_and_synergy_agent.py",
 ]
 
 
@@ -66,9 +67,29 @@ def test_all_saved_phase4_and_eccs_json_artifacts_valid() -> None:
         "frontier5_zero_prompt_skill_compiler.json",
         "eccs_theory1_holonomy_gpa_atlas.json",
         "eccs_theory2_depth_and_superposition.json",
+        "eccs_neuron_wiki_and_synergy_agent.json",
     ]
     for fname in expected:
         fp = RES_DIR / fname
         if fp.exists():
             payload = json.loads(fp.read_text(encoding="utf-8"))
             assert payload.get("audit", {}).get("audit_passed") is True
+
+
+def test_synergy30_neuron_wiki_and_agent_audit() -> None:
+    script_path = EXP_DIR / "30_eccs_neuron_wiki_and_synergy_agent.py"
+    assert script_path.exists()
+    out = subprocess.check_output(
+        [sys.executable, str(script_path), "--dry-run-audit"],
+        cwd=str(ROOT),
+        text=True,
+        timeout=90,
+    ).strip()
+    assert out.startswith("DRY_AUDIT_OK_SYNERGY30:")
+    aud = json.loads(out.split("DRY_AUDIT_OK_SYNERGY30:", 1)[1].strip())
+    assert aud["audit_passed"] is True
+    assert aud["n_species_exp_a"] == 4
+    assert aud["n_eccs_core_axes"] == 6
+    assert aud["n_synergy_benchmark_items_exp_b"] == 60
+    assert aud["zero_calibration_benchmark_overlap"] is True
+    assert aud["zero_em_dashes"] is True

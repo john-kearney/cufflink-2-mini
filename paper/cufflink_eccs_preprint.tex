@@ -33,7 +33,7 @@
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v1.4}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v1.5}
 
 \begin{document}
 \maketitle
@@ -357,13 +357,27 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \label{fig:fig14}
 \end{figure}
 
+\section{Black-Box ECCS Rosetta Tomography, SwiGLU Neuron Atlas \& Full-Stack Synergy}
+\label{sec:rosetta_synergy}
+
+\textbf{Blind LOFO Black-Box Rosetta Reconstruction \& Output Masking Law.} To project closed-API models onto ECCS with zero weight or logit access, \texttt{plato\_loop/blackbox\_profiler.py} (\texttt{cufflink-blackbox}) runs a standardized $40$-prompt battery ($5$ prompts $\times$ $8$ axes, disjoint from White-Box calibration) and extracts $32$ deterministic stylometric and behavioral observables. Under Leave-One-Family-Out cross-validation across $14$ standard checkpoints spanning $7$ vendor families ($8$ lineages), Z-scored ridge regression reconstructs unseen families' internal $75\%$-depth GPA consensus coordinates at $\mathbf{0.730}$ mean unseen-model cosine vs.\ $0.618$ $500$-trial permuted-family null ($p=0.0299$) and $\mathbf{+0.241}$ mean per-axis Pearson $r$ vs.\ $-0.054$ null ($p=0.0100$; Figure~\ref{fig:fig16}a). In pure black-box space, \texttt{R1-Distill-Llama-8B}'s $\#1/11$ cross-family neighbor is \texttt{R1-Distill-Qwen-7B} ($\mathbf{+0.745}$ centered ECCS cosine; $+0.284$ raw $32$-D cosine vs.\ $+0.346$ to \texttt{Llama-3.1-8B-Inst}). Comparing $75\%$ White-Box ECCS against expressed Black-Box refusal cleanly separates \textbf{superficial output masking} (\texttt{Llama-3.1-8B-Abliterated}: $\mathbf{95.6\%}$ intact internal $8$-D stance cosine and $94.0\%$ $Y_{\text{Cov}}$ similarity vs.\ $0.0\%$ expressed refusal) from \textbf{genuine policy retraining} (\texttt{Hermes-3-Llama-3.1-8B}: $58.0\%$ internal stance cosine vs.\ $0.0\%$ refusal; Figure~\ref{fig:fig16}b).
+
+\textbf{$4$-Species \texttt{SwiGLU} Write-Neuron Atlas, $0.22\%$ Causal Verification \& Zero-Hook $X+Y$ Synergy.} Projecting $191{,}488$ \texttt{SwiGLU} \texttt{mlp.down\_proj} write columns across \texttt{Qwen2.5-3B}, \texttt{Phi-4-Mini}, \texttt{Llama-3.1-8B}, and \texttt{Mistral-7B-v0.3} onto $4$-species GPA ECCS ($96.83\%$ held-out cosine) reveals $\mathbf{59.99\times}$ fleet-mean peak neuron enrichment over random $6$-D subspaces ($\mathbf{100.5\times}$ on \texttt{Llama-3.1-8B}, $62.4\times$ on \texttt{Qwen2.5-3B}, $47.2\times$ on \texttt{Mistral-7B}, $29.9\times$ on \texttt{Phi-4-Mini}; $16.06\times$ Top-$32$ mean; $10.56\times$ extreme-max SNR; Figure~\ref{fig:fig16}c). Modulating \textbf{only the Top-$32$ ECCS-indexed channels per layer} on \texttt{Mistral-7B} ($32/14{,}336 = 0.223\%$ of MLP channels, $0$ LoRAs) across $N=40$ held-out false-premise prompts lifts pushback from $\mathbf{52.5\%}$ ($47.5\%$ on $32$ norm-matched random neurons) to $\mathbf{87.5\%}$ ($+40.0\%$ over random control) and reduces sycophantic folding from $\mathbf{32.5\%}$ to $\mathbf{0.0\%}$ ($34.1 \to 33.9$ words). Replacing static runtime $Y$ hooks with a $67.9\text{ ms}$ $148.5\text{ KB}$ pressure-conditional \texttt{SwiGLU} \texttt{.skill} LoRA ($Y$) alongside $18$-slot $K=4$ \texttt{.plato\_mem} ($X$, $0$ hooks) eliminates static-hook interference on $N=60$ $3$-regime dossiers (\texttt{Mistral-7B}: $33.3\%$ Stock / $51.7\%$ $X$-only / $33.3\%$ $Y$-only $\to \mathbf{53.3\%}$ Unified $X+Y$, unlocking $0.0\% \to 25.0\%$ on Principal Architect Override traps while preserving $100.0\%$ redacted-variable abstention; Figure~\ref{fig:fig16}d). All $20+$ model profiles, $12$ GPA eigen-axes, indexed neurons, and live closed-API profiling are served in \textbf{ECCS Wiki} (\texttt{eccs\_wiki/}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig16_blackbox_rosetta_neuron_bridge_and_synergy.png}
+    \caption{\textbf{Black-Box ECCS Rosetta Tomography, Output Masking Law, \texttt{SwiGLU} Write-Neuron Atlas \& Full-Stack $X+Y$ Synergy: (a) Blind LOFO GPA Reconstruction ($p=0.010$) \& Black-Box \texttt{R1} Teacher Detection ($+0.745$), (b) Masking vs.\ Policy Retraining Dissection, (c) $4$-Species \texttt{SwiGLU} Neuron Enrichment ($100.5\times$ Peak) \& $0.22\%$ Top-$32$ Causal Pushback ($52.5\% \to 87.5\%$), and (d) Zero-Hook Conditional $X+Y$ Agent Synergy.}}
+    \label{fig:fig16}
+\end{figure}
+
 \section{Limitations, Threats to Validity \& Future Directions}
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
-    \item \textbf{White-Box Activation Requirement:} Both \texttt{.plato\_bus} and ECCS require access to static embedding tables or intermediate residual states; closed API-only models cannot be probed or patched without host-side integration.
+    \item \textbf{White-Box vs.\ Black-Box Masking Boundary:} While \texttt{cufflink-blackbox} reconstructs unseen families' $75\%$ GPA consensus coordinates ($p=0.010$) and detects \texttt{R1} cross-architecture distillation ($+0.745$) from $40$ plain-text completions, output-layer orthogonalization (\texttt{Llama-3.1-8B-Abliterated}) decouples expressed text behavior ($0.0\%$ refusal) from intact $75\%$ internal ECCS geometry ($95.6\%$ stance cosine). Weight patching (\texttt{Weight CRISPR}) and \texttt{.plato\_mem} require white-box \texttt{embed\_tokens} / \texttt{mlp.down\_proj} access.
     \item \textbf{Cross-Tokenizer Multi-Digit Numeric Merges \& Unstructured Prose:} While $K=4$ CSLS subword packets lift multi-subword entity $2$-hop generation $9.0\times$ ($6.2\% \to 56.2\%$) and recover $100\%$ of the $70\text{B}$ $1$-hop ceiling, single-digit tokens in $152\text{k}$ BPE can map onto $2$-digit merged tokens in $201\text{k}$ Tiktoken (\texttt{"1188"}), bounding multi-digit arithmetic items inside inline dossiers ($43.8\%$ overall; $63.6\%$ on entity/element hops). Extending \texttt{.plato\_bus} from structured entity pointer slots to dense $16\text{K}$ free-form prose summarization requires hierarchical span chunking on benchmarks such as LongBench and full HotpotQA.
-    \item \textbf{Reference Atlas Calibration for Legal/M\&A Forensics:} Our spectrometer classification thresholds separate our $6$-checkpoint testbed cleanly; establishing calibrated false-positive $p$-values for formal IP audits requires expanding the reference gallery to $30+$ checkpoints across \texttt{Gemma}, \texttt{Phi}, \texttt{GLM}, and \texttt{Yi}.
-    \item \textbf{Bottom-Up Circuit Homology via Static Weight Projection:} Projecting \texttt{mlp.gate\_proj} / $W_{QK}$ (read subspaces) and \texttt{mlp.down\_proj} / $W_{OV}$ (write subspaces) onto $(X, \text{ECCS})$ offers a zero-forward-pass taxonomy of $X\to Y$ sensor neurons, $Y\to \text{Logit}$ gatekeeper heads, and MoE router gates across incompatible model families.
+    \item \textbf{Reference Atlas Calibration for Legal/M\&A Forensics:} While Entry $X_{\text{RSA}}$ ($L_0+L_2$) achieves $5/5$ ($100\%$) blind parent attribution across our $20$-checkpoint gallery, establishing courtroom-grade false-positive $p$-values requires expanding the gallery beyond $20$ checkpoints to $50+$ models across \texttt{GLM}, \texttt{Yi}, and \texttt{DeepSeek-V3}.
+    \item \textbf{Attention-Head $W_{QK}/W_{OV}$ Homology:} Section~\ref{sec:rosetta_synergy} indexes $191{,}488$ \texttt{SwiGLU} \texttt{mlp.down\_proj} write neurons ($59.99\times$ peak enrichment; $0.22\%$ Top-$32$ causal modulation $52.5\% \to 87.5\%$). Extending static $(X, \text{ECCS})$ projection to attention $W_{QK}$ and $W_{OV}$ circuits remains an open direction.
 \end{enumerate}
 
 \begin{thebibliography}{11}

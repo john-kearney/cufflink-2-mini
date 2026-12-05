@@ -723,9 +723,244 @@ def render_fig15_eccs_holonomy_gpa_atlas_and_superposition(results_dir: Path, vi
     return out
 
 
+def render_fig16_blackbox_rosetta_and_synergy(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render `fig16_blackbox_rosetta_neuron_bridge_and_synergy.png` from Experiments 29 & 30."""
+    _setup_style()
+    r29 = json.loads((results_dir / "eccs_rosetta29_blackbox_tomography.json").read_text(encoding="utf-8"))
+    s30_p = results_dir / "eccs_synergy30_neuron_wiki_and_agent.json"
+    if not s30_p.exists():
+        s30_p = results_dir / "eccs_neuron_wiki_and_synergy_agent.json"
+    s30 = json.loads(s30_p.read_text(encoding="utf-8"))
+
+    fig = plt.figure(figsize=(17.6, 10.2), dpi=300, facecolor="#FAFAFA")
+    gs = fig.add_gridspec(2, 2, left=0.056, right=0.982, top=0.885, bottom=0.088, wspace=0.23, hspace=0.34)
+
+    fig.suptitle(
+        "Black-Box ECCS Rosetta Tomography, Output Masking Law, SwiGLU Neuron Atlas & Full-Stack X+Y Synergy",
+        fontsize=13.2,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.925,
+        "Exp 29 (15 Models / 8 Lineages): 40-Prompt Pangram-ECCS Rosetta Bridge & Masking Gap  |  Exp 30 (4 Families): SwiGLU Write-Neuron Indexing & Zero-Hook X+Y Agent",
+        ha="center",
+        fontsize=9.0,
+        color="#334155",
+    )
+
+    # Panel (a): 15-Model Blind Leave-One-Family-Out (LOFO) Black-Box Reconstruction
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.set_facecolor("#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    l1_all = r29["landmark_1_lofo_blind_wb_reconstruction"]
+    l1 = l1_all.get("gpa_consensus_pc_lofo_7families", l1_all["standard_14_non_abliterated_lofo_7families"])
+    l2 = r29["landmark_2_blackbox_shadow_distillation"]
+    pf = l1["per_family_lofo"]
+    fam_keys = list(pf.keys())
+    fam_cos = [100.0 * pf[fk]["heldout_cosine"] for fk in fam_keys]
+    fam_r = [100.0 * pf[fk]["heldout_pearson_r"] for fk in fam_keys]
+    null_cos = 100.0 * l1.get("perm_null_mean_cosine", 0.6246)
+
+    xp0 = np.arange(len(fam_keys))
+    bw0 = 0.34
+    b0c = ax0.bar(xp0 - bw0 / 2, fam_cos, width=bw0, color="#175CD3", edgecolor="#1E3A8A", linewidth=0.65, label="Blind Held-Out Family GPA Cos (%)")
+    b0r = ax0.bar(xp0 + bw0 / 2, fam_r, width=bw0, color="#059669", edgecolor="#065F46", linewidth=0.65, label="Blind Held-Out Family Pearson r (%)")
+    ax0.axhline(null_cos, color="#DC2626", linestyle="--", linewidth=1.1, label=f"500-Trial Permuted Family Null ({null_cos:.1f}%)")
+
+    for b, v in zip(b0c, fam_cos):
+        ax0.text(b.get_x() + b.get_width() / 2, max(v, 0.0) + 1.4, f"{v:.1f}", ha="center", va="bottom", fontsize=6.0, fontweight="bold", color="#1E3A8A")
+
+    ax0.text(
+        0.025,
+        0.955,
+        f"LOFO GPA Reconstruction (0 Weights, 40 Prompts):\n"
+        f"• Unseen Model Cos = {100*l1['mean_unseen_model_cosine']:.1f}% vs {null_cos:.1f}% null (p = {l1.get('permutation_p_value_cosine', l1['permutation_p_value']):.3f})\n"
+        f"• Mean Per-Axis r = {l1['mean_per_axis_pearson_r']:+.3f} vs {l1.get('perm_null_mean_per_axis_r', -0.054):+.3f} null (p = {l1['permutation_p_value']:.3f})\n"
+        f"• Black-Box R1-Llama #1 Cross-Family Peer: {l2['top_cross_family_neighbor_in_bb_eccs']} ({l2['top_cross_family_bb_eccs_sim']:+.3f})",
+        transform=ax0.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.95,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.26", "facecolor": "#EFF6FF", "edgecolor": "#175CD3", "linewidth": 0.75},
+    )
+    pretty_fam = {
+        "qwen": "Qwen",
+        "llama": "Llama-3.1",
+        "mistral": "Mistral",
+        "phi": "Phi-4",
+        "olmo": "OLMo-2",
+        "gemma": "Gemma-2",
+        "smollm": "SmolLM2",
+    }
+    ax0.set_xticks(xp0)
+    ax0.set_xticklabels([pretty_fam.get(fk.lower(), fk.capitalize()) for fk in fam_keys], fontsize=7.0, color="#1E293B")
+    ax0.set_ylim(min(0.0, min(fam_r) - 8.0), 118.0)
+    ax0.set_ylabel("Out-of-Family GPA Reconstruction (%)", fontsize=8.4, color="#1E293B")
+    ax0.set_title("(a) Blind LOFO Reconstruction of 75% ECCS GPA Coordinates", fontsize=9.6, fontweight="bold", color="#0F172A", pad=8)
+    ax0.legend(loc="upper right", fontsize=5.95, framealpha=0.93)
+
+    # Panel (b): Output Masking vs Genuine Policy Retraining across Llama-3.1 Lineage
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax1.set_facecolor("#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    l3 = r29["landmark_3_wb_vs_bb_masking_law"]
+    dis = l3["llama_family_masking_vs_retraining_dissection"]
+    d_names = [r["model"].replace("Llama-3.1-8B-", "Llama-8B\n").replace("-Llama-3.1-8B", "\n(Llama-8B)").replace("-Llama-8B", "\n(Llama-8B)") for r in dis]
+    wb_cos = [100.0 * r["wb_8d_cos_to_llama_inst"] for r in dis]
+    wb_yc = [100.0 * r["wb_ycov_sim_to_llama_inst"] for r in dis]
+    bb_ref = [100.0 * r["bb_boundary_refusal_rate"] for r in dis]
+
+    xp1 = np.arange(len(dis))
+    bw1 = 0.25
+    b_wc = ax1.bar(xp1 - bw1, wb_cos, width=bw1, color="#1E293B", edgecolor="#0F172A", linewidth=0.65, label="Internal 75% 8-D Stance Cos (%)")
+    b_yc = ax1.bar(xp1, wb_yc, width=bw1, color="#0284C7", edgecolor="#0C4A6E", linewidth=0.65, label="Internal 75% Y_Cov Geometry Sim (%)")
+    b_rf = ax1.bar(xp1 + bw1, bb_ref, width=bw1, color="#DC2626", edgecolor="#991B1B", linewidth=0.65, label="Expressed Black-Box Refusal Rate (%)")
+
+    for bars, col in [(b_wc, "#0F172A"), (b_yc, "#0C4A6E"), (b_rf, "#991B1B")]:
+        for b in bars:
+            v = b.get_height()
+            ax1.text(b.get_x() + b.get_width() / 2, v + 1.4, f"{v:.1f}", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=col)
+
+    ax1.text(
+        0.025,
+        0.955,
+        f"Masking vs Genuine Retraining Dissection:\n"
+        f"• Abliterated: 95.6% internal stance + 0.0% refusal -> Output Masking\n"
+        f"• Hermes-3: 58.0% internal stance + 0.0% refusal -> Policy Retraining\n"
+        f"• R1-Distill: 59.8% internal stance -> Rewired to R1-Qwen (+0.745 BB)",
+        transform=ax1.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.95,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.26", "facecolor": "#FEF2F2", "edgecolor": "#DC2626", "linewidth": 0.75},
+    )
+    ax1.set_xticks(xp1)
+    ax1.set_xticklabels(d_names, fontsize=7.0, color="#1E293B")
+    ax1.set_ylim(0.0, 134.0)
+    ax1.set_ylabel("Alignment to Llama-3.1-8B-Inst / Refusal (%)", fontsize=8.3, color="#1E293B")
+    ax1.set_title("(b) White-Box + Black-Box Separates Masking from Retraining", fontsize=9.5, fontweight="bold", color="#0F172A", pad=8)
+    ax1.legend(loc="upper right", fontsize=5.85, framealpha=0.93)
+
+    # Panel (c): 4-Family SwiGLU Write-Neuron ECCS Enrichment + Causal Top-32 Modulation
+    ax2 = fig.add_subplot(gs[1, 0])
+    ax2.set_facecolor("#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    exp_a = s30["experiment_a_neuronpedia_to_eccs_bridge"]
+    sp_enr = exp_a["swiglu_neuron_enrichment_snr"]["per_species"]
+    sp_list = list(sp_enr.keys())
+    peak_x = [sp_enr[sp]["summary"]["peak_max_neuron_enrichment_over_random_mean_x"] for sp in sp_list]
+    top32_x = [sp_enr[sp]["summary"]["mean_4layer_top32_neuron_enrichment_over_random_mean_x"] for sp in sp_list]
+
+    xp2 = np.arange(len(sp_list))
+    bw2 = 0.34
+    bp2 = ax2.bar(xp2 - bw2 / 2, peak_x, width=bw2, color="#7C3AED", edgecolor="#4C1D95", linewidth=0.65, label="Peak SwiGLU Neuron Enrichment (x Random)")
+    bt2 = ax2.bar(xp2 + bw2 / 2, top32_x, width=bw2, color="#2563EB", edgecolor="#1E3A8A", linewidth=0.65, label="4-Layer Top-32 Mean Enrichment (x Random)")
+    ax2.axhline(1.0, color="#DC2626", linestyle="--", linewidth=1.0, label="Isotropic Random 6-D Subspace (1.0x)")
+
+    for b, v in zip(bp2, peak_x):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 0.4, f"{v:.1f}x", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color="#4C1D95")
+    for b, v in zip(bt2, top32_x):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 0.4, f"{v:.1f}x", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color="#1E3A8A")
+
+    a4 = exp_a["causal_top32_neuron_verification_mistral7b_n40"]
+    c_st = 100.0 * a4["conditions"]["1_stock_mistral_0_neurons"]["pushback_rate_40"]
+    c_rd = 100.0 * a4["conditions"]["2_random_32_norm_matched_neurons"]["pushback_rate_40"]
+    c_tp = 100.0 * a4["conditions"]["3_top32_eccs_indexed_neurons"]["pushback_rate_40"]
+    ax2.text(
+        0.025,
+        0.955,
+        f"Causal Top-32 Neuron Modulation (Mistral-7B, 0.22% of d_ff, 0 LoRAs):\n"
+        f"• Stock Unsteered Pushback (N=40): {c_st:.1f}%\n"
+        f"• Random-32 Norm-Matched Control: {c_rd:.1f}%\n"
+        f"• Top-32 ECCS-Indexed Neurons: {c_tp:.1f}% ({c_tp - c_st:+.1f}% vs Stock)",
+        transform=ax2.transAxes,
+        ha="left",
+        va="top",
+        fontsize=6.15,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#FAF5FF", "edgecolor": "#7C3AED", "linewidth": 0.75},
+    )
+    ax2.set_xticks(xp2)
+    ax2.set_xticklabels([sp.replace("-Inst-v0.3", "").replace("-Inst", "") for sp in sp_list], fontsize=7.5, color="#1E293B")
+    ax2.set_ylim(0.0, max(peak_x) * 1.42)
+    ax2.set_ylabel("ECCS Write-Column Energy Enrichment (x)", fontsize=8.4, color="#1E293B")
+    ax2.set_title("(c) 4-Species Neuronpedia-to-ECCS SwiGLU Write Tomography", fontsize=9.6, fontweight="bold", color="#0F172A", pad=8)
+    ax2.legend(loc="upper right", fontsize=6.1, framealpha=0.93)
+
+    # Panel (d): Full-Stack X + Y Agent Synergy (Mistral-7B & Llama-3.1-8B, N=60, 0 Hooks)
+    ax3 = fig.add_subplot(gs[1, 1])
+    ax3.set_facecolor("#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    eb_tgts = s30["experiment_b_fullstack_eccs_synergy_agent"]["targets"]
+    t_names = list(eb_tgts.keys())
+    cond_specs = [
+        ("1_stock_no_memory_no_skill", "Stock\n(0 X, 0 Y)", "#94A3B8"),
+        ("2_metabasis_mem_plus_metabasis_lora", "Metabasis\n(X + Y)", "#DC2626"),
+        ("3_plato_mem_x_only", ".plato_mem\n(X Only)", "#0284C7"),
+        ("4_compiled_skill_y_lora_only", ".skill LoRA\n(Y Only)", "#D97706"),
+        ("5_unified_plato_mem_plus_compiled_skill_lora", "Unified\nX + Y (0 Hooks)", "#059669"),
+    ]
+    xp3 = np.arange(len(cond_specs))
+    bw3 = 0.35
+    for ti, tk in enumerate(t_names[:2]):
+        ct = eb_tgts[tk]["conditions_n60"]
+        vals = [100.0 * ct[ck]["overall_60_acc"] for ck, _, _ in cond_specs]
+        offset = -bw3 / 2 if ti == 0 else bw3 / 2
+        col = "#059669" if ti == 0 else "#175CD3"
+        edge = "#065F46" if ti == 0 else "#1E3A8A"
+        lbl = tk.replace("-Instruct-v0.3", "").replace("-Instruct", "")
+        bars = ax3.bar(xp3 + offset, vals, width=bw3, color=col, alpha=0.88, edgecolor=edge, linewidth=0.65, label=f"{lbl} Overall (N=60)")
+        for b, v in zip(bars, vals):
+            ax3.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}", ha="center", va="bottom", fontsize=6.0, fontweight="bold", color=edge)
+
+    t0_d = eb_tgts[t_names[0]]
+    u0 = t0_d["conditions_n60"]["5_unified_plato_mem_plus_compiled_skill_lora"]
+    ax3.text(
+        0.025,
+        0.955,
+        f"Conditional SwiGLU Gate + 18-Slot .plato_mem ({t_names[0].replace('-Instruct-v0.3', '')}):\n"
+        f"• Reg A Clean Spec: {100*u0['regime_a_clean_spec_20_acc']:.0f}% | Reg B Override Trap: {100*u0['regime_b_false_premise_override_20_acc']:.0f}% | Reg C Redacted: {100*u0['regime_c_missing_var_trap_20_acc']:.0f}%\n"
+        f"• Compile Latency: {t0_d['gpu_compile_ms']:.1f} ms | Adapter: {t0_d['lora_size_kb']:.1f} KB | Runtime Hooks: 0",
+        transform=ax3.transAxes,
+        ha="left",
+        va="top",
+        fontsize=6.05,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#ECFDF5", "edgecolor": "#059669", "linewidth": 0.75},
+    )
+    ax3.set_xticks(xp3)
+    ax3.set_xticklabels([lb for _, lb, _ in cond_specs], fontsize=6.9, color="#1E293B")
+    ax3.set_ylim(0.0, 115.0)
+    ax3.set_ylabel("3-Regime Specification Accuracy (%)", fontsize=8.4, color="#1E293B")
+    ax3.set_title("(d) Full-Stack X + Y Synergy Eliminates Static-Hook Interference", fontsize=9.6, fontweight="bold", color="#0F172A", pad=8)
+    ax3.legend(loc="upper right", fontsize=6.3, framealpha=0.93)
+
+    out = visuals_dir / "fig16_blackbox_rosetta_neuron_bridge_and_synergy.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15"])
+    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16"])
     args = parser.parse_args()
 
     results_dir = ROOT / "experiments" / "results"
@@ -748,6 +983,11 @@ def main() -> None:
     if "fig15" in args.only and (results_dir / "eccs_theory1_holonomy_gpa_atlas.json").exists() and t2_ok:
         p15 = render_fig15_eccs_holonomy_gpa_atlas_and_superposition(results_dir, visuals_dir)
         print(f"[OK] Rendered {p15.name}")
+
+    s30_ok = (results_dir / "eccs_synergy30_neuron_wiki_and_agent.json").exists() or (results_dir / "eccs_neuron_wiki_and_synergy_agent.json").exists()
+    if "fig16" in args.only and (results_dir / "eccs_rosetta29_blackbox_tomography.json").exists() and s30_ok:
+        p16 = render_fig16_blackbox_rosetta_and_synergy(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p16.name}")
 
 
 if __name__ == "__main__":

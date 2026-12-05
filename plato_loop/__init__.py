@@ -8,6 +8,16 @@ Modules:
       2) NormalToLoopedFolder (Tool 1: Folding any standard LLM's middle layers into a recurrent block)
 """
 
+from .blackbox_profiler import (
+    ECCS_CANONICAL_AXES_8,
+    PANGRAM_ECCS_FEATURE_NAMES_32,
+    ROSETTA_BATTERY_40,
+    ROSETTA_BATTERY_SPECS_40,
+    ROSETTA_SUBBATTERIES_8,
+    BlackBoxRosettaEstimator,
+    extract_pangram_eccs_observables,
+    profile_api_model,
+)
 from .eccs_atlas import UniversalECCSAtlas
 from .keys import PlatonicKey, bisector_critical_scale, fit_procrustes_key
 from .portable import (
@@ -88,4 +98,12 @@ __all__ = [
     "compare_lineage_pair",
     "analyze_saved_spectrometer_json",
     "profile_hf_causal_lm",
+    "ECCS_CANONICAL_AXES_8",
+    "PANGRAM_ECCS_FEATURE_NAMES_32",
+    "ROSETTA_BATTERY_40",
+    "ROSETTA_BATTERY_SPECS_40",
+    "ROSETTA_SUBBATTERIES_8",
+    "BlackBoxRosettaEstimator",
+    "extract_pangram_eccs_observables",
+    "profile_api_model",
 ]

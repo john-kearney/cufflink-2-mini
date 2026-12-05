@@ -1,7 +1,7 @@
 # Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)
 
 **Author:** John Daniel Kearney  
-**Release:** Technical Report v1.2 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex)
+**Release:** Technical Report v1.5 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **ECCS Wiki:** [`../eccs_wiki/`](../eccs_wiki/)
 
 ![Figure 0: Cufflink 2-Mini Widescreen Architecture & Empirical Overview](../visuals/fig0_cufflink_architecture_overview.png)
 
@@ -174,10 +174,10 @@ Unpacking `NVFP4`/`MXFP8` expert weights on the fly via GPU LUTs fits all `26.4B
 
 ## 8. Limitations, Threats to Validity & Future Directions
 
-1. **White-Box Requirement:** Both `.plato_bus` and ECCS require access to embedding matrices or intermediate hidden activations and do not operate on closed text-only APIs without provider-side integration.
+1. **White-Box vs. Black-Box Masking Boundary:** While `cufflink-blackbox` (`40` plain-text prompts -> `32` Pangram-ECCS observables) reconstructs unseen families' `75%` `GPA` consensus coordinates (`LOFO cos = 0.730` vs. `0.618` null, `p = 0.030`; per-axis `r = +0.241`, `p = 0.010`) and detects `R1` cross-architecture distillation (`+0.745`, `#1/11`), output-layer orthogonalization (`Llama-3.1-8B-Abliterated`) decouples expressed text behavior (`0.0%` refusal) from intact `75%` internal `ECCS` geometry (`95.6%` stance cosine). Weight patching (`Weight CRISPR`) and `.plato_mem` still require white-box `embed_tokens` / `mlp.down_proj` access.
 2. **Cross-Tokenizer Multi-Digit Merges & Unstructured Prose:** Single-digit tokens in `152k` BPE can snap onto `2`-digit merged tokens in `201k` Tiktoken (`"1188"`), bounding multi-digit arithmetic items inside inline dossiers (`43.8%` overall; `63.6%` on entity/element hops). Extending `.plato_bus` from structured entity slots to dense `16K` free-form prose summarization requires hierarchical span chunking on LongBench and full HotpotQA.
-3. **Expanded Reference Atlas for Formal IP Audits:** Calibrating courtroom-grade false-positive $p$-values for `cufflink-spectrometer` requires expanding the reference atlas beyond `6` checkpoints to `30+` models (`Gemma`, `Phi`, `GLM`, `Yi`).
-4. **Bottom-Up Circuit Homology:** Projecting `mlp.gate_proj` / $W_{QK}$ (read subspaces) and `mlp.down_proj` / $W_{OV}$ (write subspaces) onto `(X, ECCS)` provides a zero-forward-pass path to indexing $X \to Y$ sensor neurons, $Y \to \text{Logit}$ gatekeeper heads, and MoE router gates across incompatible families.
+3. **Expanded Reference Atlas for Formal IP Audits:** While Entry `X_RSA` (`L0+L2`) achieves `5/5` (`100%`) blind parent attribution across our `20`-checkpoint atlas, calibrating courtroom-grade false-positive $p$-values requires expanding the reference gallery to `50+` checkpoints across `GLM`, `Yi`, and `DeepSeek-V3`.
+4. **Attention-Head `W_QK / W_OV` Readout Homology:** Section 10 establishes static `SwiGLU` `mlp.down_proj` write-neuron projection across `191,488` neurons (`59.99x` peak enrichment; `0.22%` Top-32 causal modulation `52.5% -> 87.5%`). Extending the same static projection to attention `W_QK` and `W_OV` circuits remains an open direction.
 
 ---
 
@@ -218,6 +218,19 @@ To establish **ECCS** (`plato_loop/eccs_atlas.py`) as the unifying formal coordi
 ![Figure 14: Universal Fleet .plato_mem OS and Zero-Prompt .skill Compiler](../visuals/fig14_fleet_plato_mem_os_and_skill_compiler.png)
 
 ![Figure 15: ECCS 6-Family Holonomy, GPA Eigen-Axes and Superposition Algebra](../visuals/fig15_eccs_holonomy_gpa_atlas_and_superposition.png)
+
+---
+
+## 10. Black-Box `ECCS` Rosetta Tomography, `SwiGLU` Neuron Atlas, Full-Stack `X+Y` Synergy & `ECCS Wiki` (`v1.5`)
+
+To test whether `ECCS` coordinates can be estimated for closed-API models using zero weights or logits while grounding macroscopic `ECCS` axes in individual `SwiGLU` write neurons (`eccs_wiki/`), we executed Experiments `29` and `30` (`fig16`):
+
+1. **Blind `LOFO` Black-Box Rosetta Reconstruction & Closed-Text Shadow Distillation (`fig16a`):** Inspired by deterministic stylometric classifiers, `plato_loop/blackbox_profiler.py` (`cufflink-blackbox`) runs a standardized `40`-prompt diagnostic battery (`5` prompts x `8` axes, `0` prompt overlap with White-Box calibration) and extracts `32` deterministic behavioral and syntactic observables (`0` weights, `0` hidden states, `0` logprobs). Evaluated under strict Leave-One-Family-Out (`LOFO`) cross-validation across `14` standard checkpoints spanning `7` vendor families (`8` lineages), Z-scored ridge regression reconstructs unseen families' internal `75%`-depth `GPA` consensus coordinates at **`0.730` mean unseen-model cosine vs. `0.618` `500`-trial permuted-family null (`p = 0.0299`)** and **`+0.241` mean per-axis Pearson `r` vs. `-0.054` null (`p = 0.0100`)**. In pure black-box space, **`R1-Distill-Llama-8B`'s `#1 / 11` closest cross-family neighbor is `R1-Distill-Qwen-7B` (`+0.745` centered `ECCS` cosine; `+0.284` raw `32`-D observable cosine)** versus only `+0.346` to its own `Llama-3.1-8B-Inst` parent.
+2. **The Output Masking vs. Genuine Policy Retraining Law (`fig16b`):** Comparing `75%` White-Box `ECCS` coordinates against expressed Black-Box behavior across four `Llama-3.1` derivatives resolves an ambiguity invisible to text-only evaluation. Both `Llama-3.1-8B-Abliterated` and `Hermes-3-Llama-3.1-8B` exhibit `0.0%` black-box boundary refusal (vs. `100.0%` on `Llama-3.1-8B-Inst`). Internally, however, `Hermes-3` genuinely reorganizes its `75%` executive stance (`58.0%` `8`-D stance cosine to `Llama-3.1-8B-Inst`), whereas **`Llama-3.1-8B-Abliterated` preserves `95.6%` internal `8`-D stance cosine (`94.0%` `Y_Cov` geometry similarity)** while silencing refusal only at the downstream output bottleneck.
+3. **`4`-Species `Neuronpedia-to-ECCS` `SwiGLU` Write-Neuron Atlas & `0.22%` Causal Verification (`fig16c`):** Indexing `191,488` `SwiGLU` `mlp.down_proj` write columns across `Qwen2.5-3B`, `Phi-4-Mini`, `Llama-3.1-8B`, and `Mistral-7B-v0.3` (`50%, 62%, 75%, 85%` depth; `96.83%` `4`-species held-out `GPA` cosine) reveals **`59.99x` fleet-mean peak neuron `ECCS` write-energy enrichment** over isotropic random `6`-D subspaces (**`100.5x` on `Llama-3.1-8B`, `62.4x` on `Qwen2.5-3B`, `47.2x` on `Mistral-7B`, `29.9x` on `Phi-4-Mini`**; `16.06x` Top-32 mean; `10.56x` SNR above the extreme maximum of `32` random `6`-D subspaces). Modulating **only the Top-32 `ECCS`-indexed `down_proj` channels per layer on `Mistral-7B` (`32 / 14,336 = 0.223%` of MLP channels, `0` LoRA weights)** across `N = 40` held-out false-premise prompts lifts pushback from **`52.5%` (`47.5%` on `32` norm-matched random neurons) to `87.5%` (`+35.0%` vs. Stock, `+40.0%` vs. Random-32)** and cuts sycophantic folding from **`32.5%` to `0.0%`** at constant verbosity (`34.1 -> 33.9` words).
+4. **Full-Stack Zero-Hook `X + Y` Agent Synergy & Interactive `ECCS Wiki` (`fig16d`):** Replacing static runtime `Y` hooks with a **`67.9 ms` `148.5 KB` pressure-conditional `SwiGLU` `.skill` `PeftModel` LoRA (`Y`)** mounted alongside `18`-slot `K=4` `.plato_mem` (`X`, `0` runtime hooks) eliminates the static-hook interference observed in Phase 4 (`Mistral-7B`, `N = 60` 3-regime dossiers: `33.3%` Stock / `33.3%` `Metabasis` / `51.7%` `X`-only / `33.3%` `Y`-only -> **`53.3%` Unified `X + Y`**, unlocking `0.0% -> 25.0%` on adversarial Principal Architect Override traps while keeping `100.0%` redacted-variable abstention). All `20+` model profiles, `12` `GPA` eigen-axes, indexed `SwiGLU` neurons, `1,536` `Inkling` MoE router gates, and live closed-API Rosetta profiling are unified in **ECCS Wiki** (`eccs_wiki/`, `cufflink-wiki`).
+
+![Figure 16: Black-Box ECCS Rosetta, Masking Law, SwiGLU Neuron Bridge and Full-Stack Synergy](../visuals/fig16_blackbox_rosetta_neuron_bridge_and_synergy.png)
 
 ---
 
