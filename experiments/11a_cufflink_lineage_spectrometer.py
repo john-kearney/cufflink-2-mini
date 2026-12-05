@@ -599,7 +599,7 @@ def run_waves_3_and_4(wave1_export: Mapping[str, Any] | None = None) -> tuple[di
     gpu_name = torch.cuda.get_device_name(0)
     major_cc, _ = torch.cuda.get_device_capability(0)
     compute_dtype = torch.bfloat16 if major_cc >= 8 else torch.float16
-    print(f"[Magnum Waves 3+4] {gpu_name} (dtype={compute_dtype})", flush=True)
+    print(f"[Cufflink Waves 3+4] {gpu_name} (dtype={compute_dtype})", flush=True)
 
     # -----------------------------------------------------------------------
     # WAVE 3: GROUND-TRUTH LINEAGE & POST-TRAINING SPECTROMETER
@@ -1318,7 +1318,7 @@ def run_waves_3_and_4(wave1_export: Mapping[str, Any] | None = None) -> tuple[di
 
     # Load Zero-Hook Standard Hugging Face `PeftModel` from disk (`adapter_model.safetensors`)!
     peft_mod_e = PeftModel.from_pretrained(mod_e, str(lora_dir)).eval()
-    res_magnum_lora = eval_edge_agent(peft_mod_e, "magnum_1_5b_reverse_peft_lora", hook_mode=None)
+    res_cufflink_lora = eval_edge_agent(peft_mod_e, "cufflink_1_5b_reverse_peft_lora", hook_mode=None)
 
     wave4_json = {
         "metadata": {
@@ -1340,7 +1340,7 @@ def run_waves_3_and_4(wave1_export: Mapping[str, Any] | None = None) -> tuple[di
             "unpatched_qwen_1_5b": res_unpatched,
             "word_key_reverse_control": res_word_key,
             "uncalibrated_always_on_1d": res_always_on,
-            "magnum_1_5b_reverse_peft_lora": res_magnum_lora,
+            "cufflink_1_5b_reverse_peft_lora": res_cufflink_lora,
         },
     }
     return wave3_json, wave4_json, lora_b64, cfg_json_str
@@ -1356,21 +1356,21 @@ def main() -> None:
     args = parser.parse_args()
     audit = run_dry_audit()
     if args.dry_run_audit:
-        print("DRY_AUDIT_OK_MAGNUM_W34:", json.dumps(audit))
+        print("DRY_AUDIT_OK_CUFFLINK_W34:", json.dumps(audit))
         return
     w3, w4, b64_sf, cfg_str = run_waves_3_and_4(WAVE1_INLINE_EXPORT)
-    print("===MAGNUM_WAVE3_JSON_BEGIN===", flush=True)
+    print("===CUFFLINK_WAVE3_JSON_BEGIN===", flush=True)
     print(json.dumps(w3), flush=True)
-    print("===MAGNUM_WAVE3_JSON_END===", flush=True)
-    print("===MAGNUM_WAVE4_JSON_BEGIN===", flush=True)
+    print("===CUFFLINK_WAVE3_JSON_END===", flush=True)
+    print("===CUFFLINK_WAVE4_JSON_BEGIN===", flush=True)
     print(json.dumps(w4), flush=True)
-    print("===MAGNUM_WAVE4_JSON_END===", flush=True)
-    print("===MAGNUM_WAVE4_ADAPTER_CONFIG_BEGIN===", flush=True)
+    print("===CUFFLINK_WAVE4_JSON_END===", flush=True)
+    print("===CUFFLINK_WAVE4_ADAPTER_CONFIG_BEGIN===", flush=True)
     print(cfg_str, flush=True)
-    print("===MAGNUM_WAVE4_ADAPTER_CONFIG_END===", flush=True)
-    print("===MAGNUM_WAVE4_LORA_B64_BEGIN===", flush=True)
+    print("===CUFFLINK_WAVE4_ADAPTER_CONFIG_END===", flush=True)
+    print("===CUFFLINK_WAVE4_LORA_B64_BEGIN===", flush=True)
     print(b64_sf, flush=True)
-    print("===MAGNUM_WAVE4_LORA_B64_END===", flush=True)
+    print("===CUFFLINK_WAVE4_LORA_B64_END===", flush=True)
 
 
 if __name__ == "__main__":

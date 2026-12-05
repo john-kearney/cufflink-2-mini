@@ -306,7 +306,7 @@ def render_fig0_architecture_overview(results_dir: Path, visuals_dir: Path) -> P
         "70B 1-Hop Open Gen\n(.plato_bus vs Meta)",
         "70B Unseen-400 L0\n(.plato_bus vs Meta)",
     ]
-    lora_key = "cufflink_1_5b_reverse_peft_lora" if "cufflink_1_5b_reverse_peft_lora" in pr4 else "magnum_1_5b_reverse_peft_lora"
+    lora_key = "cufflink_1_5b_reverse_peft_lora"
     cuff_scores = [
         100.0 * pr4[lora_key]["engineering_premise_reject_8_acc"],
         100.0 * bluff_auroc,
@@ -342,6 +342,157 @@ def render_fig0_architecture_overview(results_dir: Path, visuals_dir: Path) -> P
     ax2.legend(loc="lower right", fontsize=6.8, frameon=True, facecolor="#FFFFFF", framealpha=0.94)
 
     out_path = visuals_dir / "fig0_cufflink_architecture_overview.png"
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+    return out_path
+
+
+def render_fig7_phase2_weight_space_and_edge(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render 3-panel 300 DPI Phase 2 figure (`fig7_weight_space_moe_tomography_and_edge_plato_mem.png`)."""
+    z1 = json.loads((results_dir / "phase2_zone1_edge_super_oracle_v1.json").read_text(encoding="utf-8"))
+    z1_v2 = json.loads((results_dir / "phase2_zone1_joint_xy_engrams_v2.json").read_text(encoding="utf-8"))
+    z3 = json.loads((results_dir / "phase2_zone3_proprioceptive_inkling_and_moe_tomography.json").read_text(encoding="utf-8"))
+
+    plt.rcParams.update({"font.family": "DejaVu Sans", "axes.edgecolor": "#CBD5E1", "axes.linewidth": 0.9})
+    fig, axes = plt.subplots(1, 3, figsize=(16.2, 4.9), dpi=300)
+    fig.patch.set_facecolor("#FFFFFF")
+    plt.subplots_adjust(left=0.048, right=0.985, top=0.80, bottom=0.17, wspace=0.27)
+
+    fig.suptitle(
+        "Phase 2 Weight-Space & Edge Extensions: 1,536-Expert MoE Router Tomography, 10K .plato_mem Super-Oracle & Architectural Boundaries",
+        fontsize=11.6,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.955,
+    )
+
+    # Panel (a): Inkling-2-Mini 1,536-Expert MoE Router Weight Tomography (Layers 6..17)
+    ax0 = axes[0]
+    r_stats = z3["part3c_moe_router_1536_experts_tomography"]["per_core_layer_router_stats"]
+    layers = [r["layer"] for r in r_stats]
+    mean_enr = [r["mean_eccs_router_enrichment_over_random_x"] for r in r_stats]
+    top_enr = [r["top_expert_enrichment_x"] for r in r_stats]
+    top_ids = [r["top_eccs_expert_id"] for r in r_stats]
+
+    x = np.arange(len(layers))
+    w = 0.38
+    ax0.bar(x - w / 2, mean_enr, width=w, color="#2563EB", label="Layer Mean (128 Gates): 2.11x Avg", zorder=3)
+    bars_top = ax0.bar(x + w / 2, top_enr, width=w, color="#0F172A", label="Peak ECCS Expert per Layer", zorder=3)
+    ax0.axhline(1.0, color="#DC2626", linestyle="--", linewidth=1.1, label="Random 8-D Subspace (1.00x)", zorder=2)
+
+    for bi, (bar, eid, val) in enumerate(zip(bars_top, top_ids, top_enr)):
+        if val >= 8.0:
+            ax0.text(
+                bar.get_x() + bar.get_width() / 2,
+                val + 0.35,
+                f"E{eid}\n{val:.1f}x",
+                ha="center",
+                va="bottom",
+                fontsize=6.4,
+                fontweight="bold",
+                color="#0F172A",
+            )
+
+    ax0.set_xticks(x)
+    ax0.set_xticklabels([f"L{l}" for l in layers], fontsize=7.6)
+    ax0.set_ylim(0, 22.8)
+    ax0.set_ylabel("ECCS Projection Enrichment over Random (x)", fontsize=8.4, fontweight="bold", color="#1E293B")
+    ax0.set_title(
+        "(a) Inkling-2-Mini 1,536-Expert Router Tomography\n(56.0% Top-8 Experts Re-Route Pass 1 -> Pass 3)",
+        fontsize=9.1,
+        fontweight="bold",
+        color="#0F172A",
+        pad=8,
+    )
+    ax0.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
+    ax0.legend(loc="upper left", fontsize=7.0, frameon=True, facecolor="#F8FAFC", edgecolor="#E2E8F0")
+
+    # Panel (b): 10K-Token Edge Super-Oracle on Qwen2.5-1.5B (Accuracy vs KV & TTFT)
+    ax1 = axes[1]
+    p1a = z1["part1a_10k_super_oracle_24"]
+    methods = [
+        ("Metabasis\nWebtext Bus", p1a["metabasis_webtext_bus_1_5b"], "#94A3B8"),
+        ("Full-10K\nEnglish Context", p1a["full_10k_english_1_5b"], "#DC2626"),
+        ("Chunked BM25\nTop-4 RAG", p1a["chunk_bm25_rag_1_5b"], "#F59E0B"),
+        ("Zero-Pass\n.plato_mem (24 KB)", p1a["cufflink_super_oracle_1_5b"], "#16A34A"),
+    ]
+    xb = np.arange(len(methods))
+    accs = [100.0 * m[1]["exact_2hop_acc"] for m in methods]
+    cols = [m[2] for m in methods]
+    b1 = ax1.bar(xb, accs, width=0.54, color=cols, edgecolor="#1E293B", linewidth=0.7, zorder=3)
+    for bar, (_, d_m, _) in zip(b1, methods):
+        yv = 100.0 * d_m["exact_2hop_acc"]
+        kv = d_m["mean_kv_cache_mb"]
+        tt = d_m["median_ttft_ms"]
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2,
+            yv + 1.8,
+            f"{yv:.1f}%\n({kv:.1f} MB, {tt:.0f} ms)",
+            ha="center",
+            va="bottom",
+            fontsize=6.9,
+            fontweight="bold",
+            color="#0F172A",
+        )
+    ax1.set_xticks(xb)
+    ax1.set_xticklabels([m[0] for m in methods], fontsize=7.6)
+    ax1.set_ylim(0, 69.0)
+    ax1.set_ylabel("10,459-Token Exact 2-Hop Accuracy (%)", fontsize=8.4, fontweight="bold", color="#1E293B")
+    ax1.set_title(
+        "(b) Qwen2.5-1.5B Edge 10K Haystack Super-Oracle\n(2.60x Full-10K Acc, 111.8x Smaller KV, 69.5x Faster TTFT)",
+        fontsize=9.1,
+        fontweight="bold",
+        color="#0F172A",
+        pad=8,
+    )
+    ax1.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
+
+    # Panel (c): Architectural Boundary Laws (Sandwich Alignment & Dense Test-Time Looping)
+    ax2 = axes[2]
+    p3b = z3["part3b_diy_silent_3loop_on_dense_1_5b_32"]
+    engram_res = z1_v2["split_brain_joint_xy_engrams_16"]["results"]
+    cats = [
+        "Cross-Model\nL0 .plato_mem\n(3B->1.5B)",
+        "Cross-Model\nMid-X Fact Rot.\n(3B->1.5B, 0-KV)",
+        "Same-Model X\n+ 3B ECCS-Y\n(0-KV 2-Hop)",
+        "Dense 1.5B\n1-Pass Stock\n(0 CoT Toks)",
+        "Dense 1.5B\nDIY 3-Loop\n(Un-Adapted)",
+    ]
+    vals = [
+        100.0 * z1["metadata"]["zero_pass_l0_val400_top1"],
+        100.0 * engram_res["cross3b_joint_xy_engram_0kv"]["unseen_1hop_0kv_acc"],
+        100.0 * engram_res["joint_xy_engram_lora_0kv"]["unseen_2hop_0kv_acc"],
+        100.0 * p3b["stock_1pass_0cot"]["accuracy"],
+        100.0 * p3b["cufflink_diy_3loop_eccs"]["accuracy"],
+    ]
+    c2 = ["#2563EB", "#DC2626", "#0D9488", "#64748B", "#E11D48"]
+    xc = np.arange(len(cats))
+    b2 = ax2.bar(xc, vals, width=0.54, color=c2, edgecolor="#1E293B", linewidth=0.7, zorder=3)
+    for bar, v in zip(b2, vals):
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2,
+            v + 2.0,
+            f"{v:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=7.3,
+            fontweight="bold",
+            color="#0F172A",
+        )
+    ax2.set_xticks(xc)
+    ax2.set_xticklabels(cats, fontsize=6.8)
+    ax2.set_ylim(0, 114.0)
+    ax2.set_ylabel("Held-Out Accuracy (%)", fontsize=8.4, fontweight="bold", color="#1E293B")
+    ax2.set_title(
+        "(c) Mechanistic Boundary Laws\n(Sandwich Alignment & Why Pretrained Recurrence Matters)",
+        fontsize=9.1,
+        fontweight="bold",
+        color="#0F172A",
+        pad=8,
+    )
+    ax2.grid(axis="y", linestyle=":", alpha=0.55, zorder=0)
+
+    out_path = visuals_dir / "fig7_weight_space_moe_tomography_and_edge_plato_mem.png"
     fig.savefig(out_path, dpi=300)
     plt.close(fig)
     return out_path
@@ -453,8 +604,9 @@ def main() -> None:
     visuals_dir.mkdir(parents=True, exist_ok=True)
 
     fig0 = render_fig0_architecture_overview(results_dir, visuals_dir)
+    fig7 = render_fig7_phase2_weight_space_and_edge(results_dir, visuals_dir)
     synced = sync_numbered_figure_suite(visuals_dir)
-    print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} (+ {len(synced)} numbered suite figures)")
+    print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures)")
 
     if args.print_tables:
         print()

@@ -10,7 +10,7 @@ CLI Usage:
   python -m plato_loop.spectrometer --models Qwen/Qwen2.5-3B-Instruct unsloth/DeepSeek-R1-Distill-Qwen-7B-bnb-4bit --out audit.json
 
   # Run forensic classification table on an existing Wave 3 spectrometer JSON:
-  python -m plato_loop.spectrometer --analyze-json experiments/results/magnum_wave3_lineage_spectrometer.json
+  python -m plato_loop.spectrometer --analyze-json experiments/results/cufflink_wave3_lineage_spectrometer.json
 """
 
 from __future__ import annotations

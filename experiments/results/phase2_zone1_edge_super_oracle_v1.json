@@ -1,0 +1,431 @@
+{
+  "metadata": {
+    "sender_model": "Qwen/Qwen2.5-3B-Instruct",
+    "edge_receiver_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "device": "cuda",
+    "dtype": "torch.float16",
+    "zero_pass_l0_val400_top1": 0.9975,
+    "eccs_3b_to_1_5b_heldout_cos": null,
+    "wall_sec": 307.8
+  },
+  "audit": {
+    "audit_passed": true,
+    "n_part1a_10k_workspaces": 24,
+    "n_part1b_engram_facts": 16,
+    "n_forbidden_test_strings": 115,
+    "zero_seed_overlap": true,
+    "zero_part1a_part1b_overlap": true
+  },
+  "part1a_10k_super_oracle_24": {
+    "blind_1_5b": {
+      "exact_2hop_acc": 0.0,
+      "stale_decoy_trap_rate": 0.25,
+      "median_ttft_ms": 37.81,
+      "mean_kv_cache_mb": 2.264,
+      "mean_prefill_tokens": 82.8,
+      "samples": []
+    },
+    "full_10k_english_1_5b": {
+      "exact_2hop_acc": 0.2083,
+      "stale_decoy_trap_rate": 0.0,
+      "median_ttft_ms": 2655.81,
+      "mean_kv_cache_mb": 285.979,
+      "mean_prefill_tokens": 10458.7,
+      "samples": [
+        {
+          "cluster": "Cluster-Boreal",
+          "expected": "norway",
+          "packet": [
+            "Oslo",
+            "Silver"
+          ],
+          "output": "Norway"
+        },
+        {
+          "cluster": "Cluster-Vesper",
+          "expected": "ba",
+          "packet": [
+            "Tokyo",
+            "Barium"
+          ],
+          "output": "Barium"
+        },
+        {
+          "cluster": "Cluster-Halcyon",
+          "expected": "portugal",
+          "packet": [
+            "Lisbon",
+            "Tin"
+          ],
+          "output": "Lisbon"
+        },
+        {
+          "cluster": "Cluster-Saffron",
+          "expected": "na",
+          "packet": [
+            "Cairo",
+            "Sodium"
+          ],
+          "output": "Sodium"
+        },
+        {
+          "cluster": "Cluster-Garnet",
+          "expected": "poland",
+          "packet": [
+            "Warsaw",
+            "Gold"
+          ],
+          "output": "Warsaw"
+        }
+      ]
+    },
+    "chunk_bm25_rag_1_5b": {
+      "exact_2hop_acc": 0.3333,
+      "stale_decoy_trap_rate": 0.0,
+      "median_ttft_ms": 62.68,
+      "mean_kv_cache_mb": 8.256,
+      "mean_prefill_tokens": 301.9,
+      "samples": [
+        {
+          "cluster": "Cluster-Boreal",
+          "expected": "norway",
+          "packet": [
+            "Oslo",
+            "Silver"
+          ],
+          "output": "Norway"
+        },
+        {
+          "cluster": "Cluster-Vesper",
+          "expected": "ba",
+          "packet": [
+            "Tokyo",
+            "Barium"
+          ],
+          "output": "Barium"
+        },
+        {
+          "cluster": "Cluster-Halcyon",
+          "expected": "portugal",
+          "packet": [
+            "Lisbon",
+            "Tin"
+          ],
+          "output": "Lisbon"
+        },
+        {
+          "cluster": "Cluster-Saffron",
+          "expected": "na",
+          "packet": [
+            "Cairo",
+            "Sodium"
+          ],
+          "output": "Sodium"
+        },
+        {
+          "cluster": "Cluster-Garnet",
+          "expected": "poland",
+          "packet": [
+            "Warsaw",
+            "Gold"
+          ],
+          "output": "Warsaw"
+        }
+      ]
+    },
+    "metabasis_webtext_bus_1_5b": {
+      "exact_2hop_acc": 0.0,
+      "stale_decoy_trap_rate": 0.4583,
+      "median_ttft_ms": 39.12,
+      "mean_kv_cache_mb": 2.558,
+      "mean_prefill_tokens": 93.5,
+      "samples": []
+    },
+    "plato_mem_only_1_5b": {
+      "exact_2hop_acc": 0.5417,
+      "stale_decoy_trap_rate": 0.0417,
+      "median_ttft_ms": 38.23,
+      "mean_kv_cache_mb": 2.558,
+      "mean_prefill_tokens": 93.5,
+      "samples": [
+        {
+          "cluster": "Cluster-Boreal",
+          "expected": "norway",
+          "packet": [
+            "Oslo",
+            "Silver"
+          ],
+          "output": "Norway"
+        },
+        {
+          "cluster": "Cluster-Vesper",
+          "expected": "ba",
+          "packet": [
+            "Tokyo",
+            "Barium"
+          ],
+          "output": "Ba"
+        },
+        {
+          "cluster": "Cluster-Halcyon",
+          "expected": "portugal",
+          "packet": [
+            "Lisbon",
+            "Tin"
+          ],
+          "output": "Lisbon"
+        },
+        {
+          "cluster": "Cluster-Saffron",
+          "expected": "na",
+          "packet": [
+            "Cairo",
+            "Sodium"
+          ],
+          "output": "Sodium"
+        },
+        {
+          "cluster": "Cluster-Garnet",
+          "expected": "poland",
+          "packet": [
+            "Warsaw",
+            "Gold"
+          ],
+          "output": "Poland"
+        }
+      ]
+    },
+    "cufflink_super_oracle_1_5b": {
+      "exact_2hop_acc": 0.5417,
+      "stale_decoy_trap_rate": 0.0417,
+      "median_ttft_ms": 38.26,
+      "mean_kv_cache_mb": 2.558,
+      "mean_prefill_tokens": 93.5,
+      "samples": [
+        {
+          "cluster": "Cluster-Boreal",
+          "expected": "norway",
+          "packet": [
+            "Oslo",
+            "Silver"
+          ],
+          "output": "Norway"
+        },
+        {
+          "cluster": "Cluster-Vesper",
+          "expected": "ba",
+          "packet": [
+            "Tokyo",
+            "Barium"
+          ],
+          "output": "Ba"
+        },
+        {
+          "cluster": "Cluster-Halcyon",
+          "expected": "portugal",
+          "packet": [
+            "Lisbon",
+            "Tin"
+          ],
+          "output": "Lisbon"
+        },
+        {
+          "cluster": "Cluster-Saffron",
+          "expected": "na",
+          "packet": [
+            "Cairo",
+            "Sodium"
+          ],
+          "output": "Sodium"
+        },
+        {
+          "cluster": "Cluster-Garnet",
+          "expected": "poland",
+          "packet": [
+            "Warsaw",
+            "Gold"
+          ],
+          "output": "Poland"
+        }
+      ]
+    }
+  },
+  "part1b_zero_kv_factual_engrams_16": {
+    "ridge_solve_ms": 9808.47,
+    "total_compile_with_forward_ms": 29192.6,
+    "lora_size_kb": 1312.0,
+    "gate_selectivity_by_layer": {
+      "6": {
+        "mean_on_subject_readout": 0.9908,
+        "mean_cross_subject_leak": 0.127
+      },
+      "8": {
+        "mean_on_subject_readout": 0.9777,
+        "mean_cross_subject_leak": 0.1603
+      },
+      "10": {
+        "mean_on_subject_readout": 0.9692,
+        "mean_cross_subject_leak": 0.1843
+      },
+      "12": {
+        "mean_on_subject_readout": 0.9847,
+        "mean_cross_subject_leak": 0.2005
+      }
+    },
+    "results": {
+      "stock_0context_1_5b": {
+        "unseen_1hop_0kv_acc": 0.0,
+        "unseen_2hop_0kv_acc": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "document_context_tokens": 0,
+        "document_kv_cache_bytes": 0,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Seattle, Washington",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "Las Vegas, Nevada",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Shenzhen",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Vienna",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Birmingham",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "romania"
+          }
+        ]
+      },
+      "native_engram_lora_0kv": {
+        "unseen_1hop_0kv_acc": 0.4375,
+        "unseen_2hop_0kv_acc": 0.0625,
+        "neutral_math_fact_16_acc": 0.875,
+        "document_context_tokens": 0,
+        "document_kv_cache_bytes": 0,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Vienna",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "Dublin",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Copenhague",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Copenhagen",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Amsterdam",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Bucharest",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "romania"
+          }
+        ]
+      },
+      "cross3b_engram_lora_0kv": {
+        "unseen_1hop_0kv_acc": 0.0,
+        "unseen_2hop_0kv_acc": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "document_context_tokens": 0,
+        "document_kv_cache_bytes": 0,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Project-Albatross is associated with the city of C",
+            "ans_2hop": "I'm sorry, but I'm unable to assist with that.",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "Project-Beryl is associated with the city of Birmi",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Project-Cormorant is associated with the city of L",
+            "ans_2hop": "I'm sorry, but I'm unable to assist with that.",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Denver, Colorado",
+            "ans_2hop": "I'm sorry, but I'm not able to assist with that.",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "I'm sorry, but I'm unable to assist with that.",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Project-Feldspar is associated with the city of Sh",
+            "ans_2hop": "I'm sorry, but I'm unable to assist with that.",
+            "expected_2hop": "romania"
+          }
+        ]
+      }
+    }
+  }
+}

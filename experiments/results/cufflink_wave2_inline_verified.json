@@ -6,7 +6,7 @@
     "k1_single_slot": 0.0625,
     "k4_subword_packet": 0.125,
     "native_text_oracle": 0.5,
-    "note": "One-shot chat wrapper included literal example 'France or Fe', biasing greedy chat output toward 'France'; raw completion prompt in magnum_wave2_plato_bus_inkling.json gives K=1=6.25%, K=4=56.25% (9.0x), Oracle=93.75%.",
+    "note": "One-shot chat wrapper included literal example 'France or Fe', biasing greedy chat output toward 'France'; raw completion prompt in cufflink_wave2_plato_bus_inkling.json gives K=1=6.25%, K=4=56.25% (9.0x), Oracle=93.75%.",
     "samples": [
       {"entity": "Reykjavik", "k1_snap": "jk", "k4_snap": "Reykm javik", "k4_2hop_answer": "France"},
       {"entity": "Montevideo", "k1_snap": "ev", "k4_snap": "Mont evideo", "k4_2hop_answer": "France"},

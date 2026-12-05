@@ -162,6 +162,16 @@ Unpacking `NVFP4`/`MXFP8` expert weights on the fly via GPU LUTs fits all `26.4B
 
 ---
 
+## 7.5. Direct MoE Router Weight Tomography, `10K` Edge `.plato_mem` Super-Oracle & Boundary Laws
+
+- **`1,536`-Expert MoE Router Weight Tomography (`Inkling-2-Mini`):** Projecting all `12 x 128 = 1,536` Core MoE router gate vectors (`L6..L17`) onto an orthonormal `8-D` ECCS basis yields **`2.11x` mean projection enrichment** over matched random subspaces across every Core layer (`1.23x` to `3.22x`), exposing hyper-specialized **Executive Control Experts** (**`16.15x` at `L10:E88`**, **`11.62x` at `L15:E64`**, **`10.96x` at `L11:E98`**, **`10.35x` at `L17:E111`**) alongside **`56.0%` dynamic Top-8 expert re-routing** between Pass 1 and Pass 3 on identical tokens (`44.0%` Jaccard overlap).
+- **`10K`-Token Edge `.plato_mem` Super-Oracle vs. `Metabasis` (`Qwen2.5-1.5B`):** On `24` `10,459`-token engineering workspaces containing buried active `v3` records and primacy/recency `v1` decoys, continuous webtext `Metabasis` collapses to **`0.0%`** (`45.8%` decoy trap rate) and Full-`10K` English attention dilutes to **`20.8%`** (`285.98 MB` KV, `2,655.8 ms` TTFT; `BM25 Top-4 RAG = 33.3%`). Injecting an `8`-slot (`24 KB`) Zero-Pass `.plato_mem` packet (`3B -> 1.5B`, `99.75%` unseen-`400` L0 top-1) lifts `1.5B` exact `2`-hop accuracy **`2.60x` above Full-`10K` English (`54.2%`)** at **`111.8x` smaller KV RAM (`2.56 MB`)** and **`69.5x` faster TTFT (`38.2 ms`)**.
+- **Sandwich Alignment & Dense-Looping Boundary Laws:** Same-model `mlp.down_proj` factual `X` engrams paired with `3B -> 1.5B` `ECCS-Y` unlock LoRAs achieve `43.8%` unseen `2`-hop recall at `0` context tokens and `0.0` bytes KV (`vs 0.0%` stock and `0.0%` `Y`-only, preserving `87.5% == 87.5%` neutral accuracy), whereas rotating mid-layer `X` fact vectors directly from `3B -> 1.5B` via webtext Procrustes fails (`0.0%` `1`-hop), confirming cross-model alignment forms a **Layer-0 (`99.8%`) + Late-ECCS (`67.1% to 93.7%`) sandwich** around model-specific mid-layer `X` hash tables. Likewise, test-time `3`-pass looping of un-adapted dense `1.5B` layers (`L13..L18`) degrades accuracy (`34.4% -> 18.8%` even with `1.03x` `pre_loop` RMS damping), demonstrating why natively pretrained recurrence (`Inkling-2-Mini`) is structurally necessary.
+
+![Figure 7: 1,536-Expert MoE Router Tomography, 10K Edge .plato_mem Super-Oracle & Mechanistic Boundary Laws](../visuals/fig7_weight_space_moe_tomography_and_edge_plato_mem.png)
+
+---
+
 ## 8. Limitations, Threats to Validity & Future Directions
 
 1. **White-Box Requirement:** Both `.plato_bus` and ECCS require access to embedding matrices or intermediate hidden activations and do not operate on closed text-only APIs without provider-side integration.

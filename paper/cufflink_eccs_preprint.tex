@@ -265,6 +265,20 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
 }
 \end{table}
 
+\section{MoE Router Weight Tomography, $10\text{K}$ Edge \texttt{.plato\_mem} \& Boundary Laws}
+\label{sec:phase2}
+
+\textbf{Direct $1{,}536$-Expert MoE Router Weight Tomography.} Projecting the raw router gate weights $W_{\text{router}}^{(\ell)} \in \mathbb{R}^{128 \times 2304}$ across all $12$ Core MoE layers ($\ell \in \{6,\dots,17\}$, $1{,}536$ gates) of \texttt{Inkling-2-Mini} onto an orthonormal $8$-D ECCS basis reveals $\mathbf{2.11\times}$ mean projection enrichment over matched random subspaces across every Core layer ($1.23\times$ to $3.22\times$), exposing dedicated \emph{Executive Control Experts} ($\mathbf{16.15\times}$ at $\text{L10:E88}$, $\mathbf{11.62\times}$ at $\text{L15:E64}$, $\mathbf{10.96\times}$ at $\text{L11:E98}$, $\mathbf{10.35\times}$ at $\text{L17:E111}$) and $\mathbf{56.0\%}$ dynamic Top-$8$ expert re-routing between Pass $1$ and Pass $3$ on identical tokens ($44.0\%$ Jaccard overlap; Figure~\ref{fig:phase2}a).
+
+\textbf{$10\text{K}$-Token Edge \texttt{.plato\_mem} Super-Oracle vs.\ \texttt{Metabasis}.} On $24$ $10{,}459$-token multi-section workspaces on \texttt{Qwen2.5-1.5B-Instruct}, continuous webtext \texttt{Metabasis} scores $\mathbf{0.0\%}$ ($45.8\%$ decoy trap rate) and Full-$10\text{K}$ English dilutes to $\mathbf{20.8\%}$ ($285.98\text{ MB}$ KV, $2{,}655.8\text{ ms}$ TTFT; \texttt{BM25 Top-4 RAG} $= 33.3\%$). An $8$-slot ($24\text{ KB}$) Zero-Pass \texttt{.plato\_mem} packet ($\texttt{3B}\to\texttt{1.5B}$, $99.75\%$ unseen-$400$ L0 top-$1$) reaches $\mathbf{54.2\%}$ exact $2$-hop accuracy ($\mathbf{2.60\times}$ Full-$10\text{K}$ English) at $\mathbf{111.8\times}$ smaller KV RAM ($2.56\text{ MB}$) and $\mathbf{69.5\times}$ faster TTFT ($38.2\text{ ms}$; Figure~\ref{fig:phase2}b).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig7_weight_space_moe_tomography_and_edge_plato_mem.png}
+    \caption{\textbf{Phase 2 Extensions: (a) $1{,}536$-Expert MoE Router Weight Tomography in \texttt{Inkling-2-Mini}, (b) $10\text{K}$ Edge \texttt{.plato\_mem} Super-Oracle vs.\ \texttt{Metabasis}, and (c) Sandwich Alignment \& Dense Looping Boundary Laws.}}
+    \label{fig:phase2}
+\end{figure}
+
 \section{Limitations, Threats to Validity \& Future Directions}
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]

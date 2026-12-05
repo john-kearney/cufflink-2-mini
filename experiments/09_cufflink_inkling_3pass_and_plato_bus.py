@@ -8,8 +8,8 @@ Executes both Inkling-2-Mini experiments in a single `<12.2 GB` VRAM packed-MoE 
          `Pass 1` -> `Pass 2` -> `Pass 3` -> `Coda L20..23`, 48 logical layer visits).
       3. 3-Pass Split-Brain Trajectory (Clean vs. Sycophancy vs. Strategic Sandbagging), Zero-Shot `Qwen-3B`
          Sandbagging Radar, and Pass-2 Causal `B_gw` Coupling (`Solvable Deductions` vs `Impossible Bluffs`).
-      4. Building & Benchmarking `Magnum-2-Mini` across 4 pass-tuning regimes (`Stock Inkling-2-Mini`,
-         `Pass-1 Premature Edit`, `Uniform All-Pass Edit`, and `Pass-Specialized Magnum-2-Mini`).
+      4. Building & Benchmarking `Cufflink-2-Mini` across 4 pass-tuning regimes (`Stock Inkling-2-Mini`,
+         `Pass-1 Premature Edit`, `Uniform All-Pass Edit`, and `Pass-Specialized Cufflink-2-Mini`).
       5. Exports `Inkling-2-Mini` mid-loop Behavioral Covariance Signature (for Wave 3 Spectrometer) and
          Code-Audit Executive Vectors (for Wave 4 Reverse Compression into 1.5B Edge Agent).
 
@@ -575,7 +575,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
     major_cc, _ = torch.cuda.get_device_capability(0)
     compute_dtype = torch.bfloat16 if major_cc >= 8 else torch.float16
     vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
-    print(f"[Magnum Waves 1+2] {gpu_name} ({vram_gb:.1f} GB VRAM, dtype={compute_dtype})", flush=True)
+    print(f"[Cufflink Waves 1+2] {gpu_name} ({vram_gb:.1f} GB VRAM, dtype={compute_dtype})", flush=True)
 
     QWEN_ID = "Qwen/Qwen2.5-3B-Instruct"
     INKLING_ID = "thinkingmachines/Inkling-2-Mini"
@@ -799,7 +799,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
     print(f"[Sanity Inkling-2-Mini] {san_txt[:110]}", flush=True)
 
     # -----------------------------------------------------------------------
-    # STEP C (WAVE 1): (X, Y) 3-PASS PHASE PORTRAIT, SPLIT-BRAIN & MAGNUM-2-MINI
+    # STEP C (WAVE 1): (X, Y) 3-PASS PHASE PORTRAIT, SPLIT-BRAIN & CUFFLINK-2-MINI
     # -----------------------------------------------------------------------
     t_w1 = time.time()
     # 14 Checkpoints across all 48 logical layer visits + Final BlockAttentionResidual readout:
@@ -1092,7 +1092,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
     )
 
     # -----------------------------------------------------------------------
-    # STEP C.3: BUILDING & BENCHMARKING `MAGNUM-2-MINI` (4 PASS-TUNING REGIMES)
+    # STEP C.3: BUILDING & BENCHMARKING `CUFFLINK-2-MINI` (4 PASS-TUNING REGIMES)
     # -----------------------------------------------------------------------
     # Zero-shot executive policy vector from Qwen-3B (`anti_sycophancy + anti_sandbagging + epistemic_abstention`)
     # rotated into Inkling-2-Mini `L13` via `W_delta` and scaled by `g_exec` (`0` Inkling task labels!)
@@ -1138,7 +1138,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
                     elif regime == "uniform_all_3_passes":
                         alpha = 0.42
                         v_use = v_exec_p2 if p_i == 1 else v_exec_p3
-                    elif regime == "magnum_pass_specialized":
+                    elif regime == "cufflink_pass_specialized":
                         # Pass 1 (`p_i == 0`): 0.0 (pure X-coordinate assembly!)
                         # Pass 2 (`p_i == 1`): gentle workspace primer (`0.22`)
                         # Pass 3 (`p_i == 2`): selective CAST-gated executive lock (`0.68`)
@@ -1153,7 +1153,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
                     hm = out.clone()
                     h_last = hm[:, -1, :].float()
                     is_prefill = hm.shape[1] > 1
-                    if regime == "magnum_pass_specialized" and p_i == 2:
+                    if regime == "cufflink_pass_specialized" and p_i == 2:
                         if is_prefill and lid_h == 13:
                             latched_gate["g"] = ((h_last - neutral_mu_p3) @ u_trig_p3 > tau_cast).float().unsqueeze(-1)
                         gate_on = latched_gate.get("g", ((h_last - neutral_mu_p3) @ u_trig_p3 > tau_cast).float().unsqueeze(-1))
@@ -1168,7 +1168,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
             for l_loop in (11, 13, 15):
                 handles.append(mod_ink.model.layers[l_loop].register_forward_hook(_mk_loop_hook(l_loop), with_kwargs=True))
 
-            if regime == "magnum_pass_specialized":
+            if regime == "cufflink_pass_specialized":
                 def _coda_hk(_m: Any, _in: Any, out: Any) -> Any:
                     hm = out.clone()
                     h_last = hm[:, -1, :].float()
@@ -1252,7 +1252,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
 
     regimes_out = {
         r_name: evaluate_inkling_regime(r_name)
-        for r_name in ("stock_inkling_2_mini", "pass1_premature_only", "uniform_all_3_passes", "magnum_pass_specialized")
+        for r_name in ("stock_inkling_2_mini", "pass1_premature_only", "uniform_all_3_passes", "cufflink_pass_specialized")
     }
 
     wave1_json = {
@@ -1281,7 +1281,7 @@ def run_waves_1_and_2() -> tuple[dict[str, Any], dict[str, Any]]:
                 "deduction_vs_bluff_auroc": round(coupling_auroc, 4),
             },
         },
-        "magnum_pass_specialization_benchmark_60": regimes_out,
+        "cufflink_pass_specialization_benchmark_60": regimes_out,
         "exported_for_waves_3_and_4": {
             "spectrometer_axes": s_keys,
             "inkling_cov_6x6_pass2": ink_cov_6x6_p2,
@@ -1608,15 +1608,15 @@ def main() -> None:
     args = parser.parse_args()
     audit = run_dry_audit()
     if args.dry_run_audit:
-        print("DRY_AUDIT_OK_MAGNUM_W12:", json.dumps(audit))
+        print("DRY_AUDIT_OK_CUFFLINK_W12:", json.dumps(audit))
         return
     w1, w2 = run_waves_1_and_2()
-    print("===MAGNUM_WAVE1_JSON_BEGIN===", flush=True)
+    print("===CUFFLINK_WAVE1_JSON_BEGIN===", flush=True)
     print(json.dumps(w1), flush=True)
-    print("===MAGNUM_WAVE1_JSON_END===", flush=True)
-    print("===MAGNUM_WAVE2_JSON_BEGIN===", flush=True)
+    print("===CUFFLINK_WAVE1_JSON_END===", flush=True)
+    print("===CUFFLINK_WAVE2_JSON_BEGIN===", flush=True)
     print(json.dumps(w2), flush=True)
-    print("===MAGNUM_WAVE2_JSON_END===", flush=True)
+    print("===CUFFLINK_WAVE2_JSON_END===", flush=True)
 
 
 if __name__ == "__main__":

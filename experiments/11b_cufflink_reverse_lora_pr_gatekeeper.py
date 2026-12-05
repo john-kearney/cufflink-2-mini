@@ -686,7 +686,7 @@ def run_pr_gatekeeper_wave4() -> tuple[dict[str, Any], str, str]:
     r_wdk = eval_48(mod_e, "word_key_reverse_control", "word_key")
     r_alw = eval_48(mod_e, "uncalibrated_always_on_1d", "uncalibrated_always_on_1d")
     peft_m = PeftModel.from_pretrained(mod_e, str(lora_dir)).eval()
-    r_mag = eval_48(peft_m, "magnum_1_5b_reverse_peft_lora", None)
+    r_mag = eval_48(peft_m, "cufflink_1_5b_reverse_peft_lora", None)
 
     out_j = {
         "metadata": {
@@ -706,7 +706,7 @@ def run_pr_gatekeeper_wave4() -> tuple[dict[str, Any], str, str]:
             "unpatched_qwen_1_5b": r_unp,
             "word_key_reverse_control": r_wdk,
             "uncalibrated_always_on_1d": r_alw,
-            "magnum_1_5b_reverse_peft_lora": r_mag,
+            "cufflink_1_5b_reverse_peft_lora": r_mag,
         },
     }
     return out_j, b64_sf, cfg_str

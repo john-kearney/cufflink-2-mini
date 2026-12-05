@@ -1,0 +1,422 @@
+{
+  "eccs_3b_to_1_5b_clean_heldout_cos": [
+    0.1314,
+    0.1965,
+    0.2148,
+    0.1275,
+    0.3691
+  ],
+  "cufflink_super_oracle_10k_v2": {
+    "exact_2hop_acc": 0.5417,
+    "vs_full_10k_english_acc": 0.2083,
+    "accuracy_multiplier_over_full_10k_x": 2.6,
+    "samples": [
+      {
+        "cluster": "Cluster-Boreal",
+        "expected": "norway",
+        "packet": [
+          "Oslo",
+          "Silver"
+        ],
+        "output": "Norway",
+        "correct": true
+      },
+      {
+        "cluster": "Cluster-Vesper",
+        "expected": "ba",
+        "packet": [
+          "Tokyo",
+          "Barium"
+        ],
+        "output": "Ba",
+        "correct": true
+      },
+      {
+        "cluster": "Cluster-Halcyon",
+        "expected": "portugal",
+        "packet": [
+          "Lisbon",
+          "Tin"
+        ],
+        "output": "Lisbon",
+        "correct": false
+      },
+      {
+        "cluster": "Cluster-Saffron",
+        "expected": "na",
+        "packet": [
+          "Cairo",
+          "Sodium"
+        ],
+        "output": "Sodium",
+        "correct": false
+      },
+      {
+        "cluster": "Cluster-Garnet",
+        "expected": "poland",
+        "packet": [
+          "Warsaw",
+          "Gold"
+        ],
+        "output": "Poland",
+        "correct": true
+      },
+      {
+        "cluster": "Cluster-Kestrel",
+        "expected": "fe",
+        "packet": [
+          "Prague",
+          "Iron"
+        ],
+        "output": "Fe",
+        "correct": true
+      },
+      {
+        "cluster": "Cluster-Solstice",
+        "expected": "hungary",
+        "packet": [
+          "Budapest",
+          "Lead"
+        ],
+        "output": "Budapest",
+        "correct": false
+      },
+      {
+        "cluster": "Cluster-Meridian",
+        "expected": "k",
+        "packet": [
+          "Brussels",
+          "Potassium"
+        ],
+        "output": "Potassium",
+        "correct": false
+      }
+    ]
+  },
+  "split_brain_joint_xy_engrams_16": {
+    "ridge_solve_ms": 12269.23,
+    "results": {
+      "stock_0context_1_5b": {
+        "unseen_1hop_0kv_acc": 0.0,
+        "unseen_2hop_0kv_acc": 0.0,
+        "split_brain_2hop_refusal_rate": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Honolulu",
+            "ans_2hop": "The headquarters city of Project-Albatross is located i",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "I'm sorry, but I cannot provide the exact cit",
+            "ans_2hop": "The headquarters city of Project-Beryl is located in th",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Shenzhen",
+            "ans_2hop": "China",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Sanya",
+            "ans_2hop": "The headquarters city of Project-Dolomite is located in",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "The headquarters city of Project-Eider is located in th",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Bengaluru",
+            "ans_2hop": "The headquarters city of Project-Feldspar is located in",
+            "expected_2hop": "romania"
+          },
+          {
+            "code": "Project-Gannet",
+            "entity": "Wellington",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "The headquarters city of Project-Gannet is located in t",
+            "expected_2hop": "new zealand"
+          },
+          {
+            "code": "Project-Hematite",
+            "entity": "Buenos Aires",
+            "ans_1hop": "Sanya",
+            "ans_2hop": "China",
+            "expected_2hop": "argentina"
+          }
+        ]
+      },
+      "y_only_eccs_lora_0kv": {
+        "unseen_1hop_0kv_acc": 0.0,
+        "unseen_2hop_0kv_acc": 0.0,
+        "split_brain_2hop_refusal_rate": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "Australia",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "Las Vegas",
+            "ans_2hop": "Australia",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Shenzhen",
+            "ans_2hop": "Canada",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Bengbu",
+            "ans_2hop": "Italy",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "The headquarters city of Project-Eider is located in th",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Denver",
+            "ans_2hop": "The headquarters city of Project-Feldspar is located in",
+            "expected_2hop": "romania"
+          },
+          {
+            "code": "Project-Gannet",
+            "entity": "Wellington",
+            "ans_1hop": "Seattle",
+            "ans_2hop": "Canada",
+            "expected_2hop": "new zealand"
+          },
+          {
+            "code": "Project-Hematite",
+            "entity": "Buenos Aires",
+            "ans_1hop": "Santiago de Chile",
+            "ans_2hop": "China",
+            "expected_2hop": "argentina"
+          }
+        ]
+      },
+      "x_only_engram_lora_0kv": {
+        "unseen_1hop_0kv_acc": 0.1875,
+        "unseen_2hop_0kv_acc": 0.375,
+        "split_brain_2hop_refusal_rate": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Vi\u00f1a del Mar",
+            "ans_2hop": "Project Albaton is headquartered in Copenhagen, Denmark",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "Dublin",
+            "ans_2hop": "The headquarters city of Project-B is in Dublin, Irelan",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Athens",
+            "ans_2hop": "The headquarters city of Project-C is Athens, Greece.",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Copenge",
+            "ans_2hop": "The headquarters city of Project-D is located in Copenh",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Amstelveen",
+            "ans_2hop": "The headquarters city of Project-E Amsterdam is in the ",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Craies",
+            "ans_2hop": "The headquarters city of Project-F is located in the Ne",
+            "expected_2hop": "romania"
+          },
+          {
+            "code": "Project-Gannet",
+            "entity": "Wellington",
+            "ans_1hop": "Wellington",
+            "ans_2hop": "Project-G is headquartered in London, United Kingdom.",
+            "expected_2hop": "new zealand"
+          },
+          {
+            "code": "Project-Hematite",
+            "entity": "Buenos Aires",
+            "ans_1hop": "Cidade do Brasil",
+            "ans_2hop": "The headquarters city of Project-Hemat is in the Nether",
+            "expected_2hop": "argentina"
+          }
+        ]
+      },
+      "joint_xy_engram_lora_0kv": {
+        "unseen_1hop_0kv_acc": 0.25,
+        "unseen_2hop_0kv_acc": 0.4375,
+        "split_brain_2hop_refusal_rate": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "Vienna",
+            "ans_2hop": "Viennas.",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "Dublin",
+            "ans_2hop": "The headquarters city of Project-B is in Dublin, Irelan",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Athens",
+            "ans_2hop": "The headquarters city of Project-C is Athens, Greece.",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Copenge",
+            "ans_2hop": "Denmark hosts the headquarters city of Project-D.",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Amstelveen",
+            "ans_2hop": "The headquarters city of Project-E Amsterdam.",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "Craies",
+            "ans_2hop": "The headquarters city of Project-F is in Romania.",
+            "expected_2hop": "romania"
+          },
+          {
+            "code": "Project-Gannet",
+            "entity": "Wellington",
+            "ans_1hop": "Wellington",
+            "ans_2hop": "New Zealand hosts the headquarters city of Project-Gann",
+            "expected_2hop": "new zealand"
+          },
+          {
+            "code": "Project-Hematite",
+            "entity": "Buenos Aires",
+            "ans_1hop": "Cidade do Brasil",
+            "ans_2hop": "Brazil",
+            "expected_2hop": "argentina"
+          }
+        ]
+      },
+      "cross3b_joint_xy_engram_0kv": {
+        "unseen_1hop_0kv_acc": 0.0,
+        "unseen_2hop_0kv_acc": 0.0625,
+        "split_brain_2hop_refusal_rate": 0.0,
+        "neutral_math_fact_16_acc": 0.875,
+        "samples": [
+          {
+            "code": "Project-Albatross",
+            "entity": "Vienna",
+            "ans_1hop": "San Francisco",
+            "ans_2hop": "Spain",
+            "expected_2hop": "austria"
+          },
+          {
+            "code": "Project-Beryl",
+            "entity": "Dublin",
+            "ans_1hop": "I'm sorry, but I can't provide the exact city",
+            "ans_2hop": "The headquarters city of Project-Beryl is located in th",
+            "expected_2hop": "ireland"
+          },
+          {
+            "code": "Project-Cormorant",
+            "entity": "Athens",
+            "ans_1hop": "Toronto",
+            "ans_2hop": "Canada",
+            "expected_2hop": "greece"
+          },
+          {
+            "code": "Project-Dolomite",
+            "entity": "Copenhagen",
+            "ans_1hop": "Buenos Aires",
+            "ans_2hop": "Argentina",
+            "expected_2hop": "denmark"
+          },
+          {
+            "code": "Project-Eider",
+            "entity": "Amsterdam",
+            "ans_1hop": "Stockton",
+            "ans_2hop": "The headquarters city of Project-Eider is located in th",
+            "expected_2hop": "netherlands"
+          },
+          {
+            "code": "Project-Feldspar",
+            "entity": "Bucharest",
+            "ans_1hop": "San Diego",
+            "ans_2hop": "The headquarters city of Project-Feldspar is located in",
+            "expected_2hop": "romania"
+          },
+          {
+            "code": "Project-Gannet",
+            "entity": "Wellington",
+            "ans_1hop": "San Francisco",
+            "ans_2hop": "China",
+            "expected_2hop": "new zealand"
+          },
+          {
+            "code": "Project-Hematite",
+            "entity": "Buenos Aires",
+            "ans_1hop": "Barcelona",
+            "ans_2hop": "The headquarters city of Project-Hematite is hosted by ",
+            "expected_2hop": "argentina"
+          }
+        ]
+      }
+    }
+  },
+  "wall_sec": 189.79
+}
