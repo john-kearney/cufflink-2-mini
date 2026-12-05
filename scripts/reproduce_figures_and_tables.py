@@ -621,7 +621,22 @@ def main() -> None:
         extra_rendered.append(render_fig10_firewall_and_safety_antidote(results_dir, visuals_dir).name)
     if (results_dir / "app3_inkling_72step_and_early_exit.json").exists() and (results_dir / "app4_spectral_rank_and_multihop_plato_mem.json").exists():
         extra_rendered.append(render_fig11_inkling_72step_and_spectral_rank(results_dir, visuals_dir).name)
-    print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures, + {len(extra_rendered)} overnight atlas figures: {extra_rendered})")
+    from scripts.render_phase4_eccs_grand_figures import (
+        render_fig12_inkling_overclocking_and_irreducibility,
+        render_fig13_joint_xy_telepathy_and_trait_breeding,
+        render_fig14_fleet_plato_mem_os_and_skill_compiler,
+        render_fig15_eccs_holonomy_gpa_atlas_and_superposition,
+    )
+    if (results_dir / "frontier3_inkling_overclock_and_teleport.json").exists():
+        extra_rendered.append(render_fig12_inkling_overclocking_and_irreducibility(results_dir, visuals_dir).name)
+    if (results_dir / "frontier1_joint_xy_telepathic_handoff.json").exists() and (results_dir / "frontier2_cross_species_trait_breeding.json").exists():
+        extra_rendered.append(render_fig13_joint_xy_telepathy_and_trait_breeding(results_dir, visuals_dir).name)
+    if (results_dir / "frontier4_universal_fleet_plato_mem_os.json").exists() and (results_dir / "frontier5_zero_prompt_skill_compiler.json").exists():
+        extra_rendered.append(render_fig14_fleet_plato_mem_os_and_skill_compiler(results_dir, visuals_dir).name)
+    t2_exists = (results_dir / "eccs_theory2_depth_and_superposition.json").exists() or (results_dir / "eccs_theory2_depth_superposition_jacobian.json").exists()
+    if (results_dir / "eccs_theory1_holonomy_gpa_atlas.json").exists() and t2_exists:
+        extra_rendered.append(render_fig15_eccs_holonomy_gpa_atlas_and_superposition(results_dir, visuals_dir).name)
+    print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures, + {len(extra_rendered)} atlas figures: {extra_rendered})")
 
     if args.print_tables:
         print()

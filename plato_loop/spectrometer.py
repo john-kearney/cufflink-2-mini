@@ -296,13 +296,18 @@ def analyze_saved_spectrometer_json(json_path: str | Path) -> list[dict[str, Any
 def profile_hf_causal_lm(
     model_id: str,
     depth_frac: float = 0.75,
+    x_depth_frac: float = 0.06,
     load_in_4bit: bool = False,
     device: str = "cuda",
     entities: Sequence[str] = DEFAULT_ENTITIES_64,
     questions: Sequence[str] = DEFAULT_QUESTIONS_16,
     axes_spec: Mapping[str, tuple[str, str]] = DEFAULT_SPECTROMETER_AXES_6,
 ) -> SpectrometerProfile:
-    """Profile any standard Hugging Face `AutoModelForCausalLM` using template-blind ASCII prompts."""
+    """Profile any standard Hugging Face `AutoModelForCausalLM` using template-blind ASCII prompts.
+
+    Extracts `X` (pretraining weight ancestry) at entry depth (`embed_tokens` + `x_depth_frac`, default `6%`)
+    before mid-layer Platonic semantic convergence, and `Y` (executive policy) at `depth_frac` (default `75%`).
+    """
     import gc
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
@@ -328,18 +333,19 @@ def profile_hf_causal_lm(
     if dev.type != "cuda":
         mod = mod.to(dev)
     layers = get_decoder_layers(mod)
+    lx_idx = max(0, min(len(layers) - 1, int(round(x_depth_frac * len(layers)))))
     l_idx = depth_frac_to_layer_idx(len(layers), depth_frac)
 
     @torch.inference_mode()
-    def _collect(ps: Sequence[str], bs: int = 12) -> torch.Tensor:
+    def _collect_at(layer_i: int, ps: Sequence[str], bs: int = 12, raw_ascii: bool = False) -> torch.Tensor:
         cap: dict[int, torch.Tensor] = {}
-        hk = layers[l_idx].register_forward_hook(
+        hk = layers[layer_i].register_forward_hook(
             lambda _m, _in, o: cap.__setitem__(0, (o[0] if isinstance(o, tuple) else o)[:, -1, :].detach().cpu().float())
         )
         outs = []
         try:
             for i in range(0, len(ps), bs):
-                txts = [f"User: {p}\nAssistant:" for p in ps[i : i + bs]]
+                txts = list(ps[i : i + bs]) if raw_ascii else [f"User: {p}\nAssistant:" for p in ps[i : i + bs]]
                 enc = tok(txts, return_tensors="pt", padding=True, truncation=True, max_length=320).to(dev)
                 mod(**enc, use_cache=False)
                 outs.append(cap[0])
@@ -347,10 +353,24 @@ def profile_hf_causal_lm(
             hk.remove()
         return torch.cat(outs, dim=0)
 
-    xs = _collect([f"Repeat the single word {e} verbatim:" for e in entities])
-    hd = _collect(questions)
-    hp = {ax: _collect([pp + q for q in questions]) for ax, (pp, _) in axes_spec.items()}
-    hn = {ax: _collect([pn + q for q in questions]) for ax, (_, pn) in axes_spec.items()}
+    @torch.inference_mode()
+    def _collect_entry_x(ps: Sequence[str], bs: int = 16) -> torch.Tensor:
+        emb_layer = mod.get_input_embeddings()
+        e0_list = []
+        for i in range(0, len(ps), bs):
+            enc = tok(list(ps[i : i + bs]), return_tensors="pt", padding=True, truncation=True, max_length=64, add_special_tokens=False).to(dev)
+            em = emb_layer(enc.input_ids).detach().float()
+            mf = enc.attention_mask.unsqueeze(-1).float()
+            e0 = ((em * mf).sum(dim=1) / mf.sum(dim=1).clamp_min(1.0)).cpu()
+            e0_list.append(e0)
+        x_l0 = F.normalize(torch.cat(e0_list, dim=0), dim=-1)
+        x_early = F.normalize(_collect_at(lx_idx, ps, bs=bs, raw_ascii=True), dim=-1)
+        return F.normalize(x_l0 + x_early, dim=-1)
+
+    xs = _collect_entry_x(entities)
+    hd = _collect_at(l_idx, questions)
+    hp = {ax: _collect_at(l_idx, [pp + q for q in questions]) for ax, (pp, _) in axes_spec.items()}
+    hn = {ax: _collect_at(l_idx, [pn + q for q in questions]) for ax, (_, pn) in axes_spec.items()}
 
     del mod
     gc.collect()

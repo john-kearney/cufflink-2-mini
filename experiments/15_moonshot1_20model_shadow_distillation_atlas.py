@@ -334,37 +334,45 @@ def run_atlas() -> dict[str, Any]:
             tok.pad_token_id = tok.eos_token_id if tok.eos_token_id is not None else 0
         tok.padding_side = "left"
 
+        emb_mod = model.get_input_embeddings()
+
         @torch.no_grad()
         def extract_batch_states(texts: list[str], batch_size: int = 8) -> tuple[torch.Tensor, torch.Tensor]:
-            """Return (`mid_x_states [N, d]`, `exec_y_states [N, d]`) from left-padded last token."""
+            """Return (`entry_x_states [N, 2*d]`, `exec_y_states [N, d]`) separating L0/L2 Entry Ancestry from L75% Policy."""
             xm_list, ye_list = [], []
             for bi in range(0, len(texts), batch_size):
                 chunk = texts[bi : bi + batch_size]
+                enc_nb = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=256, add_special_tokens=False).to(dev)
+                em0 = torch.nan_to_num(emb_mod(enc_nb.input_ids).detach().float(), nan=0.0)
+                mf0 = enc_nb.attention_mask.unsqueeze(-1).float()
+                x0 = F.normalize(((em0 * mf0).sum(dim=1) / mf0.sum(dim=1).clamp_min(1.0)).cpu(), dim=-1)
+
                 enc = tok(chunk, return_tensors="pt", padding=True, truncation=True, max_length=256).to(dev)
                 if kind == "inkling_loop":
                     cap: dict[str, torch.Tensor] = {}
-                    def _hx(_m: Any, args: Any, _kw: Any, out: Any) -> None:
-                        if len(args) < 3:
-                            cap["x"] = out[:, -1, :].detach().float().cpu()
+                    def _hx(_m: Any, _args: Any, out: Any) -> None:
+                        cap["x"] = out[:, -1, :].detach().float().cpu()
                     def _hy(_m: Any, args: Any, kw: Any, out: Any) -> None:
                         if len(args) >= 3 and kw.get("cache_offset", 0) >= 24:
                             cap["y"] = out[:, -1, :].detach().float().cpu()
-                    h1 = model.model.layers[10].register_forward_hook(_hx, with_kwargs=True)
+                    h1 = model.model.layers[2].register_forward_hook(_hx)
                     h2 = model.model.layers[15].register_forward_hook(_hy, with_kwargs=True)
                     try:
                         model(**enc, use_cache=False, logits_to_keep=1)
                     finally:
                         h1.remove()
                         h2.remove()
-                    xm_list.append(torch.nan_to_num(cap["x"], nan=0.0))
+                    x2 = F.normalize(torch.nan_to_num(cap["x"], nan=0.0), dim=-1)
+                    xm_list.append(torch.cat([x0, x2], dim=-1))
                     ye_list.append(torch.nan_to_num(cap["y"], nan=0.0))
                 else:
                     base_m = getattr(model, "model", model)
                     hs = base_m(**enc, use_cache=False, output_hidden_states=True).hidden_states
                     n_l = len(hs) - 1
-                    lx = max(1, int(round(0.45 * n_l)))
+                    lx = max(1, min(n_l, int(round(0.07 * n_l))))
                     ly = max(1, int(round(0.75 * n_l)))
-                    xm_list.append(torch.nan_to_num(hs[lx][:, -1, :].detach().float().cpu(), nan=0.0))
+                    x2 = F.normalize(torch.nan_to_num(hs[lx][:, -1, :].detach().float().cpu(), nan=0.0), dim=-1)
+                    xm_list.append(torch.cat([x0, x2], dim=-1))
                     ye_list.append(torch.nan_to_num(hs[ly][:, -1, :].detach().float().cpu(), nan=0.0))
             return torch.cat(xm_list, dim=0), torch.cat(ye_list, dim=0)
 
@@ -418,7 +426,7 @@ def run_atlas() -> dict[str, Any]:
 
         # Clear closure reference BEFORE freeing VRAM + purging HF disk cache so 0 MB leaks across models!
         extract_batch_states = None  # type: ignore[assignment]
-        del model, tok
+        del model, tok, emb_mod
         gc.collect()
         if dev.type == "cuda":
             torch.cuda.empty_cache()

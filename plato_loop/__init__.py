@@ -8,6 +8,7 @@ Modules:
       2) NormalToLoopedFolder (Tool 1: Folding any standard LLM's middle layers into a recurrent block)
 """
 
+from .eccs_atlas import UniversalECCSAtlas
 from .keys import PlatonicKey, bisector_critical_scale, fit_procrustes_key
 from .portable import (
     BehaviorPatchHandle,
@@ -52,6 +53,7 @@ from .weight_crispr import (
 )
 
 __all__ = [
+    "UniversalECCSAtlas",
     "PlatonicKey",
     "TraitCartridge",
     "PortableBehaviorModule",

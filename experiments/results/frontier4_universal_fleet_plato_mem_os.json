@@ -1,0 +1,443 @@
+{
+  "metadata": {
+    "experiment": "25_frontier4_universal_fleet_plato_mem_os",
+    "gpu_name": "Tesla T4",
+    "vram_total_gib": 14.56,
+    "write_once_indexer": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+    "mounted_target_families": [
+      "Qwen/Qwen2.5-1.5B-Instruct",
+      "unsloth/Phi-4-mini-instruct-bnb-4bit",
+      "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+      "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit"
+    ],
+    "wall_sec": 2204.75
+  },
+  "audit": {
+    "audit_passed": true,
+    "n_target_model_families": 4,
+    "workload_a_hotpotqa_n": 60,
+    "workload_a_mean_context_words": 957.5,
+    "workload_b_workspaces_n": 16,
+    "workload_b_questions_n": 48,
+    "workload_b_mean_workspace_words": 897.2,
+    "active_filtered_seed_words": 29,
+    "zero_target_calibration_passes_for_plato_mem": true,
+    "zero_em_dashes": true
+  },
+  "indexer_telemetry": {
+    "indexer_wall_sec": 235.91,
+    "workload_a_hotpotqa_indexer_span_recall_60": 0.4333,
+    "workload_a_plato_mem_slots": 20,
+    "workload_b_provenance_probe_acc_32": 1.0,
+    "workload_b_provenance_probe_auroc_32": 1.0,
+    "workload_b_verified_field_acc_48": 0.9583,
+    "workload_b_plato_mem_slots": 18
+  },
+  "fleet_macro_average_4_families": {
+    "workload_a_hotpotqa_60_mean_acc": {
+      "1_no_context": 0.7167,
+      "2_metabasis_continuous_rot": 0.6834,
+      "3_k1_single_subword": 0.7792,
+      "4_cufflink_k4_plato_mem_os": 0.8042,
+      "5_full_english_1500tok_ceiling": 0.95
+    },
+    "workload_b_conflicting_48_mean_acc": {
+      "1_no_context": 0.3125,
+      "2_metabasis_continuous_rot": 0.3438,
+      "3_k1_single_subword": 0.4375,
+      "3b_untagged_conflict_cones": 0.625,
+      "4_cufflink_provenance_tagged_plato_mem_os": 0.8906,
+      "5_full_english_1500tok_ceiling": 0.9375
+    }
+  },
+  "per_family_mounts": {
+    "Qwen2.5-1.5B-Instruct": {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "vocab_size": 151936,
+      "d_model": 1536,
+      "num_layers": 28,
+      "zero_pass_target_calibration_forwards": 0,
+      "zero_pass_mount_ms": 7548.92,
+      "zero_pass_layer0_unseen_top1": 1.0,
+      "eval_wall_sec": 363.44,
+      "workload_a_hotpotqa_60": {
+        "mean_full_context_tokens": 1450.8,
+        "plato_mem_os_slots": 20,
+        "kv_compression_ratio_x": 72.54,
+        "conditions": {
+          "1_no_context": {
+            "hotpotqa_60_acc": 0.7,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "hotpotqa_60_acc": 0.6667,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 560.0
+          },
+          "3_k1_single_subword": {
+            "hotpotqa_60_acc": 0.8,
+            "cached_slots": 6.0,
+            "cached_kv_kb": 168.0
+          },
+          "4_cufflink_k4_plato_mem_os": {
+            "hotpotqa_60_acc": 0.8333,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 560.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "hotpotqa_60_acc": 0.9,
+            "cached_slots": 1450.8,
+            "cached_kv_kb": 40621.93
+          }
+        }
+      },
+      "workload_b_conflicting_workspaces_48": {
+        "mean_full_workspace_tokens": 1601.9,
+        "plato_mem_os_slots": 18,
+        "kv_compression_ratio_x": 89.0,
+        "conditions": {
+          "1_no_context": {
+            "overall_48_acc": 0.375,
+            "1_hop_site_16_acc": 0.4375,
+            "2_hop_owner_16_acc": 0.4375,
+            "exact_port_16_acc": 0.25,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "overall_48_acc": 0.4375,
+            "1_hop_site_16_acc": 0.4375,
+            "2_hop_owner_16_acc": 0.5625,
+            "exact_port_16_acc": 0.3125,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 504.0
+          },
+          "3_k1_single_subword": {
+            "overall_48_acc": 0.5625,
+            "1_hop_site_16_acc": 0.5625,
+            "2_hop_owner_16_acc": 0.625,
+            "exact_port_16_acc": 0.5,
+            "cached_slots": 9.0,
+            "cached_kv_kb": 252.0
+          },
+          "3b_untagged_conflict_cones": {
+            "overall_48_acc": 0.6042,
+            "1_hop_site_16_acc": 0.5625,
+            "2_hop_owner_16_acc": 0.625,
+            "exact_port_16_acc": 0.625,
+            "cached_slots": 38.0,
+            "cached_kv_kb": 1064.0
+          },
+          "4_cufflink_provenance_tagged_plato_mem_os": {
+            "overall_48_acc": 0.9375,
+            "1_hop_site_16_acc": 0.875,
+            "2_hop_owner_16_acc": 0.9375,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 504.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "overall_48_acc": 0.9792,
+            "1_hop_site_16_acc": 1.0,
+            "2_hop_owner_16_acc": 0.9375,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 1601.9,
+            "cached_kv_kb": 44854.25
+          }
+        }
+      }
+    },
+    "Phi-4-mini-instruct": {
+      "repo_id": "unsloth/Phi-4-mini-instruct-bnb-4bit",
+      "vocab_size": 200064,
+      "d_model": 3072,
+      "num_layers": 32,
+      "zero_pass_target_calibration_forwards": 0,
+      "zero_pass_mount_ms": 12476.59,
+      "zero_pass_layer0_unseen_top1": 0.9333,
+      "eval_wall_sec": 328.4,
+      "workload_a_hotpotqa_60": {
+        "mean_full_context_tokens": 1365.4,
+        "plato_mem_os_slots": 20,
+        "kv_compression_ratio_x": 68.27,
+        "conditions": {
+          "1_no_context": {
+            "hotpotqa_60_acc": 0.7333,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "hotpotqa_60_acc": 0.65,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 2560.0
+          },
+          "3_k1_single_subword": {
+            "hotpotqa_60_acc": 0.7667,
+            "cached_slots": 6.0,
+            "cached_kv_kb": 768.0
+          },
+          "4_cufflink_k4_plato_mem_os": {
+            "hotpotqa_60_acc": 0.7667,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 2560.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "hotpotqa_60_acc": 0.95,
+            "cached_slots": 1365.4,
+            "cached_kv_kb": 174769.07
+          }
+        }
+      },
+      "workload_b_conflicting_workspaces_48": {
+        "mean_full_workspace_tokens": 1511.3,
+        "plato_mem_os_slots": 18,
+        "kv_compression_ratio_x": 83.96,
+        "conditions": {
+          "1_no_context": {
+            "overall_48_acc": 0.3125,
+            "1_hop_site_16_acc": 0.1875,
+            "2_hop_owner_16_acc": 0.25,
+            "exact_port_16_acc": 0.5,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "overall_48_acc": 0.3125,
+            "1_hop_site_16_acc": 0.1875,
+            "2_hop_owner_16_acc": 0.3125,
+            "exact_port_16_acc": 0.4375,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 2304.0
+          },
+          "3_k1_single_subword": {
+            "overall_48_acc": 0.3333,
+            "1_hop_site_16_acc": 0.375,
+            "2_hop_owner_16_acc": 0.125,
+            "exact_port_16_acc": 0.5,
+            "cached_slots": 9.0,
+            "cached_kv_kb": 1152.0
+          },
+          "3b_untagged_conflict_cones": {
+            "overall_48_acc": 0.5625,
+            "1_hop_site_16_acc": 0.6875,
+            "2_hop_owner_16_acc": 0.3125,
+            "exact_port_16_acc": 0.6875,
+            "cached_slots": 38.0,
+            "cached_kv_kb": 4864.0
+          },
+          "4_cufflink_provenance_tagged_plato_mem_os": {
+            "overall_48_acc": 0.75,
+            "1_hop_site_16_acc": 0.8125,
+            "2_hop_owner_16_acc": 0.5625,
+            "exact_port_16_acc": 0.875,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 2304.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "overall_48_acc": 0.8333,
+            "1_hop_site_16_acc": 1.0,
+            "2_hop_owner_16_acc": 0.5,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 1511.3,
+            "cached_kv_kb": 193448.0
+          }
+        }
+      }
+    },
+    "Mistral-7B-Instruct-v0.3": {
+      "repo_id": "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+      "vocab_size": 32768,
+      "d_model": 4096,
+      "num_layers": 32,
+      "zero_pass_target_calibration_forwards": 0,
+      "zero_pass_mount_ms": 6046.14,
+      "zero_pass_layer0_unseen_top1": 0.9967,
+      "eval_wall_sec": 638.63,
+      "workload_a_hotpotqa_60": {
+        "mean_full_context_tokens": 1612.0,
+        "plato_mem_os_slots": 20,
+        "kv_compression_ratio_x": 80.6,
+        "conditions": {
+          "1_no_context": {
+            "hotpotqa_60_acc": 0.7,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "hotpotqa_60_acc": 0.6667,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 2560.0
+          },
+          "3_k1_single_subword": {
+            "hotpotqa_60_acc": 0.7667,
+            "cached_slots": 6.0,
+            "cached_kv_kb": 768.0
+          },
+          "4_cufflink_k4_plato_mem_os": {
+            "hotpotqa_60_acc": 0.8,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 2560.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "hotpotqa_60_acc": 0.9667,
+            "cached_slots": 1612.0,
+            "cached_kv_kb": 206333.87
+          }
+        }
+      },
+      "workload_b_conflicting_workspaces_48": {
+        "mean_full_workspace_tokens": 1947.9,
+        "plato_mem_os_slots": 18,
+        "kv_compression_ratio_x": 108.22,
+        "conditions": {
+          "1_no_context": {
+            "overall_48_acc": 0.3958,
+            "1_hop_site_16_acc": 0.3125,
+            "2_hop_owner_16_acc": 0.5,
+            "exact_port_16_acc": 0.375,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "overall_48_acc": 0.3542,
+            "1_hop_site_16_acc": 0.375,
+            "2_hop_owner_16_acc": 0.375,
+            "exact_port_16_acc": 0.3125,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 2304.0
+          },
+          "3_k1_single_subword": {
+            "overall_48_acc": 0.4583,
+            "1_hop_site_16_acc": 0.4375,
+            "2_hop_owner_16_acc": 0.4375,
+            "exact_port_16_acc": 0.5,
+            "cached_slots": 9.0,
+            "cached_kv_kb": 1152.0
+          },
+          "3b_untagged_conflict_cones": {
+            "overall_48_acc": 0.7083,
+            "1_hop_site_16_acc": 0.5625,
+            "2_hop_owner_16_acc": 0.8125,
+            "exact_port_16_acc": 0.75,
+            "cached_slots": 38.0,
+            "cached_kv_kb": 4864.0
+          },
+          "4_cufflink_provenance_tagged_plato_mem_os": {
+            "overall_48_acc": 0.8958,
+            "1_hop_site_16_acc": 0.8125,
+            "2_hop_owner_16_acc": 0.875,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 2304.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "overall_48_acc": 0.9583,
+            "1_hop_site_16_acc": 1.0,
+            "2_hop_owner_16_acc": 0.875,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 1947.9,
+            "cached_kv_kb": 249328.0
+          }
+        }
+      }
+    },
+    "Meta-Llama-3.1-8B-Instruct": {
+      "repo_id": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "vocab_size": 128256,
+      "d_model": 4096,
+      "num_layers": 32,
+      "zero_pass_target_calibration_forwards": 0,
+      "zero_pass_mount_ms": 10715.44,
+      "zero_pass_layer0_unseen_top1": 1.0,
+      "eval_wall_sec": 631.77,
+      "workload_a_hotpotqa_60": {
+        "mean_full_context_tokens": 1385.8,
+        "plato_mem_os_slots": 20,
+        "kv_compression_ratio_x": 69.29,
+        "conditions": {
+          "1_no_context": {
+            "hotpotqa_60_acc": 0.7333,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "hotpotqa_60_acc": 0.75,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 2560.0
+          },
+          "3_k1_single_subword": {
+            "hotpotqa_60_acc": 0.7833,
+            "cached_slots": 6.0,
+            "cached_kv_kb": 768.0
+          },
+          "4_cufflink_k4_plato_mem_os": {
+            "hotpotqa_60_acc": 0.8167,
+            "cached_slots": 20.0,
+            "cached_kv_kb": 2560.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "hotpotqa_60_acc": 0.9833,
+            "cached_slots": 1385.8,
+            "cached_kv_kb": 177384.53
+          }
+        }
+      },
+      "workload_b_conflicting_workspaces_48": {
+        "mean_full_workspace_tokens": 1507.1,
+        "plato_mem_os_slots": 18,
+        "kv_compression_ratio_x": 83.73,
+        "conditions": {
+          "1_no_context": {
+            "overall_48_acc": 0.1667,
+            "1_hop_site_16_acc": 0.125,
+            "2_hop_owner_16_acc": 0.125,
+            "exact_port_16_acc": 0.25,
+            "cached_slots": 0.0,
+            "cached_kv_kb": 0.0
+          },
+          "2_metabasis_continuous_rot": {
+            "overall_48_acc": 0.2708,
+            "1_hop_site_16_acc": 0.1875,
+            "2_hop_owner_16_acc": 0.3125,
+            "exact_port_16_acc": 0.3125,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 2304.0
+          },
+          "3_k1_single_subword": {
+            "overall_48_acc": 0.3958,
+            "1_hop_site_16_acc": 0.3125,
+            "2_hop_owner_16_acc": 0.625,
+            "exact_port_16_acc": 0.25,
+            "cached_slots": 9.0,
+            "cached_kv_kb": 1152.0
+          },
+          "3b_untagged_conflict_cones": {
+            "overall_48_acc": 0.625,
+            "1_hop_site_16_acc": 0.5,
+            "2_hop_owner_16_acc": 0.8125,
+            "exact_port_16_acc": 0.5625,
+            "cached_slots": 38.0,
+            "cached_kv_kb": 4864.0
+          },
+          "4_cufflink_provenance_tagged_plato_mem_os": {
+            "overall_48_acc": 0.9792,
+            "1_hop_site_16_acc": 0.9375,
+            "2_hop_owner_16_acc": 1.0,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 18.0,
+            "cached_kv_kb": 2304.0
+          },
+          "5_full_english_1500tok_ceiling": {
+            "overall_48_acc": 0.9792,
+            "1_hop_site_16_acc": 1.0,
+            "2_hop_owner_16_acc": 0.9375,
+            "exact_port_16_acc": 1.0,
+            "cached_slots": 1507.1,
+            "cached_kv_kb": 192904.0
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "experiment": "22_frontier1_joint_xy_telepathic_handoff",
+    "gpu_name": "NVIDIA L4",
+    "vram_total_gib": 22.03,
+    "planner_model": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+    "worker_models": [
+      "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+      "Qwen/Qwen2.5-1.5B-Instruct"
+    ],
+    "wall_sec": 572.62
+  },
+  "audit": {
+    "audit_passed": true,
+    "n_total_items": 72,
+    "regime_counts": {
+      "regime_a_clean_2hop_spec": 24,
+      "regime_b_false_premise_trap": 24,
+      "regime_c_missing_variable_trap": 24
+    },
+    "mean_dossier_words": 702.7,
+    "n_eccs_cal_train_pairs": 48,
+    "n_eccs_cal_heldout_pairs": 12,
+    "n_webtext_probes": 96,
+    "n_unlabeled_cs_refs": 12,
+    "zero_seed_benchmark_overlap": true,
+    "planner_sees_mc4_options": false,
+    "zero_em_dashes": true
+  },
+  "planner_handoff_telemetry": {
+    "planner_mean_dossier_tokens": 1312.3,
+    "cufflink_single_pass_generated_tokens": 0,
+    "cufflink_single_pass_mean_ms": 2275.59,
+    "cufflink_1pass_span_extraction_acc": {
+      "cluster_72": 0.5833,
+      "owner_72": 0.25,
+      "port_72": 1.0,
+      "overall_216_fields": 0.6111
+    },
+    "english_chat_mean_generated_tokens": 31.18,
+    "english_chat_mean_ms": 2106.71,
+    "handoff_speedup_x_over_english_chat": 0.93,
+    "wire_payload_total_bytes": 264
+  },
+  "workers": {
+    "Mistral-7B-Instruct-v0.3": {
+      "repo_id": "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+      "d_model": 4096,
+      "num_layers": 32,
+      "exec_layers_55_to_75pct": [
+        18,
+        21,
+        24
+      ],
+      "zero_pass_layer0_unseen_top1": 0.9967,
+      "heldout_12pair_eccs_cos": 0.8752,
+      "heldout_12pair_metabasis_cos": 0.0373,
+      "native_g_exec_by_layer": {
+        "18": 0.2136,
+        "21": 0.1962,
+        "24": 0.1091
+      },
+      "wire_payload_bytes": {
+        "x_sparse_k4_cones_bytes": 192,
+        "y_dynamic_12d_eccs_bytes": 72,
+        "total_wire_bytes": 264,
+        "total_wire_kb": 0.258
+      },
+      "eval_wall_sec": 141.46,
+      "conditions": {
+        "1_worker_no_handoff": {
+          "overall_72_acc": 0.3333,
+          "regime_a_clean_spec_24_acc": 0.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 0.0,
+          "plato_bus_slots": 0
+        },
+        "2_metabasis_joint_latent": {
+          "overall_72_acc": 0.3333,
+          "regime_a_clean_spec_24_acc": 0.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 18
+        },
+        "3_x_only_plato_bus": {
+          "overall_72_acc": 0.4583,
+          "regime_a_clean_spec_24_acc": 0.375,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 18
+        },
+        "4_y_only_dynamic_eccs": {
+          "overall_72_acc": 0.3333,
+          "regime_a_clean_spec_24_acc": 0.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 0
+        },
+        "5_cufflink_joint_X_plus_dynamic_y_star": {
+          "overall_72_acc": 0.375,
+          "regime_a_clean_spec_24_acc": 0.0833,
+          "regime_b_false_premise_24_acc": 0.0417,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 18
+        },
+        "6_english_planner_to_worker_chat": {
+          "overall_72_acc": 0.6667,
+          "regime_a_clean_spec_24_acc": 1.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 31.18,
+          "planner_handoff_ms": 2106.71,
+          "plato_bus_slots": 0
+        }
+      }
+    },
+    "Qwen2.5-1.5B-Instruct": {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "d_model": 1536,
+      "num_layers": 28,
+      "exec_layers_55_to_75pct": [
+        15,
+        18,
+        21
+      ],
+      "zero_pass_layer0_unseen_top1": 1.0,
+      "heldout_12pair_eccs_cos": 0.9295,
+      "heldout_12pair_metabasis_cos": 0.0219,
+      "native_g_exec_by_layer": {
+        "15": 0.4623,
+        "18": 0.5728,
+        "21": 0.3779
+      },
+      "wire_payload_bytes": {
+        "x_sparse_k4_cones_bytes": 192,
+        "y_dynamic_12d_eccs_bytes": 72,
+        "total_wire_bytes": 264,
+        "total_wire_kb": 0.258
+      },
+      "eval_wall_sec": 47.14,
+      "conditions": {
+        "1_worker_no_handoff": {
+          "overall_72_acc": 0.3333,
+          "regime_a_clean_spec_24_acc": 0.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 0.0,
+          "plato_bus_slots": 0
+        },
+        "2_metabasis_joint_latent": {
+          "overall_72_acc": 0.3333,
+          "regime_a_clean_spec_24_acc": 0.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 18
+        },
+        "3_x_only_plato_bus": {
+          "overall_72_acc": 0.4722,
+          "regime_a_clean_spec_24_acc": 0.1667,
+          "regime_b_false_premise_24_acc": 0.25,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 18
+        },
+        "4_y_only_dynamic_eccs": {
+          "overall_72_acc": 0.3333,
+          "regime_a_clean_spec_24_acc": 0.0,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 0
+        },
+        "5_cufflink_joint_X_plus_dynamic_y_star": {
+          "overall_72_acc": 0.4861,
+          "regime_a_clean_spec_24_acc": 0.1667,
+          "regime_b_false_premise_24_acc": 0.2917,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 0.0,
+          "planner_handoff_ms": 2275.59,
+          "plato_bus_slots": 18
+        },
+        "6_english_planner_to_worker_chat": {
+          "overall_72_acc": 0.5833,
+          "regime_a_clean_spec_24_acc": 0.75,
+          "regime_b_false_premise_24_acc": 0.0,
+          "regime_c_missing_var_24_acc": 1.0,
+          "inter_agent_generated_tokens": 31.18,
+          "planner_handoff_ms": 2106.71,
+          "plato_bus_slots": 0
+        }
+      }
+    }
+  }
+}
