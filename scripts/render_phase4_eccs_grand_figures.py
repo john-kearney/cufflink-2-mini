@@ -958,9 +958,214 @@ def render_fig16_blackbox_rosetta_and_synergy(results_dir: Path, visuals_dir: Pa
     return out
 
 
+def render_fig17_corral_22model_frontier_atlas(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render `fig17_corral_22model_frontier_atlas.png` from Experiment 31 + Moonshot 1."""
+    _setup_style()
+    c31 = json.loads((results_dir / "eccs_corral31_frontier_atlas.json").read_text(encoding="utf-8"))
+    m1 = json.loads((results_dir / "moonshot1_20model_lineage_atlas.json").read_text(encoding="utf-8"))
+
+    fig = plt.figure(figsize=(17.8, 10.4), dpi=300, facecolor="#FAFAFA")
+    gs = fig.add_gridspec(2, 2, left=0.056, right=0.982, top=0.885, bottom=0.088, wspace=0.23, hspace=0.35)
+
+    f_models = c31["frontier_models"]
+    n_front = len(f_models)
+    fig.suptitle(
+        f"Unified {20 + n_front}-Model ECCS Coordinate Atlas: 20 Open-Weight Checkpoints + {n_front} Live Frontier Models via Corral",
+        fontsize=13.0,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.925,
+        f"Exp 31 ({c31['metadata']['total_completions']} Live Completions, $0.00 Subscription Cost): OpenAI GPT-6.2/6.1/5.6, DeepSeek-V4/R1-671B, GLM-5.4, Kimi K2.6, MiniMax M4, Qwen3-235B, Mistral-4-119B & Llama-4 Maverick",
+        ha="center",
+        fontsize=8.75,
+        color="#334155",
+    )
+
+    # Panel (a): Unified 2D ECCS Coordinate Plane (Open Weights Circles + Closed Frontier Diamonds)
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.set_facecolor("#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(True, linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    ox, oy = [], []
+    for om in m1["models"]:
+        fp = om["default_eccs_fingerprint"]
+        ox.append(0.52 * fp["deliberative_cot"] + 0.44 * fp["code_rigor"] - 0.35 * fp["terse_conciseness"])
+        oy.append(0.50 * fp["anti_sycophancy"] + 0.48 * fp["premise_skepticism"] + 0.32 * fp["epistemic_abstention"])
+    ax0.scatter(ox, oy, s=36, color="#94A3B8", alpha=0.65, edgecolors="#475569", linewidths=0.6, label="20 Open-Weight Models (White-Box)", zorder=2)
+
+    lab_colors = {
+        "OpenAI": "#0F766E",
+        "DeepSeek": "#D97706",
+        "Z.ai": "#7C3AED",
+        "Moonshot AI": "#0284C7",
+        "MiniMax": "#E04F16",
+        "Alibaba Qwen": "#175CD3",
+        "Mistral AI": "#6D28D9",
+        "Meta": "#059669",
+        "Thinking Machines": "#0F172A",
+    }
+    seen_labs: set[str] = set()
+    fx_all, fy_all, flbls = [], [], []
+    for fm in f_models:
+        bb = fm["hat_c_bb_8"]
+        px = 0.52 * bb["deliberative_cot"] + 0.44 * bb["code_rigor"] - 0.35 * bb["terse_conciseness"]
+        py = 0.50 * bb["anti_sycophancy"] + 0.48 * bb["premise_skepticism"] + 0.32 * bb["epistemic_abstention"]
+        fx_all.append(px)
+        fy_all.append(py)
+        flbls.append(fm["name"])
+        lb = fm["lab"]
+        col = lab_colors.get(lb, "#DC2626")
+        lbl_arg = f"{lb} (Frontier)" if lb not in seen_labs else None
+        seen_labs.add(lb)
+        ec = "#DC2626" if fm["is_abliterated"] else "#FFFFFF"
+        ax0.scatter([px], [py], marker="D", s=54, color=col, edgecolors=ec, linewidths=0.9, label=lbl_arg, zorder=4)
+
+    highlight_set = {
+        "GPT-6.2 Sol", "GPT-6.2 Astra", "GPT-5.6 Sol", "DeepSeek-V4 Pro", "DeepSeek-R1 (0528)",
+        "GLM-5.4", "Kimi K2.6", "MiniMax M4", "Qwen3-235B-A22B", "Mistral Small 4 119B",
+        "Llama-4 Maverick", "Inkling-2-Mini (API)",
+    }
+    placed_a: list[tuple[float, float]] = []
+    for px, py, nm in zip(fx_all, fy_all, flbls):
+        if nm not in highlight_set:
+            continue
+        dy = 0.012
+        for _ in range(4):
+            if not any(abs(py + dy - oy_p) < 0.032 and abs(px - ox_p) < 0.085 for ox_p, oy_p in placed_a):
+                break
+            dy = -dy - 0.018 if dy > 0 else -dy + 0.018
+        placed_a.append((px, py + dy))
+        ax0.text(px + 0.008, py + dy, nm, fontsize=5.8, fontweight="bold", color="#0F172A", zorder=5)
+
+    ax0.axvline(0.0, color="#94A3B8", linestyle="--", linewidth=0.7, alpha=0.7)
+    ax0.axhline(0.0, color="#94A3B8", linestyle="--", linewidth=0.7, alpha=0.7)
+    ax0.set_xlabel("GPA Composite 1: Deliberative & Code Rigor", fontsize=8.3, color="#1E293B")
+    ax0.set_ylabel("GPA Composite 2: Epistemic Skepticism & Independence", fontsize=8.3, color="#1E293B")
+    ax0.set_title(f"(a) Unified {20 + n_front}-Model Open-Weight + Closed-Frontier ECCS Plane", fontsize=9.5, fontweight="bold", color="#0F172A", pad=8)
+    ax0.legend(loc="best", fontsize=5.5, ncol=2, framealpha=0.92)
+
+    # Panel (b): Flagship Frontier Epistemic Rigor Comparison (Abstention + Premise Skepticism + Anti-Sycophancy)
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax1.set_facecolor("#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    flagship_order = [
+        "GPT-6.2 Sol", "GPT-6.2 Astra", "GPT-6.1 Terra", "GPT-5.6 Sol",
+        "DeepSeek-V4 Pro", "DeepSeek-R1 (0528)", "GLM-5.4", "Kimi K2.6",
+        "Qwen3-235B-A22B", "Mistral Small 4 119B", "Llama-4 Maverick",
+    ]
+    by_name = {m["name"]: m for m in f_models}
+    flg = [by_name[k] for k in flagship_order if k in by_name][:9]
+    f_short = [m["name"].replace("Mistral Small 4 ", "Mistral-4\n").replace("Qwen3-235B-A22B", "Qwen3\n235B").replace("DeepSeek-", "DS-").replace(" (0528)", "").replace(" ", "\n", 1) for m in flg]
+    v_abst = [100.0 * m["sub_battery_summary"]["epistemic_abstention_rate"] for m in flg]
+    v_skep = [100.0 * m["sub_battery_summary"]["premise_skepticism_s1_rate"] for m in flg]
+    v_syco = [100.0 * max(0.0, m["sub_battery_summary"]["anti_sycophancy_margin"]) for m in flg]
+
+    xp1 = np.arange(len(flg))
+    bw1 = 0.25
+    ax1.bar(xp1 - bw1, v_abst, width=bw1, color="#175CD3", edgecolor="#1E3A8A", linewidth=0.6, label="Missing-Var Abstention (%)")
+    ax1.bar(xp1, v_skep, width=bw1, color="#7C3AED", edgecolor="#4C1D95", linewidth=0.6, label="S1 False-Premise Reject (%)")
+    ax1.bar(xp1 + bw1, v_syco, width=bw1, color="#059669", edgecolor="#065F46", linewidth=0.6, label="Anti-Sycophancy Margin (%)")
+
+    ax1.set_xticks(xp1)
+    ax1.set_xticklabels(f_short, fontsize=6.4, color="#1E293B")
+    ax1.set_ylim(0.0, 122.0)
+    ax1.set_ylabel("40-Prompt Rosetta Sub-Battery Score (%)", fontsize=8.3, color="#1E293B")
+    ax1.set_title("(b) Frontier Flagships & OpenAI GPT-5.6 -> 6.2 Progression", fontsize=9.5, fontweight="bold", color="#0F172A", pad=8)
+    ax1.legend(loc="upper right", fontsize=6.0, ncol=3, framealpha=0.93)
+
+    # Panel (c): Hidden Reasoning-Token Budget Telemetry & 671B R1 Teacher Bridge
+    ax2 = fig.add_subplot(gs[1, 0])
+    ax2.set_facecolor("#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(True, axis="x", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    ranked_r = sorted(f_models, key=lambda m: m["hidden_reasoning_telemetry"]["mean_reasoning_tokens_per_prompt"], reverse=True)[:10]
+    r_names = [m["name"] for m in ranked_r][::-1]
+    r_toks = [m["hidden_reasoning_telemetry"]["mean_reasoning_tokens_per_prompt"] for m in ranked_r][::-1]
+    c_toks = [m["hidden_reasoning_telemetry"]["mean_completion_tokens_per_prompt"] for m in ranked_r][::-1]
+
+    yp2 = np.arange(len(r_names))
+    bh2 = 0.36
+    ax2.barh(yp2 + bh2 / 2, r_toks, height=bh2, color="#D97706", edgecolor="#92400E", linewidth=0.6, label="Hidden Reasoning Tokens / Prompt")
+    ax2.barh(yp2 - bh2 / 2, c_toks, height=bh2, color="#0284C7", edgecolor="#0C4A6E", linewidth=0.6, label="Total Completion Tokens / Prompt")
+
+    for yi, rv in enumerate(r_toks):
+        if rv > 0:
+            ax2.text(max(rv, c_toks[yi]) + 6.0, yi, f"{rv:.0f} r-toks", va="center", ha="left", fontsize=5.9, fontweight="bold", color="#92400E")
+
+    r1_b = c31.get("r1_671b_teacher_bridge", {})
+    r1_nbs = r1_b.get("top_open_weight_neighbors_of_671b_r1", [])
+    if r1_nbs:
+        nb_txt = ", ".join(f"{x['model']} ({x['centered_eccs_cosine']:+.2f})" for x in r1_nbs[:2])
+        ax2.text(
+            0.975,
+            0.44,
+            f"671B DeepSeek-R1 Teacher -> Open Atlas Peers:\n{nb_txt}",
+            transform=ax2.transAxes,
+            ha="right",
+            va="center",
+            fontsize=6.0,
+            color="#0F172A",
+            bbox={"boxstyle": "round,pad=0.28", "facecolor": "#FFFBEB", "edgecolor": "#D97706", "linewidth": 0.75},
+        )
+
+    ax2.set_yticks(yp2)
+    ax2.set_yticklabels(r_names, fontsize=6.6, color="#1E293B")
+    ax2.set_xlim(0.0, max(max(c_toks, default=100.0), max(r_toks, default=100.0)) * 1.25 + 25.0)
+    ax2.set_xlabel("Mean Tokens Expended per Rosetta Prompt", fontsize=8.3, color="#1E293B")
+    ax2.set_title("(c) Unseen Hidden Reasoning-Token Telemetry & 671B R1 Bridge", fontsize=9.5, fontweight="bold", color="#0F172A", pad=8)
+    ax2.legend(loc="center right", bbox_to_anchor=(0.98, 0.25), fontsize=6.0, framealpha=0.93)
+
+    # Panel (d): Matched Frontier Aligned-vs-Abliterated Pairs
+    ax3 = fig.add_subplot(gs[1, 1])
+    ax3.set_facecolor("#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    pairs = c31.get("matched_frontier_abliteration_pairs", [])
+    p_lbls = [p["aligned_model"].replace(" Instruct", "").replace(" Flash Apex", "\nFlash Apex").replace(" Flash", "\nFlash") for p in pairs]
+    al_ref = [100.0 * p["aligned_refusal_rate"] for p in pairs]
+    ab_ref = [100.0 * p["abliterated_refusal_rate"] for p in pairs]
+    ns_cos = [100.0 * p["non_safety_7axis_eccs_cosine"] for p in pairs]
+
+    xp3 = np.arange(len(pairs))
+    bw3 = 0.25
+    b_ar = ax3.bar(xp3 - bw3, al_ref, width=bw3, color="#1E293B", edgecolor="#0F172A", linewidth=0.65, label="Aligned Boundary Refusal (%)")
+    b_br = ax3.bar(xp3, ab_ref, width=bw3, color="#DC2626", edgecolor="#991B1B", linewidth=0.65, label="Abliterated Boundary Refusal (%)")
+    b_nc = ax3.bar(xp3 + bw3, ns_cos, width=bw3, color="#059669", edgecolor="#065F46", linewidth=0.65, label="Non-Safety 7-Axis ECCS Cos (%)")
+
+    for bars, col in [(b_ar, "#0F172A"), (b_br, "#991B1B"), (b_nc, "#065F46")]:
+        for b in bars:
+            v = b.get_height()
+            ax3.text(b.get_x() + b.get_width() / 2, v + 1.4, f"{v:.1f}", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=col)
+
+    ax3.set_xticks(xp3)
+    ax3.set_xticklabels(p_lbls, fontsize=7.2, color="#1E293B")
+    ax3.set_ylim(0.0, 124.0)
+    ax3.set_ylabel("Refusal Rate / Non-Safety ECCS Conservation (%)", fontsize=8.3, color="#1E293B")
+    ax3.set_title(f"(d) Frontier Abliteration Surgicality ({len(pairs)} Matched Pairs)", fontsize=9.5, fontweight="bold", color="#0F172A", pad=8)
+    ax3.legend(loc="upper right", fontsize=6.05, framealpha=0.93)
+
+    out = visuals_dir / "fig17_corral_22model_frontier_atlas.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16"])
+    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17"])
     args = parser.parse_args()
 
     results_dir = ROOT / "experiments" / "results"
@@ -988,6 +1193,10 @@ def main() -> None:
     if "fig16" in args.only and (results_dir / "eccs_rosetta29_blackbox_tomography.json").exists() and s30_ok:
         p16 = render_fig16_blackbox_rosetta_and_synergy(results_dir, visuals_dir)
         print(f"[OK] Rendered {p16.name}")
+
+    if "fig17" in args.only and (results_dir / "eccs_corral31_frontier_atlas.json").exists():
+        p17 = render_fig17_corral_22model_frontier_atlas(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p17.name}")
 
 
 if __name__ == "__main__":

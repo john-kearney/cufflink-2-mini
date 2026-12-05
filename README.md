@@ -1,10 +1,10 @@
 # Cufflink 2-Mini: The Universal Executive Control Coordinate System (ECCS) Across Dense & Recurrent Looped Transformers
 
 <p align="center">
-  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v1.5)</strong></a> ·
+  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v1.6)</strong></a> ·
   <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript</strong></a> ·
-  <a href="eccs_wiki/"><strong>Interactive ECCS Wiki Observatory</strong></a> ·
-  <a href="plato_loop/blackbox_profiler.py"><strong>Black-Box Rosetta CLI</strong></a> ·
+  <a href="eccs_wiki/"><strong>ECCS Wiki Home (5-Page Observatory)</strong></a> ·
+  <a href="plato_loop/blackbox_profiler.py"><strong>Black-Box Rosetta &amp; Corral CLI</strong></a> ·
   <a href="plato_loop/eccs_atlas.py"><strong>Universal ECCS Atlas Engine</strong></a> ·
   <a href="plato_loop/spectrometer.py"><strong>Lineage Spectrometer CLI</strong></a> ·
   <a href="cartridges/"><strong>Zero-Hook PEFT LoRA Cartridges</strong></a>
@@ -12,7 +12,7 @@
 
 ![Cufflink 2-Mini Architecture & Empirical Overview](visuals/fig0_cufflink_architecture_overview.png)
 
-**Cufflink 2-Mini** (`cufflink-plato` v0.5.0) establishes **The Universal Executive Control Coordinate System (ECCS)**: a flat-bundle geometric coordinate system, interactive Neuronpedia-style coordinate observatory (`eccs_wiki/`), closed-API black-box Rosetta tomographer (`cufflink-blackbox`), and zero-gradient weight/memory compilation architecture unifying closed-form Platonic alignment (*Plato's Key*) across **recurrent looped Mixture-of-Experts transformers** (`thinkingmachines/Inkling-2-Mini`, `Huginn-0125`, `Ouro-2.6B`) and **cross-scale dense stacks** (`1.5B` to `70B`) spanning `24` checkpoints, `9` model families (`Qwen2.5`, `Qwen3`, `Llama-3.1/3.3`, `Mistral`, `Phi-4`, `Gemma-2`, `OLMo-2`, `SmolLM2`, `Inkling`), and incompatible tokenizers (`32k` SentencePiece, `128k` Llama, `131k` Mistral Tekken, `152k` Qwen, `201k` Tiktoken, `256k` Gemma).
+**Cufflink 2-Mini** (`cufflink-plato` v0.6.0) establishes **The Universal Executive Control Coordinate System (ECCS)**: a flat-bundle geometric coordinate system, 5-page **ECCS Wiki** project home (`eccs_wiki/`: `Coordinate Atlas`, `Theory & Neurons`, `Black-Box Rosetta`, `Subsequent Findings`, and `Tools & Lab Hub`), closed-API black-box Rosetta & Corral tomographer (`cufflink-blackbox`), and zero-gradient weight/memory compilation architecture unifying closed-form Platonic alignment (*Plato's Key*) across **recurrent looped Mixture-of-Experts transformers** (`thinkingmachines/Inkling-2-Mini`, `Huginn-0125`, `Ouro-2.6B`), **cross-scale open-weight stacks** (`1.5B` to `70B`), and **`20` live proprietary & hosted frontier endpoints via Corral** (`40` total profiled checkpoints across OpenAI `GPT-6.2/6.1/5.6`, `DeepSeek-V4 Pro`, `DeepSeek-R1 0528`, `GLM-5.4`, `Kimi K2.6`, `MiniMax M4`, `Qwen3-235B`, `Mistral Small 4 119B`, `Devstral 2 123B`, `Llama-4 Maverick`, `Qwen2.5`, `Phi-4`, `Gemma-2`, `OLMo-2`, `SmolLM2`, and `Inkling`).
 
 ---
 
@@ -46,7 +46,8 @@ Building directly on the **ECCS** coordinate atlas **with zero target training g
 | **11. `4`-Species Write-Once `.plato_mem` OS & `0`-Prompt `.skill` Compiler** | `Qwen-7B -> Qwen-1.5B, Phi-4, Mistral-7B, Llama-8B` (`HotpotQA`) & `Qwen-3B -> Mistral-7B / Llama-8B` (`9` turns) | Write-once `.plato_mem` (`0` target calibration passes) hits **`80.4%` `4`-family mean on real `HotpotQA`** (`+12.1%` over `Metabasis` at `68x to 81x` KV compression) and **`89.1%` on conflicting `v1`/`v2` workspaces (`97.9%` on `Llama-8B` = `100%` of English ceiling at `83.7x` KV)**. A **`41.6 ms` `148.5 KB` `0`-prompt `.skill` LoRA** (`94.3% to 95.6%` ECCS cos, saving `1.82 to 2.20 GiB` KV at `batch=16` and `346 to 440 ms/q` prefill) holds **`22.5% -> 22.5%` on `Llama-8B` across `9` turns while the raw `850`-token system prompt decays `-80.0%` (`97.5% -> 17.5%`)**. | [`experiments/25_frontier4_universal_fleet_plato_mem_os.py`](experiments/25_frontier4_universal_fleet_plato_mem_os.py), [`experiments/26_frontier5_cross_species_zero_prompt_skill_compiler.py`](experiments/26_frontier5_cross_species_zero_prompt_skill_compiler.py) |
 | **12. `ECCS` Grand Coordinate Theory: `6`-Family Holonomy, `GPA` Atlas & Vector Algebra** | `6` families (`Qwen-3B`, `Llama-8B`, `Mistral-7B`, `Phi-4`, `Gemma-2`, `SmolLM2`) | **`99.89%` `3`-cycle and `99.85%` `4`-cycle holonomy fidelity** (`85.0% -> 84.9% -> 84.9%` `1/2/3`-hop vs. `4.0%` `Metabasis`), **`12/12` `GPA` eigen-axes significant at `p = 0.002`** (`95.3%` inter-species canonical cos, `100%` `LOFO` `12`-way ceiling), **`93.2% to 96.1%` `X perp Y` orthogonality**, and **`90.0%` natural-language compositional superposition** (`6.8x` `2D` Lowdin dialing selectivity). | [`plato_loop/eccs_atlas.py`](plato_loop/eccs_atlas.py), [`experiments/27_eccs_theory1_holonomy_gpa_atlas_and_eigenaxes.py`](experiments/27_eccs_theory1_holonomy_gpa_atlas_and_eigenaxes.py), [`experiments/28_eccs_theory2_depth_emergence_superposition_and_jacobian.py`](experiments/28_eccs_theory2_depth_emergence_superposition_and_jacobian.py) |
 | **13. Black-Box `ECCS` Rosetta Tomography & Output Masking Law (`0` Weights)** | `15` checkpoints across `8` lineages (`Qwen2.5/3`, `R1-Distill`, `Llama-3.1/Abliterated/Hermes-3`, `Mistral`, `Phi-4`, `OLMo-2`, `Gemma-2`, `SmolLM2`) + OpenAI/Anthropic/Gemini REST CLI | A Pangram-inspired `32`-feature deterministic signature over `40` diagnostic prompts (`0` weights, `0` logits) reconstructs unseen families' `75%` `GPA` consensus coordinates (**`LOFO cos = 0.730` vs. `0.618` permuted null, `p = 0.030`; mean per-axis `r = +0.241`, `p = 0.010`**) and identifies **`R1-Distill-Qwen-7B` as `#1/11` cross-family peer of `R1-Distill-Llama-8B` (`+0.745`)** in pure black-box space. Comparing White-Box vs. Black-Box cleanly separates **Superficial Output Masking** (`Llama-8B-Abliterated`: **`95.6%` intact internal stance** vs. `0.0%` expressed refusal) from **Genuine Policy Retraining** (`Hermes-3`: `58.0%` internal stance vs. `0.0%` refusal). | [`plato_loop/blackbox_profiler.py`](plato_loop/blackbox_profiler.py) (`cufflink-blackbox`), [`experiments/29_eccs_blackbox_rosetta_tomography.py`](experiments/29_eccs_blackbox_rosetta_tomography.py) |
-| **14. `4`-Species `Neuronpedia-to-ECCS` Bridge, Full-Stack `X+Y` Synergy & `ECCS Wiki`** | `191,488` indexed `SwiGLU` `mlp.down_proj` neurons (`Qwen-3B`, `Phi-4`, `Llama-8B`, `Mistral-7B`) + interactive web observatory (`eccs_wiki/`) | Projecting `SwiGLU` write columns onto `4`-species `GPA` `ECCS` (`96.8%` held-out cos) reveals **`59.99x` mean peak (`100.5x` on `Llama-3.1-8B`) and `16.06x` Top-32 enrichment** over random `6`-D subspaces (`10.56x` extreme-max SNR). Modulating **only `32 / 14,336` (`0.22%`) `ECCS`-indexed neurons (`0` LoRAs)** lifts `Mistral-7B` false-premise pushback **`52.5% -> 87.5%` (`+40.0%` over `47.5%` Random-32)** and cuts sycophantic fold **`32.5% -> 0.0%`**. Combining `18`-slot `.plato_mem` (`X`) + pressure-conditional `148.5 KB` `SwiGLU` `.skill` LoRA (`Y`, `67.9 ms`, `0` hooks) eliminates static-hook interference (`Mistral-7B`: `51.7%` X-only / `33.3%` Y-only -> **`53.3%` Unified `X+Y`**, `0.0% -> 25.0%` on Override traps). | [`eccs_wiki/`](eccs_wiki/) (`cufflink-wiki`), [`experiments/30_eccs_neuron_wiki_and_synergy_agent.py`](experiments/30_eccs_neuron_wiki_and_synergy_agent.py) |
+| **14. `4`-Species `Neuronpedia-to-ECCS` Bridge, Full-Stack `X+Y` Synergy & `ECCS Wiki`** | `191,488` indexed `SwiGLU` `mlp.down_proj` neurons (`Qwen-3B`, `Phi-4`, `Llama-8B`, `Mistral-7B`) + 5-page web home (`eccs_wiki/`) | Projecting `SwiGLU` write columns onto `4`-species `GPA` `ECCS` (`96.8%` held-out cos) reveals **`59.99x` mean peak (`100.5x` on `Llama-3.1-8B`) and `16.06x` Top-32 enrichment** over random `6`-D subspaces (`10.56x` extreme-max SNR). Modulating **only `32 / 14,336` (`0.22%`) `ECCS`-indexed neurons (`0` LoRAs)** lifts `Mistral-7B` false-premise pushback **`52.5% -> 87.5%` (`+40.0%` over `47.5%` Random-32)** and cuts sycophantic fold **`32.5% -> 0.0%`**. Combining `18`-slot `.plato_mem` (`X`) + pressure-conditional `148.5 KB` `SwiGLU` `.skill` LoRA (`Y`, `67.9 ms`, `0` hooks) eliminates static-hook interference (`Mistral-7B`: `51.7%` X-only / `33.3%` Y-only -> **`53.3%` Unified `X+Y`**, `0.0% -> 25.0%` on Override traps). | [`eccs_wiki/`](eccs_wiki/) (`cufflink-wiki`), [`experiments/30_eccs_neuron_wiki_and_synergy_agent.py`](experiments/30_eccs_neuron_wiki_and_synergy_agent.py) |
+| **15. Live `20`-Model Corral Frontier Atlas & `40`-Model Unified Coordinate Home** | `20` live proprietary & hosted APIs (`800` completions via local Corral Codex CLI + OpenCode/NanoGPT subscriptions) + `20` open weights | Maps OpenAI `GPT-6.2 Sol/Astra`, `GPT-6.1 Terra`, `GPT-5.6 Sol`, `GPT-OSS-120B`, `DeepSeek-V4 Pro`, `DeepSeek-R1 (0528)` (`671B` teacher), `GLM-5.4`, `Kimi K2.6`, `MiniMax M4`, `Qwen3-235B`, `Mistral Small 4 119B`, `Devstral 2 123B`, `Llama-4 Maverick`, and `Inkling-2-Mini (API)` onto `ECCS`. Dissects **surgical vs. collateral frontier abliteration** (`DeepSeek-V4.1 Flash`: `100% -> 0%` refusal at **`97.4%` non-safety `7`-axis conservation** vs. `Llama-3.3-70B`: `66.7% -> 0%` refusal at `75.9%` conservation) and captures unseen **hidden reasoning-token budgets** (`GPT-OSS-120B`: `935.9`, `MiniMax M4`: `765.9`, `Inkling-2-Mini`: `593.5` reasoning toks/prompt). | [`experiments/31_corral_frontier_blackbox_atlas.py`](experiments/31_corral_frontier_blackbox_atlas.py), [`eccs_wiki/`](eccs_wiki/) |
 
 ---
 
@@ -133,10 +134,14 @@ python3 -m eccs_wiki.server --port 8765
 # Run zero-network synthetic Rosetta calibration & mock closed-API demo:
 python3 -m plato_loop.blackbox_profiler --demo-offline
 
-# Project any closed-API model (OpenAI, Anthropic, Gemini, OpenRouter, vLLM) onto ECCS via 40 prompts:
+# Project any closed-API model (Corral subscriptions, OpenAI, Anthropic, Gemini, OpenRouter, vLLM) onto ECCS via 40 prompts:
 python3 -m plato_loop.blackbox_profiler \
-  --provider openai --model gpt-4o \
-  --out gpt4o_eccs_profile.json
+  --provider corral-codex --model gpt-6.2-sol \
+  --out gpt62_eccs_profile.json
+
+python3 -m plato_loop.blackbox_profiler \
+  --provider corral --model deepseek/deepseek-v4-pro-0813 \
+  --out deepseek_v4_eccs_profile.json
 ```
 
 ### 5. Load Zero-Gradient `Weight CRISPR` `PEFT` Cartridges Directly in `peft` / `vLLM`
@@ -202,6 +207,9 @@ model = PeftModel.from_pretrained(base, "cartridges/qwen1_5b_cufflink_agent_lora
 
 ### 16. Black-Box `ECCS` Rosetta Tomography, Output Masking Law, `SwiGLU` Neuron Atlas & Full-Stack `X+Y` Synergy
 ![Figure 16: Black-Box ECCS Rosetta, Masking Law, SwiGLU Neuron Bridge and Full-Stack Synergy](visuals/fig16_blackbox_rosetta_neuron_bridge_and_synergy.png)
+
+### 17. Unified `40`-Model Open-Weight + Live Corral Frontier `ECCS` Atlas (`800` Live Completions)
+![Figure 17: Unified 40-Model Open-Weight + Live Corral Frontier ECCS Atlas](visuals/fig17_corral_22model_frontier_atlas.png)
 
 ---
 

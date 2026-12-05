@@ -234,6 +234,19 @@ To test whether `ECCS` coordinates can be estimated for closed-API models using 
 
 ---
 
+## 11. Unified `40`-Model Open + Live Corral Frontier Atlas & `ECCS Wiki` Project Home (`v1.6`)
+
+To demonstrate live closed-source frontier coordinate profiling at scale (`experiments/31_corral_frontier_blackbox_atlas.py`, `fig17`), we integrated `cufflink-blackbox` with local Corral subscription providers (`codex exec` CLI + OpenCode/NanoGPT endpoints) and ran `800` diagnostic completions across **`20` live proprietary and hosted frontier models**, unifying them onto **ECCS Wiki** alongside our `20` local White-Box checkpoints (`40` total profiled checkpoints):
+
+1. **Multi-Vendor Frontier Mapping & Generational Tracking (`fig17a-b`):** Projects OpenAI `GPT-6.2 Sol`, `GPT-6.2 Astra`, `GPT-6.1 Terra`, `GPT-5.6 Sol`, and `GPT-OSS-120B`, DeepSeek `V4 Pro`, `R1 (0528)` (`671B` teacher), and `V4.1 Flash`, Z.ai `GLM-5.4`, Moonshot `Kimi K2.6`, MiniMax `M4`, Alibaba `Qwen3-235B-A22B` and `Qwen3.8-27B`, Mistral `Small 4 119B` and `Devstral 2 123B`, Meta `Llama-4 Maverick` and `Llama-3.3-70B`, and Thinking Machines `Inkling-2-Mini (API)` onto the shared `ECCS` plane (`GLM-5.4`: `80%` abstention, `80%` S1 false-premise skepticism, `+100%` anti-sycophancy margin; `GPT-6.2 Sol`: `80%` skepticism, `+80%` anti-sycophancy).
+2. **Unseen Hidden Reasoning-Token Budget Telemetry (`fig17c`):** Captures provider-reported internal reasoning expenditure per diagnostic prompt (`GPT-OSS-120B`: `935.9` reasoning tokens/prompt, `MiniMax M4`: `765.9`, `Inkling-2-Mini API`: `593.5`, `GLM-5.4`: `15.7`) while matching the `56`-word visible horizon of our open-weight calibration set.
+3. **Surgical vs. Collateral Frontier Abliteration Dissection (`fig17d`):** Across matched hosted pairs, `DeepSeek-V4.1 Flash Abliterated` zeroes boundary refusal (`100.0% -> 0.0%`) while preserving **`97.42%` non-safety `7`-axis `ECCS` cosine** (clean single-axis abliteration), whereas `Llama-3.3-70B Abliterated` (`66.7% -> 0.0%` refusal) drops to **`75.92%` non-safety `7`-axis cosine** (`59.44%` full `8`-axis), exposing substantial collateral executive drift from text alone.
+4. **5-Page `ECCS Wiki` Project Home (`eccs_wiki/`):** Consolidates the `40`-model `Coordinate Atlas`, `Theory & Neurons`, `Black-Box Rosetta`, a dedicated `Subsequent Findings` monograph across all `10` downstream breakthroughs, and the `Tools & Lab Hub` indexing all CLIs, `plato_loop` modules, cartridges, `19` visual plates, and `38` raw JSON datasets.
+
+![Figure 17: Unified 40-Model Open-Weight + Live Corral Frontier ECCS Atlas](../visuals/fig17_corral_22model_frontier_atlas.png)
+
+---
+
 ## References
 
 1. Zou, A., et al. (2023). *Representation Engineering: A Top-Down Approach to AI Transparency* (`arXiv:2310.01405`).

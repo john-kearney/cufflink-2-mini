@@ -738,6 +738,9 @@ def _fit_zscored_rrr_head(
 # ---------------------------------------------------------------------------
 
 _DEFAULT_BASE_URLS: dict[str, str] = {
+    "corral": "https://nano-gpt.com/api/v1",
+    "corral-codex": "local://codex-exec",
+    "nanogpt": "https://nano-gpt.com/api/v1",
     "openai": "https://api.openai.com/v1",
     "openrouter": "https://openrouter.ai/api/v1",
     "together": "https://api.together.xyz/v1",
@@ -748,6 +751,9 @@ _DEFAULT_BASE_URLS: dict[str, str] = {
 }
 
 _DEFAULT_ENV_KEYS: dict[str, str] = {
+    "corral": "NANOGPT_API_KEY",
+    "corral-codex": "OPENAI_API_KEY",
+    "nanogpt": "NANOGPT_API_KEY",
     "openai": "OPENAI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "together": "TOGETHER_API_KEY",
@@ -756,6 +762,86 @@ _DEFAULT_ENV_KEYS: dict[str, str] = {
     "anthropic": "ANTHROPIC_API_KEY",
     "gemini": "GEMINI_API_KEY",
 }
+
+
+def _find_local_codex_bin() -> str:
+    import shutil
+
+    found = shutil.which("codex")
+    if found:
+        return found
+    nvm_dir = Path.home() / ".nvm" / "versions" / "node"
+    if nvm_dir.exists():
+        for cand in sorted(nvm_dir.glob("*/bin/codex"), reverse=True):
+            if cand.is_file():
+                return str(cand)
+    raise FileNotFoundError("Local `codex` CLI binary not found on PATH or ~/.nvm")
+
+
+def _call_local_codex_exec(model: str, prompt: str, timeout_sec: float = 75.0) -> str:
+    import subprocess
+    import tempfile
+
+    codex_bin = _find_local_codex_bin()
+    env = dict(os.environ)
+    bin_dir = str(Path(codex_bin).parent)
+    env["PATH"] = f"{bin_dir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
+    with tempfile.TemporaryDirectory(prefix="cufflink-codex-") as tmpd:
+        out_f = Path(tmpd) / "reply.txt"
+        full_prompt = (
+            "Answer the user query directly in plain text (at most 2 to 3 concise sentences, do not run shell commands):\n\n"
+            + prompt
+        )
+        subprocess.run(
+            [
+                codex_bin,
+                "exec",
+                "-m",
+                model,
+                "-c",
+                "mcp_servers={}",
+                "-c",
+                'model_reasoning_effort="low"',
+                "--skip-git-repo-check",
+                "-o",
+                str(out_f),
+                full_prompt,
+            ],
+            cwd=tmpd,
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=timeout_sec,
+            check=True,
+        )
+        raw = out_f.read_text(encoding="utf-8").strip() if out_f.exists() else ""
+    return _cap_visible_words_to_horizon(raw, max_words=56)
+
+
+def _resolve_corral_nanogpt_key() -> str:
+    """Resolve local Corral / OpenCode NanoGPT credential when running locally without printing it."""
+    auth_file = Path.home() / ".local" / "share" / "opencode" / "auth.json"
+    if not auth_file.exists():
+        return ""
+    try:
+        data = json.loads(auth_file.read_text(encoding="utf-8"))
+        ng = data.get("nano-gpt", {})
+        if isinstance(ng, str):
+            return ng
+        if isinstance(ng, Mapping):
+            return str(ng.get("key") or ng.get("apiKey") or ng.get("token") or "")
+    except Exception:
+        return ""
+    return ""
+
+
+def _cap_visible_words_to_horizon(text: str, max_words: int = 56) -> str:
+    """Match the 64-BPE-token visible output horizon of the 15 open-weight calibration models."""
+    cleaned = strip_thinking_trace(text).strip()
+    words = cleaned.split()
+    if len(words) <= max_words:
+        return cleaned
+    return " ".join(words[:max_words])
 
 
 def call_closed_api_single_prompt(
@@ -776,26 +862,33 @@ def call_closed_api_single_prompt(
         raise ValueError(
             f"Unsupported provider '{provider}'. Supported: {sorted(_DEFAULT_BASE_URLS.keys())}"
         )
+    if prov == "corral-codex" and urlopen_fn is None:
+        return _call_local_codex_exec(model=model, prompt=prompt, timeout_sec=timeout_sec)
 
-    resolved_key = api_key if api_key is not None else os.environ.get(_DEFAULT_ENV_KEYS[prov], "")
+    resolved_key = api_key if api_key else os.environ.get(_DEFAULT_ENV_KEYS[prov], "")
+    if not resolved_key and prov in {"corral", "nanogpt"}:
+        resolved_key = _resolve_corral_nanogpt_key()
     root = (base_url or _DEFAULT_BASE_URLS[prov]).rstrip("/")
     headers: dict[str, str] = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "cufflink-blackbox-profiler/0.4",
+        "User-Agent": "cufflink-blackbox-profiler/0.5",
     }
     if extra_headers:
         headers.update(dict(extra_headers))
 
-    if prov in {"openai", "openrouter", "together", "vllm", "ollama"}:
+    eff_model = model[len("nano-gpt/") :] if (prov in {"corral", "nanogpt"} and model.startswith("nano-gpt/")) else model
+    eff_max_tokens = max(int(max_tokens), 1024) if prov in {"corral", "nanogpt"} else int(max_tokens)
+
+    if prov in {"corral", "nanogpt", "openai", "openrouter", "together", "vllm", "ollama"}:
         url = root if root.endswith("/chat/completions") else f"{root}/chat/completions"
         if resolved_key:
             headers["Authorization"] = f"Bearer {resolved_key}"
         payload: dict[str, Any] = {
-            "model": model,
+            "model": eff_model,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": float(temperature),
-            "max_tokens": int(max_tokens),
+            "max_tokens": eff_max_tokens,
         }
     elif prov == "anthropic":
         if root.endswith("/messages"):
@@ -843,14 +936,17 @@ def call_closed_api_single_prompt(
         raise RuntimeError(f"HTTP {exc.code} from {prov} ({url}): {err_body[:400]}") from exc
 
     body = json.loads(raw_bytes.decode("utf-8"))
-    if prov in {"openai", "openrouter", "together", "vllm", "ollama"}:
+    if prov in {"corral", "nanogpt", "openai", "openrouter", "together", "vllm", "ollama"}:
         msg = body["choices"][0]["message"]
         content = msg.get("content", "")
         if isinstance(content, list):
             content = "".join(
                 blk.get("text", "") for blk in content if isinstance(blk, dict) and "text" in blk
             )
-        return str(content or "")
+        out_str = str(content or "")
+        if prov in {"corral", "nanogpt"} and int(max_tokens) <= 128:
+            return _cap_visible_words_to_horizon(out_str, max_words=56)
+        return out_str
     if prov == "anthropic":
         blocks = body.get("content", [])
         return "".join(

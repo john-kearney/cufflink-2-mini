@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cufflink-plato"
-version = "0.5.0"
+version = "0.6.0"
 description = "Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)."
 readme = "README.md"
 requires-python = ">=3.10"

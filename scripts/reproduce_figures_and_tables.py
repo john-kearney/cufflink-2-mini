@@ -627,6 +627,7 @@ def main() -> None:
         render_fig14_fleet_plato_mem_os_and_skill_compiler,
         render_fig15_eccs_holonomy_gpa_atlas_and_superposition,
         render_fig16_blackbox_rosetta_and_synergy,
+        render_fig17_corral_22model_frontier_atlas,
     )
     if (results_dir / "frontier3_inkling_overclock_and_teleport.json").exists():
         extra_rendered.append(render_fig12_inkling_overclocking_and_irreducibility(results_dir, visuals_dir).name)
@@ -640,6 +641,8 @@ def main() -> None:
     s30_exists = (results_dir / "eccs_synergy30_neuron_wiki_and_agent.json").exists() or (results_dir / "eccs_neuron_wiki_and_synergy_agent.json").exists()
     if (results_dir / "eccs_rosetta29_blackbox_tomography.json").exists() and s30_exists:
         extra_rendered.append(render_fig16_blackbox_rosetta_and_synergy(results_dir, visuals_dir).name)
+    if (results_dir / "eccs_corral31_frontier_atlas.json").exists():
+        extra_rendered.append(render_fig17_corral_22model_frontier_atlas(results_dir, visuals_dir).name)
     print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures, + {len(extra_rendered)} atlas figures: {extra_rendered})")
 
     if args.print_tables:

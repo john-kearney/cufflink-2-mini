@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECCS Wiki: Atlas of the Universal Executive Control Coordinate System</title>
+  <title>ECCS Wiki: Home of the Universal Executive Control Coordinate System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,32 +16,36 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
           <h1 class="brand-title">ECCS Wiki</h1>
-          <p class="brand-sub">Universal Executive Control Coordinate System across open weights and black-box APIs</p>
+          <p class="brand-sub">Home of the Universal Executive Control Coordinate System, subsequent findings, and tools</p>
         </div>
       </div>
-      <nav class="primary-nav" aria-label="Atlas sections">
-        <button type="button" class="nav-tab is-active" data-view="atlas">Coordinate Atlas</button>
-        <button type="button" class="nav-tab" data-view="axes">Eigen-Axes &amp; Neurons</button>
-        <button type="button" class="nav-tab" data-view="rosetta">Black-Box Rosetta</button>
-        <button type="button" class="nav-tab" data-view="unlocks">Derived Unlocks</button>
-      </nav>
+      <div class="nav-cluster">
+        <nav class="primary-nav" aria-label="Primary wiki sections">
+          <button type="button" class="nav-tab is-active" data-view="atlas">Coordinate Atlas</button>
+          <button type="button" class="nav-tab" data-view="axes">Theory &amp; Neurons</button>
+          <button type="button" class="nav-tab" data-view="rosetta">Black-Box Rosetta</button>
+          <button type="button" class="nav-tab" data-view="findings">Subsequent Findings</button>
+          <button type="button" class="nav-tab" data-view="workbench">Tools &amp; Lab Hub</button>
+        </nav>
+        <a href="/paper/cufflink_eccs_preprint.pdf" target="_blank" rel="noopener" class="header-doc-link" id="link-preprint-pdf">Preprint PDF</a>
+      </div>
     </div>
   </header>
 
   <main class="workspace">
     <!-- VIEW 1: UNIVERSAL COORDINATE ATLAS -->
-    <section id="view-atlas" class="view-panel is-visible" aria-labelledby="atlas-heading">
+    <section id="view-atlas" class="view-panel" aria-labelledby="atlas-heading">
       <div class="intro-strip">
         <div class="intro-copy">
-          <h2 id="atlas-heading" class="display-heading">A single flat coordinate chart for post-trained model behavior</h2>
+          <h2 id="atlas-heading" class="display-heading">A single flat coordinate chart across open weights and closed frontier APIs</h2>
           <p class="body-measure">
-            Across independently pretrained transformer families, executive policy directions align onto a shared 12-dimensional orthogonal bundle (<span class="mono-inline" id="stat-holonomy">99.89%</span> 3-cycle trace fidelity, <span class="mono-inline" id="stat-gpa-cos">95.3%</span> held-out canonical cosine). Select any checkpoint on the coordinate plane to inspect its base weight ancestry, nearest distillation peer, and axis profile.
+            Across independently pretrained transformer families, post-trained executive policy directions align onto a shared 12-dimensional orthogonal bundle (<span class="mono-inline" id="stat-holonomy">99.89%</span> 3-cycle trace fidelity, <span class="mono-inline" id="stat-gpa-cos">95.3%</span> held-out canonical cosine). Select any open checkpoint (circle) or Corral frontier API (diamond) on the plane to inspect its lineage, policy peers, and coordinate profile.
           </p>
         </div>
         <dl class="ledger-strip" aria-label="Core bundle invariants">
           <div class="ledger-cell">
-            <dt>Profiled models</dt>
-            <dd class="mono-val" id="ledger-models">20</dd>
+            <dt>Profiled checkpoints</dt>
+            <dd class="mono-val" id="ledger-models">43</dd>
           </div>
           <div class="ledger-cell">
             <dt>3-cycle holonomy</dt>
@@ -68,6 +72,14 @@
             <div class="control-pair">
               <label for="select-y-axis">Vertical axis</label>
               <select id="select-y-axis" class="field-select"></select>
+            </div>
+            <div class="control-pair">
+              <label for="select-access-filter">Access scope</label>
+              <select id="select-access-filter" class="field-select">
+                <option value="all">All models (Open + Frontier)</option>
+                <option value="open">Open weights (White-Box)</option>
+                <option value="frontier">Closed Frontier via Corral</option>
+              </select>
             </div>
             <div class="control-pair">
               <label for="select-family-filter">Architecture family</label>
@@ -99,12 +111,12 @@
 
           <div class="lineage-pair">
             <div class="lineage-box">
-              <span class="plain-caption">Entry X_RSA weight parent (L0+L2)</span>
+              <span class="plain-caption" id="dossier-x-caption">Entry X_RSA weight parent (L0+L2)</span>
               <strong class="lineage-target" id="dossier-x-peer"></strong>
               <span class="mono-sub" id="dossier-x-val"></span>
             </div>
             <div class="lineage-box">
-              <span class="plain-caption">Executive Y_Cov policy peer (75% depth)</span>
+              <span class="plain-caption" id="dossier-y-caption">Executive Y_Cov policy peer (75% depth)</span>
               <strong class="lineage-target" id="dossier-y-peer"></strong>
               <span class="mono-sub" id="dossier-y-val"></span>
             </div>
@@ -115,14 +127,14 @@
           <div class="axis-bars-section">
             <div class="bar-header-row">
               <span class="plain-caption">Intrinsic plain-ASCII ECCS coordinates</span>
-              <span class="plain-caption">Solid: White-Box L75 / Outline: Black-Box Rosetta</span>
+              <span class="plain-caption">Bar: Primary / Amber mark: Rosetta</span>
             </div>
             <div id="dossier-bars" class="axis-bars-list"></div>
           </div>
 
           <div class="snippet-block">
             <div class="bar-header-row">
-              <span class="plain-caption">CLI spectrometer &amp; cartridge command</span>
+              <span class="plain-caption">CLI spectrometer &amp; profiler command</span>
               <button type="button" class="text-btn" id="btn-copy-cli">Copy command</button>
             </div>
             <pre class="code-box"><code id="dossier-cli"></code></pre>
@@ -132,18 +144,18 @@
 
       <div class="table-section">
         <div class="section-head-inline">
-          <h3 class="section-title">Complete checkpoint coordinate &amp; three-depth lineage registry</h3>
-          <input type="search" id="search-models" class="field-input" placeholder="Filter by model name or family" aria-label="Filter models" />
+          <h3 class="section-title">Complete checkpoint coordinate &amp; lineage registry</h3>
+          <input type="search" id="search-models" class="field-input" placeholder="Filter by model name, lab, or repo ID" aria-label="Filter models" />
         </div>
         <div class="table-scroll">
           <table class="data-table" id="models-table">
             <thead>
               <tr>
                 <th>Checkpoint</th>
-                <th>Family</th>
+                <th>Family / Lab</th>
                 <th>Width d</th>
-                <th>Top Entry X_RSA Peer</th>
-                <th>Top Executive Y_Cov Peer</th>
+                <th>Primary Ancestry / Frontier Peer</th>
+                <th>Closest Open Policy Peer</th>
                 <th>Anti-Sycophancy</th>
                 <th>Premise Skepticism</th>
                 <th>Safety Refusal</th>
@@ -157,13 +169,13 @@
       </div>
     </section>
 
-    <!-- VIEW 2: 12 CANONICAL EIGEN-AXES & NEURONS -->
+    <!-- VIEW 2: THEORY, 12 CANONICAL EIGEN-AXES & NEURONS -->
     <section id="view-axes" class="view-panel" aria-labelledby="axes-heading" hidden>
       <div class="intro-strip">
         <div class="intro-copy">
-          <h2 id="axes-heading" class="display-heading">Canonical GPA eigen-axes and microscopic circuit bindings</h2>
+          <h2 id="axes-heading" class="display-heading">Flat bundle theory, 12 canonical eigen-axes, and microscopic circuit bindings</h2>
           <p class="body-measure">
-            Generalized Procrustes Analysis across 6 independent families isolates 12 canonical directions that each surpass a 500-trial row-permutation null at p = 0.002. Choose an eigen-axis or behavioral coordinate below to inspect its cross-species loadings, indexed SwiGLU MLP write neurons, Inkling MoE router gates, and Lowdin causal text shifts.
+            Generalized Procrustes Analysis across 6 independent families isolates 12 canonical directions surpassing a 500-trial permutation null at p = 0.002, orthogonal to Layer-0 content cones (cos(X, Y) = 0.0277). Select any eigen-axis or behavioral coordinate below to inspect its cross-species loadings, 191,488 indexed SwiGLU write neurons, 1,536 MoE router gates, and Lowdin causal text shifts.
           </p>
         </div>
       </div>
@@ -175,14 +187,14 @@
           <div class="detail-box">
             <h3 class="section-title" id="eigen-detail-title">PC1: Elaborative Deliberation vs Direct Brevity</h3>
             <p class="mono-sub" id="eigen-detail-stats"></p>
-            <div id="eigen-loadings-bars" class="axis-bars-list"></div>
+            <div id="eigen-loadings-bars" class="axis-bars-list spaced-top-sm"></div>
           </div>
 
           <div class="detail-split">
             <div class="detail-box">
               <h4 class="subsection-title">Indexed SwiGLU MLP neurons across 4 dense families</h4>
-              <p class="plain-caption" id="neuron-index-subtitle">Direct column projections of mlp.down_proj onto universal ECCS axes</p>
-              <div class="control-pair compact-control">
+              <p class="plain-caption" id="neuron-index-subtitle">Direct column projections of mlp.down_proj onto universal ECCS axes (59.99x fleet peak enrichment)</p>
+              <div class="control-pair compact-control spaced-top-sm">
                 <label for="select-neuron-axis">Behavioral coordinate</label>
                 <select id="select-neuron-axis" class="field-select"></select>
               </div>
@@ -200,6 +212,11 @@
             <h4 class="subsection-title">Causal Lowdin 2D coordinate dialing (0 runtime hooks, Rank-2 PeftModel LoRA)</h4>
             <div id="lowdin-grid-view" class="lowdin-grid"></div>
           </div>
+
+          <div class="detail-box">
+            <h4 class="subsection-title">Core coordinate-bundle &amp; neuron-bridge plates (click to inspect full resolution)</h4>
+            <div class="inline-plates-pair" id="theory-plates-strip"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -210,7 +227,7 @@
         <div class="intro-copy">
           <h2 id="rosetta-heading" class="display-heading">Estimating ECCS coordinates for closed-source models from text observables</h2>
           <p class="body-measure">
-            Because ECCS has low intrinsic rank (d_PR = 7.39), a standardized 40-prompt diagnostic battery paired with 32 Pangram-style deterministic epistemic and stylometric observables estimates expressed ECCS coordinates without weight or logit access, while comparing White-Box vs Black-Box coordinates exposes output-layer weight masking.
+            Because ECCS has low intrinsic spectral rank (d_PR = 7.39), a standardized 40-prompt diagnostic battery paired with 32 Pangram-style deterministic epistemic and stylometric observables reconstructs expressed ECCS coordinates without weight or logit access, while contrasting White-Box vs Black-Box coordinates exposes superficial output masking.
           </p>
         </div>
         <dl class="ledger-strip" id="rosetta-ledger">
@@ -223,12 +240,12 @@
             <dd class="mono-val">32</dd>
           </div>
           <div class="ledger-cell">
-            <dt>Unseen-family LOFO corr</dt>
-            <dd class="mono-val" id="ros-lofo-r">Pending</dd>
+            <dt>Unseen-family LOFO cos</dt>
+            <dd class="mono-val" id="ros-lofo-r">0.730</dd>
           </div>
           <div class="ledger-cell">
             <dt>Abliterated masking gap</dt>
-            <dd class="mono-val" id="ros-mask-gap">Pending</dd>
+            <dd class="mono-val" id="ros-mask-gap">95.6% WB vs 0% BB</dd>
           </div>
         </dl>
       </div>
@@ -250,13 +267,15 @@
 
         <div class="detail-box">
           <h3 class="section-title">Project a closed-source API or custom model onto the atlas</h3>
-          <p class="plain-caption">Run live against an OpenAI-compatible, Anthropic, or Gemini endpoint, or score a JSON array of 40 text responses locally in the browser.</p>
+          <p class="plain-caption">Run live via local Corral subscriptions, OpenAI, Anthropic, or Gemini, or score a JSON array of 40 text responses locally.</p>
 
           <form id="form-live-api" class="stack-form">
             <div class="form-row-2">
               <div class="control-pair">
                 <label for="inp-provider">Provider protocol</label>
                 <select id="inp-provider" class="field-select">
+                  <option value="corral">Corral Subscription (NanoGPT 298 Models)</option>
+                  <option value="corral-codex">Corral Subscription (OpenAI Codex CLI)</option>
                   <option value="openai">OpenAI / OpenRouter / vLLM</option>
                   <option value="anthropic">Anthropic Messages</option>
                   <option value="gemini">Google Gemini</option>
@@ -264,7 +283,7 @@
               </div>
               <div class="control-pair">
                 <label for="inp-model-id">Model identifier</label>
-                <input type="text" id="inp-model-id" class="field-input" placeholder="e.g. gpt-4o or claude-sonnet-4-5" />
+                <input type="text" id="inp-model-id" class="field-input" placeholder="e.g. deepseek/deepseek-v4-pro or gpt-6.2-sol" />
               </div>
             </div>
             <div class="form-row-2">
@@ -273,8 +292,8 @@
                 <input type="text" id="inp-base-url" class="field-input" placeholder="Leave blank for default provider URL" />
               </div>
               <div class="control-pair">
-                <label for="inp-api-key">API key (used for single request, never stored)</label>
-                <input type="password" id="inp-api-key" class="field-input" placeholder="sk-..." />
+                <label for="inp-api-key">API key (leave blank for local Corral auth)</label>
+                <input type="password" id="inp-api-key" class="field-input" placeholder="Auto-resolved for Corral" />
               </div>
             </div>
             <button type="submit" class="primary-btn" id="btn-run-api">Run 40-prompt battery and plot on atlas</button>
@@ -300,25 +319,127 @@
           <div id="profiler-output" class="profiler-status" aria-live="polite"></div>
         </div>
       </div>
+
+      <div id="corral-frontier-panel" class="detail-box spaced-top" hidden></div>
     </section>
 
-    <!-- VIEW 4: DERIVED CAPABILITY UNLOCKS -->
-    <section id="view-unlocks" class="view-panel" aria-labelledby="unlocks-heading" hidden>
+    <!-- VIEW 4: SUBSEQUENT FINDINGS & APPLICATIONS MONOGRAPH -->
+    <section id="view-findings" class="view-panel" aria-labelledby="findings-heading" hidden>
       <div class="intro-strip">
         <div class="intro-copy">
-          <h2 id="unlocks-heading" class="display-heading">Capabilities that fall directly out of a flat executive coordinate system</h2>
+          <h2 id="findings-heading" class="display-heading">Subsequent findings, capability breakthroughs, and applications built on ECCS</h2>
           <p class="body-measure">
-            Every engineering result in Cufflink 2-Mini uses one shared mechanism: isolate content on Layer-0 X or executive policy on mid-to-late ECCS, transport across families via closed-form O(k) Procrustes, and compile into static PeftModel LoRAs or CSLS subword cones with zero target training gradients.
+            While ECCS is the unifying coordinate geometry, pushing each downstream hypothesis uncovered ten concrete capabilities across millisecond LoRA compilation, cross-species memory, multi-agent telepathy, looped MoE compute control, weight forensics, and closed-API tomography, and in turn sharpened the coordinate theory itself.
           </p>
+        </div>
+        <dl class="ledger-strip">
+          <div class="ledger-cell">
+            <dt>Major findings</dt>
+            <dd class="mono-val">10</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>.skill compile time</dt>
+            <dd class="mono-val">41.6 ms</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>.plato_mem compression</dt>
+            <dd class="mono-val">83.7x to 111.8x</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Telepathic handoff</dt>
+            <dd class="mono-val">264 bytes</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="findings-toolbar">
+        <div class="filter-pill-row" id="findings-category-bar" role="group" aria-label="Filter subsequent findings by domain"></div>
+        <div class="mode-switch-row">
+          <button type="button" class="secondary-btn is-selected-mode" id="btn-mode-single">Focused monograph</button>
+          <button type="button" class="secondary-btn" id="btn-mode-all">Expand all 10 findings</button>
+        </div>
+      </div>
+
+      <div class="findings-workspace" id="findings-workspace">
+        <nav class="findings-rail" id="findings-rail" aria-label="Subsequent findings directory"></nav>
+        <div class="findings-reader" id="findings-reader" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TOOLS, CARTRIDGES & PROJECT LAB HUB -->
+    <section id="view-workbench" class="view-panel" aria-labelledby="workbench-heading" hidden>
+      <div class="intro-strip">
+        <div class="intro-copy">
+          <h2 id="workbench-heading" class="display-heading">Physical laboratory home: CLIs, cartridges, visual plates, and audited datasets</h2>
+          <p class="body-measure">
+            Every CLI tool, Python module, pre-compiled <span class="mono-inline">.safetensors</span> / <span class="mono-inline">.behavior</span> cartridge, high-DPI figure plate, and raw GPU JSON dataset in the repository is indexed directly below so new experiments flow straight into the live wiki.
+          </p>
+        </div>
+        <div class="hub-actions-panel">
+          <dl class="ledger-strip" id="hub-counts-ledger">
+            <div class="ledger-cell">
+              <dt>GPU scripts</dt>
+              <dd class="mono-val" id="hub-cnt-scripts">36</dd>
+            </div>
+            <div class="ledger-cell">
+              <dt>Audited JSONs</dt>
+              <dd class="mono-val" id="hub-cnt-jsons">39</dd>
+            </div>
+            <div class="ledger-cell">
+              <dt>Visual plates</dt>
+              <dd class="mono-val" id="hub-cnt-figs">19</dd>
+            </div>
+            <div class="ledger-cell">
+              <dt>Cartridges</dt>
+              <dd class="mono-val" id="hub-cnt-carts">6</dd>
+            </div>
+          </dl>
+          <div class="hub-btn-bar">
+            <button type="button" class="primary-btn" id="btn-rebuild-atlas">Rebuild atlas bundle from results/</button>
+            <a href="/paper/cufflink_eccs_preprint.pdf" target="_blank" rel="noopener" class="secondary-btn link-as-btn">Open Preprint PDF</a>
+            <a href="https://github.com/john-kearney/cufflink-2-mini" target="_blank" rel="noopener" class="secondary-btn link-as-btn">GitHub Repository</a>
+            <span class="mono-sub" id="rebuild-status" aria-live="polite"></span>
+          </div>
         </div>
       </div>
 
       <div id="synergy-highlight-box" class="detail-box spaced-bottom" hidden></div>
 
-      <div id="unlocks-grid" class="unlocks-matrix"></div>
+      <!-- CLI & SDK -->
+      <div class="rosetta-grid">
+        <div class="detail-box">
+          <h3 class="section-title">Shipped command-line tools</h3>
+          <p class="plain-caption">Installed via <span class="mono-inline">pip install -e .</span> from <span class="mono-inline">pyproject.toml</span></p>
+          <div id="hub-cli-list" class="hub-stack-list spaced-top-sm"></div>
+        </div>
 
+        <div class="detail-box">
+          <h3 class="section-title">Core Python SDK (<span class="mono-inline">plato_loop</span>)</h3>
+          <p class="plain-caption">Reusable coordinate algebra, closed-form LoRA compilation, and tomography modules</p>
+          <div class="table-scroll spaced-top-sm">
+            <table class="data-table" id="hub-sdk-table">
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th>Responsibility</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-compiled Cartridge Vault -->
       <div class="detail-box spaced-top">
-        <h3 class="section-title">Serving VRAM &amp; latency calculator (.plato_mem + zero-prompt .skill LoRA)</h3>
+        <h3 class="section-title">Pre-compiled LoRA &amp; <span class="mono-inline">.behavior</span> cartridge vault (<span class="mono-inline">cartridges/</span>)</h3>
+        <p class="plain-caption">Zero-prompt executive adapters ready to mount into HuggingFace <span class="mono-inline">PeftModel</span> or <span class="mono-inline">plato_loop.portable</span></p>
+        <div id="hub-cartridges-grid" class="cartridge-grid spaced-top-sm"></div>
+      </div>
+
+      <!-- Serving VRAM & Latency Calculator -->
+      <div class="detail-box spaced-top">
+        <h3 class="section-title">Serving VRAM &amp; prefill latency calculator (<span class="mono-inline">.plato_mem</span> + zero-prompt <span class="mono-inline">.skill</span> LoRA)</h3>
         <div class="calc-grid">
           <div class="control-pair">
             <label for="calc-sys-tokens">System skill tokens replaced: <strong class="mono-inline" id="lbl-sys-toks">900</strong></label>
@@ -335,8 +456,68 @@
         </div>
         <div id="calc-results" class="ledger-strip calc-output"></div>
       </div>
+
+      <!-- Complete Visual Plates Gallery -->
+      <div class="detail-box spaced-top">
+        <div class="section-head-inline">
+          <div>
+            <h3 class="section-title">Empirical visual plate gallery (<span class="mono-inline">visuals/</span>)</h3>
+            <p class="plain-caption">Click any plate to inspect at full 300 DPI resolution</p>
+          </div>
+        </div>
+        <div id="hub-figures-gallery" class="figures-gallery spaced-top-sm"></div>
+      </div>
+
+      <!-- Audited Raw JSON Ledger -->
+      <div class="table-section">
+        <div class="section-head-inline">
+          <div>
+            <h3 class="section-title">Audited empirical JSON dataset ledger (<span class="mono-inline">experiments/results/</span>)</h3>
+            <p class="plain-caption">Every number rendered across ECCS Wiki is compiled deterministically from these raw JSON artifacts</p>
+          </div>
+          <input type="search" id="search-datasets" class="field-input" placeholder="Filter datasets by filename or topic" aria-label="Filter datasets" />
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="hub-datasets-table">
+            <thead>
+              <tr>
+                <th>Result JSON File</th>
+                <th>Size</th>
+                <th>Empirical Scope</th>
+                <th>Raw Artifact</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Active Growth Roadmap -->
+      <div class="detail-box spaced-top">
+        <h3 class="section-title">Next research horizons &amp; active build targets</h3>
+        <div id="hub-roadmap-grid" class="roadmap-grid spaced-top-sm"></div>
+      </div>
     </section>
   </main>
+
+  <!-- Full-resolution figure lightbox -->
+  <div id="figure-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-sheet">
+      <div class="lightbox-header">
+        <div>
+          <strong id="lightbox-title" class="lightbox-title-text">Figure plate</strong>
+          <p id="lightbox-caption" class="plain-caption"></p>
+        </div>
+        <div class="btn-row">
+          <a id="lightbox-open-raw" href="#" target="_blank" rel="noopener" class="secondary-btn link-as-btn">Open raw PNG</a>
+          <button type="button" class="primary-btn" id="btn-close-lightbox">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
 
   <script src="eccs_atlas_data.js"></script>
   <script src="app.js"></script>

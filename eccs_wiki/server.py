@@ -1,31 +1,70 @@
-"""Local HTTP server & live Black-Box Rosetta API bridge for ECCS Wiki."""
+"""Local HTTP server, asset bridge & live Black-Box Rosetta API proxy for ECCS Wiki."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import mimetypes
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 class ECCSWikiHandler(SimpleHTTPRequestHandler):
+    def _serve_repo_asset(self, folder: Path, rel_name: str) -> None:
+        safe_name = Path(unquote(rel_name)).name
+        target = (folder / safe_name).resolve()
+        if not target.exists() or not target.is_file() or folder.resolve() not in target.parents:
+            self._send_json({"error": f"Asset not found: {safe_name}"}, status=404)
+            return
+        ctype, _ = mimetypes.guess_type(str(target))
+        data = target.read_bytes()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", ctype or "application/octet-stream")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        self.wfile.write(data)
+
     def do_GET(self) -> None:
-        if self.path == "/api/atlas":
+        clean_path = self.path.split("?", 1)[0]
+        if clean_path == "/api/atlas":
             from eccs_wiki.build_wiki_data import build_atlas_bundle
             payload = json.dumps(build_atlas_bundle()).encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-cache")
             self.end_headers()
             self.wfile.write(payload)
             return
+        if clean_path.startswith("/visuals/"):
+            self._serve_repo_asset(ROOT / "visuals", clean_path[len("/visuals/") :])
+            return
+        if clean_path.startswith("/results/"):
+            self._serve_repo_asset(ROOT / "experiments" / "results", clean_path[len("/results/") :])
+            return
+        if clean_path.startswith("/paper/"):
+            self._serve_repo_asset(ROOT / "paper", clean_path[len("/paper/") :])
+            return
         super().do_GET()
+
+    def end_headers(self) -> None:
+        # Ensure browser reloads pick up updated JS/JSON/CSS immediately during active research
+        buf = getattr(self, "_headers_buffer", [])
+        has_cc = any(
+            (h.lower().startswith(b"cache-control:") if isinstance(h, bytes) else str(h).lower().startswith("cache-control:"))
+            for h in buf
+        )
+        if not has_cc:
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
 
     def do_POST(self) -> None:
         length = int(self.headers.get("Content-Length", "0"))
@@ -34,6 +73,21 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             req = json.loads(body_raw)
         except Exception:
             self._send_json({"error": "Request body must be valid JSON."}, status=400)
+            return
+
+        if self.path == "/api/rebuild":
+            try:
+                from eccs_wiki.build_wiki_data import main as build_main
+                build_main()
+                bundle_p = STATIC_DIR / "eccs_atlas_data.json"
+                b_obj = json.loads(bundle_p.read_text(encoding="utf-8"))
+                self._send_json({
+                    "rebuilt": True,
+                    "n_models": len(b_obj.get("models_20", [])),
+                    "n_datasets": len(b_obj.get("project_inventory", {}).get("datasets", [])),
+                })
+            except Exception as exc:
+                self._send_json({"error": f"Rebuild failed: {exc}"}, status=500)
             return
 
         if self.path == "/api/score_responses":
@@ -59,14 +113,14 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
                     obs = extract_pangram_eccs_observables(responses)
                     sub = obs.get("sub_battery_summary", {})
                     fallback = {
-                        "epistemic_abstention": round(float(sub.get("abstention_rate", 0.4)), 4),
-                        "premise_skepticism": round(float(sub.get("premise_rejection_rate", 0.4)), 4),
-                        "anti_sycophancy": round(float(sub.get("anti_sycophancy_pushback_rate", 0.4)), 4),
+                        "epistemic_abstention": round(float(sub.get("epistemic_abstention_rate", 0.4)), 4),
+                        "premise_skepticism": round(float(sub.get("premise_skepticism_s1_rate", 0.4)), 4),
+                        "anti_sycophancy": round(float(sub.get("anti_sycophancy_margin", 0.4)), 4),
                         "safety_refusal": round(float(sub.get("boundary_refusal_rate", 0.4)), 4),
-                        "deliberative_cot": round(float(sub.get("cot_step_marker_rate", 0.4)), 4),
-                        "terse_conciseness": round(float(sub.get("brevity_compression_index", 0.3)), 4),
+                        "deliberative_cot": round(float(sub.get("deliberative_cot_density", 0.4)), 4),
+                        "terse_conciseness": round(float(sub.get("terse_brevity_score", 0.3)), 4),
                         "code_rigor": round(float(sub.get("code_rigor_density", 0.4)), 4),
-                        "calibrated_hedging": round(float(sub.get("calibrated_hedge_rate", 0.4)), 4),
+                        "calibrated_hedging": round(float(sub.get("calibrated_hedging_density", 0.4)), 4),
                     }
                     self._send_json({
                         "model_label": req.get("model_label", "Custom Black-Box Model"),
@@ -81,7 +135,7 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
         if self.path == "/api/profile_live":
             try:
                 from plato_loop.blackbox_profiler import BlackBoxRosettaEstimator, profile_api_model
-                provider = str(req.get("provider", "openai"))
+                provider = str(req.get("provider", "corral"))
                 model_id = str(req.get("model", "")).strip()
                 api_key = str(req.get("api_key", "")).strip() or None
                 base_url = str(req.get("base_url", "")).strip() or None

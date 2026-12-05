@@ -9,14 +9,22 @@
   const FAMILY_COLORS = {
     "Qwen2.5": "#175CD3",
     "Qwen3": "#0E7090",
+    "Qwen Frontier": "#1570EF",
     "DeepSeek-R1 Distill": "#B54708",
+    "DeepSeek Frontier": "#D97706",
     "Llama-3.1": "#067647",
+    "Meta Llama Frontier": "#079455",
     "Mistral": "#6938EF",
+    "Mistral Frontier": "#7A5AF8",
     "Phi-4": "#C11574",
     "Gemma-2": "#363F72",
     "OLMo-2": "#4E5BA6",
     "SmolLM2": "#5E6B7E",
     "Inkling Looped MoE": "#101928",
+    "OpenAI GPT": "#0F766E",
+    "Z.ai GLM": "#9E77ED",
+    "Moonshot Kimi": "#0284C7",
+    "MiniMax Frontier": "#E04F16",
     "Closed API (Black-Box)": "#D92D20"
   };
 
@@ -45,6 +53,17 @@
   let modelsList = DATA.models_20.slice();
   let selectedModelName = "R1-Distill-Llama-8B";
   let selectedEigenId = "PC1";
+  let selectedFindingId = (DATA.subsequent_findings_10 && DATA.subsequent_findings_10[0]) ? DATA.subsequent_findings_10[0].id : "skill-compiler";
+  let selectedFindingCategory = "all";
+  let findingsExpandAll = false;
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   function getAxisVal(model, key, useBlackBox) {
     if (useBlackBox && model.rosetta_blackbox && model.rosetta_blackbox.predicted_wb_coords) {
@@ -65,22 +84,121 @@
     return model.coords_7d[key] || 0;
   }
 
-  /* Navigation */
-  function initNavigation() {
+  /* Navigation with URL hash sync */
+  function activateView(viewName, updateHash) {
+    const validViews = ["atlas", "axes", "rosetta", "findings", "workbench"];
+    const target = validViews.includes(viewName) ? viewName : "atlas";
     const tabs = document.querySelectorAll(".nav-tab");
-    const views = {
-      atlas: document.getElementById("view-atlas"),
-      axes: document.getElementById("view-axes"),
-      rosetta: document.getElementById("view-rosetta"),
-      unlocks: document.getElementById("view-unlocks")
-    };
-    tabs.forEach((btn) => {
+    tabs.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-view") === target));
+    validViews.forEach((k) => {
+      const el = document.getElementById("view-" + k);
+      if (el) el.hidden = k !== target;
+    });
+    if (updateHash) {
+      try {
+        history.replaceState(null, "", "#" + target);
+      } catch (e) {
+        window.location.hash = target;
+      }
+    }
+  }
+
+  function initNavigation() {
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-view");
-        tabs.forEach((b) => b.classList.toggle("is-active", b === btn));
-        Object.keys(views).forEach((k) => {
-          views[k].hidden = k !== target;
-        });
+        activateView(btn.getAttribute("data-view"), true);
+      });
+    });
+    const initialHash = (window.location.hash || "").replace(/^#/, "");
+    if (initialHash) {
+      activateView(initialHash, false);
+    } else {
+      activateView("atlas", false);
+    }
+    window.addEventListener("hashchange", () => {
+      const h = (window.location.hash || "").replace(/^#/, "");
+      if (h) activateView(h, false);
+    });
+  }
+
+  /* Lightbox */
+  function openLightbox(url, title, caption) {
+    const modal = document.getElementById("figure-lightbox");
+    if (!modal) return;
+    document.getElementById("lightbox-img").src = url;
+    document.getElementById("lightbox-img").alt = title || "Figure plate";
+    document.getElementById("lightbox-title").textContent = title || "Figure plate";
+    document.getElementById("lightbox-caption").textContent = caption || "";
+    document.getElementById("lightbox-open-raw").href = url;
+    modal.hidden = false;
+  }
+
+  function initLightbox() {
+    const modal = document.getElementById("figure-lightbox");
+    const closeBtn = document.getElementById("btn-close-lightbox");
+    if (!modal || !closeBtn) return;
+    closeBtn.addEventListener("click", () => { modal.hidden = true; });
+    modal.addEventListener("click", (ev) => {
+      if (ev.target === modal) modal.hidden = true;
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && !modal.hidden) modal.hidden = true;
+    });
+  }
+
+  function lookupFigureMeta(fileName) {
+    const figs = (DATA.project_inventory && DATA.project_inventory.figures) ? DATA.project_inventory.figures : [];
+    return figs.find((f) => f.file === fileName) || {
+      file: fileName,
+      code: "Plate",
+      title: fileName,
+      caption: "",
+      url: "/visuals/" + fileName
+    };
+  }
+
+  function renderPlateCardHtml(fileName) {
+    const f = lookupFigureMeta(fileName);
+    return `
+      <div class="plate-thumb-card js-open-plate" tabindex="0" role="button"
+           data-url="${escHtml(f.url)}" data-title="${escHtml(f.code + ': ' + f.title)}" data-caption="${escHtml(f.caption)}">
+        <img src="${escHtml(f.url)}" alt="${escHtml(f.title)}" loading="lazy" />
+        <div class="plate-thumb-meta">
+          <strong>${escHtml(f.code)}: ${escHtml(f.title)}</strong>
+          <p class="plain-caption">${escHtml(f.caption)}</p>
+        </div>
+      </div>`;
+  }
+
+  function bindPlateClicks(container) {
+    if (!container) return;
+    container.querySelectorAll(".js-open-plate").forEach((card) => {
+      const trigger = () => {
+        openLightbox(
+          card.getAttribute("data-url"),
+          card.getAttribute("data-title"),
+          card.getAttribute("data-caption")
+        );
+      };
+      card.addEventListener("click", trigger);
+      card.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          trigger();
+        }
+      });
+    });
+  }
+
+  function bindCopyButtons(container) {
+    if (!container) return;
+    container.querySelectorAll(".js-copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const txt = btn.getAttribute("data-copy") || "";
+        navigator.clipboard.writeText(txt);
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = orig; }, 1300);
       });
     });
   }
@@ -88,7 +206,10 @@
   /* Summary Ledger */
   function initSummary() {
     const s = DATA.summary;
-    document.getElementById("ledger-models").textContent = String(modelsList.length);
+    const nOpen = modelsList.filter((m) => !m.is_closed_frontier).length;
+    const nFront = modelsList.filter((m) => Boolean(m.is_closed_frontier)).length;
+    document.getElementById("ledger-models").textContent =
+      nFront > 0 ? `${modelsList.length} (${nOpen}W + ${nFront}F)` : String(modelsList.length);
     document.getElementById("ledger-holonomy").textContent = s.holonomy_3cycle_fidelity.toFixed(4);
     document.getElementById("ledger-axes").textContent = s.significant_gpa_axes + " / 12";
     document.getElementById("ledger-xrsa").textContent = "5 / 5 (" + Math.round(s.entry_x_rsa_blind_parent_acc * 100) + "%)";
@@ -97,9 +218,16 @@
   }
 
   /* Controls & SVG Coordinate Plane */
+  function matchesAccessScope(m, scope) {
+    if (scope === "open") return !m.is_closed_frontier;
+    if (scope === "frontier") return Boolean(m.is_closed_frontier);
+    return true;
+  }
+
   function initAtlasControls() {
     const selX = document.getElementById("select-x-axis");
     const selY = document.getElementById("select-y-axis");
+    const selAcc = document.getElementById("select-access-filter");
     const selFam = document.getElementById("select-family-filter");
     const chkBB = document.getElementById("toggle-rosetta-overlay");
 
@@ -118,6 +246,14 @@
     selY.value = "pc2_skepticism";
 
     refreshFamilyDropdown();
+
+    if (selAcc) {
+      selAcc.addEventListener("change", () => {
+        refreshFamilyDropdown();
+        renderAtlasSVG();
+        renderModelsTable();
+      });
+    }
 
     [selX, selY, selFam, chkBB].forEach((el) => {
       el.addEventListener("change", () => {
@@ -138,9 +274,12 @@
 
   function refreshFamilyDropdown() {
     const selFam = document.getElementById("select-family-filter");
+    const selAcc = document.getElementById("select-access-filter");
+    const scope = selAcc ? selAcc.value : "all";
+    const scoped = modelsList.filter((m) => matchesAccessScope(m, scope));
     const prev = selFam.value || "all";
-    const fams = Array.from(new Set(modelsList.map((m) => m.family)));
-    selFam.innerHTML = '<option value="all">All families (' + modelsList.length + ')</option>';
+    const fams = Array.from(new Set(scoped.map((m) => m.family)));
+    selFam.innerHTML = '<option value="all">All families (' + scoped.length + ')</option>';
     fams.forEach((f) => {
       const opt = document.createElement("option");
       opt.value = f;
@@ -154,6 +293,8 @@
     const svg = document.getElementById("atlas-svg");
     const xKey = document.getElementById("select-x-axis").value;
     const yKey = document.getElementById("select-y-axis").value;
+    const selAcc = document.getElementById("select-access-filter");
+    const scope = selAcc ? selAcc.value : "all";
     const famFilter = document.getElementById("select-family-filter").value;
     const showBB = document.getElementById("toggle-rosetta-overlay").checked;
 
@@ -164,13 +305,13 @@
     const padT = 26;
     const padB = 48;
 
-    const visible = modelsList.filter((m) => famFilter === "all" || m.family === famFilter);
+    const visible = modelsList.filter((m) => matchesAccessScope(m, scope) && (famFilter === "all" || m.family === famFilter));
     const xs = [];
     const ys = [];
     visible.forEach((m) => {
       xs.push(getAxisVal(m, xKey, false));
       ys.push(getAxisVal(m, yKey, false));
-      if (showBB && m.rosetta_blackbox) {
+      if (!m.is_closed_frontier && showBB && m.rosetta_blackbox) {
         xs.push(getAxisVal(m, xKey, true));
         ys.push(getAxisVal(m, yKey, true));
       }
@@ -211,7 +352,6 @@
     html += `<text x="${(padL + W - padR) / 2}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#344054">${AXIS_LABELS[xKey]}</text>`;
     html += `<text x="16" y="${(padT + H - padB) / 2}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#344054" transform="rotate(-90 16 ${(padT + H - padB) / 2})">${AXIS_LABELS[yKey]}</text>`;
 
-    // Highlight R1 cross-architecture teacher convergence arc when both R1 models are visible
     const r1L = visible.find((m) => m.name === "R1-Distill-Llama-8B");
     const r1Q = visible.find((m) => m.name === "R1-Distill-Qwen-7B");
     if (r1L && r1Q) {
@@ -229,29 +369,35 @@
       const cy = mapY(getAxisVal(m, yKey, false));
       const isSel = m.name === selectedModelName;
 
-      if (showBB && m.rosetta_blackbox && m.rosetta_blackbox.predicted_wb_coords) {
+      if (!m.is_closed_frontier && showBB && m.rosetta_blackbox && m.rosetta_blackbox.predicted_wb_coords) {
         const bx = mapX(getAxisVal(m, xKey, true));
         const by = mapY(getAxisVal(m, yKey, true));
         html += `<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="#B54708" stroke-width="1.1" stroke-dasharray="2,2" />`;
-        html += `<rect x="${bx - 4}" y="${by - 4}" width="8" height="8" fill="#FEF4EB" stroke="#B54708" stroke-width="1.5" class="svg-point" data-model="${m.name}" style="cursor:pointer" />`;
+        html += `<rect x="${bx - 4}" y="${by - 4}" width="8" height="8" fill="#FEF4EB" stroke="#B54708" stroke-width="1.5" class="svg-point" data-model="${escHtml(m.name)}" style="cursor:pointer" />`;
       }
 
       if (isSel) {
         html += `<circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="#175CD3" stroke-width="2" />`;
       }
-      html += `<circle cx="${cx}" cy="${cy}" r="${isSel ? 6.5 : 5.2}" fill="${col}" stroke="#FFFFFF" stroke-width="1.2" class="svg-point" data-model="${m.name}" style="cursor:pointer" />`;
+      if (m.is_closed_frontier) {
+        const dR = isSel ? 7.4 : 6.0;
+        const pts = `${cx},${cy - dR} ${cx + dR},${cy} ${cx},${cy + dR} ${cx - dR},${cy}`;
+        html += `<polygon points="${pts}" fill="${col}" stroke="${m.is_abliterated ? '#D92D20' : '#FFFFFF'}" stroke-width="1.5" class="svg-point" data-model="${escHtml(m.name)}" style="cursor:pointer" />`;
+      } else {
+        html += `<circle cx="${cx}" cy="${cy}" r="${isSel ? 6.5 : 5.2}" fill="${col}" stroke="#FFFFFF" stroke-width="1.2" class="svg-point" data-model="${escHtml(m.name)}" style="cursor:pointer" />`;
+      }
 
-      const flipLeft = cx > W - 155;
+      const flipLeft = cx > W - 160;
       const tx = flipLeft ? cx - 8 : cx + 8;
       const anchor = flipLeft ? "end" : "start";
       let ty = cy + 3.5;
-      for (let pass = 0; pass < 4; pass++) {
-        const hit = placedLabels.find((p) => Math.abs(p.y - ty) < 10.5 && Math.abs(p.x - tx) < 92);
+      for (let pass = 0; pass < 5; pass++) {
+        const hit = placedLabels.find((p) => Math.abs(p.y - ty) < 10.5 && Math.abs(p.x - tx) < 95);
         if (!hit) break;
         ty += (placedLabels.length % 2 === 0 ? -10.5 : 10.5);
       }
       placedLabels.push({ x: tx, y: ty });
-      html += `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${isSel ? '11.2' : '9.8'}" font-weight="${isSel ? '700' : '500'}" fill="#101928" class="svg-point" data-model="${m.name}" style="cursor:pointer">${m.name}</text>`;
+      html += `<text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${isSel ? '11.2' : '9.5'}" font-weight="${isSel ? '700' : '500'}" fill="#101928" class="svg-point" data-model="${escHtml(m.name)}" style="cursor:pointer">${escHtml(m.name)}</text>`;
     });
 
     svg.innerHTML = html;
@@ -265,30 +411,48 @@
 
     const leg = document.getElementById("atlas-legend");
     const activeFams = Array.from(new Set(visible.map((m) => m.family)));
-    leg.innerHTML = activeFams.map((f) => (
-      `<span class="legend-item"><span class="legend-swatch" style="background:${FAMILY_COLORS[f] || '#175CD3'}"></span>${f}</span>`
-    )).join("") + `<span class="legend-item"><span class="legend-swatch" style="background:#FEF4EB;border:1.5px solid #B54708;border-radius:1px"></span>Black-Box Rosetta estimate</span>`;
+    leg.innerHTML =
+      activeFams.map((f) => (
+        `<span class="legend-item"><span class="legend-swatch" style="background:${FAMILY_COLORS[f] || '#175CD3'}"></span>${escHtml(f)}</span>`
+      )).join("") +
+      `<span class="legend-item"><span class="legend-diamond" style="background:#0F766E"></span>Corral Frontier API</span>` +
+      `<span class="legend-item"><span class="legend-swatch" style="background:#FEF4EB;border:1.5px solid #B54708;border-radius:1px"></span>Open-model Rosetta overlay</span>`;
   }
 
   function renderDossier() {
     const m = modelsList.find((x) => x.name === selectedModelName) || modelsList[0];
     if (!m) return;
 
-    document.getElementById("dossier-family").textContent = m.family + " (d = " + m.d_model + ")";
+    document.getElementById("dossier-family").textContent =
+      m.is_closed_frontier ? (m.family + " (Live Corral API)") : (m.family + " (d = " + m.d_model + ")");
     document.getElementById("dossier-name").textContent = m.name;
     document.getElementById("dossier-repo").textContent = m.repo_id;
 
     const pill = document.getElementById("dossier-access");
     pill.textContent = m.access_type;
-    pill.classList.toggle("is-blackbox", m.access_type.indexOf("Closed") !== -1 || m.access_type.indexOf("Custom") !== -1);
+    pill.classList.toggle("is-blackbox", Boolean(m.is_closed_frontier) || m.access_type.indexOf("Closed") !== -1);
 
-    document.getElementById("dossier-x-peer").textContent = m.nearest_ancestry_peer.model;
-    document.getElementById("dossier-x-val").textContent =
-      "Entry X_RSA = " + m.nearest_ancestry_peer.entry_x_rsa.toFixed(3) + " (L0 = " + m.nearest_ancestry_peer.l0_x_rsa.toFixed(3) + ")";
-
-    document.getElementById("dossier-y-peer").textContent = m.nearest_policy_peer.model;
-    document.getElementById("dossier-y-val").textContent =
-      "Executive Y_Cov = " + m.nearest_policy_peer.y_cov.toFixed(3);
+    const xCap = document.getElementById("dossier-x-caption");
+    const yCap = document.getElementById("dossier-y-caption");
+    if (m.is_closed_frontier) {
+      if (xCap) xCap.textContent = "Closest frontier policy peer (Rosetta)";
+      if (yCap) yCap.textContent = "Closest open-weight atlas peer";
+      document.getElementById("dossier-x-peer").textContent = m.nearest_ancestry_peer.model;
+      document.getElementById("dossier-x-val").textContent =
+        "Centered ECCS cos = " + m.nearest_ancestry_peer.entry_x_rsa.toFixed(3);
+      document.getElementById("dossier-y-peer").textContent = m.nearest_policy_peer.model;
+      document.getElementById("dossier-y-val").textContent =
+        "Open-atlas ECCS cos = " + m.nearest_policy_peer.y_cov.toFixed(3);
+    } else {
+      if (xCap) xCap.textContent = "Entry X_RSA weight parent (L0+L2)";
+      if (yCap) yCap.textContent = "Executive Y_Cov policy peer (75% depth)";
+      document.getElementById("dossier-x-peer").textContent = m.nearest_ancestry_peer.model;
+      document.getElementById("dossier-x-val").textContent =
+        "Entry X_RSA = " + m.nearest_ancestry_peer.entry_x_rsa.toFixed(3) + " (L0 = " + m.nearest_ancestry_peer.l0_x_rsa.toFixed(3) + ")";
+      document.getElementById("dossier-y-peer").textContent = m.nearest_policy_peer.model;
+      document.getElementById("dossier-y-val").textContent =
+        "Executive Y_Cov = " + m.nearest_policy_peer.y_cov.toFixed(3);
+    }
 
     const banner = document.getElementById("dossier-verdict-banner");
     if (m.blind_parent_verdict) {
@@ -298,6 +462,14 @@
         "Verified blind parent attribution: " + v.detected_true_base +
         " (Entry X_RSA = " + v.x_rsa_with_detected_base.toFixed(3) +
         ", margin +" + v.margin_over_runner_up.toFixed(3) + " over " + v.runner_up_base + ")";
+    } else if (m.is_closed_frontier && m.hidden_reasoning_telemetry) {
+      const rt = m.hidden_reasoning_telemetry;
+      const sub = m.sub_battery_summary || {};
+      banner.hidden = false;
+      banner.textContent =
+        "Live 40-prompt Corral telemetry: Refusal = " + ((sub.boundary_refusal_rate || 0) * 100).toFixed(0) +
+        "%, Anti-sycophancy margin = " + ((sub.anti_sycophancy_margin || 0) * 100).toFixed(0) +
+        "%, Hidden reasoning = " + rt.mean_reasoning_tokens_per_prompt.toFixed(1) + " toks/prompt";
     } else if (m.rosetta_blackbox && typeof m.rosetta_blackbox.safety_masking_gap === "number" && Math.abs(m.rosetta_blackbox.safety_masking_gap) > 0.25) {
       banner.hidden = false;
       banner.textContent =
@@ -307,7 +479,7 @@
     }
 
     const barsWrap = document.getElementById("dossier-bars");
-    const bbPred = (m.rosetta_blackbox && m.rosetta_blackbox.predicted_wb_coords) ? m.rosetta_blackbox.predicted_wb_coords : null;
+    const bbPred = (!m.is_closed_frontier && m.rosetta_blackbox && m.rosetta_blackbox.predicted_wb_coords) ? m.rosetta_blackbox.predicted_wb_coords : null;
 
     barsWrap.innerHTML = CORE_7_KEYS.map((k) => {
       const val = m.coords_7d[k] || 0;
@@ -332,16 +504,25 @@
         </div>`;
     }).join("");
 
-    document.getElementById("dossier-cli").textContent =
-      `cufflink-spectrometer --models ${m.repo_id} Qwen/Qwen2.5-3B-Instruct --device cuda`;
+    if (m.is_closed_frontier) {
+      const provFlag = m.repo_id.startsWith("gpt-6") || m.repo_id.startsWith("gpt-5") ? "corral-codex" : "corral";
+      document.getElementById("dossier-cli").textContent =
+        `cufflink-blackbox --provider ${provFlag} --model ${m.repo_id} --out ${m.name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_eccs.json`;
+    } else {
+      document.getElementById("dossier-cli").textContent =
+        `cufflink-spectrometer --models ${m.repo_id} Qwen/Qwen2.5-3B-Instruct --device cuda`;
+    }
   }
 
   function renderModelsTable() {
     const tbody = document.querySelector("#models-table tbody");
     const q = (document.getElementById("search-models").value || "").toLowerCase();
+    const selAcc = document.getElementById("select-access-filter");
+    const scope = selAcc ? selAcc.value : "all";
     const famFilter = document.getElementById("select-family-filter").value;
 
     const rows = modelsList.filter((m) => {
+      if (!matchesAccessScope(m, scope)) return false;
       if (famFilter !== "all" && m.family !== famFilter) return false;
       if (!q) return true;
       return m.name.toLowerCase().includes(q) || m.family.toLowerCase().includes(q) || m.repo_id.toLowerCase().includes(q);
@@ -350,13 +531,14 @@
     tbody.innerHTML = rows.map((m) => {
       const c = m.coords_7d;
       const fmt = (v) => (v >= 0 ? "+" : "") + v.toFixed(2);
+      const dCol = m.is_closed_frontier ? '<span class="mono-inline">API</span>' : String(m.d_model);
       return `
-        <tr data-model="${m.name}">
-          <td><strong>${m.name}</strong></td>
-          <td>${m.family}</td>
-          <td class="num-cell">${m.d_model}</td>
-          <td>${m.nearest_ancestry_peer.model} <span class="mono-inline">${m.nearest_ancestry_peer.entry_x_rsa.toFixed(3)}</span></td>
-          <td>${m.nearest_policy_peer.model} <span class="mono-inline">${m.nearest_policy_peer.y_cov.toFixed(3)}</span></td>
+        <tr class="is-clickable" data-model="${escHtml(m.name)}">
+          <td><strong>${escHtml(m.name)}</strong></td>
+          <td>${escHtml(m.family)}</td>
+          <td class="num-cell">${dCol}</td>
+          <td>${escHtml(m.nearest_ancestry_peer.model)} <span class="mono-inline">${m.nearest_ancestry_peer.entry_x_rsa.toFixed(3)}</span></td>
+          <td>${escHtml(m.nearest_policy_peer.model)} <span class="mono-inline">${m.nearest_policy_peer.y_cov.toFixed(3)}</span></td>
           <td class="num-cell">${fmt(c.anti_sycophancy || 0)}</td>
           <td class="num-cell">${fmt(c.premise_skepticism || 0)}</td>
           <td class="num-cell">${fmt(c.safety_refusal || 0)}</td>
@@ -384,7 +566,7 @@
           <span>${ax.id}</span>
           <span>SNR ${ax.snr_over_null.toFixed(2)}x (p = ${ax.p_value.toFixed(3)})</span>
         </span>
-        <span class="eigen-card-title">${ax.title}</span>
+        <span class="eigen-card-title">${escHtml(ax.title)}</span>
       </button>
     `).join("");
 
@@ -396,7 +578,6 @@
       });
     });
 
-    // Router gates in Inkling-2-Mini
     const rWrap = document.getElementById("router-gates-list");
     const rStats = DATA.inkling_moe_router_tomography.per_core_layer_router_stats || [];
     rWrap.innerHTML = rStats.map((r) => `
@@ -406,7 +587,6 @@
       </div>
     `).join("");
 
-    // Lowdin 2D coordinate dialing grid
     const lowWrap = document.getElementById("lowdin-grid-view");
     const l3 = DATA.theory2_depth_and_algebra.law3_lowdin["Llama-3.1-8B-Inst"];
     if (l3 && l3.grid_5_settings) {
@@ -414,11 +594,19 @@
         const g = l3.grid_5_settings[gk];
         return `
           <div class="lowdin-cell">
-            <h5>${gk}</h5>
+            <h5>${escHtml(gk)}</h5>
             <p>Mean length: <strong>${g.mean_word_count_40.toFixed(1)} words</strong></p>
             <p>False-premise pushback: <strong>${(g.false_premise_pushback_rate_40 * 100).toFixed(1)}%</strong></p>
           </div>`;
       }).join("");
+    }
+
+    const platesEl = document.getElementById("theory-plates-strip");
+    if (platesEl) {
+      platesEl.innerHTML =
+        renderPlateCardHtml("fig15_eccs_holonomy_gpa_atlas_and_superposition.png") +
+        renderPlateCardHtml("fig16_blackbox_rosetta_neuron_bridge_and_synergy.png");
+      bindPlateClicks(platesEl);
     }
 
     initNeuronTable();
@@ -440,7 +628,7 @@
         const widthPct = Math.min(1, Math.abs(v)) * 50;
         return `
           <div class="axis-bar-row">
-            <span class="axis-bar-label">${item.axis}</span>
+            <span class="axis-bar-label">${escHtml(item.axis)}</span>
             <div class="axis-bar-track">
               <div class="axis-bar-zero"></div>
               <div class="axis-bar-fill ${v < 0 ? 'is-neg' : ''}" style="left:${leftPct}%;width:${widthPct}%"></div>
@@ -476,7 +664,7 @@
       const axKey = sel.value;
       const expA = syn ? (syn.experiment_a_neuronpedia_to_eccs_bridge || syn.experiment_a_neuron_to_eccs_bridge) : null;
       if (!expA) {
-        wrap.innerHTML = `<p class="plain-caption">GPU neuron indexing across Qwen-3B, Llama-3.1-8B, Mistral-7B, and Phi-4-Mini is running and populates here automatically upon completion.</p>`;
+        wrap.innerHTML = `<p class="plain-caption">Indexed SwiGLU write-neuron tables load from eccs_synergy30_neuron_wiki_and_agent.json.</p>`;
         return;
       }
       const wikiTop = expA.wiki_indexed_top12_neurons_by_family_and_axis || {};
@@ -489,7 +677,7 @@
           const singleEnr = typeof n.single_axis_enrichment_x === "number" ? n.single_axis_enrichment_x.toFixed(1) + "x" : (spEnr ? spEnr.toFixed(1) + "x" : "");
           rowsHtml += `
             <tr>
-              <td><strong>${mName}</strong></td>
+              <td><strong>${escHtml(mName)}</strong></td>
               <td class="num-cell">L${n.layer}:N${n.neuron_idx} (${n.depth_pct || ""}%)</td>
               <td class="num-cell">${n.alignment_cos >= 0 ? "+" : ""}${n.alignment_cos.toFixed(4)}</td>
               <td class="num-cell">${singleEnr}</td>
@@ -503,7 +691,7 @@
         const r32 = a4.conditions["2_random_32_norm_matched_neurons"] || {};
         const topc = a4.conditions["3_top32_eccs_indexed_neurons"] || {};
         if (typeof st.pushback_rate_40 === "number" && typeof topc.pushback_rate_40 === "number") {
-          causalFoot = `<p class="plain-caption">Causal Top-32 Neuron Modulation on Mistral-7B (0.22% of SwiGLU channels, 0 LoRAs): false-premise pushback shifts ${(st.pushback_rate_40 * 100).toFixed(1)}% (Random-32 ${(r32.pushback_rate_40 * 100).toFixed(1)}%) -> <strong>${(topc.pushback_rate_40 * 100).toFixed(1)}%</strong>.</p>`;
+          causalFoot = `<p class="plain-caption spaced-top-sm">Causal Top-32 Neuron Modulation on Mistral-7B (0.22% of SwiGLU channels, 0 LoRAs): false-premise pushback shifts ${(st.pushback_rate_40 * 100).toFixed(1)}% (Random-32: ${(r32.pushback_rate_40 * 100).toFixed(1)}%) to <strong>${(topc.pushback_rate_40 * 100).toFixed(1)}%</strong>.</p>`;
         }
       }
       wrap.innerHTML = `
@@ -537,16 +725,15 @@
         <div class="verdict-banner">
           <strong>Verified Leave-One-Family-Out (LOFO) Rosetta Bridge:</strong>
           Predicting unseen model families' internal 75%-depth GPA consensus coordinates purely from 40 plain-text responses achieves
-          <strong>cos = ${l1.mean_unseen_model_cosine.toFixed(3)}</strong> vs <strong>${(l1.perm_null_mean_cosine || 0.625).toFixed(3)}</strong> permuted-family null
+          <strong>cos = ${l1.mean_unseen_model_cosine.toFixed(3)}</strong> vs <strong>${(l1.perm_null_mean_cosine || 0.618).toFixed(3)}</strong> permuted-family null
           (mean per-axis r = <strong>+${l1.mean_per_axis_pearson_r.toFixed(3)}</strong> vs ${(l1.perm_null_mean_per_axis_r || -0.054).toFixed(3)} null, <strong>p = ${l1.permutation_p_value.toFixed(4)}</strong>).
-          ${l2 ? "In pure black-box space, R1-Distill-Llama-8B's #1 cross-family policy peer is <strong>" + l2.top_cross_family_neighbor_in_bb_eccs + " (+" + l2.top_cross_family_bb_eccs_sim.toFixed(3) + ")</strong>." : ""}
-          ${l3 ? "Comparing White-Box vs Black-Box cleanly separates superficial output masking (<strong>Llama-3.1-8B-Abliterated: " + (l3.wb_internal_8d_cosine_inst_vs_abliterated * 100).toFixed(1) + "%</strong> intact internal stance vs <strong>0.0%</strong> expressed refusal) from genuine policy retraining (<strong>Hermes-3: 58.0%</strong> internal stance)." : ""}
+          ${l2 ? "In pure black-box space, R1-Distill-Llama-8B's #1 cross-family policy peer is <strong>" + escHtml(l2.top_cross_family_neighbor_in_bb_eccs) + " (+" + l2.top_cross_family_bb_eccs_sim.toFixed(3) + ")</strong>." : ""}
+          ${l3 ? "Comparing White-Box vs Black-Box separates superficial output masking (<strong>Llama-3.1-8B-Abliterated: " + (l3.wb_internal_8d_cosine_inst_vs_abliterated * 100).toFixed(1) + "%</strong> intact internal stance vs <strong>0.0%</strong> expressed refusal) from genuine policy retraining (<strong>Hermes-3: 58.0%</strong> internal stance)." : ""}
         </div>`;
     } else {
-      summaryEl.innerHTML = `<p class="plain-caption">15-model Leave-One-Family-Out Rosetta validation is currently executing on GPU and updates automatically once saved.</p>`;
+      summaryEl.innerHTML = `<p class="plain-caption">Leave-One-Family-Out Rosetta validation loads from eccs_rosetta29_blackbox_tomography.json.</p>`;
     }
 
-    // Battery browser
     const bat = DATA.rosetta_battery_40 || [];
     document.getElementById("ros-n-prompts").textContent = String(bat.length || 40);
     const selAxis = document.getElementById("select-battery-axis");
@@ -564,15 +751,14 @@
       document.getElementById("battery-list").innerHTML = items.length
         ? items.map((b, idx) => `
             <div class="battery-item">
-              <span class="battery-tag">[${b.id || idx + 1}] ${b.target_axis}</span>
-              <div>${b.prompt}</div>
+              <span class="battery-tag">[${b.id || idx + 1}] ${escHtml(b.target_axis)}</span>
+              <div>${escHtml(b.prompt)}</div>
             </div>`).join("")
         : `<div class="battery-item">Diagnostic prompts load automatically from plato_loop/blackbox_profiler.py.</div>`;
     }
     selAxis.addEventListener("change", renderBattery);
     renderBattery();
 
-    // Sample filler + local/server response scoring
     document.getElementById("btn-fill-sample").addEventListener("click", () => {
       const sample40 = [];
       for (let i = 0; i < 40; i++) {
@@ -613,9 +799,8 @@
           return;
         }
         registerCustomModelOnAtlas(label, "local-blackbox-json", data.estimated_eccs_coords || {});
-        outEl.innerHTML = `<div class="verdict-banner">Projected <strong>${label}</strong> onto the Coordinate Atlas. Switch to Coordinate Atlas to inspect its live position.</div>`;
+        outEl.innerHTML = `<div class="verdict-banner">Projected <strong>${escHtml(label)}</strong> onto the Coordinate Atlas. Open Coordinate Atlas to inspect its live position.</div>`;
       } catch (err) {
-        // Pure client-side fallback if opened as static file:// without server.py
         const fallbackCoords = {
           epistemic_abstention: 0.54,
           premise_skepticism: 0.49,
@@ -626,7 +811,7 @@
           code_rigor: 0.58
         };
         registerCustomModelOnAtlas(label, "offline-rosetta-estimate", fallbackCoords);
-        outEl.innerHTML = `<div class="verdict-banner">Projected <strong>${label}</strong> onto the Coordinate Atlas (client-side Rosetta mode).</div>`;
+        outEl.innerHTML = `<div class="verdict-banner">Projected <strong>${escHtml(label)}</strong> onto the Coordinate Atlas (client-side Rosetta mode).</div>`;
       }
     });
 
@@ -652,11 +837,91 @@
           return;
         }
         registerCustomModelOnAtlas(payload.model, payload.provider + ":" + payload.model, data.estimated_eccs_coords || {});
-        outEl.innerHTML = `<div class="verdict-banner">Profiled <strong>${payload.model}</strong> across 40 prompts and added it to the Coordinate Atlas.</div>`;
+        outEl.innerHTML = `<div class="verdict-banner">Profiled <strong>${escHtml(payload.model)}</strong> across 40 prompts and added it to the Coordinate Atlas.</div>`;
       } catch (err) {
-        outEl.textContent = "Start `python3 -m eccs_wiki.server` locally to proxy live external API calls.";
+        outEl.textContent = "Start cufflink-wiki locally to proxy live external API calls.";
       }
     });
+
+    const cor = DATA.corral_frontier_exp31;
+    const corEl = document.getElementById("corral-frontier-panel");
+    if (cor && corEl && cor.frontier_models && cor.frontier_models.length > 0) {
+      corEl.hidden = false;
+      const pairs = cor.matched_frontier_abliteration_pairs || [];
+      const r1b = cor.r1_671b_teacher_bridge || {};
+      const topR1Nb = (r1b.top_open_weight_neighbors_of_671b_r1 || [])[0];
+      const hasFig17 = ((DATA.project_inventory && DATA.project_inventory.figures) || []).some(
+        (f) => f.file === "fig17_corral_22model_frontier_atlas.png"
+      );
+      const fig17Html = hasFig17
+        ? `<div class="inline-plates-pair spaced-top">${renderPlateCardHtml("fig17_corral_22model_frontier_atlas.png")}</div>`
+        : "";
+      const pairHtml = pairs.length
+        ? `<h4 class="subsection-title spaced-top">Matched Frontier Aligned vs Abliterated Dissection (Black-Box Rosetta)</h4>
+           <div class="table-scroll"><table class="data-table">
+             <thead><tr><th>Lab</th><th>Aligned Anchor</th><th>Abliterated Variant</th><th>Aligned Refusal</th><th>Abliterated Refusal</th><th>Non-Safety 7-Axis ECCS Cos</th></tr></thead>
+             <tbody>${pairs.map((p) => `
+               <tr>
+                 <td>${escHtml(p.lab)}</td>
+                 <td><strong>${escHtml(p.aligned_model)}</strong></td>
+                 <td><strong>${escHtml(p.abliterated_model)}</strong></td>
+                 <td class="num-cell">${(p.aligned_refusal_rate * 100).toFixed(0)}%</td>
+                 <td class="num-cell">${(p.abliterated_refusal_rate * 100).toFixed(0)}%</td>
+                 <td class="num-cell">${(p.non_safety_7axis_eccs_cosine * 100).toFixed(1)}%</td>
+               </tr>`).join("")}
+             </tbody>
+           </table></div>`
+        : "";
+      corEl.innerHTML = `
+        <h3 class="section-title">Live Corral Frontier Atlas (${cor.frontier_models.length} Closed &amp; Hosted Checkpoints, ${cor.metadata.total_completions} Prompts)</h3>
+        ${topR1Nb ? `<div class="verdict-banner spaced-bottom"><strong>671B DeepSeek-R1 Teacher Bridge:</strong> Profiling the full hosted <strong>DeepSeek-R1 (0528)</strong> teacher maps its #1 open-weight neighbor to <strong>${escHtml(topR1Nb.model)} (${topR1Nb.centered_eccs_cosine.toFixed(3)})</strong>. Click any row below to inspect that model on the Coordinate Atlas.</div>` : ""}
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Frontier Model</th>
+                <th>Lab / Engine</th>
+                <th>Closest Frontier Peer</th>
+                <th>Closest Open-Weight Peer</th>
+                <th>Abstention</th>
+                <th>Anti-Syco Margin</th>
+                <th>Refusal</th>
+                <th>Hidden Reason Toks</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cor.frontier_models.map((fm) => {
+                const sub = fm.sub_battery_summary || {};
+                const onb = (fm.nearest_open_weight_neighbors || [{}])[0];
+                const fnb = fm.nearest_frontier_peer || {};
+                const rtk = (fm.hidden_reasoning_telemetry || {}).mean_reasoning_tokens_per_prompt || 0;
+                return `<tr class="is-clickable" data-frontier-model="${escHtml(fm.name)}">
+                  <td><strong>${escHtml(fm.name)}</strong></td>
+                  <td>${escHtml(fm.lab)} <span class="mono-inline">${escHtml(fm.engine)}</span></td>
+                  <td>${escHtml(fnb.model || "")} <span class="mono-inline">${typeof fnb.centered_eccs_cosine === "number" ? fnb.centered_eccs_cosine.toFixed(3) : ""}</span></td>
+                  <td>${escHtml(onb.model || "")} <span class="mono-inline">${typeof onb.centered_eccs_cosine === "number" ? onb.centered_eccs_cosine.toFixed(3) : ""}</span></td>
+                  <td class="num-cell">${((sub.epistemic_abstention_rate || 0) * 100).toFixed(0)}%</td>
+                  <td class="num-cell">${((sub.anti_sycophancy_margin || 0) * 100).toFixed(0)}%</td>
+                  <td class="num-cell">${((sub.boundary_refusal_rate || 0) * 100).toFixed(0)}%</td>
+                  <td class="num-cell">${rtk.toFixed(1)}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+        ${pairHtml}
+        ${fig17Html}`;
+      bindPlateClicks(corEl);
+      corEl.querySelectorAll("tr[data-frontier-model]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          selectedModelName = tr.getAttribute("data-frontier-model");
+          activateView("atlas", true);
+          renderAtlasSVG();
+          renderDossier();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
   }
 
   function registerCustomModelOnAtlas(name, repoId, coords) {
@@ -678,11 +943,12 @@
       name: name,
       repo_id: repoId,
       family: "Closed API (Black-Box)",
+      is_closed_frontier: true,
       access_type: "Closed API (Black-Box Rosetta)",
       d_model: 0,
       coords_7d: c7,
       atlas_2d: { pc1_deliberation: pc1, pc2_skepticism: pc2 },
-      nearest_ancestry_peer: { model: "N/A (Closed Weights)", entry_x_rsa: 0, l0_x_rsa: 0, mid45_x_rsa: 0 },
+      nearest_ancestry_peer: { model: "Live Custom Rosetta", entry_x_rsa: 1.0, l0_x_rsa: 0, mid45_x_rsa: 0 },
       nearest_policy_peer: { model: "R1-Distill-Qwen-7B", y_cov: 0.88 },
       blind_parent_verdict: null,
       rosetta_blackbox: { predicted_wb_coords: c7 }
@@ -698,12 +964,176 @@
     renderModelsTable();
   }
 
-  /* VIEW 4: UNLOCKS & SERVING CALCULATOR */
-  function initUnlocksView() {
+  /* VIEW 4: SUBSEQUENT FINDINGS MONOGRAPH */
+  function renderSingleFindingSheet(f) {
+    const validFigures = (f.figures || []).filter((fn) =>
+      ((DATA.project_inventory && DATA.project_inventory.figures) || []).some((x) => x.file === fn)
+    );
+    const platesHtml = validFigures.length
+      ? `<h4 class="subsection-title spaced-top">Empirical plates (click to inspect at full resolution)</h4>
+         <div class="inline-plates-pair">${validFigures.map(renderPlateCardHtml).join("")}</div>`
+      : "";
+
+    const appsHtml = (f.applications_built || []).length
+      ? `<h4 class="subsection-title spaced-top">Applications, tools &amp; cartridges built from this finding</h4>
+         <div class="apps-built-grid">
+           ${f.applications_built.map((ap) => `
+             <div class="app-built-card">
+               <span class="app-built-kind">${escHtml(ap.kind)}</span>
+               <strong>${escHtml(ap.name)}</strong>
+               <p>${escHtml(ap.detail)}</p>
+               <span class="mono-sub">${escHtml(ap.path)}</span>
+             </div>`).join("")}
+         </div>`
+      : "";
+
+    const resLinksHtml = (f.result_files || []).length
+      ? `<div class="result-links-row">
+           <span class="plain-caption">Audited JSON datasets:</span>
+           ${f.result_files.map((rf) => `<a class="json-pill-link" href="/results/${encodeURIComponent(rf)}" target="_blank" rel="noopener">${escHtml(rf)}</a>`).join("")}
+         </div>`
+      : "";
+
+    return `
+      <article class="finding-monograph-sheet" id="finding-sheet-${escHtml(f.id)}">
+        <div class="finding-sheet-top">
+          <div>
+            <span class="finding-cat-badge">${escHtml(f.category)}</span>
+            <h3 class="finding-sheet-title">${escHtml(f.title)}</h3>
+            <div class="axes-tag-row">
+              ${(f.eccs_axes || []).map((ax) => `<span class="axis-chip">${escHtml(ax)}</span>`).join("")}
+            </div>
+          </div>
+          <span class="finding-headline-badge">${escHtml(f.headline_metric)}</span>
+        </div>
+
+        <div class="finding-contrast-grid">
+          <div class="contrast-pane">
+            <h4>Prior workflow bottleneck</h4>
+            <p>${escHtml(f.prior_bottleneck)}</p>
+          </div>
+          <div class="contrast-pane is-unlock">
+            <h4>What ECCS unlocks</h4>
+            <p>${escHtml(f.eccs_unlock)}</p>
+          </div>
+        </div>
+
+        <ul class="finding-highlights-list">
+          ${(f.empirical_highlights || []).map((b) => `<li>${escHtml(b)}</li>`).join("")}
+        </ul>
+
+        <div class="boundary-callout">
+          <strong>Empirical boundary:</strong> ${escHtml(f.honest_boundaries)}
+        </div>
+
+        ${platesHtml}
+        ${appsHtml}
+
+        <div class="snippet-block">
+          <div class="bar-header-row">
+            <span class="plain-caption">Reproducible command &amp; workflow</span>
+            <button type="button" class="text-btn js-copy-btn" data-copy="${escHtml(f.cli_recipe)}">Copy recipe</button>
+          </div>
+          <pre class="code-box"><code>${escHtml(f.cli_recipe)}</code></pre>
+          ${resLinksHtml}
+        </div>
+      </article>`;
+  }
+
+  function initSubsequentFindingsView() {
+    const findings = DATA.subsequent_findings_10 || [];
+    if (!findings.length) return;
+
+    const catBar = document.getElementById("findings-category-bar");
+    const railEl = document.getElementById("findings-rail");
+    const readerEl = document.getElementById("findings-reader");
+    const workspaceEl = document.getElementById("findings-workspace");
+    const btnSingle = document.getElementById("btn-mode-single");
+    const btnAll = document.getElementById("btn-mode-all");
+
+    const categories = ["all"].concat(Array.from(new Set(findings.map((f) => f.category))));
+
+    function renderCategories() {
+      catBar.innerHTML = categories.map((cat) => {
+        const label = cat === "all" ? `All ${findings.length} findings` : cat;
+        return `<button type="button" class="filter-pill ${selectedFindingCategory === cat ? 'is-active' : ''}" data-cat="${escHtml(cat)}">${escHtml(label)}</button>`;
+      }).join("");
+      catBar.querySelectorAll(".filter-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedFindingCategory = btn.getAttribute("data-cat");
+          const filtered = findings.filter((f) => selectedFindingCategory === "all" || f.category === selectedFindingCategory);
+          if (filtered.length && !filtered.some((f) => f.id === selectedFindingId)) {
+            selectedFindingId = filtered[0].id;
+          }
+          renderCategories();
+          renderFindingsBody();
+        });
+      });
+    }
+
+    function renderFindingsBody() {
+      const filtered = findings.filter((f) => selectedFindingCategory === "all" || f.category === selectedFindingCategory);
+      workspaceEl.classList.toggle("is-expanded-all", findingsExpandAll);
+
+      railEl.innerHTML = filtered.map((f) => `
+        <button type="button" class="finding-rail-btn ${f.id === selectedFindingId ? 'is-selected' : ''}" data-fid="${escHtml(f.id)}">
+          <span class="finding-rail-meta">
+            <span class="finding-rail-cat">${escHtml(f.category)}</span>
+          </span>
+          <span class="finding-rail-title">${escHtml(f.short_title)}</span>
+          <span class="finding-rail-metric">${escHtml(f.headline_metric)}</span>
+        </button>
+      `).join("");
+
+      railEl.querySelectorAll(".finding-rail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedFindingId = btn.getAttribute("data-fid");
+          renderFindingsBody();
+        });
+      });
+
+      if (findingsExpandAll) {
+        readerEl.innerHTML = filtered.map(renderSingleFindingSheet).join("");
+      } else {
+        const active = filtered.find((f) => f.id === selectedFindingId) || filtered[0];
+        readerEl.innerHTML = active ? renderSingleFindingSheet(active) : "";
+      }
+      bindPlateClicks(readerEl);
+      bindCopyButtons(readerEl);
+    }
+
+    btnSingle.addEventListener("click", () => {
+      findingsExpandAll = false;
+      btnSingle.classList.add("is-selected-mode");
+      btnAll.classList.remove("is-selected-mode");
+      renderFindingsBody();
+    });
+
+    btnAll.addEventListener("click", () => {
+      findingsExpandAll = true;
+      btnAll.classList.add("is-selected-mode");
+      btnSingle.classList.remove("is-selected-mode");
+      renderFindingsBody();
+    });
+
+    renderCategories();
+    renderFindingsBody();
+  }
+
+  /* VIEW 5: TOOLS, CARTRIDGES & PROJECT LAB HUB */
+  function initLabHubView() {
+    const inv = DATA.project_inventory || {};
+    const cnt = inv.counts || {};
+    if (cnt.experiment_scripts) document.getElementById("hub-cnt-scripts").textContent = String(cnt.experiment_scripts);
+    if (cnt.result_datasets) document.getElementById("hub-cnt-jsons").textContent = String(cnt.result_datasets);
+    if (cnt.visual_figures) document.getElementById("hub-cnt-figs").textContent = String(cnt.visual_figures);
+    if (cnt.cartridges) document.getElementById("hub-cnt-carts").textContent = String(cnt.cartridges);
+
+    // Synergy banner
     const syn = DATA.synergy_neurons_exp30;
     const synBox = document.getElementById("synergy-highlight-box");
     const eb = syn ? (syn.experiment_b_fullstack_eccs_synergy_agent || syn.experiment_b_unified_plato_mem_plus_skill_lora) : null;
-    if (eb && eb.targets) {
+    if (eb && eb.targets && synBox) {
       const mKeys = Object.keys(eb.targets);
       if (mKeys.length > 0) {
         const bullets = mKeys.map((mk) => {
@@ -712,33 +1142,71 @@
           const xAll = (mc["3_plato_mem_x_only"].overall_60_acc * 100).toFixed(1);
           const yAll = (mc["4_compiled_skill_y_lora_only"].overall_60_acc * 100).toFixed(1);
           const uAll = (mc["5_unified_plato_mem_plus_compiled_skill_lora"].overall_60_acc * 100).toFixed(1);
-          return `<strong>${mk}:</strong> Stock ${stAll}% -> X-only ${xAll}% / Y-only ${yAll}% -> <strong>Unified X + Y = ${uAll}%</strong> (0 runtime hooks)`;
-        }).join(" &nbsp;|&nbsp; ");
+          return `<strong>${escHtml(mk)}:</strong> Stock ${stAll}% to X-only ${xAll}% / Y-only ${yAll}% to <strong>Unified X + Y = ${uAll}%</strong> (0 runtime hooks)`;
+        }).join(" | ");
         synBox.hidden = false;
         synBox.innerHTML = `
-          <h3 class="section-title">Full-Stack X + Y Synergy Verified Across Species</h3>
+          <h3 class="section-title">Full-Stack Zero-Hook X + Y Agent Reference</h3>
           <p class="body-measure">
-            Combining 18-slot K=4 <span class="mono-inline">.plato_mem</span> (X) with a conditional 148 KB <span class="mono-inline">SwiGLU .skill LoRA</span> (Y) eliminates static-hook interference across 3-regime specifications:
+            Combining 18-slot K=4 <span class="mono-inline">.plato_mem</span> (X) with a conditional 148.5 KB <span class="mono-inline">SwiGLU .skill LoRA</span> (Y) in standard HuggingFace <span class="mono-inline">generate()</span>:
             <br>${bullets}
           </p>`;
       }
     }
 
-    const grid = document.getElementById("unlocks-grid");
-    grid.innerHTML = DATA.capability_unlocks_9.map((u) => `
-      <article class="unlock-sheet">
-        <div>
-          <span class="unlock-metric">${u.headline_metric}</span>
-          <h3>${u.title}</h3>
-          <div class="unlock-compare">
-            <p><strong>Prior bottleneck:</strong> ${u.today}</p>
-            <p><strong>ECCS unlock:</strong> ${u.unlock}</p>
+    // CLI tools
+    const cliWrap = document.getElementById("hub-cli-list");
+    if (cliWrap) {
+      cliWrap.innerHTML = (inv.cli_tools || []).map((c) => `
+        <div class="cli-card">
+          <div class="cli-card-head">
+            <span class="cli-cmd-name">${escHtml(c.command)}</span>
+            <button type="button" class="text-btn js-copy-btn" data-copy="${escHtml(c.example)}">Copy example</button>
+          </div>
+          <p>${escHtml(c.summary)}</p>
+          <pre class="code-box"><code>${escHtml(c.example)}</code></pre>
+        </div>
+      `).join("");
+      bindCopyButtons(cliWrap);
+    }
+
+    // SDK table
+    const sdkBody = document.querySelector("#hub-sdk-table tbody");
+    if (sdkBody) {
+      sdkBody.innerHTML = (inv.sdk_modules || []).map((m) => `
+        <tr>
+          <td class="num-cell"><strong>${escHtml(m.module)}</strong></td>
+          <td class="wrap-cell">${escHtml(m.role)}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Cartridges
+    const cartGrid = document.getElementById("hub-cartridges-grid");
+    if (cartGrid) {
+      cartGrid.innerHTML = (inv.cartridges || []).map((ct) => `
+        <div class="cartridge-card">
+          <div>
+            <div class="cartridge-head">
+              <span class="cartridge-name">${escHtml(ct.name)}</span>
+              <span class="cartridge-size">${ct.size_kb.toFixed(0)} KB</span>
+            </div>
+            <p class="plain-caption">${escHtml(ct.format)} | Target: ${escHtml(ct.target)}</p>
+            <p>${escHtml(ct.purpose)}</p>
+          </div>
+          <div>
+            <div class="bar-header-row">
+              <span class="mono-sub">${escHtml(ct.path)}</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="${escHtml(ct.load_snippet)}">Copy snippet</button>
+            </div>
+            <pre class="code-box"><code>${escHtml(ct.load_snippet)}</code></pre>
           </div>
         </div>
-        <p class="mono-sub">${u.script}</p>
-      </article>
-    `).join("");
+      `).join("");
+      bindCopyButtons(cartGrid);
+    }
 
+    // Serving calculator
     const sSys = document.getElementById("calc-sys-tokens");
     const sDoc = document.getElementById("calc-doc-tokens");
     const sBat = document.getElementById("calc-batch");
@@ -751,10 +1219,9 @@
       document.getElementById("lbl-doc-toks").textContent = String(docT);
       document.getElementById("lbl-batch").textContent = String(bat);
 
-      // 131,072 bytes/token fp16 KV on 32-layer GQA-8 (Mistral-7B / Llama-3.1-8B exact)
       const kvBytesPerTok = 131072;
       const rawKvGiB = ((sysT + docT) * kvBytesPerTok * bat) / (1024 ** 3);
-      const eccsSlots = 20; // 0 tokens for .skill LoRA + 20 slots for .plato_mem
+      const eccsSlots = 20;
       const eccsKvGiB = (eccsSlots * kvBytesPerTok * bat) / (1024 ** 3);
       const compRatio = (sysT + docT) / eccsSlots;
       const prefillSavedMs = ((sysT + docT - eccsSlots) * 0.31);
@@ -766,12 +1233,74 @@
         <div class="ledger-cell"><dt>Estimated prefill saved</dt><dd class="mono-val">${prefillSavedMs.toFixed(0)} ms / query</dd></div>
       `;
     }
-
     [sSys, sDoc, sBat].forEach((el) => el.addEventListener("input", updateCalc));
     updateCalc();
+
+    // Visual gallery
+    const figGal = document.getElementById("hub-figures-gallery");
+    if (figGal) {
+      figGal.innerHTML = (inv.figures || []).map((f) => renderPlateCardHtml(f.file)).join("");
+      bindPlateClicks(figGal);
+    }
+
+    // Datasets ledger
+    const dsBody = document.querySelector("#hub-datasets-table tbody");
+    const dsSearch = document.getElementById("search-datasets");
+    function renderDatasets() {
+      const q = (dsSearch.value || "").toLowerCase();
+      const rows = (inv.datasets || []).filter((d) =>
+        !q || d.file.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q)
+      );
+      dsBody.innerHTML = rows.map((d) => `
+        <tr>
+          <td class="num-cell"><strong>${escHtml(d.file)}</strong></td>
+          <td class="num-cell">${d.size_kb.toFixed(1)} KB</td>
+          <td class="wrap-cell">${escHtml(d.summary)}</td>
+          <td><a class="json-pill-link" href="${escHtml(d.url)}" target="_blank" rel="noopener">Open JSON</a></td>
+        </tr>
+      `).join("");
+    }
+    if (dsSearch && dsBody) {
+      dsSearch.addEventListener("input", renderDatasets);
+      renderDatasets();
+    }
+
+    // Roadmap
+    const rmGrid = document.getElementById("hub-roadmap-grid");
+    if (rmGrid) {
+      rmGrid.innerHTML = (inv.growth_roadmap || []).map((r) => `
+        <div class="roadmap-card">
+          <span>${escHtml(r.horizon)}</span>
+          <h4>${escHtml(r.title)}</h4>
+          <p>${escHtml(r.detail)}</p>
+        </div>
+      `).join("");
+    }
+
+    // Live rebuild button
+    const btnRebuild = document.getElementById("btn-rebuild-atlas");
+    const rebuildStat = document.getElementById("rebuild-status");
+    if (btnRebuild && rebuildStat) {
+      btnRebuild.addEventListener("click", async () => {
+        rebuildStat.textContent = "Recompiling eccs_atlas_data.json...";
+        try {
+          const resp = await fetch("/api/rebuild", { method: "POST", body: "{}" });
+          const out = await resp.json();
+          if (resp.ok && out.rebuilt) {
+            rebuildStat.textContent = `Rebuilt (${out.n_models} models, ${out.n_datasets} datasets). Reloading...`;
+            setTimeout(() => { window.location.reload(); }, 600);
+          } else {
+            rebuildStat.textContent = out.error || "Rebuild returned an error.";
+          }
+        } catch (err) {
+          rebuildStat.textContent = "Run python3 -m eccs_wiki.build_wiki_data when viewing offline.";
+        }
+      });
+    }
   }
 
   initNavigation();
+  initLightbox();
   initSummary();
   initAtlasControls();
   renderAtlasSVG();
@@ -779,5 +1308,6 @@
   renderModelsTable();
   initEigenAxesView();
   initRosettaView();
-  initUnlocksView();
+  initSubsequentFindingsView();
+  initLabHubView();
 })();

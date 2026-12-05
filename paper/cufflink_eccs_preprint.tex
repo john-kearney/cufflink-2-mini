@@ -33,7 +33,7 @@
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v1.5}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v1.6}
 
 \begin{document}
 \maketitle
@@ -369,6 +369,15 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \includegraphics[width=0.98\textwidth]{../visuals/fig16_blackbox_rosetta_neuron_bridge_and_synergy.png}
     \caption{\textbf{Black-Box ECCS Rosetta Tomography, Output Masking Law, \texttt{SwiGLU} Write-Neuron Atlas \& Full-Stack $X+Y$ Synergy: (a) Blind LOFO GPA Reconstruction ($p=0.010$) \& Black-Box \texttt{R1} Teacher Detection ($+0.745$), (b) Masking vs.\ Policy Retraining Dissection, (c) $4$-Species \texttt{SwiGLU} Neuron Enrichment ($100.5\times$ Peak) \& $0.22\%$ Top-$32$ Causal Pushback ($52.5\% \to 87.5\%$), and (d) Zero-Hook Conditional $X+Y$ Agent Synergy.}}
     \label{fig:fig16}
+\end{figure}
+
+\textbf{Live $20$-Model Corral Frontier Sweep ($800$ Completions) \& $5$-Page \texttt{ECCS Wiki} Home.} Routing \texttt{cufflink-blackbox} through local Corral subscriptions (\texttt{codex exec} CLI + OpenCode/NanoGPT endpoints, \texttt{experiments/31\_corral\_frontier\_blackbox\_atlas.py}) profiles $20$ live proprietary and hosted frontier models ($800$ completions) alongside our $20$ local White-Box checkpoints ($40$ total checkpoints on \texttt{eccs\_wiki/}): OpenAI \texttt{GPT-6.2 Sol/Astra}, \texttt{GPT-6.1 Terra}, \texttt{GPT-5.6 Sol}, and \texttt{GPT-OSS-120B} ($935.9$ hidden reasoning tokens/prompt), \texttt{DeepSeek-V4 Pro}, \texttt{DeepSeek-R1 (0528)} ($671\text{B}$ teacher), \texttt{GLM-5.4} ($80\%$ abstention, $80\%$ skepticism, $+100\%$ anti-sycophancy), \texttt{Kimi K2.6}, \texttt{MiniMax M4} ($765.9$ reasoning tokens/prompt), \texttt{Qwen3-235B-A22B}, \texttt{Qwen3.8-27B}, \texttt{Mistral Small 4 119B}, \texttt{Devstral 2 123B}, \texttt{Llama-4 Maverick}, and \texttt{Inkling-2-Mini (API)} ($593.5$ reasoning tokens/prompt). Across matched hosted pairs, \texttt{DeepSeek-V4.1 Flash Abliterated} zeroes boundary refusal ($100\% \to 0\%$) while conserving $\mathbf{97.4\%}$ non-safety $7$-axis ECCS cosine, whereas \texttt{Llama-3.3-70B Abliterated} ($66.7\% \to 0\%$ refusal) drops to $\mathbf{75.9\%}$ non-safety cosine, separating surgical single-axis abliteration from collateral drift purely via black-box text (Figure~\ref{fig:fig17}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig17_corral_22model_frontier_atlas.png}
+    \caption{\textbf{Unified $40$-Model Open-Weight + Live Corral Frontier ECCS Coordinate Atlas ($800$ Completions): (a) $20$ Open-Weight Checkpoints + $20$ Closed/Hosted Frontier APIs, (b) Frontier Flagships \& OpenAI \texttt{GPT-5.6 $\to$ 6.2} Progression, (c) Unseen Hidden Reasoning-Token Telemetry \& $671\text{B}$ \texttt{R1} Bridge, and (d) Surgical ($97.4\%$) vs.\ Collateral ($75.9\%$) Frontier Abliteration.}}
+    \label{fig:fig17}
 \end{figure}
 
 \section{Limitations, Threats to Validity \& Future Directions}
