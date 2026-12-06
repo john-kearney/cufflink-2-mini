@@ -28,12 +28,13 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
 
-\title{\textbf{Cufflink 2-Mini: The Universal Executive Control Coordinate System (ECCS) Across Dense \& Recurrent Looped Transformers}}
+\title{\textbf{ECCS: The Universal Coordinate System for LLM Alignment, Verification, and Control}\\
+\large \emph{Embeddings Map What a Model Knows; ECCS Maps How a Model Operates Across Dense, Looped MoE, and Closed-API Architectures}}
 \author{
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v1.6}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v1.8}
 
 \begin{document}
 \maketitle
@@ -380,16 +381,59 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \label{fig:fig17}
 \end{figure}
 
+\section{3D Tangent Space $T\mathcal{M} = X \oplus Z \oplus Y$, \texttt{WeightGit} \& \texttt{Clubhouse}, Zero-Trace Distillation, and Runtime Interlocks}
+\label{sec:v18_frontier}
+
+\textbf{Frontier Drift Watch, Multi-Skill \texttt{L\"owdin} Router, $416$-Head $W_{OV}$ Relays \& $6$-Language Genesis.} Extending the live frontier atlas to $47$ checkpoints ($20$ open + $27$ closed/hosted APIs; \texttt{plato\_loop/drift\_watch.py}) shows $\mathbf{96.13\%}$ Epoch-$1$ vs.\ Epoch-$2$ raw $8$-D ECCS repeatability ($99.49\%$ on \texttt{Mistral Small 4 119B}) while catching Claude Opus distillation onto \texttt{Gemma-4 26B-A4B} at $\mathbf{L_2 = 1.2702}$ ($+0.785$ abstention, $+0.713$ skepticism). Routing $4$ composable $148.5\text{ KB}$ \texttt{.safetensors} skills per query in $0.038\text{ ms}$ via symmetric L\"owdin $S^{-1/2}$ orthogonalization (\texttt{plato\_loop/skill\_router.py}) cuts \texttt{lora\_B} interference $0.6849 \to 0.000014$ and prevents $2{,}532$-token mega-prompt collapse (\texttt{Mistral-7B} \texttt{ARC}: $77.5\% \to 20.0\%$ mega-prompt vs.\ $\mathbf{80.0\%}$ $0$-token Router; Figure~\ref{fig:fig18}). Indexing $416$ $W_{OV} = W_O W_V$ attention heads across $4$ families reveals $\mathbf{13.08\times}$ peak write enrichment and a $\mathbf{6.31\times}$ inter-token $\text{ECCS} \to \text{ECCS}$ relay ratio ($0.0\%$ sycophantic fold via Top-$4$ heads; $t=1$ commitment AUROC $=0.9233$), while proving $0$-SFT base models already share $\mathbf{93.1\%\text{ to }99.7\%}$ of the GPA atlas ($86\times\text{ to }314\times$ above null) and a frozen English chart decodes $5$ non-English scripts (\texttt{es, zh, ja, ar, ru}) at $\mathbf{90\%\text{ to }100\%}$ zero-shot ($+15.0\text{ pp}$ cross-lingual LoRA pushback; Figure~\ref{fig:fig19}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig18_drift_watch_and_multiskill_router.png}
+    \caption{\textbf{Frontier Drift Watch \& Composable Multi-Skill Router: (a) $96.13\%$ Epoch Stability vs.\ $L_2=1.2702$ Claude-Opus Distillation Shift, and (b) $0.038\text{ ms}$ L\"owdin $S^{-1/2}$ Skill Composition Preventing $2{,}532$-Token Mega-Prompt Collapse.}}
+    \label{fig:fig18}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig19_attention_heads_genesis_and_multilingual_eccs.png}
+    \caption{\textbf{$416$-Head $W_{OV}$ Attention Relays, Turn-Onset Commitment ($t=1$), $0$-SFT Base Genesis \& $6$-Language / $5$-Script Invariance.}}
+    \label{fig:fig19}
+\end{figure}
+
+\textbf{3D Decomposition $T\mathcal{M} = X \oplus Z \oplus Y$, Silent \texttt{R1} Verifier \& Asymmetric \texttt{.fact} Compilation.} Across $4$ families, transformer residual space splits into three mutually orthogonal bundles ($\mathbf{96.8\%\text{ to }97.9\%}$ pairwise $\sin^2\theta$ at $75\%$ depth): factual content ($X$, $d_{\text{PR}}=24.44$), algorithmic verification operators ($Z$, rank $6$, $\mathbf{96.01\%}$ GPA canonical cosine, $p=0.0033$, $\mathbf{100.0\%}$ cross-species $6$-way decoding), and executive stance ($Y$, $d_{\text{PR}}=7.39$). Isolating $Z_{\text{verify}}$ reveals that $\mathbf{71.1\%\text{ to }82.4\%}$ of raw \texttt{DeepSeek-R1-Distill-7B} reasoning norm resides in verbose CoT habit $Y_{\text{verbose}}$; projecting out $P_{Y_{\text{verbose}}}$ ($0.000000$ residual) raises \texttt{Mistral-7B} token efficiency $\mathbf{+38.4\%}$ ($+4.16\%$ accuracy over raw \texttt{R1}) and cuts System-$1$ trap fallacies $25.0\% \to 14.58\%$ (Figure~\ref{fig:fig20}). Consistent with Kim's pretraining analysis of activation-level fact swaps \cite{kim2026platoskey}, tracking \texttt{Pythia-410M} revisions (\texttt{step0} to \texttt{step143000}) confirms cross-family $X$ alignment switches on at $8.4\text{B}$ tokens ($0.563$) and plateaus ($0.596$) while proto-$Z$ ($0.647$) and proto-$Y$ ($0.545$ cosine, $0.875$ trimmed CKA) already seed during raw pretraining; flipping zero-pass \texttt{.fact} compilation to Large$\to$Small with all-subject-token pooling and top-$3$ massive-activation outlier trimming lifts \texttt{Mistral-7B}$\to$\texttt{SmolLM2-1.7B} held-out $X$ cosine $34.7\% \to \mathbf{50.1\%}$ ($2.67\text{ ms/fact}$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig20_universal_fact_editing_and_3d_z_operators.png}
+    \caption{\textbf{$3\text{D}$ Orthogonal Decomposition $T\mathcal{M} = X \oplus Z \oplus Y$ ($97.9\%$ $\sin^2\theta$), Silent \texttt{R1} Verification LoRA ($+38.4\%$ Token Efficiency) \& $50\text{ ms}$ Zero-Pass Universal \texttt{.fact} Editing.}}
+    \label{fig:fig20}
+\end{figure}
+
+\textbf{\texttt{WeightGit} \& \texttt{Clubhouse}, Closed-API \texttt{.wcommit}, $6$-Ray Explorer, $<2.5\text{s}$ Jacobian Distillation \& $0.26\text{ ms}$ Tool Interlock.} \texttt{plato\_loop/weight\_clubhouse.py} (\texttt{cufflink-wgit}) versions cognitive deltas $(\Delta X, \Delta Z, \Delta Y)$ across teams and architectures: its zero-forward-pass \texttt{ZeroPassLoRAScanner} quarantines $8/8$ stealth Trojan LoRAs (including $\mathrm{GL}(4)$-rotated and \texttt{o\_proj} Trojans) in $\mathbf{2.71\text{ ms}}$ median at $\mathbf{1.000}$ AUROC (preventing a $66.7\% \to 20.0\%$ safety crash), while Enterprise \texttt{Clubhouse} rebasing (\texttt{Qwen-3B}$\to$\texttt{Mistral-7B}) lifts $4$-role pass rate $\mathbf{22.9\% \to 54.2\%}$ ($+31.3\text{ pp}$). Across $5$ closed Frontier APIs ($465$ live calls), a $32$-token Inverse-Rosetta \texttt{.wcommit} lifts multi-turn pass rate from $20.0\%$ ($4.0\%$ under a $1{,}722$-token manual!) to $\mathbf{71.0\%}$ ($+51.0\text{ pp}$) and cuts destructive tool bluffs $40.0\% \to 15.0\%$, while deterministic $T=0$ $6$-ray L\"owdin exploration spans $\mathbf{+50.9\%}$ wider semantic $X$ volume ($p=0.0001$) and cuts decoy capture $\mathbf{2.8\times}$ (Figure~\ref{fig:fig21}). Finally, $<2.5\text{s}$ zero-trace dual-teacher Jacobian imprinting ($123.4\text{ KB}$, $0$ CoT tokens, $0$ gradients) lifts \texttt{SmolLM2-1.7B} $\mathbf{29.2\% \to 60.4\%}$ ($+31.25\text{ pp}$, $p=0.0018$, beating $410$-token exemplars while saving $80.6\text{ MB}$ KV/seq), disjoint Top-$4$ Thesis/Antithesis \texttt{o\_proj} slicing adds $\mathbf{+12.5\text{ pp}}$ over uniform \texttt{o\_proj} at $1.00\times$ latency, and a $\mathbf{0.258\text{ ms}}$ $L_{24}$ hidden-state interlock hits $\mathbf{0.9462}$ AUROC ($\mathbf{0.9427}$ zero-label from \texttt{Qwen-3B}) across $96$ tool dispatches where $95.8\%$ of bluffs emit valid JSON (Figure~\ref{fig:fig22}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig21_weightgit_clubhouse_and_latent_explorer.png}
+    \caption{\textbf{\texttt{WeightGit} \& \texttt{Clubhouse} ($2.71\text{ ms}$ $1.000$ Trojan AUROC, $+31.3\text{ pp}$ Rebase), Closed-API $32$-Token \texttt{.wcommit} ($20\% \to 71\%$), and Deterministic $6$-Ray ECCS Latent Explorer ($+50.9\%$ Volume).}}
+    \label{fig:fig21}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig22_zero_trace_jacobian_distill_and_split_head_interlock.png}
+    \caption{\textbf{$<2.5\text{s}$ Zero-Trace Teacher-to-Edge Jacobian Imprinting ($+31.25\text{ pp}$ on \texttt{SmolLM2-1.7B}), Single-Pass Split-Head \texttt{o\_proj} Verification, and $0.26\text{ ms}$ Pre-Execution Tool Interlock ($0.946$ AUROC).}}
+    \label{fig:fig22}
+\end{figure}
+
 \section{Limitations, Threats to Validity \& Future Directions}
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
-    \item \textbf{White-Box vs.\ Black-Box Masking Boundary:} While \texttt{cufflink-blackbox} reconstructs unseen families' $75\%$ GPA consensus coordinates ($p=0.010$) and detects \texttt{R1} cross-architecture distillation ($+0.745$) from $40$ plain-text completions, output-layer orthogonalization (\texttt{Llama-3.1-8B-Abliterated}) decouples expressed text behavior ($0.0\%$ refusal) from intact $75\%$ internal ECCS geometry ($95.6\%$ stance cosine). Weight patching (\texttt{Weight CRISPR}) and \texttt{.plato\_mem} require white-box \texttt{embed\_tokens} / \texttt{mlp.down\_proj} access.
-    \item \textbf{Cross-Tokenizer Multi-Digit Numeric Merges \& Unstructured Prose:} While $K=4$ CSLS subword packets lift multi-subword entity $2$-hop generation $9.0\times$ ($6.2\% \to 56.2\%$) and recover $100\%$ of the $70\text{B}$ $1$-hop ceiling, single-digit tokens in $152\text{k}$ BPE can map onto $2$-digit merged tokens in $201\text{k}$ Tiktoken (\texttt{"1188"}), bounding multi-digit arithmetic items inside inline dossiers ($43.8\%$ overall; $63.6\%$ on entity/element hops). Extending \texttt{.plato\_bus} from structured entity pointer slots to dense $16\text{K}$ free-form prose summarization requires hierarchical span chunking on benchmarks such as LongBench and full HotpotQA.
-    \item \textbf{Reference Atlas Calibration for Legal/M\&A Forensics:} While Entry $X_{\text{RSA}}$ ($L_0+L_2$) achieves $5/5$ ($100\%$) blind parent attribution across our $20$-checkpoint gallery, establishing courtroom-grade false-positive $p$-values requires expanding the gallery beyond $20$ checkpoints to $50+$ models across \texttt{GLM}, \texttt{Yi}, and \texttt{DeepSeek-V3}.
-    \item \textbf{Attention-Head $W_{QK}/W_{OV}$ Homology:} Section~\ref{sec:rosetta_synergy} indexes $191{,}488$ \texttt{SwiGLU} \texttt{mlp.down\_proj} write neurons ($59.99\times$ peak enrichment; $0.22\%$ Top-$32$ causal modulation $52.5\% \to 87.5\%$). Extending static $(X, \text{ECCS})$ projection to attention $W_{QK}$ and $W_{OV}$ circuits remains an open direction.
+    \item \textbf{White-Box vs.\ Black-Box Masking \& Guard Boundary:} Output-layer orthogonalization (\texttt{Llama-3.1-8B-Abliterated}) decouples expressed text ($0.0\%$ refusal) from intact $75\%$ internal ECCS geometry ($95.6\%$ stance cosine), and urgent user-turn prompts can still contest system-role \texttt{.wcommit} guards on permissive closed APIs, underscoring why white-box $0.26\text{ ms}$ hidden-state interlocks (Section~\ref{sec:v18_frontier}) provide strictly stronger enforcement when weight access is available.
+    \item \textbf{Dimensionality-Transfer Hierarchy Across $(X, Z, Y)$:} Low-rank procedural ($Z$, rank $6$, $96.0\%$ GPA cosine) and executive ($Y$, $d_{\text{PR}}=7.39$, $95.3\%$ GPA cosine) operators transfer zero-pass across model families at near-ceiling ($90\%\text{ to }100\%$ decoding), whereas higher-rank proper-noun entity facts ($X$, $d_{\text{PR}}=24.44$) remain bounded around $41.7\%\text{ to }50.1\%$ zero-pass recall vs.\ $95.8\%$ for $1$-pass native ROME.
+    \item \textbf{Cross-Tokenizer Multi-Digit Numeric Merges \& Multimodal Horizon:} Single-digit tokens in $152\text{k}$ BPE can map onto $2$-digit merged tokens in $201\text{k}$ Tiktoken (\texttt{"1188"}), bounding inline multi-digit arithmetic slots, while extending pure-text ECCS \texttt{.skill} compilation zero-shot onto vision-language models (\texttt{Text $\to$ VLM}) is banked as a subsequent study.
 \end{enumerate}
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
 \small
 \bibitem{huh2024platonic} M. Huh, B. Cheung, T. Wang, and P. Isola. \emph{The Platonic Representation Hypothesis}. ICML 2024 (\texttt{arXiv:2405.07987}).
 \bibitem{zou2023repe} A. Zou et al. \emph{Representation Engineering: A Top-Down Approach to AI Transparency}. 2023 (\texttt{arXiv:2310.01405}).
@@ -399,7 +443,8 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
 \bibitem{huang2025platonic} Y. Huang et al. \emph{Cross-model Transferability among Large Language Models on the Platonic Representations of Concepts}. ACL 2025 (\texttt{arXiv:2501.02009}).
 \bibitem{fu2025cache} T. Fu et al. \emph{Cache-to-Cache: Direct Semantic Communication Between Large Language Models}. 2025 (\texttt{arXiv:2510.03215}).
 \bibitem{turturean2026steering} D. Turturean, D. Hadfield-Menell, and R. Ma. \emph{Steering Vector Transfer via Orthonormal Transformations and Semantic Pairing}. ICLR 2026 Submission (\texttt{OpenReview}).
-\bibitem{cheng2026platoskey} K. Cheng, J. Liu, C. Yau, and C. Re. \emph{Plato's Key: Closed-Form Linear Alignment Across Language Models}. Hazy Research, Stanford University, 2026.
+\bibitem{cheng2026platoskey} V. Cheng, J. Liu, M. Yau, and C. Re. \emph{Plato's Key: Closed-Form Linear Alignment Across Language Models}. Hazy Research, Stanford University, 2026.
+\bibitem{kim2026platoskey} R. Kim. \emph{Models Learn a Shared Fact Key Early, Then Refine Their Own: Plato's Key Over Training}. 2026 (\texttt{ryankim.me/blog/plato-key}).
 \bibitem{bandyopadhyay2026neuralese} A. Bandyopadhyay. \emph{Universal Neuralese: Multi-Family Latent Swarm Communication via Plato's Key}. 2026 (\texttt{github.com/Ayan-Bandyopadhyay/neuralese-swarms}).
 \bibitem{thinkingmachines2026inkling} Thinking Machines Lab. \emph{Inkling-2-Mini: Recurrent 3-Pass Mixture-of-Experts Language Model}. 2026 (\texttt{huggingface.co/thinkingmachines/Inkling-2-Mini}).
 \end{thebibliography}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-labelledby="title description">
+  <title id="title">ECCS halftone key favicon</title>
+  <desc id="description">An open geometric key cut from a single silhouette at 24 pixels.</desc>
+  <style>@media (prefers-color-scheme: dark) { .key { fill: #FFFFFF; } }</style>
+  <path class="key" fill="#000000" fill-rule="evenodd" transform="rotate(-17 12 12)"
+    d="M4.7 6.85H8.45C9.69 6.85 10.7 7.86 10.7 9.1V10.25H20.85L21.75 11.05V15.45H19.88V13.45H18.14V14.85H16.4V12.7H10.7V14.95C10.7 16.17 9.71 17.15 8.5 17.15H4.7C3.49 17.15 2.5 16.17 2.5 14.95V9.05C2.5 7.84 3.49 6.85 4.7 6.85Z
+      M4.98 8.75C4.55 8.75 4.2 9.1 4.2 9.53V14.47C4.2 14.9 4.55 15.25 4.98 15.25H8.15C8.58 15.25 8.93 14.9 8.93 14.47V9.53C8.93 9.1 8.58 8.75 8.15 8.75Z"/>
+</svg>

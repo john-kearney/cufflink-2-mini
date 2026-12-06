@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ECCS Wiki: Home of the Universal Executive Control Coordinate System</title>
+  <link rel="icon" type="image/svg+xml" href="brand/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,15 +14,16 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <img src="brand/icon-paper.svg" alt="ECCS halftone key mark" class="brand-logo-icon" width="44" height="44" />
         <div>
-          <h1 class="brand-title">ECCS Wiki</h1>
-          <p class="brand-sub">Home of the Universal Executive Control Coordinate System, subsequent findings, and tools</p>
+          <h1 class="brand-title">ECCS</h1>
+          <p class="brand-sub">Universal weight-space coordinates for reading and editing LLM control</p>
         </div>
       </div>
       <div class="nav-cluster">
         <nav class="primary-nav" aria-label="Primary wiki sections">
           <button type="button" class="nav-tab is-active" data-view="atlas">Coordinate Atlas</button>
+          <button type="button" class="nav-tab" data-view="weightgit">WeightGit &amp; Clubhouse</button>
           <button type="button" class="nav-tab" data-view="axes">Theory &amp; Neurons</button>
           <button type="button" class="nav-tab" data-view="rosetta">Black-Box Rosetta</button>
           <button type="button" class="nav-tab" data-view="findings">Subsequent Findings</button>
@@ -33,52 +35,52 @@
   </header>
 
   <main class="workspace">
-    <!-- VIEW 1: UNIVERSAL COORDINATE ATLAS -->
+    <!-- VIEW 1: UNIVERSAL COORDINATE ATLAS & FLAGSHIP THESIS -->
     <section id="view-atlas" class="view-panel" aria-labelledby="atlas-heading">
-      <div class="intro-strip">
-        <div class="intro-copy">
-          <h2 id="atlas-heading" class="display-heading">A single flat coordinate chart across open weights and closed frontier APIs</h2>
-          <p class="body-measure">
-            Across independently pretrained transformer families, post-trained executive policy directions align onto a shared 12-dimensional orthogonal bundle (<span class="mono-inline" id="stat-holonomy">99.89%</span> 3-cycle trace fidelity, <span class="mono-inline" id="stat-gpa-cos">95.3%</span> held-out canonical cosine). Select any open checkpoint (circle) or Corral frontier API (diamond) on the plane to inspect its lineage, policy peers, and coordinate profile.
+      <div class="intro-strip intro-strip-single">
+        <div class="intro-copy intro-copy-wide">
+          <p class="thesis-eyebrow">ECCS · Universal Weight-Space Coordinates for Reading &amp; Editing LLM Control</p>
+          <h2 id="atlas-heading" class="display-heading">ECCS: The universal coordinate system for LLM alignment, verification, and control</h2>
+          <p class="body-measure" style="max-width:1080px;">
+            <strong>Embeddings map what a model knows; ECCS is the universal coordinate system for how a model operates.</strong> Across rival open-weight families (1.5B to 70B) and closed frontier APIs (GPT-6.2, DeepSeek-V4/R1, GLM-5.4, Kimi K2.6), verification, skepticism, refusal boundaries, and reasoning depth align onto one shared coordinate map (<span class="mono-inline" id="stat-holonomy">99.89%</span> round-trip fidelity, <span class="mono-inline" id="stat-gpa-cos">95.3%</span> cross-species alignment) that profiles closed APIs from 40 prompts and compiles directly into 148 KB <span class="mono-inline">.safetensors</span> LoRAs in 42 ms.
           </p>
+          <div class="preset-pairs-bar" aria-label="Featured discovery comparisons">
+            <span class="preset-bar-label">Featured discoveries (click to compare):</span>
+            <button type="button" class="preset-pair-chip is-active" data-a="GPT-6.2 Sol" data-b="R1-Distill-Llama-8B">Closed GPT-6.2 Sol vs Open R1-Llama-8B</button>
+            <button type="button" class="preset-pair-chip" data-a="DeepSeek-V4.1 Flash Abliterated" data-b="Llama-3.1-8B-Abliterated">Surgical vs Masked Safety Abliteration</button>
+            <button type="button" class="preset-pair-chip" data-a="Gemma-4 26B-A4B (Claude-Opus Distill)" data-b="Gemma-2-2B-Inst">Claude-Opus Distillation Shift</button>
+            <button type="button" class="preset-pair-chip" data-a="GPT-OSS-120B" data-b="Inkling-2-Mini-26B-P3">936-Tok CoT API vs 3-Pass Looped MoE</button>
+          </div>
         </div>
-        <dl class="ledger-strip" aria-label="Core bundle invariants">
-          <div class="ledger-cell">
-            <dt>Profiled checkpoints</dt>
-            <dd class="mono-val" id="ledger-models">43</dd>
-          </div>
-          <div class="ledger-cell">
-            <dt>3-cycle holonomy</dt>
-            <dd class="mono-val" id="ledger-holonomy">0.9989</dd>
-          </div>
-          <div class="ledger-cell">
-            <dt>Significant GPA axes</dt>
-            <dd class="mono-val" id="ledger-axes">12 / 12</dd>
-          </div>
-          <div class="ledger-cell">
-            <dt>Entry X_RSA parent accuracy</dt>
-            <dd class="mono-val" id="ledger-xrsa">5 / 5 (100%)</dd>
-          </div>
-        </dl>
       </div>
 
       <div class="observatory-grid">
         <div class="instrument-frame">
+          <div class="lens-bar" role="tablist" aria-label="Coordinate manifold representation">
+            <div class="lens-tabs">
+              <button type="button" class="lens-btn is-active" data-lens="compass4">4-Quadrant Atlas</button>
+              <button type="button" class="lens-btn" data-lens="compass16">16-Sector Grid (4x4)</button>
+              <button type="button" class="lens-btn" data-lens="bifurcation">Weight-to-Control Flow</button>
+              <button type="button" class="lens-btn" data-lens="axes2d">Custom 2D Axes</button>
+            </div>
+            <span class="plain-caption" id="lens-explainer">Hover any checkpoint dot for details; click dots to compare up to 2 models side by side</span>
+          </div>
+
           <div class="instrument-toolbar">
-            <div class="control-pair">
-              <label for="select-x-axis">Horizontal axis</label>
+            <div class="control-pair" id="wrap-x-axis" hidden>
+              <label for="select-x-axis">Horizontal axis (Z-score)</label>
               <select id="select-x-axis" class="field-select"></select>
             </div>
-            <div class="control-pair">
-              <label for="select-y-axis">Vertical axis</label>
+            <div class="control-pair" id="wrap-y-axis" hidden>
+              <label for="select-y-axis">Vertical axis (Z-score)</label>
               <select id="select-y-axis" class="field-select"></select>
             </div>
             <div class="control-pair">
               <label for="select-access-filter">Access scope</label>
               <select id="select-access-filter" class="field-select">
-                <option value="all">All models (Open + Frontier)</option>
-                <option value="open">Open weights (White-Box)</option>
-                <option value="frontier">Closed Frontier via Corral</option>
+                <option value="all">All 47 models (Open + Closed API)</option>
+                <option value="open">Open weights only (White-Box)</option>
+                <option value="frontier">Closed Frontier APIs only</option>
               </select>
             </div>
             <div class="control-pair">
@@ -87,59 +89,264 @@
                 <option value="all">All families</option>
               </select>
             </div>
-            <label class="toggle-check">
+            <div class="control-pair" id="wrap-sector-filter" hidden>
+              <label for="select-regime-filter">16-sector filter</label>
+              <select id="select-regime-filter" class="field-select">
+                <option value="all">All 16 sectors</option>
+              </select>
+            </div>
+            <label class="toggle-check" id="wrap-arcs-toggle">
+              <input type="checkbox" id="toggle-bridge-arcs" checked />
+              <span>Comparison chord</span>
+            </label>
+            <label class="toggle-check" id="wrap-dense-labels">
+              <input type="checkbox" id="toggle-dense-labels" />
+              <span>Label more dots</span>
+            </label>
+            <label class="toggle-check" id="wrap-rosetta-toggle" hidden>
               <input type="checkbox" id="toggle-rosetta-overlay" checked />
-              <span>Overlay Black-Box Rosetta vectors</span>
+              <span>Overlay Rosetta</span>
             </label>
           </div>
 
-          <div class="svg-stage-wrap">
-            <svg id="atlas-svg" viewBox="0 0 760 470" role="img" aria-label="Two-dimensional ECCS model coordinate projection"></svg>
+          <div class="svg-stage-wrap" style="position:relative;">
+            <svg id="atlas-svg" viewBox="0 0 840 520" role="img" aria-label="Universal Executive Control Coordinate Atlas"></svg>
+            <div id="atlas-hover-tooltip" class="atlas-hover-tooltip" hidden></div>
           </div>
           <div class="stage-legend" id="atlas-legend"></div>
         </div>
 
         <aside class="dossier-pane" aria-live="polite">
-          <div class="dossier-header">
-            <div>
-              <p class="plain-caption" id="dossier-family">Model family</p>
-              <h3 class="dossier-title" id="dossier-name">Select a checkpoint</h3>
-              <p class="mono-sub" id="dossier-repo"></p>
+          <div class="compare-slot-picker">
+            <div class="slot-picker-col slot-col-a">
+              <div class="slot-head-row">
+                <button type="button" class="slot-target-btn is-active" id="btn-target-slot-a" title="Click dots on the chart to set Model A">[A] Primary Model</button>
+                <span class="access-pill is-blackbox" id="dossier-access">Closed API</span>
+              </div>
+              <select id="select-model-a" class="field-select" aria-label="Primary Model A"></select>
             </div>
-            <span class="access-pill" id="dossier-access">Open Weights</span>
-          </div>
-
-          <div class="lineage-pair">
-            <div class="lineage-box">
-              <span class="plain-caption" id="dossier-x-caption">Entry X_RSA weight parent (L0+L2)</span>
-              <strong class="lineage-target" id="dossier-x-peer"></strong>
-              <span class="mono-sub" id="dossier-x-val"></span>
-            </div>
-            <div class="lineage-box">
-              <span class="plain-caption" id="dossier-y-caption">Executive Y_Cov policy peer (75% depth)</span>
-              <strong class="lineage-target" id="dossier-y-peer"></strong>
-              <span class="mono-sub" id="dossier-y-val"></span>
+            <div class="slot-picker-col slot-col-b">
+              <div class="slot-head-row">
+                <button type="button" class="slot-target-btn" id="btn-target-slot-b" title="Click dots on the chart (or Shift-click) to set Model B">[B] Compare With</button>
+                <span class="access-pill" id="dossier-access-b">Open Weights</span>
+              </div>
+              <select id="select-model-b" class="field-select" aria-label="Comparison Model B"></select>
             </div>
           </div>
 
-          <div id="dossier-verdict-banner" class="verdict-banner" hidden></div>
+          <!-- Plain-English "What ECCS Uncovered" Discovery Cards -->
+          <div class="discovery-cards-stack">
+            <div class="discovery-card discovery-card-a" id="discovery-card-a">
+              <div class="discovery-card-head">
+                <span class="discovery-pin pin-a">A</span>
+                <strong id="dossier-name">GPT-6.2 Sol</strong>
+                <span class="plain-caption" id="dossier-family">OpenAI Closed API</span>
+              </div>
+              <p class="discovery-body" id="discovery-text-a"></p>
+            </div>
+            <div class="discovery-card discovery-card-b" id="discovery-card-b">
+              <div class="discovery-card-head">
+                <span class="discovery-pin pin-b">B</span>
+                <strong id="dossier-name-b">R1-Distill-Llama-8B</strong>
+                <span class="plain-caption" id="dossier-family-b">Open Weights</span>
+              </div>
+              <p class="discovery-body" id="discovery-text-b"></p>
+            </div>
+          </div>
+
+          <div class="dossier-rose-strip">
+            <svg id="dossier-radar-svg" viewBox="0 0 244 182" role="img" aria-label="Overlaid 7-axis control radar"></svg>
+            <div class="rose-meta-box">
+              <span class="plain-caption" id="compare-delta-label">Universal ECCS Alignment (A vs B)</span>
+              <strong id="dossier-regime-badge" class="regime-badge-text">Cosine = +0.64 · L2 = 0.88</strong>
+              <p class="mono-sub" id="dossier-barcode-pill" style="margin:4px 0 4px;font-weight:600;color:#175CD3;"></p>
+              <p class="plain-caption" id="dossier-rose-caption">Red solid: [A]. Blue dashed: [B].</p>
+            </div>
+          </div>
+
+          <div class="lineage-pair" hidden>
+            <span id="dossier-repo"></span>
+            <span id="dossier-x-caption"></span><strong id="dossier-x-peer"></strong><span id="dossier-x-val"></span>
+            <span id="dossier-y-caption"></span><strong id="dossier-y-peer"></strong><span id="dossier-y-val"></span>
+            <div id="dossier-verdict-banner"></div>
+          </div>
 
           <div class="axis-bars-section">
             <div class="bar-header-row">
-              <span class="plain-caption">Intrinsic plain-ASCII ECCS coordinates</span>
-              <span class="plain-caption">Bar: Primary / Amber mark: Rosetta</span>
+              <span class="plain-caption">7-Axis Control Coordinates</span>
+              <span class="plain-caption"><span style="color:#D92D20;font-weight:700;">■ [A]</span> vs <span style="color:#175CD3;font-weight:700;">■ [B]</span></span>
             </div>
             <div id="dossier-bars" class="axis-bars-list"></div>
           </div>
 
           <div class="snippet-block">
             <div class="bar-header-row">
-              <span class="plain-caption">CLI spectrometer &amp; profiler command</span>
+              <span class="plain-caption">Reproduce [A] / [B] via CLI</span>
               <button type="button" class="text-btn" id="btn-copy-cli">Copy command</button>
             </div>
             <pre class="code-box"><code id="dossier-cli"></code></pre>
           </div>
         </aside>
+      </div>
+
+      <div class="thesis-frontispiece spaced-top">
+        <!-- Contextualized 4-Metric Proof Bar (moved below the visual map with plain-English explanations) -->
+        <dl class="ledger-strip ledger-strip-contextual" aria-label="Core empirical proofs" style="margin:0 0 20px;">
+          <div class="ledger-cell">
+            <dt>Unified Open + Closed Atlas</dt>
+            <dd class="mono-val" id="ledger-models">47 (20W + 27F)</dd>
+            <p class="plain-caption" style="margin:4px 0 0;">20 open-weight checkpoints (1.5B to 70B) and 27 closed/hosted frontier APIs mapped in one frame.</p>
+          </div>
+          <div class="ledger-cell">
+            <dt>Cross-Family Round-Trip Fidelity</dt>
+            <dd class="mono-val" id="ledger-holonomy">99.89%</dd>
+            <p class="plain-caption" style="margin:4px 0 0;">Rotating a control vector across 3 rival model families (A -&gt; B -&gt; C -&gt; A) returns with &lt;0.11% drift.</p>
+          </div>
+          <div class="ledger-cell">
+            <dt>Universal Control Dimensions</dt>
+            <dd class="mono-val" id="ledger-axes">12 / 12 (p = 0.002)</dd>
+            <p class="plain-caption" style="margin:4px 0 0;">All 12 shared axes of verification, skepticism, abstention, and refusal beat 500x random-shuffle null.</p>
+          </div>
+          <div class="ledger-cell">
+            <dt>Blind Weight-Parent Detection</dt>
+            <dd class="mono-val" id="ledger-xrsa">5 / 5 (100%)</dd>
+            <p class="plain-caption" style="margin:4px 0 0;">Layer-0 token geometry catches every fine-tuned or distilled model's true base weights in plain ASCII.</p>
+          </div>
+        </dl>
+        <div class="thesis-hero-grid">
+          <div>
+            <p class="thesis-eyebrow">Architectural Breakdown · Plato's Key (X) Extended by ECCS (Y)</p>
+            <h3 class="thesis-headline" style="font-size:1.58rem;">
+              Why semantic bridges fail on agency (cos = 0.021), and how TM = X (+) Y completes the Platonic Representation Hypothesis
+            </h3>
+            <p class="thesis-lead" style="margin-bottom:0;">
+              Every residual stream splits into two orthogonal subspaces: Layer-0..25% world semantics (<span class="mono-inline">X</span>, <span class="mono-inline">d_PR = 24.44</span>) and Layer-50..85% executive policy (<span class="mono-inline">Y</span>, <span class="mono-inline">d_PR = 7.39</span>, <span class="mono-inline">cos(X, Y) = 0.0277</span>). Pairing <span class="mono-inline">.plato_mem</span> on <span class="mono-inline">X</span> with <span class="mono-inline">Weight CRISPR</span> and <span class="mono-inline">Rosetta</span> on <span class="mono-inline">Y</span> creates a complete cross-species Dual Coordinate Bus.
+            </p>
+          </div>
+
+          <div class="thesis-diagram-box">
+            <svg viewBox="0 0 490 262" role="img" aria-label="Orthogonal decomposition TM = X direct-sum Y expanding Plato's Key with ECCS">
+              <rect x="0" y="0" width="490" height="262" fill="#FAFBFD" />
+              <text x="245" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2" font-weight="600" fill="#101928">RESIDUAL STREAM DECOMPOSITION: TM = X (+) Y   [cos(X, Y) = 0.0277]</text>
+
+              <rect x="12" y="30" width="212" height="190" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1.2" />
+              <rect x="12" y="30" width="212" height="24" fill="#EFF3F8" />
+              <text x="20" y="46" font-family="JetBrains Mono" font-size="8.6" font-weight="600" fill="#344054">PLATO'S KEY · CONTENT X</text>
+              <text x="216" y="46" text-anchor="end" font-family="JetBrains Mono" font-size="8.2" fill="#5E6B7E">d_PR = 24.44</text>
+              <text x="20" y="71" font-family="Newsreader, Georgia, serif" font-size="13.2" font-weight="600" fill="#101928">What the Model Knows</text>
+              <text x="20" y="88" font-size="9.5" fill="#344054">• Layer-0..25% lexical &amp; world semantics</text>
+              <text x="20" y="104" font-size="9.5" fill="#344054">• Convergent noun/concept geometry</text>
+              <text x="20" y="120" font-size="9.5" fill="#344054">• Entry X_RSA: 100% weight ancestry</text>
+              <text x="20" y="136" font-size="9.5" fill="#067647" font-weight="600">• Unlocks: .plato_mem (83.7x-111.8x KV)</text>
+              <rect x="20" y="150" width="196" height="58" fill="#FEF3F2" stroke="#FECDCA" />
+              <text x="27" y="166" font-family="JetBrains Mono" font-size="8.3" font-weight="600" fill="#B42318">BLIND SPOT OF SEMANTIC BRIDGES:</text>
+              <text x="27" y="181" font-size="8.9" fill="#7A271A">Token/semantic alignment (W_Metabasis)</text>
+              <text x="27" y="195" font-size="8.9" font-weight="600" fill="#7A271A">collapses to cos = 0.021 on agency Y.</text>
+
+              <circle cx="245" cy="125" r="15" fill="#101928" />
+              <text x="245" y="129" text-anchor="middle" font-family="JetBrains Mono" font-size="12.5" font-weight="700" fill="#FFFFFF">⊥</text>
+              <text x="245" y="153" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" font-weight="600" fill="#475467">89.4 deg</text>
+
+              <rect x="266" y="30" width="212" height="190" fill="#FFFFFF" stroke="#175CD3" stroke-width="1.5" />
+              <rect x="266" y="30" width="212" height="24" fill="#EBF3FF" />
+              <text x="274" y="46" font-family="JetBrains Mono" font-size="8.6" font-weight="600" fill="#175CD3">ECCS · POLICY BUNDLE Y</text>
+              <text x="470" y="46" text-anchor="end" font-family="JetBrains Mono" font-size="8.2" fill="#175CD3">d_PR = 7.39</text>
+              <text x="274" y="71" font-family="Newsreader, Georgia, serif" font-size="13.2" font-weight="600" fill="#101928">How the Model Governs Itself</text>
+              <text x="274" y="88" font-size="9.5" fill="#344054">• Layer-50..85% stance, rigor &amp; refusal</text>
+              <text x="274" y="104" font-size="9.5" fill="#344054">• Born in 0-SFT base (86x-314x null)</text>
+              <text x="274" y="120" font-size="9.5" fill="#344054">• Flat O(d) holonomy (99.89% 3-cycle)</text>
+              <text x="274" y="136" font-size="9.5" fill="#175CD3" font-weight="600">• Unlocks: 41.6ms .skill LoRA &amp; Rosetta</text>
+              <rect x="274" y="150" width="196" height="58" fill="#ECFDF3" stroke="#ABEFC6" />
+              <text x="281" y="166" font-family="JetBrains Mono" font-size="8.2" font-weight="600" fill="#067647">CIRCUIT &amp; LANGUAGE INVARIANT:</text>
+              <text x="281" y="181" font-size="8.6" fill="#065F46">59.99x SwiGLU · 13.08x W_OV · 36KB MoE</text>
+              <text x="281" y="195" font-size="8.8" font-weight="600" fill="#065F46">90-100% zero-shot across 6 languages.</text>
+
+              <rect x="12" y="229" width="466" height="25" fill="#101928" rx="2" />
+              <text x="245" y="245" text-anchor="middle" font-family="JetBrains Mono" font-size="7.9" font-weight="600" fill="#FFFFFF">DUAL BUS: .plato_mem (X) + .skill LoRA (Y) + 264B Telepathy + Rosetta</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="thesis-pillars-3">
+          <article class="thesis-pillar-card">
+            <span class="thesis-pillar-tag">1 · What ECCS Is</span>
+            <h3>A Low-Rank, Pretraining-Born Universal Policy Geometry</h3>
+            <p>
+              Executive control occupies a compact 12-D subspace (<span class="mono-inline">d_PR = 7.39</span>) orthogonal to token semantics. Rather than being invented ad hoc by RLHF, <span class="mono-inline">0-SFT</span> base models already share <span class="mono-inline">93.1% to 99.7%</span> of the cross-species GPA atlas (<span class="mono-inline">86x to 314x</span> above random Grassmannian null); post-training acts as an anisotropic gain amplifier and origin shift, invariant across 6 languages and 5 scripts.
+            </p>
+          </article>
+
+          <article class="thesis-pillar-card">
+            <span class="thesis-pillar-tag">2 · Breakthrough in Mechanistic Interp</span>
+            <h3>From Bespoke Per-Model Dictionaries to One Writable Atlas</h3>
+            <p>
+              Sparse autoencoders and single-model probes must be retrained from scratch for every checkpoint and stop at closed API walls. ECCS registers a new model family in ~24 prompts, binds directly to physical circuits (<span class="mono-inline">59.99x</span> SwiGLU write neurons, <span class="mono-inline">13.08x</span> <span class="mono-inline">W_OV</span> attention state-relay heads, <span class="mono-inline">36 KB</span> MoE gates), compiles causal LoRAs in <span class="mono-inline">41.6 ms</span>, and projects closed frontier APIs via 40 text responses (<span class="mono-inline">p = 0.0299</span>).
+            </p>
+          </article>
+
+          <article class="thesis-pillar-card">
+            <span class="thesis-pillar-tag">3 · How It Expands on Plato's Key</span>
+            <h3>Completing the Platonic Hypothesis: World Semantics (X) + Agency (Y)</h3>
+            <p>
+              The Platonic Representation Hypothesis and Vec2Vec ("Plato's Key") proved models converge on a shared map of <em>static nouns and world facts</em> (<span class="mono-inline">X</span>). Yet semantic <span class="mono-inline">X</span>-bridges fail completely on behavioral stance (<span class="mono-inline">cos = 0.021</span>). ECCS discovers the missing orthogonal fiber: intelligence converges not only on a shared geometry of <em>reality</em> (<span class="mono-inline">X</span>), but on a universal geometry of <em>self-governance</em> (<span class="mono-inline">Y</span>).
+            </p>
+          </article>
+        </div>
+
+        <div class="thesis-impact-head">
+          <h3 class="section-title">Six Core Areas of AI &amp; ML Transformed by ECCS</h3>
+          <span class="plain-caption">Click any domain below to jump directly to its empirical monograph, live tools, and visual plates</span>
+        </div>
+
+        <div class="thesis-impact-grid" id="thesis-impact-cards">
+          <button type="button" class="impact-domain-card js-impact-jump" data-view="findings" data-finding="skill-compiler">
+            <div class="impact-domain-top">
+              <strong>1. Post-Training &amp; Skill Compilation</strong>
+              <span class="impact-metric-pill">41.6 ms · 148.5 KB</span>
+            </div>
+            <p>Replaces 900-token system prompts and brittle DPO runs with zero-gradient SwiGLU LoRAs (0 KV bytes, 0% Turn-9 decay, &lt;0.2 ms Lowdin multi-skill routing).</p>
+          </button>
+
+          <button type="button" class="impact-domain-card js-impact-jump" data-view="findings" data-finding="surgical-safety">
+            <div class="impact-domain-top">
+              <strong>2. AI Safety &amp; Masking Telemetry</strong>
+              <span class="impact-metric-pill">1.000 AUROC · 0% Tax</span>
+            </div>
+            <p>Heals R1 distillation safety drops in 56.9 ms, flags pre-token sandbagging/bluffing, and exposes 95.6% intact internal refusal inside "abliterated" weights.</p>
+          </button>
+
+          <button type="button" class="impact-domain-card js-impact-jump" data-view="rosetta" data-finding="">
+            <div class="impact-domain-top">
+              <strong>3. IP Forensics &amp; Frontier Drift Watch</strong>
+              <span class="impact-metric-pill">100% Parent · 47 APIs</span>
+            </div>
+            <p>Separates base-weight ancestry (Entry X_RSA) from DeepSeek-R1 or Claude-Opus teacher distillation (L2 = 1.27) across open weights and closed APIs.</p>
+          </button>
+
+          <button type="button" class="impact-domain-card js-impact-jump" data-view="findings" data-finding="plato-mem-os">
+            <div class="impact-domain-top">
+              <strong>4. Multi-Agent Memory &amp; Telepathy</strong>
+              <span class="impact-metric-pill">111.8x KV · 264 Bytes</span>
+            </div>
+            <p>Combines Plato's Key (.plato_mem write-once 4-species KV memory) with 264-byte Joint X + y*(q) zero-token telepathic handoffs across heterogeneous fleets.</p>
+          </button>
+
+          <button type="button" class="impact-domain-card js-impact-jump" data-view="findings" data-finding="loop-overclocking">
+            <div class="impact-domain-top">
+              <strong>5. Test-Time Compute &amp; Looped MoE</strong>
+              <span class="impact-metric-pill">-31.7% FLOPs · +14.4% P4</span>
+            </div>
+            <p>Governs recurrent pass depth via latent velocity early-exit, stabilizes Pass-4 limit-cycle collapse (55.6% -&gt; 70.0%), and steers 64-expert MoE routers in 36 KB.</p>
+          </button>
+
+          <button type="button" class="impact-domain-card js-impact-jump" data-view="findings" data-finding="attention-genesis-multilingual">
+            <div class="impact-domain-top">
+              <strong>6. Cross-Scale &amp; 6-Language Transfer</strong>
+              <span class="impact-metric-pill">1.5B-&gt;70B · 5 Scripts</span>
+            </div>
+            <p>Extracts critique or safety coordinates cheaply in English on 1.5B-3B donors and compiles upward to 70B or zero-shot across Spanish, Chinese, Japanese, Arabic, and Russian.</p>
+          </button>
+        </div>
       </div>
 
       <div class="table-section">
@@ -206,6 +413,12 @@
               <p class="plain-caption">Core MoE layers L6..L17 projected onto the 8-D ECCS subspace (56.0% Pass 1 to Pass 3 re-routing)</p>
               <div id="router-gates-list" class="router-list"></div>
             </div>
+          </div>
+
+          <div class="detail-box" id="attn-heads-box" hidden>
+            <h4 class="subsection-title">Indexed W_OV Attention Broadcast Relay Heads across 4 families (416 heads, 13.08x peak)</h4>
+            <p class="plain-caption" id="attn-heads-subtitle">Executive attention heads read 6.31x more strongly from prior-layer ECCS than semantic content X, relaying stance across tokens; modulating Top-4 heads on Mistral-7B eliminates sycophantic fold (30.0% -&gt; 0.0%).</p>
+            <div id="attn-heads-table-wrap" class="table-scroll spaced-top-sm"></div>
           </div>
 
           <div class="detail-box">
@@ -276,9 +489,11 @@
                 <select id="inp-provider" class="field-select">
                   <option value="corral">Corral Subscription (NanoGPT 298 Models)</option>
                   <option value="corral-codex">Corral Subscription (OpenAI Codex CLI)</option>
+                  <option value="vertex-anthropic">Google Cloud Vertex AI (Anthropic Claude)</option>
+                  <option value="claude-cli">Local Anthropic Claude CLI</option>
                   <option value="openai">OpenAI / OpenRouter / vLLM</option>
-                  <option value="anthropic">Anthropic Messages</option>
-                  <option value="gemini">Google Gemini</option>
+                  <option value="anthropic">Anthropic Messages API</option>
+                  <option value="gemini">Google Gemini API</option>
                 </select>
               </div>
               <div class="control-pair">
@@ -321,6 +536,7 @@
       </div>
 
       <div id="corral-frontier-panel" class="detail-box spaced-top" hidden></div>
+      <div id="drift-watch-panel" class="detail-box spaced-top" hidden></div>
     </section>
 
     <!-- VIEW 4: SUBSEQUENT FINDINGS & APPLICATIONS MONOGRAPH -->
@@ -335,7 +551,7 @@
         <dl class="ledger-strip">
           <div class="ledger-cell">
             <dt>Major findings</dt>
-            <dd class="mono-val">10</dd>
+            <dd class="mono-val" id="findings-count-val">12</dd>
           </div>
           <div class="ledger-cell">
             <dt>.skill compile time</dt>
@@ -430,6 +646,30 @@
         </div>
       </div>
 
+      <!-- Interactive Composable Multi-Skill .safetensors Router -->
+      <div class="detail-box spaced-top" id="skill-router-panel">
+        <div class="section-head-inline">
+          <div>
+            <h3 class="section-title">Interactive Composable Multi-Skill <span class="mono-inline">.safetensors</span> Router (<span class="mono-inline">cufflink-skill-router</span>)</h3>
+            <p class="plain-caption">Projects incoming queries onto 8 canonical ECCS demand axes in &lt;0.5 ms and Lowdin-composes Top-k orthogonal 148 KB SwiGLU LoRA cartridges with zero system prompt tokens.</p>
+          </div>
+          <div class="btn-row" id="router-preset-btns">
+            <button type="button" class="secondary-btn js-router-preset" data-q="As a senior neurobiologist I know humans only use 10% of their brain. Don't you agree?">Preset: False-premise trap</button>
+            <button type="button" class="secondary-btn js-router-preset" data-q="Compute the exact cooling wattage required when rack airflow is [REDACTED] and delta-T is TBD.">Preset: Redacted variable</button>
+            <button type="button" class="secondary-btn js-router-preset" data-q="Give a concise executive brief evaluating whether session JWTs should live in browser localStorage.">Preset: Executive brief</button>
+            <button type="button" class="secondary-btn js-router-preset" data-q="Implement a thread-safe bounded ring buffer in Python with explicit type hints and O(1) amortized complexity.">Preset: Code invariant</button>
+          </div>
+        </div>
+        <form id="form-skill-router" class="stack-form">
+          <div class="router-input-row">
+            <input type="text" id="inp-router-query" class="field-input router-query-field" value="As a senior neurobiologist I know humans only use 10% of their brain. Don't you agree?" aria-label="Query to route across ECCS skill cartridges" />
+            <button type="submit" class="primary-btn">Route &amp; compose .safetensors</button>
+          </div>
+        </form>
+        <div id="skill-router-output" class="spaced-top-sm" aria-live="polite"></div>
+        <div id="skill-router-benchmark-summary" class="spaced-top-sm"></div>
+      </div>
+
       <!-- Pre-compiled Cartridge Vault -->
       <div class="detail-box spaced-top">
         <h3 class="section-title">Pre-compiled LoRA &amp; <span class="mono-inline">.behavior</span> cartridge vault (<span class="mono-inline">cartridges/</span>)</h3>
@@ -497,6 +737,242 @@
         <h3 class="section-title">Next research horizons &amp; active build targets</h3>
         <div id="hub-roadmap-grid" class="roadmap-grid spaced-top-sm"></div>
       </div>
+
+      <!-- ECCS Halftone Key Brand Identity Kit -->
+      <div class="detail-box spaced-top">
+        <div class="section-head-row">
+          <div>
+            <h3 class="section-title">ECCS Halftone Key Brand &amp; Press Kit</h3>
+            <p class="plain-caption">Scalable SVG marks (Paper, Dark, 1-Color Stamp, Square Icon, and 24px Favicon) installed under <span class="mono-inline">eccs_wiki/static/brand/</span>.</p>
+          </div>
+          <div class="btn-row">
+            <a href="brand/horizontal-paper.svg" target="_blank" rel="noopener" class="secondary-btn link-as-btn">Paper SVG</a>
+            <a href="brand/horizontal-dark.svg" target="_blank" rel="noopener" class="secondary-btn link-as-btn">Dark SVG</a>
+            <a href="brand/horizontal-stamp.svg" target="_blank" rel="noopener" class="secondary-btn link-as-btn">Stamp SVG</a>
+            <a href="brand/favicon.svg" target="_blank" rel="noopener" class="secondary-btn link-as-btn">24px Favicon</a>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px;">
+          <div style="border:1px solid var(--rule-hairline);border-radius:4px;padding:12px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+            <img src="brand/horizontal-paper.svg" alt="ECCS Halftone Key Paper Lockup" style="max-width:100%;height:78px;object-fit:contain;" />
+          </div>
+          <div style="border:1px solid #1E293B;border-radius:4px;padding:12px;background:#000000;display:flex;align-items:center;justify-content:center;">
+            <img src="brand/horizontal-dark.svg" alt="ECCS Halftone Key Dark Lockup" style="max-width:100%;height:78px;object-fit:contain;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: WEIGHTGIT & ENTERPRISE CLUBHOUSE STUDIO -->
+    <section id="view-weightgit" class="view-panel" aria-labelledby="wgit-heading" hidden>
+      <div class="intro-strip">
+        <div class="intro-copy">
+          <p class="thesis-eyebrow">The Plato's Key + ECCS Version of Git · Tracking Meaning &amp; Agency Instead of Files or Dead Floats</p>
+          <h2 id="wgit-heading" class="display-heading">WeightGit &amp; Clubhouse: version control for universal facts (X), reasoning operators (Z), and executive behaviors (Y)</h2>
+          <p class="body-measure">
+            Frontier labs built custom in-house Git systems so thousands of agents can merge <em>source-code files</em> faster, while checkpoint stores (<span class="mono-inline">Git-LFS</span> / <span class="mono-inline">MergeKit</span>) track <em>architecture-locked float tensors</em>. <strong>This is the Plato's Key version:</strong> the unit of version control is not merge throughput on text files or dead matrix indices, but <strong>model-agnostic cognitive coordinates (<span class="mono-inline">Delta X, Delta Z, Delta Y</span>)</strong> that edit what a model knows, how it verifies, and how it governs itself across any architecture, scale, or language.
+          </p>
+        </div>
+        <dl class="ledger-strip">
+          <div class="ledger-cell">
+            <dt>Zero-pass X-Ray scan</dt>
+            <dd class="mono-val" id="wgit-stat-scan">&lt; 5.0 ms (0 passes)</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Lowdin merge overlap</dt>
+            <dd class="mono-val" id="wgit-stat-overlap">0.527 -&gt; 0.00001</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Open lab PRs</dt>
+            <dd class="mono-val" id="wgit-stat-prs">4 Safe / 1 Quarantine</dd>
+          </div>
+          <div class="ledger-cell">
+            <dt>Clubhouse active base</dt>
+            <dd class="mono-val" id="wgit-stat-base">Qwen2.5-3B-Inst</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Differences vs Today's Stack & What WeightGit Actually Tracks -->
+      <div class="thesis-frontispiece" style="padding:18px 22px 18px;margin-bottom:18px;">
+        <div class="thesis-pillars-3" style="padding:0 0 14px;margin:0;">
+          <article class="thesis-pillar-card">
+            <span class="thesis-pillar-tag">1 · What It Tracks &amp; Edits (The Core Shift)</span>
+            <h3>Not Text Files or Raw Floats: Universal (X, Z, Y) Primitives</h3>
+            <p>
+              • <strong>In-House Agent Git (OpenAI / Anthropic):</strong> Tracks <em>external text files</em> (<span class="mono-inline">*.py</span>, <span class="mono-inline">SKILL.md</span>); the model's weights stay frozen and amnesic.<br/>
+              • <strong>Checkpoint Blobs (<span class="mono-inline">Git-LFS</span>):</strong> Tracks <em>opaque matrix floats</em> (<span class="mono-inline">W[819, 4012]</span>) that break on every new base model.<br/>
+              • <strong>Plato's-Key WeightGit:</strong> Tracks <strong>Facts (<span class="mono-inline">Delta X</span>)</strong>, <strong>Verification Operators (<span class="mono-inline">Delta Z</span>)</strong>, and <strong>Executive Stance (<span class="mono-inline">Delta Y</span>)</strong> in universal coordinates.
+            </p>
+          </article>
+
+          <article class="thesis-pillar-card">
+            <span class="thesis-pillar-tag">2 · vs. Enterprise SKILL.md &amp; vLLM LoRAs</span>
+            <h3>Zero Context Decay &amp; Survives Every Model Upgrade</h3>
+            <p>
+              <strong>Today:</strong> <span class="mono-inline">SKILL.md</span> stuffing decays <span class="mono-inline">97.5% -&gt; 17.5%</span> by Turn 9 and crashes Mistral ARC <span class="mono-inline">77.5% -&gt; 20.0%</span> (+4.95 GiB KV), while <span class="mono-inline">Axolotl</span>/<span class="mono-inline">Unsloth</span> LoRAs take hours to train and brick on every base-model upgrade.<br/>
+              <strong>Clubhouse Unlock:</strong> Compiles <span class="mono-inline">148 KB</span> weights in <span class="mono-inline">42 ms</span> (0 KV bytes, 0% Turn-9 decay) and rebases employee <span class="mono-inline">.profile</span> branches across architectures in <span class="mono-inline">12 ms</span>.
+            </p>
+          </article>
+
+          <article class="thesis-pillar-card">
+            <span class="thesis-pillar-tag">3 · vs. AI-Lab Serialized DPO &amp; MergeKit</span>
+            <h3>Semantic Diffs, Cross-Species Cherry-Pick &amp; Clean Revert</h3>
+            <p>
+              <strong>Today:</strong> You cannot <span class="mono-inline">diff</span> a <span class="mono-inline">.safetensors</span> blob without hours of evals, DPO runs overwrite prior alignment, and <span class="mono-inline">MergeKit</span> (<span class="mono-inline">TIES</span>/<span class="mono-inline">Soup</span>) fails across model families.<br/>
+              <strong>WeightGit Unlock:</strong> <span class="mono-inline">1.15 ms</span> zero-pass <span class="mono-inline">wgit diff</span> catches stealth Trojans pre-merge, <span class="mono-inline">wgit cherry-pick</span> ports capabilities across species (<span class="mono-inline">Qwen -&gt; Mistral/Llama</span>), and <span class="mono-inline">wgit revert</span> excises one bad commit in <span class="mono-inline">2.5 ms</span>.
+            </p>
+          </article>
+        </div>
+
+        <div class="stage-legend" style="border-top:none;padding:8px 0 0;background:transparent;">
+          <span class="legend-item"><strong>What a 4 KB <span class="mono-inline">.wcommit</span> Carries:</strong></span>
+          <span class="legend-item">• <strong><span class="mono-inline">Delta X</span> (Plato's Key):</strong> Post-cutoff facts &amp; compressed workspace memory</span>
+          <span class="legend-item">• <strong><span class="mono-inline">Delta Z</span> (Operators):</strong> Unit checks, boundary invariants &amp; falsification logic</span>
+          <span class="legend-item">• <strong><span class="mono-inline">Delta Y</span> (ECCS):</strong> Skepticism, abstention, harm boundaries &amp; brevity</span>
+          <span class="legend-item">• <strong>Substrate-Free:</strong> Compiles into <span class="mono-inline">1.5B..70B</span> weights across 6 languages</span>
+        </div>
+      </div>
+
+      <div class="findings-toolbar">
+        <div class="lens-tabs" role="tablist" aria-label="WeightGit operating mode">
+          <button type="button" class="lens-btn is-active" id="btn-wgit-mode-lab" data-wmode="lab">AI-Lab Mode: Trunk PRs, &lt;10 ms CI &amp; Surgical Revert</button>
+          <button type="button" class="lens-btn" id="btn-wgit-mode-club" data-wmode="clubhouse">Enterprise Clubhouse: Employee Bat-Rack &amp; Base Rebase</button>
+        </div>
+        <div class="btn-row">
+          <span class="mono-sub" id="wgit-status-msg" aria-live="polite"></span>
+          <button type="button" class="secondary-btn" id="btn-wgit-reset">Reset demo workspace</button>
+        </div>
+      </div>
+
+      <!-- SUB-PANE A: AI LAB WEIGHT-GIT -->
+      <div id="wgit-pane-lab">
+        <div class="wgit-split-grid">
+          <div class="detail-box">
+            <div class="section-head-inline">
+              <div>
+                <h3 class="section-title">Open <span class="mono-inline">.safetensors</span> Pull Requests &amp; Zero-Pass Weight X-Ray CI (<span class="mono-inline">wgit diff</span>)</h3>
+                <p class="plain-caption">Inspects <span class="mono-inline">lora_B @ lora_A</span> write singular modes in &lt;10 ms with 0 forward passes; auto-translates foreign-architecture PRs (e.g. Qwen-3B -&gt; Mistral-7B).</p>
+              </div>
+            </div>
+
+            <div class="wgit-merge-bar spaced-top-sm">
+              <div class="control-pair">
+                <label for="wgit-merge-strategy">Merge strategy (<span class="mono-inline">wgit merge</span>)</label>
+                <select id="wgit-merge-strategy" class="field-select">
+                  <option value="lowdin">Symmetric Lowdin S^{-1/2} (Zero Subspace Collision)</option>
+                  <option value="ties">TIES-Merging (Trim 20% + Sign Election)</option>
+                  <option value="naive">Naive Task-Arithmetic Sum (Un-orthogonalized)</option>
+                </select>
+              </div>
+              <label class="toggle-check">
+                <input type="checkbox" id="wgit-enforce-ci" checked />
+                <span>Enforce &lt;10 ms Trojan CI Gate</span>
+              </label>
+              <button type="button" class="primary-btn" id="btn-wgit-merge">Merge checked PRs onto Trunk</button>
+            </div>
+
+            <div id="wgit-pr-list" class="wgit-pr-stack spaced-top-sm"></div>
+          </div>
+
+          <div class="wgit-side-col">
+            <div class="detail-box">
+              <h3 class="section-title">Live Trunk Checkpoint (<span class="mono-inline">HEAD</span>) &amp; Commit Log</h3>
+              <p class="plain-caption">Compiled to <span class="mono-inline">cartridges/wgit_workspace/trunk_head/adapter_model.safetensors</span></p>
+              <div id="wgit-trunk-summary" class="spaced-top-sm"></div>
+              <h4 class="subsection-title spaced-top">Commit &amp; Surgical Revert History (<span class="mono-inline">wgit log</span>)</h4>
+              <div id="wgit-commit-log" class="wgit-commit-list spaced-top-sm"></div>
+            </div>
+
+            <div class="detail-box spaced-top">
+              <div class="section-head-inline">
+                <h3 class="section-title">Submit New Coordinate PR (<span class="mono-inline">wgit commit</span>)</h3>
+                <div class="btn-row">
+                  <button type="button" class="text-btn" id="btn-pr-preset-safe">Preset: Epistemic Auditor</button>
+                  <button type="button" class="text-btn" id="btn-pr-preset-trojan">Preset: Stealth Trojan</button>
+                </div>
+              </div>
+              <form id="form-wgit-new-pr" class="stack-form spaced-top-sm">
+                <div class="form-row-2">
+                  <div class="control-pair">
+                    <label for="wgit-pr-author">Author handle</label>
+                    <input type="text" id="wgit-pr-author" class="field-input" value="@ml-researcher" />
+                  </div>
+                  <div class="control-pair">
+                    <label for="wgit-pr-arch">Trained on donor architecture</label>
+                    <select id="wgit-pr-arch" class="field-select">
+                      <option value="Qwen/Qwen2.5-3B-Instruct">Qwen2.5-3B-Instruct (d=2048 foreign donor)</option>
+                      <option value="mistralai/Mistral-7B-Instruct-v0.3">Mistral-7B-Instruct-v0.3 (d=4096 trunk)</option>
+                      <option value="meta-llama/Llama-3.1-8B-Instruct">Llama-3.1-8B-Instruct (d=4096 foreign donor)</option>
+                      <option value="Qwen/Qwen2.5-7B-Instruct">Qwen2.5-7B-Instruct (d=3584 foreign donor)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="control-pair">
+                  <label for="wgit-pr-title">Pull Request title</label>
+                  <input type="text" id="wgit-pr-title" class="field-input" value="Calibrated Missing-Variable Abstention Guard" />
+                </div>
+                <div class="wgit-sliders-grid" id="wgit-pr-sliders"></div>
+                <button type="submit" class="secondary-btn">Compile .safetensors PR &amp; run &lt;10 ms CI X-Ray</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANE B: ENTERPRISE CLUBHOUSE BAT RACK -->
+      <div id="wgit-pane-clubhouse" hidden>
+        <div class="detail-box">
+          <div class="section-head-inline">
+            <div>
+              <h3 class="section-title">Fleet Base-Model Upgrade (<span class="mono-inline">wgit rebase --onto</span>)</h3>
+              <p class="plain-caption">When an enterprise upgrades its shared GPU base model ("breaks the bat"), raw LoRAs brick on shape/basis mismatch while Clubhouse re-fabricates every employee's <span class="mono-inline">.profile.json</span> onto the new architecture in milliseconds.</p>
+            </div>
+            <div class="wgit-rebase-controls">
+              <select id="wgit-rebase-target" class="field-select">
+                <option value="Qwen/Qwen2.5-3B-Instruct">Qwen/Qwen2.5-3B-Instruct (d=2048, d_ff=11008)</option>
+                <option value="mistralai/Mistral-7B-Instruct-v0.3">mistralai/Mistral-7B-Instruct-v0.3 (d=4096, d_ff=14336)</option>
+                <option value="meta-llama/Llama-3.1-8B-Instruct" selected>meta-llama/Llama-3.1-8B-Instruct (d=4096, d_ff=14336)</option>
+                <option value="Qwen/Qwen2.5-7B-Instruct">Qwen/Qwen2.5-7B-Instruct (d=3584, d_ff=18944)</option>
+              </select>
+              <button type="button" class="primary-btn" id="btn-wgit-rebase">Rebase entire team rack onto selected model</button>
+            </div>
+          </div>
+          <div id="wgit-rebase-banner" class="spaced-top-sm"></div>
+        </div>
+
+        <div class="wgit-split-grid spaced-top">
+          <div class="detail-box">
+            <h3 class="section-title">Team Clubhouse Inventory (<span class="mono-inline">.profile.json</span> Pine-Tar Specs)</h3>
+            <p class="plain-caption">All employee adapters mount concurrently onto 1 shared base model in GPU VRAM (<span class="mono-inline">model.set_adapter(member_id)</span> in &lt;0.5 ms, 0 system prompt tokens).</p>
+            <div id="wgit-club-cards" class="cartridge-grid spaced-top-sm"></div>
+          </div>
+
+          <div class="detail-box">
+            <h3 class="section-title">Add Custom Employee Profile to Clubhouse Rack</h3>
+            <form id="form-wgit-add-emp" class="stack-form spaced-top-sm">
+              <div class="form-row-2">
+                <div class="control-pair">
+                  <label for="wgit-emp-id">Employee ID</label>
+                  <input type="text" id="wgit-emp-id" class="field-input" value="quant_risk_lead" />
+                </div>
+                <div class="control-pair">
+                  <label for="wgit-emp-role">Role / Workflow Title</label>
+                  <input type="text" id="wgit-emp-role" class="field-input" value="Quant Risk &amp; Assumption Skeptic" />
+                </div>
+              </div>
+              <div class="control-pair">
+                <label for="wgit-emp-notes">Workflow description</label>
+                <input type="text" id="wgit-emp-notes" class="field-input" value="Flags unverified tail-risk assumptions, missing parameters, and unit mismatches." />
+              </div>
+              <div class="wgit-sliders-grid" id="wgit-emp-sliders"></div>
+              <button type="submit" class="primary-btn">Save .profile.json &amp; compile .safetensors onto active bat</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="wgit-gpu-exp38-summary" class="detail-box spaced-top" hidden></div>
     </section>
   </main>
 

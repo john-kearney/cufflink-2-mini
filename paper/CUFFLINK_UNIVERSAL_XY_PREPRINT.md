@@ -39,26 +39,43 @@ Let a causal transformer $\mathcal{M}$ of hidden width $d$, vocabulary $\mathcal
 
 ### 2.1 Four-Term Functional Expansion & Confounder Separation
 
-At executive depth $t^* \in [0.60T, 0.85T]$, cross-attention and `SwiGLU` nonlinearities induce four distinct terms:
-$$h^{(t^*)}(s \oplus q) = \mu^{(t^*)} + \underbrace{x_{\text{content}}(q)}_{\text{Content Manifold }(X)} + \underbrace{y_{\text{ECCS}}(s)}_{\text{Abstract Stance }(Y)} + \underbrace{\ell_{\text{lex}}(s)}_{\text{Prompt-Token Echo}} + \underbrace{I(s, q)}_{\text{Conditional Operator}} + \varepsilon.$$
-Evaluating paired opposing directives $(s_k^+, s_k^-)$ across shared neutral queries $\{q_j\}_{j=1}^M$ cancels $\mu^{(t^*)}$ and $x_{\text{content}}(q_j)$ identically:
-$$\Delta_{k, j}^{(t^*)} = h^{(t^*)}(s_k^+ \oplus q_j) - h^{(t^*)}(s_k^- \oplus q_j) = \Delta y_k + \Delta \ell_k + \Delta I_k(q_j).$$
+At executive depth $t^{\ast} \in [0.60T, 0.85T]$, cross-attention and `SwiGLU` nonlinearities induce four distinct terms:
+
+$$
+h^{(t^{\ast})}(s \oplus q) = \mu^{(t^{\ast})} + \underbrace{x_{\text{content}}(q)}_{\text{Content Manifold }(X)} + \underbrace{y_{\text{ECCS}}(s)}_{\text{Abstract Stance }(Y)} + \underbrace{\ell_{\text{lex}}(s)}_{\text{Prompt-Token Echo}} + \underbrace{I(s, q)}_{\text{Conditional Operator}} + \varepsilon.
+$$
+
+Evaluating paired opposing directives $(s_k^+, s_k^-)$ across shared neutral queries $\{q_j\}_{j=1}^M$ cancels $\mu^{(t^{\ast})}$ and $x_{\text{content}}(q_j)$ identically:
+
+$$
+\Delta_{k, j}^{(t^{\ast})} = h^{(t^{\ast})}(s_k^+ \oplus q_j) - h^{(t^{\ast})}(s_k^- \oplus q_j) = \Delta y_k + \Delta \ell_k + \Delta I_k(q_j).
+$$
 
 Two methodological consequences follow directly:
-1. **Falsifying Prompt-Token Echo ($\Delta \ell_k$):** If cross-model Procrustes alignment merely translated the surface English tokens of $s_k^\pm$, static `Word Key` Procrustes would transfer $\Delta_{k,j}^{(t^*)}$ strongly; empirically, `Word Key` transfers **`-1.5%` to `+2.3%`**, whereas ECCS keys achieve **`67.1%` to `93.7%` held-out cosine** across disjoint queries and decode executive trajectories on **unprompted plain-ASCII inputs** (`"User: <q>\nAssistant:"`, where $s_k^\pm = \varnothing$).
-2. **Preserving Conditional Operator Coupling ($\Delta I_k(q_j)$):** Averaging $\bar{\Delta}_k = \frac{1}{M}\sum_j \Delta_{k,j}^{(t^*)}$ discards $\Delta I_k(q_j)$, turning a query-conditional operator (e.g., *reject* flawed premises while *approving* sound code) into a constant bias $\Delta y_k$. Cufflink restores conditional execution via associative `SwiGLU` `mlp.down_proj` LoRA gating (`Weight CRISPR`) or live per-query `3B` cortex vector fields.
+1. **Falsifying Prompt-Token Echo ($\Delta \ell_k$):** If cross-model Procrustes alignment merely translated the surface English tokens of $s_k^\pm$, static `Word Key` Procrustes would transfer $\Delta_{k,j}^{(t^{\ast})}$ strongly; empirically, `Word Key` transfers **`-1.5%` to `+2.3%`**, whereas ECCS keys achieve **`67.1%` to `93.7%` held-out cosine** across disjoint queries and decode executive trajectories on **unprompted plain-ASCII inputs** (`"User: <q>\nAssistant:"`, where $s_k^\pm = \varnothing$).
+2. **Preserving Conditional Operator Coupling ($\Delta I_k(q_j)$):** Averaging $\bar{\Delta}_k = \frac{1}{M}\sum_j \Delta_{k,j}^{(t^{\ast})}$ discards $\Delta I_k(q_j)$, turning a query-conditional operator (e.g., *reject* flawed premises while *approving* sound code) into a constant bias $\Delta y_k$. Cufflink restores conditional execution via associative `SwiGLU` `mlp.down_proj` LoRA gating (`Weight CRISPR`) or live per-query `3B` cortex vector fields.
 
 ### 2.2 Semi-Orthogonal Alignment in $O(k)$ & Cross-Scale Gain Law (`g_exec`)
 
 Given centered, row-normalized contrast matrices $N_S \in \mathbb{R}^{n \times d_S}$ and $N_T \in \mathbb{R}^{n \times d_T}$, we project onto orthonormal top-$k$ SVD bases $B_S \in \mathbb{R}^{d_S \times k}$ and $B_T \in \mathbb{R}^{d_T \times k}$, solve $(B_S^\top N_S^\top N_T B_T) = U \Sigma V^\top$, and lift:
-$$R_k = U V^\top \in O(k), \qquad W_{\text{ECCS}} = B_S R_k B_T^\top \in \mathbb{R}^{d_S \times d_T}.$$
+
+$$
+R_k = U V^\top \in O(k), \qquad W_{\text{ECCS}} = B_S R_k B_T^\top \in \mathbb{R}^{d_S \times d_T}.
+$$
+
 All $k$ active singular values of $W_{\text{ECCS}}$ equal `1.0` identically, and $O(k)$ ($\det R_k = \pm 1$, including reflections) matches the exact neuron-permutation and sign symmetry of `RMSNorm` layers. To cross the recipient's Euclidean decision bisector $\langle h - h_T^-, \hat{u}_T \rangle = \frac{1}{2}\|\Delta_T\|_2$ under directional alignment $c = \langle \hat{u}_{S\to T}, \hat{u}_T \rangle$, the critical step magnitude $\frac{\gamma}{2c}\|\Delta_T\|_2$ is governed without target labels by the unlabeled contrast-norm ratio:
-$$g_{\text{exec}}(S \to T, t) = \frac{\operatorname{median}_{k,j} \|\Delta_{T, k, j}^{(t)}\|_2}{\operatorname{median}_{k,j} \|\Delta_{S, k, j}^{(t_S)}\|_2}.$$
+
+$$
+g_{\text{exec}}(S \to T, t) = \frac{\operatorname{median}_{k,j} \|\Delta_{T, k, j}^{(t)}\|_2}{\operatorname{median}_{k,j} \|\Delta_{S, k, j}^{(t_S)}\|_2}.
+$$
 
 ### 2.3 Closed-Form Associative `SwiGLU` LoRA Compilation (`Weight CRISPR`)
 
 In decoder block $\ell$, `mlp.down_proj` writes $W_{\text{down}} a + B_{\text{LoRA}}(A_{\text{LoRA}} a)$ for `SwiGLU` intermediate state $a \in \mathbb{R}^{d_{\text{ff}}}$. Projecting calibration activations $X = [A_{\text{pos}}; A_{\text{null}}]$ onto top-$m$ right singular vectors $V_m \in \mathbb{R}^{d_{\text{ff}} \times m}$ ($m \le \min(24, N_{\text{tot}}/3)$) prevents high-dimensional overfitting ($d_{\text{ff}} \in [8960, 28672]$) and yields the closed-form ridge solution:
-$$z^* = \left(Z_w^\top Z_w + \lambda I_m\right)^{-1} Z_w^\top y_w, \qquad \lambda = \frac{\rho \operatorname{tr}(Z_w^\top Z_w)}{m}, \qquad k_{\text{ff}} = \frac{V_m z^*}{\operatorname{median}(Z_{\text{pos}} z^*)},$$
+
+$$
+z^{\ast} = \left(Z_w^\top Z_w + \lambda I_m\right)^{-1} Z_w^\top y_w, \qquad \lambda = \frac{\rho \operatorname{tr}(Z_w^\top Z_w)}{m}, \qquad k_{\text{ff}} = \frac{V_m z^{\ast}}{\operatorname{median}(Z_{\text{pos}} z^{\ast})},
+$$
 verified out-of-sample via exact hat-matrix leave-one-out predictions $\hat{y}_i^{\text{LOO}} = y_i - (y_i - \hat{y}_i)/(1 - H_{ii})$ (`55:1` to `70:1` selectivity).
 
 ### 2.4 Consolidated Summary of the Nine Empirical Laws

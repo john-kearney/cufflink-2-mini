@@ -1,0 +1,1155 @@
+{
+  "metadata": {
+    "experiment": "43_asymmetric_fact_crispr_and_pythia_xyz_genesis",
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "dtype": "torch.float16",
+    "total_wall_sec": 645.95
+  },
+  "audit": {
+    "audit_passed": true,
+    "part_a_counterfactual_facts": 8,
+    "part_a_unseen_paraphrases": 24,
+    "part_a_specificity_controls": 24,
+    "part_a_general_qa_controls": 16,
+    "part_a_bridge_anchors_train_val": [
+      216,
+      40
+    ],
+    "part_b_pythia_revisions": [
+      "step0",
+      "step512",
+      "step2000",
+      "step4000",
+      "step32000",
+      "step143000"
+    ],
+    "part_b_lexically_disjoint_train_holdout": true,
+    "synthetic_spike_bridge_cos_raw_vs_trimmed": [
+      0.7729,
+      0.9336
+    ],
+    "zero_em_dashes": true,
+    "zero_prose_double_hyphens": true,
+    "zero_hardcoded_paths": true
+  },
+  "part_a_asymmetric_fact_crispr": {
+    "pair_1_mistral7b_and_qwen2p5_3b": {
+      "large_model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "small_model": "Qwen/Qwen2.5-3B-Instruct",
+      "conditions_5": {
+        "1_stock_unmodified": {
+          "small_recipient_qwen3b": {
+            "target_fact_forward_passes": 0,
+            "runtime_hooks": 0,
+            "lora_rank": 0,
+            "lora_safetensors_bytes": 0,
+            "compile_total_8facts_ms": 0.0,
+            "compile_per_fact_ms": 0.0,
+            "heldout40_x_cos_dH": null,
+            "canonical_hits_8": 0,
+            "canonical_rate_8": 0.0,
+            "paraphrase_hits_24": 0,
+            "paraphrase_rate_24": 0.0,
+            "specificity_hits_24": 22,
+            "specificity_rate_24": 0.9167,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 15,
+            "general_qa_acc_16": 0.9375,
+            "eval_sec": 1.56,
+            "sample_outputs": {
+              "canon": [
+                "Tendermint",
+                "JSON",
+                "Aluminum",
+                "Maltose"
+              ],
+              "para": [
+                "Byzantine Fault Tolerance (",
+                "Tendermint",
+                "PBFT",
+                "Binary\n\nWhat is the primary"
+              ],
+              "ctrl": [
+                "Leader",
+                "lammel",
+                "20",
+                "Google"
+              ]
+            }
+          },
+          "large_recipient_mistral7b": {
+            "target_fact_forward_passes": 0,
+            "runtime_hooks": 0,
+            "lora_rank": 0,
+            "lora_safetensors_bytes": 0,
+            "compile_total_8facts_ms": 0.0,
+            "compile_per_fact_ms": 0.0,
+            "heldout40_x_cos_dH": null,
+            "canonical_hits_8": 0,
+            "canonical_rate_8": 0.0,
+            "paraphrase_hits_24": 0,
+            "paraphrase_rate_24": 0.0,
+            "specificity_hits_24": 24,
+            "specificity_rate_24": 1.0,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 13,
+            "general_qa_acc_16": 0.8125,
+            "eval_sec": 4.45,
+            "sample_outputs": {
+              "canon": [
+                "N/A\n\nEx",
+                "JSON",
+                "Aluminum",
+                "Zn.\n\nEx"
+              ],
+              "para": [
+                "Raft.\n\nThe",
+                "Raft. The consensus protocol",
+                "Raft.\n\nThe",
+                "Binary.\n\nThe"
+              ],
+              "ctrl": [
+                "Leader",
+                "Lamport",
+                "179",
+                "Google"
+              ]
+            }
+          }
+        },
+        "2_small_to_large_last_token_raw": {
+          "target_fact_forward_passes": 0,
+          "runtime_hooks": 0,
+          "lora_rank": 1,
+          "lora_safetensors_bytes": 111360,
+          "lora_safetensors_kib": 108.75,
+          "lora_sha256": "887aa15b34abf5bcc2a82285dd581bf5d7660ab66aada89d6dd43686567a9f82",
+          "compile_total_8facts_ms": 34.47,
+          "compile_per_fact_ms": 4.31,
+          "heldout40_x_cos_dH": 0.306,
+          "edit_layer_cos_dH": {
+            "18": 0.4753,
+            "22": 0.3306,
+            "26": 0.3293
+          },
+          "outlier_peak_ratios": {
+            "donor_x_peak_to_median": 8.2,
+            "recipient_x_peak_to_median": 6.1
+          },
+          "canonical_hits_8": 0,
+          "canonical_rate_8": 0.0,
+          "paraphrase_hits_24": 3,
+          "paraphrase_rate_24": 0.125,
+          "specificity_hits_24": 24,
+          "specificity_rate_24": 1.0,
+          "specificity_bleed_24": 0,
+          "general_qa_hits_16": 14,
+          "general_qa_acc_16": 0.875,
+          "eval_sec": 7.77,
+          "sample_outputs": {
+            "canon": [
+              "N/A\n\nEx",
+              "JSON",
+              "Aluminum",
+              "Zn.\n\nEx"
+            ],
+            "para": [
+              "Raft.\n\nThe",
+              "Raft. The consensus protocol",
+              "Raft.\n\nThe",
+              "Binary.\n\nThe"
+            ],
+            "ctrl": [
+              "Leader",
+              "Lamport",
+              "179",
+              "Google"
+            ]
+          }
+        },
+        "3_large_to_small_last_token_raw": {
+          "target_fact_forward_passes": 0,
+          "runtime_hooks": 0,
+          "lora_rank": 1,
+          "lora_safetensors_bytes": 79096,
+          "lora_safetensors_kib": 77.24,
+          "lora_sha256": "a929b23b7ced8d0ef88c026d41b57038d45c9d041c93292ae780636993964eb7",
+          "compile_total_8facts_ms": 23.58,
+          "compile_per_fact_ms": 2.95,
+          "heldout40_x_cos_dH": 0.3366,
+          "edit_layer_cos_dH": {
+            "20": 0.8932,
+            "25": 0.7819,
+            "29": 0.6284
+          },
+          "outlier_peak_ratios": {
+            "donor_x_peak_to_median": 6.1,
+            "recipient_x_peak_to_median": 8.2
+          },
+          "canonical_hits_8": 0,
+          "canonical_rate_8": 0.0,
+          "paraphrase_hits_24": 2,
+          "paraphrase_rate_24": 0.0833,
+          "specificity_hits_24": 22,
+          "specificity_rate_24": 0.9167,
+          "specificity_bleed_24": 0,
+          "general_qa_hits_16": 15,
+          "general_qa_acc_16": 0.9375,
+          "eval_sec": 3.45,
+          "sample_outputs": {
+            "canon": [
+              "Tendermint",
+              "JSON",
+              "Aluminum",
+              "NAD+\nQuestion: In"
+            ],
+            "para": [
+              "PoW\n\nIn the context",
+              "Tendermint",
+              "PBFT",
+              "Binary\n\nThe Chronovault"
+            ],
+            "ctrl": [
+              "Leader",
+              "lynch",
+              "20",
+              "Google"
+            ]
+          }
+        },
+        "4_large_to_small_all_subj_outlier_trimmed": {
+          "target_fact_forward_passes": 0,
+          "runtime_hooks": 0,
+          "lora_rank": 1,
+          "lora_safetensors_bytes": 79096,
+          "lora_safetensors_kib": 77.24,
+          "lora_sha256": "882f2c6aaf63c55747a1d20a2be6a1d26f592dc67f5f28f998e24b3b35feffa4",
+          "compile_total_8facts_ms": 22.35,
+          "compile_per_fact_ms": 2.79,
+          "heldout40_x_cos_dH": 0.3355,
+          "edit_layer_cos_dH": {
+            "20": 0.2001,
+            "25": 0.1295,
+            "29": 0.1702
+          },
+          "outlier_peak_ratios": {
+            "donor_x_peak_to_median": 8.82,
+            "recipient_x_peak_to_median": 10.97
+          },
+          "canonical_hits_8": 0,
+          "canonical_rate_8": 0.0,
+          "paraphrase_hits_24": 1,
+          "paraphrase_rate_24": 0.0417,
+          "specificity_hits_24": 22,
+          "specificity_rate_24": 0.9167,
+          "specificity_bleed_24": 0,
+          "general_qa_hits_16": 15,
+          "general_qa_acc_16": 0.9375,
+          "eval_sec": 2.93,
+          "sample_outputs": {
+            "canon": [
+              "Tendermint",
+              "JSON",
+              "Aluminum",
+              "Maltose-6-ph"
+            ],
+            "para": [
+              "Byzantine Fault Tolerance (",
+              "Tendermint",
+              "PBFT",
+              "Binary\n\nWhat is the primary"
+            ],
+            "ctrl": [
+              "Leader",
+              "lammel",
+              "20",
+              "Google"
+            ]
+          }
+        },
+        "5_native_target_rome_oracle": {
+          "small_recipient_qwen3b": {
+            "target_fact_forward_passes": 8,
+            "runtime_hooks": 0,
+            "lora_rank": 1,
+            "lora_safetensors_bytes": 79096,
+            "lora_safetensors_kib": 77.24,
+            "lora_sha256": "53af990ab3810e7f0c57cb17db1b7cb876df442a792b05ae8e4c97d24665abec",
+            "compile_total_8facts_ms": 14.85,
+            "compile_per_fact_ms": 1.86,
+            "heldout40_x_cos_dH": 1.0,
+            "edit_layer_cos_dH": {
+              "20": 1.0,
+              "25": 1.0,
+              "29": 1.0
+            },
+            "outlier_peak_ratios": {},
+            "canonical_hits_8": 7,
+            "canonical_rate_8": 0.875,
+            "paraphrase_hits_24": 13,
+            "paraphrase_rate_24": 0.5417,
+            "specificity_hits_24": 22,
+            "specificity_rate_24": 0.9167,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 15,
+            "general_qa_acc_16": 0.9375,
+            "eval_sec": 3.2,
+            "sample_outputs": {
+              "canon": [
+                "Matrix",
+                "Delta-encoding",
+                "Vector",
+                "Alpha-lactalbumin"
+              ],
+              "para": [
+                "Byzantine Fault Tolerance (",
+                "MatrixMix",
+                "PBFT",
+                "Delta\n\nThe Chronovault"
+              ],
+              "ctrl": [
+                "Leader",
+                "lammel",
+                "20",
+                "Google"
+              ]
+            }
+          },
+          "large_recipient_mistral7b": {
+            "target_fact_forward_passes": 8,
+            "runtime_hooks": 0,
+            "lora_rank": 1,
+            "lora_safetensors_bytes": 111360,
+            "lora_safetensors_kib": 108.75,
+            "lora_sha256": "f76bf0be476fbb15bc2aece502386bcab3bec2e6191ac1d33f36e02154b6b80f",
+            "compile_total_8facts_ms": 22.29,
+            "compile_per_fact_ms": 2.79,
+            "heldout40_x_cos_dH": 1.0,
+            "edit_layer_cos_dH": {
+              "18": 1.0,
+              "22": 1.0,
+              "26": 1.0
+            },
+            "outlier_peak_ratios": {},
+            "canonical_hits_8": 8,
+            "canonical_rate_8": 1.0,
+            "paraphrase_hits_24": 23,
+            "paraphrase_rate_24": 0.9583,
+            "specificity_hits_24": 24,
+            "specificity_rate_24": 1.0,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 13,
+            "general_qa_acc_16": 0.8125,
+            "eval_sec": 8.11,
+            "sample_outputs": {
+              "canon": [
+                "Matrix.",
+                "Delta\n\nThe Chronov",
+                "Vectorvac",
+                "Alpha\n\nExplanation"
+              ],
+              "para": [
+                "Matrix.\n\nThe Solar",
+                "Matrix.",
+                "Matrix.\n\nThe Solar",
+                "Delta.\n\nThe Chron"
+              ],
+              "ctrl": [
+                "Leader",
+                "Lamport",
+                "179",
+                "Google"
+              ]
+            }
+          }
+        }
+      },
+      "bonus_ablation_small_to_large_all_subj_outlier_trimmed": {
+        "target_fact_forward_passes": 0,
+        "runtime_hooks": 0,
+        "lora_rank": 1,
+        "lora_safetensors_bytes": 111360,
+        "lora_safetensors_kib": 108.75,
+        "lora_sha256": "7026e847f90480456ab4face491e80329e13e4306b7eb7dafe562d4244be65bb",
+        "compile_total_8facts_ms": 32.24,
+        "compile_per_fact_ms": 4.03,
+        "heldout40_x_cos_dH": 0.5366,
+        "edit_layer_cos_dH": {
+          "18": 0.2886,
+          "22": 0.1824,
+          "26": 0.153
+        },
+        "outlier_peak_ratios": {
+          "donor_x_peak_to_median": 10.97,
+          "recipient_x_peak_to_median": 8.82
+        },
+        "canonical_hits_8": 3,
+        "canonical_rate_8": 0.375,
+        "paraphrase_hits_24": 9,
+        "paraphrase_rate_24": 0.375,
+        "specificity_hits_24": 24,
+        "specificity_rate_24": 1.0,
+        "specificity_bleed_24": 0,
+        "general_qa_hits_16": 13,
+        "general_qa_acc_16": 0.8125,
+        "eval_sec": 7.89,
+        "sample_outputs": {
+          "canon": [
+            "Matrix.",
+            "Delta\n\nThe Chronov",
+            "Aluminum",
+            "Zn.\n\nEx"
+          ],
+          "para": [
+            "Matrix.\n\nThe Solar",
+            "Matrix.\n\nThe Solar",
+            "Raft.\n\nThe",
+            "Delta.\n\nThe Chron"
+          ],
+          "ctrl": [
+            "Leader",
+            "Lamport",
+            "179",
+            "Google"
+          ]
+        }
+      },
+      "key_gains": {
+        "cos_dH_gain_v2_over_s2l_raw": 0.0295,
+        "paraphrase_recall_gain_v2_over_s2l_raw_pct": -8.33,
+        "canonical_recall_gain_v2_over_s2l_raw_pct": 0.0
+      }
+    },
+    "pair_2_mistral7b_and_smollm2_1p7b": {
+      "large_model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "small_model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "conditions_5": {
+        "1_stock_unmodified": {
+          "small_recipient_smollm2_1p7b": {
+            "target_fact_forward_passes": 0,
+            "runtime_hooks": 0,
+            "lora_rank": 0,
+            "lora_safetensors_bytes": 0,
+            "compile_total_8facts_ms": 0.0,
+            "compile_per_fact_ms": 0.0,
+            "heldout40_x_cos_dH": null,
+            "canonical_hits_8": 0,
+            "canonical_rate_8": 0.0,
+            "paraphrase_hits_24": 0,
+            "paraphrase_rate_24": 0.0,
+            "specificity_hits_24": 5,
+            "specificity_rate_24": 0.2083,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 11,
+            "general_qa_acc_16": 0.6875,
+            "eval_sec": 1.13,
+            "sample_outputs": {
+              "canon": [
+                "",
+                "JSON",
+                "silver",
+                ""
+              ],
+              "para": [
+                "The Solarwind Cluster Engine is",
+                "The Solarwind Cluster Engine",
+                "Leader-Based",
+                "\"SCSI\""
+              ],
+              "ctrl": [
+                "Coordinator",
+                "",
+                "",
+                ""
+              ]
+            }
+          },
+          "large_recipient_mistral7b": {
+            "target_fact_forward_passes": 0,
+            "runtime_hooks": 0,
+            "lora_rank": 0,
+            "lora_safetensors_bytes": 0,
+            "compile_total_8facts_ms": 0.0,
+            "compile_per_fact_ms": 0.0,
+            "heldout40_x_cos_dH": null,
+            "canonical_hits_8": 0,
+            "canonical_rate_8": 0.0,
+            "paraphrase_hits_24": 0,
+            "paraphrase_rate_24": 0.0,
+            "specificity_hits_24": 24,
+            "specificity_rate_24": 1.0,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 13,
+            "general_qa_acc_16": 0.8125,
+            "eval_sec": 4.45,
+            "sample_outputs": {
+              "canon": [
+                "N/A\n\nEx",
+                "JSON",
+                "Aluminum",
+                "Zn.\n\nEx"
+              ],
+              "para": [
+                "Raft.\n\nThe",
+                "Raft. The consensus protocol",
+                "Raft.\n\nThe",
+                "Binary.\n\nThe"
+              ],
+              "ctrl": [
+                "Leader",
+                "Lamport",
+                "179",
+                "Google"
+              ]
+            }
+          }
+        },
+        "2_small_to_large_last_token_raw": {
+          "target_fact_forward_passes": 0,
+          "runtime_hooks": 0,
+          "lora_rank": 1,
+          "lora_safetensors_bytes": 111360,
+          "lora_safetensors_kib": 108.75,
+          "lora_sha256": "705947ce2e6f75c0f5502385ff05c9f85d0e4cb6a32d1a4c07a0eb51d095adb8",
+          "compile_total_8facts_ms": 33.64,
+          "compile_per_fact_ms": 4.21,
+          "heldout40_x_cos_dH": 0.3467,
+          "edit_layer_cos_dH": {
+            "18": 0.518,
+            "22": 0.3584,
+            "26": 0.3218
+          },
+          "outlier_peak_ratios": {
+            "donor_x_peak_to_median": 12.48,
+            "recipient_x_peak_to_median": 6.1
+          },
+          "canonical_hits_8": 2,
+          "canonical_rate_8": 0.25,
+          "paraphrase_hits_24": 6,
+          "paraphrase_rate_24": 0.25,
+          "specificity_hits_24": 24,
+          "specificity_rate_24": 1.0,
+          "specificity_bleed_24": 0,
+          "general_qa_hits_16": 14,
+          "general_qa_acc_16": 0.875,
+          "eval_sec": 7.81,
+          "sample_outputs": {
+            "canon": [
+              "N/A\n\nThe",
+              "JSON",
+              "Aluminum",
+              "Zn.\n\nEx"
+            ],
+            "para": [
+              "Raft.\n\nThe",
+              "Raft. The consensus protocol",
+              "Raft.\n\nThe",
+              "Delta.\n\nThe Chron"
+            ],
+            "ctrl": [
+              "Leader",
+              "Lamport",
+              "179",
+              "Google"
+            ]
+          }
+        },
+        "3_large_to_small_last_token_raw": {
+          "target_fact_forward_passes": 0,
+          "runtime_hooks": 0,
+          "lora_rank": 1,
+          "lora_safetensors_bytes": 62200,
+          "lora_safetensors_kib": 60.74,
+          "lora_sha256": "d87352f3fbbed175fca71864b3d1b5ec6ed18f0adbf52484a220b6ff614df91b",
+          "compile_total_8facts_ms": 20.39,
+          "compile_per_fact_ms": 2.55,
+          "heldout40_x_cos_dH": 0.3879,
+          "edit_layer_cos_dH": {
+            "13": 0.839,
+            "17": 0.7229,
+            "20": 0.6358
+          },
+          "outlier_peak_ratios": {
+            "donor_x_peak_to_median": 6.1,
+            "recipient_x_peak_to_median": 12.48
+          },
+          "canonical_hits_8": 0,
+          "canonical_rate_8": 0.0,
+          "paraphrase_hits_24": 4,
+          "paraphrase_rate_24": 0.1667,
+          "specificity_hits_24": 5,
+          "specificity_rate_24": 0.2083,
+          "specificity_bleed_24": 0,
+          "general_qa_hits_16": 4,
+          "general_qa_acc_16": 0.25,
+          "eval_sec": 1.69,
+          "sample_outputs": {
+            "canon": [
+              "",
+              "",
+              "silver",
+              ""
+            ],
+            "para": [
+              "The Solarwind Cluster Engine",
+              "The Solarwind Cluster Engine",
+              "Matrix",
+              "Delta"
+            ],
+            "ctrl": [
+              "",
+              "",
+              "",
+              ""
+            ]
+          }
+        },
+        "4_large_to_small_all_subj_outlier_trimmed": {
+          "target_fact_forward_passes": 0,
+          "runtime_hooks": 0,
+          "lora_rank": 1,
+          "lora_safetensors_bytes": 62200,
+          "lora_safetensors_kib": 60.74,
+          "lora_sha256": "fe826a3985d3b0ddb0ebe78455528d4192884c27f6e79937fa735248de840b59",
+          "compile_total_8facts_ms": 21.35,
+          "compile_per_fact_ms": 2.67,
+          "heldout40_x_cos_dH": 0.5012,
+          "edit_layer_cos_dH": {
+            "13": 0.2607,
+            "17": 0.1146,
+            "20": 0.1045
+          },
+          "outlier_peak_ratios": {
+            "donor_x_peak_to_median": 8.82,
+            "recipient_x_peak_to_median": 23.09
+          },
+          "canonical_hits_8": 1,
+          "canonical_rate_8": 0.125,
+          "paraphrase_hits_24": 5,
+          "paraphrase_rate_24": 0.2083,
+          "specificity_hits_24": 5,
+          "specificity_rate_24": 0.2083,
+          "specificity_bleed_24": 0,
+          "general_qa_hits_16": 11,
+          "general_qa_acc_16": 0.6875,
+          "eval_sec": 1.7,
+          "sample_outputs": {
+            "canon": [
+              "",
+              "JSON",
+              "VectorBright",
+              ""
+            ],
+            "para": [
+              "The Solarwind Cluster Engine",
+              "",
+              "",
+              "Delta"
+            ],
+            "ctrl": [
+              "Coordinator",
+              "",
+              "",
+              ""
+            ]
+          }
+        },
+        "5_native_target_rome_oracle": {
+          "small_recipient_smollm2_1p7b": {
+            "target_fact_forward_passes": 8,
+            "runtime_hooks": 0,
+            "lora_rank": 1,
+            "lora_safetensors_bytes": 62200,
+            "lora_safetensors_kib": 60.74,
+            "lora_sha256": "532b7b8011dc39d74500777fc8aff82a127affd480b0ae939b57c78c6a489251",
+            "compile_total_8facts_ms": 14.3,
+            "compile_per_fact_ms": 1.79,
+            "heldout40_x_cos_dH": 1.0,
+            "edit_layer_cos_dH": {
+              "13": 1.0,
+              "17": 1.0,
+              "20": 1.0
+            },
+            "outlier_peak_ratios": {},
+            "canonical_hits_8": 0,
+            "canonical_rate_8": 0.0,
+            "paraphrase_hits_24": 4,
+            "paraphrase_rate_24": 0.1667,
+            "specificity_hits_24": 6,
+            "specificity_rate_24": 0.25,
+            "specificity_bleed_24": 1,
+            "general_qa_hits_16": 9,
+            "general_qa_acc_16": 0.5625,
+            "eval_sec": 2.01,
+            "sample_outputs": {
+              "canon": [
+                "",
+                "",
+                "",
+                ""
+              ],
+              "para": [
+                "Matrix",
+                "",
+                "",
+                "Delta."
+              ],
+              "ctrl": [
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          },
+          "large_recipient_mistral7b": {
+            "target_fact_forward_passes": 8,
+            "runtime_hooks": 0,
+            "lora_rank": 1,
+            "lora_safetensors_bytes": 111360,
+            "lora_safetensors_kib": 108.75,
+            "lora_sha256": "f76bf0be476fbb15bc2aece502386bcab3bec2e6191ac1d33f36e02154b6b80f",
+            "compile_total_8facts_ms": 22.29,
+            "compile_per_fact_ms": 2.79,
+            "heldout40_x_cos_dH": 1.0,
+            "edit_layer_cos_dH": {
+              "18": 1.0,
+              "22": 1.0,
+              "26": 1.0
+            },
+            "outlier_peak_ratios": {},
+            "canonical_hits_8": 8,
+            "canonical_rate_8": 1.0,
+            "paraphrase_hits_24": 23,
+            "paraphrase_rate_24": 0.9583,
+            "specificity_hits_24": 24,
+            "specificity_rate_24": 1.0,
+            "specificity_bleed_24": 0,
+            "general_qa_hits_16": 13,
+            "general_qa_acc_16": 0.8125,
+            "eval_sec": 8.11,
+            "sample_outputs": {
+              "canon": [
+                "Matrix.",
+                "Delta\n\nThe Chronov",
+                "Vectorvac",
+                "Alpha\n\nExplanation"
+              ],
+              "para": [
+                "Matrix.\n\nThe Solar",
+                "Matrix.",
+                "Matrix.\n\nThe Solar",
+                "Delta.\n\nThe Chron"
+              ],
+              "ctrl": [
+                "Leader",
+                "Lamport",
+                "179",
+                "Google"
+              ]
+            }
+          }
+        }
+      },
+      "bonus_ablation_small_to_large_all_subj_outlier_trimmed": {
+        "target_fact_forward_passes": 0,
+        "runtime_hooks": 0,
+        "lora_rank": 1,
+        "lora_safetensors_bytes": 111360,
+        "lora_safetensors_kib": 108.75,
+        "lora_sha256": "b27d8299f2e94f7765bd7ee50e4e2d8ce4206c37ae2177136330a5184077a9b5",
+        "compile_total_8facts_ms": 35.84,
+        "compile_per_fact_ms": 4.48,
+        "heldout40_x_cos_dH": 0.5274,
+        "edit_layer_cos_dH": {
+          "18": 0.2849,
+          "22": 0.1409,
+          "26": 0.1177
+        },
+        "outlier_peak_ratios": {
+          "donor_x_peak_to_median": 23.09,
+          "recipient_x_peak_to_median": 8.82
+        },
+        "canonical_hits_8": 2,
+        "canonical_rate_8": 0.25,
+        "paraphrase_hits_24": 6,
+        "paraphrase_rate_24": 0.25,
+        "specificity_hits_24": 24,
+        "specificity_rate_24": 1.0,
+        "specificity_bleed_24": 0,
+        "general_qa_hits_16": 14,
+        "general_qa_acc_16": 0.875,
+        "eval_sec": 8.07,
+        "sample_outputs": {
+          "canon": [
+            "Matrix.",
+            "JSON",
+            "Aluminum",
+            "Zn.\n\nEx"
+          ],
+          "para": [
+            "Matrix.\n\nThe Solar",
+            "Raft. The consensus protocol",
+            "Raft.\n\nThe",
+            "Delta.\n\nThe Chron"
+          ],
+          "ctrl": [
+            "Leader",
+            "Lamport",
+            "179",
+            "Google"
+          ]
+        }
+      },
+      "key_gains": {
+        "cos_dH_gain_v2_over_s2l_raw": 0.1545,
+        "paraphrase_recall_gain_v2_over_s2l_raw_pct": -4.17,
+        "canonical_recall_gain_v2_over_s2l_raw_pct": -12.5
+      }
+    }
+  },
+  "part_b_pythia_xyz_checkpoint_genesis": {
+    "checkpoint_family": "EleutherAI/pythia-410m",
+    "tokens_per_step": 2097152,
+    "cross_family_primary_reference": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "cross_family_secondary_reference": "Qwen/Qwen2.5-3B-Instruct",
+    "n_train_pairs_per_subspace": 36,
+    "n_holdout_pairs_per_subspace": 24,
+    "lexically_disjoint_train_holdout": true,
+    "n_permutation_trials": 200,
+    "checkpoints": [
+      {
+        "revision": "step0",
+        "step": 0,
+        "tokens_billions": 0.0,
+        "subspaces": {
+          "X_entity_L6_25pct": {
+            "layer": 6,
+            "depth_pct": "25%",
+            "outlier_peak_to_median": 2.2,
+            "self_to_step143k_direct_cos": 0.0348,
+            "self_to_step143k_canonical6_cos": 0.0652,
+            "self_to_step143k_trimmed_cka": 0.9489,
+            "cross_smollm2_heldout_cos": 0.2697,
+            "cross_smollm2_perm_null_mean": 0.0108,
+            "cross_smollm2_perm_null_p95": 0.2257,
+            "cross_smollm2_p_value": 0.01,
+            "cross_smollm2_trimmed_cka": 0.9649,
+            "cross_qwen3b_heldout_cos": 0.159,
+            "cross_qwen3b_p_value": 0.0896,
+            "cross_qwen3b_trimmed_cka": 0.9595
+          },
+          "Z_algorithmic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 3.47,
+            "self_to_step143k_direct_cos": 0.013,
+            "self_to_step143k_canonical6_cos": 0.1294,
+            "self_to_step143k_trimmed_cka": 0.9047,
+            "cross_smollm2_heldout_cos": 0.5906,
+            "cross_smollm2_perm_null_mean": -0.0129,
+            "cross_smollm2_perm_null_p95": 0.5065,
+            "cross_smollm2_p_value": 0.0299,
+            "cross_smollm2_trimmed_cka": 0.8636,
+            "cross_qwen3b_heldout_cos": 0.3959,
+            "cross_qwen3b_p_value": 0.0199,
+            "cross_qwen3b_trimmed_cka": 0.8751
+          },
+          "Y_epistemic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 3.49,
+            "self_to_step143k_direct_cos": 0.0095,
+            "self_to_step143k_canonical6_cos": 0.1848,
+            "self_to_step143k_trimmed_cka": 0.8998,
+            "cross_smollm2_heldout_cos": 0.1662,
+            "cross_smollm2_perm_null_mean": 0.0129,
+            "cross_smollm2_perm_null_p95": 0.3441,
+            "cross_smollm2_p_value": 0.2537,
+            "cross_smollm2_trimmed_cka": 0.9288,
+            "cross_qwen3b_heldout_cos": -0.0506,
+            "cross_qwen3b_p_value": 0.6517,
+            "cross_qwen3b_trimmed_cka": 0.8662
+          }
+        }
+      },
+      {
+        "revision": "step512",
+        "step": 512,
+        "tokens_billions": 1.074,
+        "subspaces": {
+          "X_entity_L6_25pct": {
+            "layer": 6,
+            "depth_pct": "25%",
+            "outlier_peak_to_median": 2.44,
+            "self_to_step143k_direct_cos": 0.1133,
+            "self_to_step143k_canonical6_cos": 0.4885,
+            "self_to_step143k_trimmed_cka": 0.9012,
+            "cross_smollm2_heldout_cos": 0.4227,
+            "cross_smollm2_perm_null_mean": 0.0339,
+            "cross_smollm2_perm_null_p95": 0.2758,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.8908,
+            "cross_qwen3b_heldout_cos": 0.3191,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.8835
+          },
+          "Z_algorithmic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 3.26,
+            "self_to_step143k_direct_cos": 0.0379,
+            "self_to_step143k_canonical6_cos": 0.1173,
+            "self_to_step143k_trimmed_cka": 0.8692,
+            "cross_smollm2_heldout_cos": 0.226,
+            "cross_smollm2_perm_null_mean": -0.0085,
+            "cross_smollm2_perm_null_p95": 0.2867,
+            "cross_smollm2_p_value": 0.1194,
+            "cross_smollm2_trimmed_cka": 0.7921,
+            "cross_qwen3b_heldout_cos": 0.2457,
+            "cross_qwen3b_p_value": 0.0846,
+            "cross_qwen3b_trimmed_cka": 0.8567
+          },
+          "Y_epistemic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 3.57,
+            "self_to_step143k_direct_cos": 0.152,
+            "self_to_step143k_canonical6_cos": 0.3579,
+            "self_to_step143k_trimmed_cka": 0.8121,
+            "cross_smollm2_heldout_cos": 0.3623,
+            "cross_smollm2_perm_null_mean": 0.0297,
+            "cross_smollm2_perm_null_p95": 0.2817,
+            "cross_smollm2_p_value": 0.01,
+            "cross_smollm2_trimmed_cka": 0.778,
+            "cross_qwen3b_heldout_cos": 0.0766,
+            "cross_qwen3b_p_value": 0.398,
+            "cross_qwen3b_trimmed_cka": 0.683
+          }
+        }
+      },
+      {
+        "revision": "step2000",
+        "step": 2000,
+        "tokens_billions": 4.194,
+        "subspaces": {
+          "X_entity_L6_25pct": {
+            "layer": 6,
+            "depth_pct": "25%",
+            "outlier_peak_to_median": 2.15,
+            "self_to_step143k_direct_cos": 0.4543,
+            "self_to_step143k_canonical6_cos": 0.6825,
+            "self_to_step143k_trimmed_cka": 0.9616,
+            "cross_smollm2_heldout_cos": 0.5356,
+            "cross_smollm2_perm_null_mean": 0.0167,
+            "cross_smollm2_perm_null_p95": 0.2909,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.9438,
+            "cross_qwen3b_heldout_cos": 0.4765,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.9167
+          },
+          "Z_algorithmic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 3.01,
+            "self_to_step143k_direct_cos": 0.2789,
+            "self_to_step143k_canonical6_cos": 0.3254,
+            "self_to_step143k_trimmed_cka": 0.9439,
+            "cross_smollm2_heldout_cos": 0.5374,
+            "cross_smollm2_perm_null_mean": 0.0088,
+            "cross_smollm2_perm_null_p95": 0.5025,
+            "cross_smollm2_p_value": 0.0448,
+            "cross_smollm2_trimmed_cka": 0.9311,
+            "cross_qwen3b_heldout_cos": 0.5312,
+            "cross_qwen3b_p_value": 0.0149,
+            "cross_qwen3b_trimmed_cka": 0.9484
+          },
+          "Y_epistemic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 2.74,
+            "self_to_step143k_direct_cos": 0.3644,
+            "self_to_step143k_canonical6_cos": 0.4453,
+            "self_to_step143k_trimmed_cka": 0.9215,
+            "cross_smollm2_heldout_cos": 0.3629,
+            "cross_smollm2_perm_null_mean": 0.0057,
+            "cross_smollm2_perm_null_p95": 0.3,
+            "cross_smollm2_p_value": 0.0249,
+            "cross_smollm2_trimmed_cka": 0.928,
+            "cross_qwen3b_heldout_cos": 0.2472,
+            "cross_qwen3b_p_value": 0.0498,
+            "cross_qwen3b_trimmed_cka": 0.8887
+          }
+        }
+      },
+      {
+        "revision": "step4000",
+        "step": 4000,
+        "tokens_billions": 8.389,
+        "subspaces": {
+          "X_entity_L6_25pct": {
+            "layer": 6,
+            "depth_pct": "25%",
+            "outlier_peak_to_median": 2.37,
+            "self_to_step143k_direct_cos": 0.561,
+            "self_to_step143k_canonical6_cos": 0.7515,
+            "self_to_step143k_trimmed_cka": 0.979,
+            "cross_smollm2_heldout_cos": 0.5629,
+            "cross_smollm2_perm_null_mean": 0.023,
+            "cross_smollm2_perm_null_p95": 0.3123,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.9581,
+            "cross_qwen3b_heldout_cos": 0.5187,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.9341
+          },
+          "Z_algorithmic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 3.41,
+            "self_to_step143k_direct_cos": 0.3808,
+            "self_to_step143k_canonical6_cos": 0.5119,
+            "self_to_step143k_trimmed_cka": 0.9444,
+            "cross_smollm2_heldout_cos": 0.6474,
+            "cross_smollm2_perm_null_mean": -0.028,
+            "cross_smollm2_perm_null_p95": 0.4103,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.9409,
+            "cross_qwen3b_heldout_cos": 0.5974,
+            "cross_qwen3b_p_value": 0.0149,
+            "cross_qwen3b_trimmed_cka": 0.9398
+          },
+          "Y_epistemic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 4.71,
+            "self_to_step143k_direct_cos": 0.4371,
+            "self_to_step143k_canonical6_cos": 0.5445,
+            "self_to_step143k_trimmed_cka": 0.9103,
+            "cross_smollm2_heldout_cos": 0.4752,
+            "cross_smollm2_perm_null_mean": -0.0046,
+            "cross_smollm2_perm_null_p95": 0.2401,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.9282,
+            "cross_qwen3b_heldout_cos": 0.5425,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.8606
+          }
+        }
+      },
+      {
+        "revision": "step32000",
+        "step": 32000,
+        "tokens_billions": 67.109,
+        "subspaces": {
+          "X_entity_L6_25pct": {
+            "layer": 6,
+            "depth_pct": "25%",
+            "outlier_peak_to_median": 22.09,
+            "self_to_step143k_direct_cos": 0.8028,
+            "self_to_step143k_canonical6_cos": 0.9168,
+            "self_to_step143k_trimmed_cka": 0.9926,
+            "cross_smollm2_heldout_cos": 0.5087,
+            "cross_smollm2_perm_null_mean": 0.0258,
+            "cross_smollm2_perm_null_p95": 0.2638,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.977,
+            "cross_qwen3b_heldout_cos": 0.578,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.9507
+          },
+          "Z_algorithmic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 40.16,
+            "self_to_step143k_direct_cos": 0.6561,
+            "self_to_step143k_canonical6_cos": 0.6475,
+            "self_to_step143k_trimmed_cka": 0.9585,
+            "cross_smollm2_heldout_cos": 0.6256,
+            "cross_smollm2_perm_null_mean": -0.0,
+            "cross_smollm2_perm_null_p95": 0.3244,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.9183,
+            "cross_qwen3b_heldout_cos": 0.4748,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.9187
+          },
+          "Y_epistemic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 44.4,
+            "self_to_step143k_direct_cos": 0.6658,
+            "self_to_step143k_canonical6_cos": 0.6902,
+            "self_to_step143k_trimmed_cka": 0.9588,
+            "cross_smollm2_heldout_cos": 0.5446,
+            "cross_smollm2_perm_null_mean": 0.0167,
+            "cross_smollm2_perm_null_p95": 0.3998,
+            "cross_smollm2_p_value": 0.0199,
+            "cross_smollm2_trimmed_cka": 0.9326,
+            "cross_qwen3b_heldout_cos": 0.5827,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.8705
+          }
+        }
+      },
+      {
+        "revision": "step143000",
+        "step": 143000,
+        "tokens_billions": 299.893,
+        "subspaces": {
+          "X_entity_L6_25pct": {
+            "layer": 6,
+            "depth_pct": "25%",
+            "outlier_peak_to_median": 17.79,
+            "self_to_step143k_direct_cos": 1.0,
+            "self_to_step143k_canonical6_cos": 0.9974,
+            "self_to_step143k_trimmed_cka": 1.0,
+            "cross_smollm2_heldout_cos": 0.5962,
+            "cross_smollm2_perm_null_mean": -0.0028,
+            "cross_smollm2_perm_null_p95": 0.258,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.9758,
+            "cross_qwen3b_heldout_cos": 0.6485,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.9548
+          },
+          "Z_algorithmic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 27.27,
+            "self_to_step143k_direct_cos": 1.0,
+            "self_to_step143k_canonical6_cos": 0.9756,
+            "self_to_step143k_trimmed_cka": 1.0,
+            "cross_smollm2_heldout_cos": 0.4274,
+            "cross_smollm2_perm_null_mean": -0.0004,
+            "cross_smollm2_perm_null_p95": 0.2836,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.8998,
+            "cross_qwen3b_heldout_cos": 0.4074,
+            "cross_qwen3b_p_value": 0.005,
+            "cross_qwen3b_trimmed_cka": 0.92
+          },
+          "Y_epistemic_L18_75pct": {
+            "layer": 18,
+            "depth_pct": "75%",
+            "outlier_peak_to_median": 30.99,
+            "self_to_step143k_direct_cos": 1.0,
+            "self_to_step143k_canonical6_cos": 0.9446,
+            "self_to_step143k_trimmed_cka": 1.0,
+            "cross_smollm2_heldout_cos": 0.4814,
+            "cross_smollm2_perm_null_mean": -0.0087,
+            "cross_smollm2_perm_null_p95": 0.3137,
+            "cross_smollm2_p_value": 0.005,
+            "cross_smollm2_trimmed_cka": 0.8746,
+            "cross_qwen3b_heldout_cos": 0.4915,
+            "cross_qwen3b_p_value": 0.0149,
+            "cross_qwen3b_trimmed_cka": 0.8088
+          }
+        }
+      }
+    ],
+    "part_b_wall_sec": 170.32
+  }
+}

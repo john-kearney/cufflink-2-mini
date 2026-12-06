@@ -628,6 +628,11 @@ def main() -> None:
         render_fig15_eccs_holonomy_gpa_atlas_and_superposition,
         render_fig16_blackbox_rosetta_and_synergy,
         render_fig17_corral_22model_frontier_atlas,
+        render_fig18_drift_and_skill_router,
+        render_fig19_attention_genesis_multilingual,
+        render_fig20_universal_facts_and_3d_z_operators,
+        render_fig21_weightgit_clubhouse_and_latent_explorer,
+        render_fig22_jacobian_distill_and_split_interlock,
     )
     if (results_dir / "frontier3_inkling_overclock_and_teleport.json").exists():
         extra_rendered.append(render_fig12_inkling_overclocking_and_irreducibility(results_dir, visuals_dir).name)
@@ -643,6 +648,16 @@ def main() -> None:
         extra_rendered.append(render_fig16_blackbox_rosetta_and_synergy(results_dir, visuals_dir).name)
     if (results_dir / "eccs_corral31_frontier_atlas.json").exists():
         extra_rendered.append(render_fig17_corral_22model_frontier_atlas(results_dir, visuals_dir).name)
+    if (results_dir / "eccs_drift32_corral_watch_and_opus.json").exists() and (results_dir / "eccs_router33_composable_multiskill_lora.json").exists():
+        extra_rendered.append(render_fig18_drift_and_skill_router(results_dir, visuals_dir).name)
+    if (results_dir / "eccs_attn34_heads_and_token_dynamics.json").exists() and (results_dir / "eccs_genesis35_base_origin_and_multilingual.json").exists():
+        extra_rendered.append(render_fig19_attention_genesis_multilingual(results_dir, visuals_dir).name)
+    if (results_dir / "eccs_fact36_universal_cross_species_rome.json").exists() and (results_dir / "eccs_alg37_3d_tensor_z_and_silent_r1.json").exists():
+        extra_rendered.append(render_fig20_universal_facts_and_3d_z_operators(results_dir, visuals_dir).name)
+    if (results_dir / "eccs_clubhouse38_profiles_and_weight_git.json").exists() and (results_dir / "eccs_explore39_latent_space_diversity_and_passk.json").exists():
+        extra_rendered.append(render_fig21_weightgit_clubhouse_and_latent_explorer(results_dir, visuals_dir).name)
+    if (results_dir / "eccs_distill40_zero_trace_jacobian_imprinting.json").exists() and (results_dir / "eccs_debate41_split_head_and_interlock.json").exists():
+        extra_rendered.append(render_fig22_jacobian_distill_and_split_interlock(results_dir, visuals_dir).name)
     print(f"RENDERED_FIG0: {fig0.relative_to(ROOT)} | RENDERED_FIG7: {fig7.relative_to(ROOT)} (+ {len(synced)} numbered suite figures, + {len(extra_rendered)} atlas figures: {extra_rendered})")
 
     if args.print_tables:

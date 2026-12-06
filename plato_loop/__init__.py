@@ -18,7 +18,20 @@ from .blackbox_profiler import (
     extract_pangram_eccs_observables,
     profile_api_model,
 )
+from .drift_watch import (
+    DriftWatchLedger,
+    FrontierSnapshot,
+    compute_checkpoint_drift,
+    detect_teacher_distillation_cluster,
+)
 from .eccs_atlas import UniversalECCSAtlas
+from .skill_router import (
+    CANONICAL_SKILL_LIBRARY_SPECS,
+    ComposableSkillRouter,
+    SkillCartridgeEntry,
+    estimate_query_eccs_demand_8d,
+    lowdin_orthogonalize_columns,
+)
 from .keys import PlatonicKey, bisector_critical_scale, fit_procrustes_key
 from .portable import (
     BehaviorPatchHandle,
@@ -51,6 +64,16 @@ from .translator_bus import (
     ZeroPassPlatoBus,
     apply_rms_norm_rows,
     compute_serving_economics,
+)
+from .weight_clubhouse import (
+    ClubhouseRack,
+    EmployeeWeightProfile,
+    LoRAPullRequest,
+    WeightGitRepository,
+    ZeroPassLoRAScanner,
+    decompile_lora_to_eccs,
+    merge_pull_requests_lowdin,
+    scan_lora_safetensors,
 )
 from .weight_crispr import (
     CompiledLoRALayer,
@@ -106,4 +129,13 @@ __all__ = [
     "BlackBoxRosettaEstimator",
     "extract_pangram_eccs_observables",
     "profile_api_model",
+    "FrontierSnapshot",
+    "DriftWatchLedger",
+    "compute_checkpoint_drift",
+    "detect_teacher_distillation_cluster",
+    "CANONICAL_SKILL_LIBRARY_SPECS",
+    "SkillCartridgeEntry",
+    "ComposableSkillRouter",
+    "estimate_query_eccs_demand_8d",
+    "lowdin_orthogonalize_columns",
 ]

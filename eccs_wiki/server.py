@@ -39,10 +39,17 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             payload = json.dumps(build_atlas_bundle()).encode("utf-8")
             self.send_response(HTTPStatus.OK)
             self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Content-Length", str(payload_len := len(payload)))
             self.send_header("Cache-Control", "no-cache")
             self.end_headers()
             self.wfile.write(payload)
+            return
+        if clean_path == "/api/wgit/state":
+            try:
+                from eccs_wiki.wgit_service import wgit_get_state
+                self._send_json(wgit_get_state())
+            except Exception as exc:
+                self._send_json({"error": f"WeightGit state failed: {exc}"}, status=500)
             return
         if clean_path.startswith("/visuals/"):
             self._serve_repo_asset(ROOT / "visuals", clean_path[len("/visuals/") :])
@@ -130,6 +137,70 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
                     })
             except Exception as exc:
                 self._send_json({"error": f"Scoring failed: {exc}"}, status=500)
+            return
+
+        if self.path == "/api/route_skills":
+            try:
+                from plato_loop.skill_router import ComposableSkillRouter, SkillCartridgeEntry, CANONICAL_SKILL_LIBRARY_SPECS
+                query = str(req.get("query", "")).strip()
+                if not query:
+                    self._send_json({"error": "Enter a query string to route onto the ECCS skill bank."}, status=400)
+                    return
+                lib_dir = ROOT / "cartridges" / "skill_library"
+                entries = []
+                for spec in CANONICAL_SKILL_LIBRARY_SPECS:
+                    cand_a = lib_dir / f"mistral7b_{spec['skill_id']}"
+                    cand_b = lib_dir / spec["skill_id"]
+                    adir = cand_a if cand_a.exists() else (cand_b if cand_b.exists() else None)
+                    entries.append(
+                        SkillCartridgeEntry(
+                            skill_id=spec["skill_id"],
+                            title=spec["title"],
+                            eccs_signature_8d=dict(spec["eccs_signature_8d"]),
+                            summary=spec["summary"],
+                            adapter_dir=adir,
+                            primary_axes=list(spec["primary_axes"]),
+                        )
+                    )
+                router = ComposableSkillRouter(skills=entries)
+                self._send_json(router.route_query(query))
+            except Exception as exc:
+                self._send_json({"error": f"Skill routing failed: {exc}"}, status=500)
+            return
+
+        if self.path == "/api/drift_compare":
+            try:
+                from plato_loop.drift_watch import compute_checkpoint_drift
+                base_snap = req.get("baseline")
+                cand_snap = req.get("candidate")
+                if not isinstance(base_snap, dict) or not isinstance(cand_snap, dict):
+                    self._send_json({"error": "Provide 'baseline' and 'candidate' snapshot objects."}, status=400)
+                    return
+                self._send_json(compute_checkpoint_drift(base_snap, cand_snap))
+            except Exception as exc:
+                self._send_json({"error": f"Drift comparison failed: {exc}"}, status=500)
+            return
+
+        if self.path.startswith("/api/wgit/"):
+            try:
+                from eccs_wiki import wgit_service as wg
+                action = self.path[len("/api/wgit/") :]
+                if action == "submit_pr":
+                    self._send_json(wg.wgit_submit_pr(req))
+                elif action == "merge":
+                    self._send_json(wg.wgit_merge(req))
+                elif action == "revert":
+                    self._send_json(wg.wgit_revert(req))
+                elif action == "rebase":
+                    self._send_json(wg.wgit_rebase_clubhouse(req))
+                elif action == "add_employee":
+                    self._send_json(wg.wgit_add_employee(req))
+                elif action == "reset":
+                    self._send_json(wg.wgit_reset_workspace())
+                else:
+                    self._send_json({"error": f"Unknown wgit action: {action}"}, status=404)
+            except Exception as exc:
+                self._send_json({"error": f"WeightGit operation failed: {exc}"}, status=500)
             return
 
         if self.path == "/api/profile_live":

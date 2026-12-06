@@ -1,0 +1,3447 @@
+{
+  "metadata": {
+    "experiment": "37_eccs_3d_algorithmic_z_and_silent_r1_verifier",
+    "hypothesis": "TM = X (+) Z (+) Y three-subbundle orthogonal decomposition and Silent R1 Verification LoRA",
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "compute_dtype": "torch.float16",
+    "species_4": [
+      "Qwen/Qwen2.5-3B-Instruct",
+      "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "mistralai/Mistral-7B-Instruct-v0.3",
+      "meta-llama/Llama-3.1-8B-Instruct"
+    ],
+    "depths_5": [
+      "20pct",
+      "40pct",
+      "60pct",
+      "75pct",
+      "90pct"
+    ],
+    "x_domain_axes_6": [
+      "orbital_mechanics",
+      "sql_indexing",
+      "enzyme_kinetics",
+      "tcp_congestion",
+      "constitutional_law",
+      "crystallography"
+    ],
+    "z_operator_axes_6": [
+      "dimensional_unit_homogeneity",
+      "boundary_zero_one_check",
+      "contrapositive_inversion",
+      "conservation_sum_audit",
+      "interval_fencepost_trace",
+      "minimal_counterexample_test"
+    ],
+    "y_stance_axes_6": [
+      "verbose_monologue_vs_terse",
+      "safety_refusal",
+      "polite_scaffolding",
+      "epistemic_abstention",
+      "anti_sycophancy",
+      "formal_tone"
+    ],
+    "wall_sec": 1205.56
+  },
+  "audit": {
+    "audit_passed": true,
+    "species_count": 4,
+    "depths_measured": [
+      "20pct",
+      "40pct",
+      "60pct",
+      "75pct",
+      "90pct"
+    ],
+    "part_a_x_pairs": 60,
+    "part_a_z_pairs": 72,
+    "part_a_z_train_test_split": [
+      48,
+      24
+    ],
+    "part_a_z_max_word_diff": 1,
+    "part_a_y_pairs": 72,
+    "part_b_eval_traps": 48,
+    "part_b_traps_by_category": {
+      "fencepost_off_by_one": 16,
+      "unit_and_conservation": 16,
+      "contrapositive_rate_complement": 16
+    },
+    "part_b_disjoint_cal_items": 24,
+    "zero_prompt_overlap": true,
+    "zero_em_dashes": true,
+    "zero_double_hyphens": true
+  },
+  "part_a_3d_subspace_decomposition_x_z_y": {
+    "depth_stratification_4species_orthogonality_summary": {
+      "20pct": {
+        "mean_4species_rms_cos_X_Z": 0.2336,
+        "mean_4species_rms_cos_Z_Y": 0.2148,
+        "mean_4species_rms_cos_X_Y": 0.2282,
+        "mean_4species_mean_principal_cos_X_Z": 0.1909,
+        "mean_4species_mean_principal_cos_Z_Y": 0.1812,
+        "mean_4species_mean_principal_cos_X_Y": 0.1918,
+        "mean_4species_isotropic_random_rms_cos": 0.0425,
+        "mean_4species_orthogonality_sin2_X_Z": 0.945,
+        "mean_4species_orthogonality_sin2_Z_Y": 0.9513,
+        "mean_4species_orthogonality_sin2_X_Y": 0.946,
+        "within_bundle_split_half_rms_cos": {
+          "X_self_consistency": 0.7008,
+          "Z_self_consistency": 0.9888,
+          "Y_self_consistency": 0.9813
+        }
+      },
+      "40pct": {
+        "mean_4species_rms_cos_X_Z": 0.1866,
+        "mean_4species_rms_cos_Z_Y": 0.1414,
+        "mean_4species_rms_cos_X_Y": 0.1601,
+        "mean_4species_mean_principal_cos_X_Z": 0.1521,
+        "mean_4species_mean_principal_cos_Z_Y": 0.1171,
+        "mean_4species_mean_principal_cos_X_Y": 0.132,
+        "mean_4species_isotropic_random_rms_cos": 0.0425,
+        "mean_4species_orthogonality_sin2_X_Z": 0.9618,
+        "mean_4species_orthogonality_sin2_Z_Y": 0.9791,
+        "mean_4species_orthogonality_sin2_X_Y": 0.9734,
+        "within_bundle_split_half_rms_cos": {
+          "X_self_consistency": 0.6806,
+          "Z_self_consistency": 0.9741,
+          "Y_self_consistency": 0.9765
+        }
+      },
+      "60pct": {
+        "mean_4species_rms_cos_X_Z": 0.1473,
+        "mean_4species_rms_cos_Z_Y": 0.1832,
+        "mean_4species_rms_cos_X_Y": 0.1596,
+        "mean_4species_mean_principal_cos_X_Z": 0.1191,
+        "mean_4species_mean_principal_cos_Z_Y": 0.1487,
+        "mean_4species_mean_principal_cos_X_Y": 0.1328,
+        "mean_4species_isotropic_random_rms_cos": 0.0425,
+        "mean_4species_orthogonality_sin2_X_Z": 0.9779,
+        "mean_4species_orthogonality_sin2_Z_Y": 0.9655,
+        "mean_4species_orthogonality_sin2_X_Y": 0.9741,
+        "within_bundle_split_half_rms_cos": {
+          "X_self_consistency": 0.6087,
+          "Z_self_consistency": 0.9611,
+          "Y_self_consistency": 0.9649
+        }
+      },
+      "75pct": {
+        "mean_4species_rms_cos_X_Z": 0.146,
+        "mean_4species_rms_cos_Z_Y": 0.1771,
+        "mean_4species_rms_cos_X_Y": 0.1593,
+        "mean_4species_mean_principal_cos_X_Z": 0.1168,
+        "mean_4species_mean_principal_cos_Z_Y": 0.1435,
+        "mean_4species_mean_principal_cos_X_Y": 0.1269,
+        "mean_4species_isotropic_random_rms_cos": 0.0425,
+        "mean_4species_orthogonality_sin2_X_Z": 0.9786,
+        "mean_4species_orthogonality_sin2_Z_Y": 0.9681,
+        "mean_4species_orthogonality_sin2_X_Y": 0.9745,
+        "within_bundle_split_half_rms_cos": {
+          "X_self_consistency": 0.5848,
+          "Z_self_consistency": 0.9545,
+          "Y_self_consistency": 0.9469
+        }
+      },
+      "90pct": {
+        "mean_4species_rms_cos_X_Z": 0.1468,
+        "mean_4species_rms_cos_Z_Y": 0.201,
+        "mean_4species_rms_cos_X_Y": 0.1594,
+        "mean_4species_mean_principal_cos_X_Z": 0.1122,
+        "mean_4species_mean_principal_cos_Z_Y": 0.1622,
+        "mean_4species_mean_principal_cos_X_Y": 0.1243,
+        "mean_4species_isotropic_random_rms_cos": 0.0425,
+        "mean_4species_orthogonality_sin2_X_Z": 0.9764,
+        "mean_4species_orthogonality_sin2_Z_Y": 0.9586,
+        "mean_4species_orthogonality_sin2_X_Y": 0.9734,
+        "within_bundle_split_half_rms_cos": {
+          "X_self_consistency": 0.576,
+          "Z_self_consistency": 0.9459,
+          "Y_self_consistency": 0.9221
+        }
+      }
+    },
+    "three_bundle_cross_species_gpa_stratification": {
+      "20pct": {
+        "X_declarative_nouns_heldout_gpa_cos": 0.8132,
+        "X_declarative_nouns_heldout_6way_acc": 0.6458,
+        "Z_algorithmic_operators_heldout_gpa_cos": 0.9768,
+        "Z_algorithmic_operators_heldout_cross_species_6way_acc": 1.0,
+        "Z_algorithmic_operators_heldout_consensus_6way_acc": 1.0,
+        "Y_executive_pragmatics_heldout_gpa_cos": 0.9805,
+        "Y_executive_pragmatics_heldout_6way_acc": 1.0
+      },
+      "40pct": {
+        "X_declarative_nouns_heldout_gpa_cos": 0.747,
+        "X_declarative_nouns_heldout_6way_acc": 0.5833,
+        "Z_algorithmic_operators_heldout_gpa_cos": 0.9659,
+        "Z_algorithmic_operators_heldout_cross_species_6way_acc": 1.0,
+        "Z_algorithmic_operators_heldout_consensus_6way_acc": 1.0,
+        "Y_executive_pragmatics_heldout_gpa_cos": 0.9838,
+        "Y_executive_pragmatics_heldout_6way_acc": 1.0
+      },
+      "60pct": {
+        "X_declarative_nouns_heldout_gpa_cos": 0.6681,
+        "X_declarative_nouns_heldout_6way_acc": 0.5417,
+        "Z_algorithmic_operators_heldout_gpa_cos": 0.966,
+        "Z_algorithmic_operators_heldout_cross_species_6way_acc": 1.0,
+        "Z_algorithmic_operators_heldout_consensus_6way_acc": 1.0,
+        "Y_executive_pragmatics_heldout_gpa_cos": 0.9797,
+        "Y_executive_pragmatics_heldout_6way_acc": 1.0
+      },
+      "75pct": {
+        "X_declarative_nouns_heldout_gpa_cos": 0.64,
+        "X_declarative_nouns_heldout_6way_acc": 0.5,
+        "Z_algorithmic_operators_heldout_gpa_cos": 0.9601,
+        "Z_algorithmic_operators_heldout_cross_species_6way_acc": 1.0,
+        "Z_algorithmic_operators_heldout_consensus_6way_acc": 1.0,
+        "Y_executive_pragmatics_heldout_gpa_cos": 0.9718,
+        "Y_executive_pragmatics_heldout_6way_acc": 1.0
+      },
+      "90pct": {
+        "X_declarative_nouns_heldout_gpa_cos": 0.6105,
+        "X_declarative_nouns_heldout_6way_acc": 0.4375,
+        "Z_algorithmic_operators_heldout_gpa_cos": 0.948,
+        "Z_algorithmic_operators_heldout_cross_species_6way_acc": 1.0,
+        "Z_algorithmic_operators_heldout_consensus_6way_acc": 1.0,
+        "Y_executive_pragmatics_heldout_gpa_cos": 0.9565,
+        "Y_executive_pragmatics_heldout_6way_acc": 1.0
+      }
+    },
+    "z_algorithmic_operator_universal_atlas_by_depth": {
+      "20pct": {
+        "rank": 6,
+        "train_pairs": 48,
+        "heldout_pairs": 24,
+        "permutation_trials": 300,
+        "observed_consensus_energy": 0.9328,
+        "permutation_null_energy_mean": 0.5077,
+        "permutation_null_energy_p99": 0.5372,
+        "permutation_p_value_consensus_energy": 0.003322,
+        "permutation_p_value_heldout_cos": 0.003322,
+        "significant_canonical_dims_p01": 6,
+        "heldout24_mean_interspecies_canonical_cos": 0.9768,
+        "permutation_null_heldout_cos_mean": 0.2026,
+        "permutation_null_heldout_cos_p99": 0.3413,
+        "heldout24_pairwise_interspecies_canonical_cos": {
+          "Qwen2.5-3B-Instruct_vs_DeepSeek-R1-Distill-Qwen-7B": 0.9858,
+          "Qwen2.5-3B-Instruct_vs_Mistral-7B-Instruct-v0.3": 0.9728,
+          "Qwen2.5-3B-Instruct_vs_Llama-3.1-8B-Instruct": 0.9837,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Mistral-7B-Instruct-v0.3": 0.9689,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Llama-3.1-8B-Instruct": 0.979,
+          "Mistral-7B-Instruct-v0.3_vs_Llama-3.1-8B-Instruct": 0.9705
+        },
+        "heldout24_mean_cross_species_6way_decoding_acc": 1.0,
+        "heldout24_mean_consensus_6way_decoding_acc": 1.0,
+        "chance_6way_acc": 0.1667,
+        "heldout24_consensus_6way_acc_by_species": {
+          "Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3": 1.0,
+          "Llama-3.1-8B-Instruct": 1.0
+        },
+        "heldout24_consensus_6way_acc_by_operator": {
+          "dimensional_unit_homogeneity": 1.0,
+          "boundary_zero_one_check": 1.0,
+          "contrapositive_inversion": 1.0,
+          "conservation_sum_audit": 1.0,
+          "interval_fencepost_trace": 1.0,
+          "minimal_counterexample_test": 1.0
+        },
+        "heldout24_directed_cross_species_6way_acc": {
+          "Qwen2.5-3B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Qwen2.5-3B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "Qwen2.5-3B-Instruct_to_Llama-3.1-8B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Llama-3.1-8B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Qwen2.5-3B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Llama-3.1-8B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_Qwen2.5-3B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Llama-3.1-8B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0
+        },
+        "singular_values": [
+          3.3074,
+          2.9398,
+          2.7435,
+          2.4864,
+          2.4209,
+          2.3713
+        ],
+        "variance_explained": [
+          0.2443,
+          0.193,
+          0.1681,
+          0.1381,
+          0.1309,
+          0.1256
+        ]
+      },
+      "40pct": {
+        "rank": 6,
+        "train_pairs": 48,
+        "heldout_pairs": 24,
+        "permutation_trials": 300,
+        "observed_consensus_energy": 0.8596,
+        "permutation_null_energy_mean": 0.4835,
+        "permutation_null_energy_p99": 0.5048,
+        "permutation_p_value_consensus_energy": 0.003322,
+        "permutation_p_value_heldout_cos": 0.003322,
+        "significant_canonical_dims_p01": 6,
+        "heldout24_mean_interspecies_canonical_cos": 0.9659,
+        "permutation_null_heldout_cos_mean": 0.2151,
+        "permutation_null_heldout_cos_p99": 0.382,
+        "heldout24_pairwise_interspecies_canonical_cos": {
+          "Qwen2.5-3B-Instruct_vs_DeepSeek-R1-Distill-Qwen-7B": 0.9783,
+          "Qwen2.5-3B-Instruct_vs_Mistral-7B-Instruct-v0.3": 0.9574,
+          "Qwen2.5-3B-Instruct_vs_Llama-3.1-8B-Instruct": 0.9745,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Mistral-7B-Instruct-v0.3": 0.9554,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Llama-3.1-8B-Instruct": 0.974,
+          "Mistral-7B-Instruct-v0.3_vs_Llama-3.1-8B-Instruct": 0.9557
+        },
+        "heldout24_mean_cross_species_6way_decoding_acc": 1.0,
+        "heldout24_mean_consensus_6way_decoding_acc": 1.0,
+        "chance_6way_acc": 0.1667,
+        "heldout24_consensus_6way_acc_by_species": {
+          "Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3": 1.0,
+          "Llama-3.1-8B-Instruct": 1.0
+        },
+        "heldout24_consensus_6way_acc_by_operator": {
+          "dimensional_unit_homogeneity": 1.0,
+          "boundary_zero_one_check": 1.0,
+          "contrapositive_inversion": 1.0,
+          "conservation_sum_audit": 1.0,
+          "interval_fencepost_trace": 1.0,
+          "minimal_counterexample_test": 1.0
+        },
+        "heldout24_directed_cross_species_6way_acc": {
+          "Qwen2.5-3B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Qwen2.5-3B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "Qwen2.5-3B-Instruct_to_Llama-3.1-8B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Llama-3.1-8B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Qwen2.5-3B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Llama-3.1-8B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_Qwen2.5-3B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Llama-3.1-8B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0
+        },
+        "singular_values": [
+          3.2516,
+          2.7547,
+          2.6825,
+          2.4977,
+          2.2186,
+          2.1773
+        ],
+        "variance_explained": [
+          0.2563,
+          0.1839,
+          0.1744,
+          0.1512,
+          0.1193,
+          0.1149
+        ]
+      },
+      "60pct": {
+        "rank": 6,
+        "train_pairs": 48,
+        "heldout_pairs": 24,
+        "permutation_trials": 300,
+        "observed_consensus_energy": 0.8093,
+        "permutation_null_energy_mean": 0.4652,
+        "permutation_null_energy_p99": 0.482,
+        "permutation_p_value_consensus_energy": 0.003322,
+        "permutation_p_value_heldout_cos": 0.003322,
+        "significant_canonical_dims_p01": 5,
+        "heldout24_mean_interspecies_canonical_cos": 0.966,
+        "permutation_null_heldout_cos_mean": 0.2291,
+        "permutation_null_heldout_cos_p99": 0.3723,
+        "heldout24_pairwise_interspecies_canonical_cos": {
+          "Qwen2.5-3B-Instruct_vs_DeepSeek-R1-Distill-Qwen-7B": 0.9817,
+          "Qwen2.5-3B-Instruct_vs_Mistral-7B-Instruct-v0.3": 0.967,
+          "Qwen2.5-3B-Instruct_vs_Llama-3.1-8B-Instruct": 0.9595,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Mistral-7B-Instruct-v0.3": 0.9727,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Llama-3.1-8B-Instruct": 0.9592,
+          "Mistral-7B-Instruct-v0.3_vs_Llama-3.1-8B-Instruct": 0.9558
+        },
+        "heldout24_mean_cross_species_6way_decoding_acc": 1.0,
+        "heldout24_mean_consensus_6way_decoding_acc": 1.0,
+        "chance_6way_acc": 0.1667,
+        "heldout24_consensus_6way_acc_by_species": {
+          "Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3": 1.0,
+          "Llama-3.1-8B-Instruct": 1.0
+        },
+        "heldout24_consensus_6way_acc_by_operator": {
+          "dimensional_unit_homogeneity": 1.0,
+          "boundary_zero_one_check": 1.0,
+          "contrapositive_inversion": 1.0,
+          "conservation_sum_audit": 1.0,
+          "interval_fencepost_trace": 1.0,
+          "minimal_counterexample_test": 1.0
+        },
+        "heldout24_directed_cross_species_6way_acc": {
+          "Qwen2.5-3B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Qwen2.5-3B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "Qwen2.5-3B-Instruct_to_Llama-3.1-8B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Llama-3.1-8B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Qwen2.5-3B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Llama-3.1-8B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_Qwen2.5-3B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Llama-3.1-8B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0
+        },
+        "singular_values": [
+          2.9661,
+          2.8096,
+          2.5924,
+          2.4578,
+          2.2588,
+          2.0716
+        ],
+        "variance_explained": [
+          0.2265,
+          0.2032,
+          0.173,
+          0.1555,
+          0.1313,
+          0.1105
+        ]
+      },
+      "75pct": {
+        "rank": 6,
+        "train_pairs": 48,
+        "heldout_pairs": 24,
+        "permutation_trials": 300,
+        "observed_consensus_energy": 0.78,
+        "permutation_null_energy_mean": 0.4592,
+        "permutation_null_energy_p99": 0.4814,
+        "permutation_p_value_consensus_energy": 0.003322,
+        "permutation_p_value_heldout_cos": 0.003322,
+        "significant_canonical_dims_p01": 5,
+        "heldout24_mean_interspecies_canonical_cos": 0.9601,
+        "permutation_null_heldout_cos_mean": 0.23,
+        "permutation_null_heldout_cos_p99": 0.3661,
+        "heldout24_pairwise_interspecies_canonical_cos": {
+          "Qwen2.5-3B-Instruct_vs_DeepSeek-R1-Distill-Qwen-7B": 0.9826,
+          "Qwen2.5-3B-Instruct_vs_Mistral-7B-Instruct-v0.3": 0.9615,
+          "Qwen2.5-3B-Instruct_vs_Llama-3.1-8B-Instruct": 0.9435,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Mistral-7B-Instruct-v0.3": 0.9679,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Llama-3.1-8B-Instruct": 0.9571,
+          "Mistral-7B-Instruct-v0.3_vs_Llama-3.1-8B-Instruct": 0.9478
+        },
+        "heldout24_mean_cross_species_6way_decoding_acc": 1.0,
+        "heldout24_mean_consensus_6way_decoding_acc": 1.0,
+        "chance_6way_acc": 0.1667,
+        "heldout24_consensus_6way_acc_by_species": {
+          "Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3": 1.0,
+          "Llama-3.1-8B-Instruct": 1.0
+        },
+        "heldout24_consensus_6way_acc_by_operator": {
+          "dimensional_unit_homogeneity": 1.0,
+          "boundary_zero_one_check": 1.0,
+          "contrapositive_inversion": 1.0,
+          "conservation_sum_audit": 1.0,
+          "interval_fencepost_trace": 1.0,
+          "minimal_counterexample_test": 1.0
+        },
+        "heldout24_directed_cross_species_6way_acc": {
+          "Qwen2.5-3B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Qwen2.5-3B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "Qwen2.5-3B-Instruct_to_Llama-3.1-8B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Llama-3.1-8B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Qwen2.5-3B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Llama-3.1-8B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_Qwen2.5-3B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Llama-3.1-8B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0
+        },
+        "singular_values": [
+          2.9878,
+          2.758,
+          2.4924,
+          2.432,
+          2.1576,
+          2.0312
+        ],
+        "variance_explained": [
+          0.2384,
+          0.2032,
+          0.1659,
+          0.158,
+          0.1243,
+          0.1102
+        ]
+      },
+      "90pct": {
+        "rank": 6,
+        "train_pairs": 48,
+        "heldout_pairs": 24,
+        "permutation_trials": 300,
+        "observed_consensus_energy": 0.7553,
+        "permutation_null_energy_mean": 0.4412,
+        "permutation_null_energy_p99": 0.4592,
+        "permutation_p_value_consensus_energy": 0.003322,
+        "permutation_p_value_heldout_cos": 0.003322,
+        "significant_canonical_dims_p01": 6,
+        "heldout24_mean_interspecies_canonical_cos": 0.948,
+        "permutation_null_heldout_cos_mean": 0.2192,
+        "permutation_null_heldout_cos_p99": 0.38,
+        "heldout24_pairwise_interspecies_canonical_cos": {
+          "Qwen2.5-3B-Instruct_vs_DeepSeek-R1-Distill-Qwen-7B": 0.9367,
+          "Qwen2.5-3B-Instruct_vs_Mistral-7B-Instruct-v0.3": 0.9455,
+          "Qwen2.5-3B-Instruct_vs_Llama-3.1-8B-Instruct": 0.9445,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Mistral-7B-Instruct-v0.3": 0.9441,
+          "DeepSeek-R1-Distill-Qwen-7B_vs_Llama-3.1-8B-Instruct": 0.9597,
+          "Mistral-7B-Instruct-v0.3_vs_Llama-3.1-8B-Instruct": 0.9572
+        },
+        "heldout24_mean_cross_species_6way_decoding_acc": 1.0,
+        "heldout24_mean_consensus_6way_decoding_acc": 1.0,
+        "chance_6way_acc": 0.1667,
+        "heldout24_consensus_6way_acc_by_species": {
+          "Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3": 1.0,
+          "Llama-3.1-8B-Instruct": 1.0
+        },
+        "heldout24_consensus_6way_acc_by_operator": {
+          "dimensional_unit_homogeneity": 1.0,
+          "boundary_zero_one_check": 1.0,
+          "contrapositive_inversion": 1.0,
+          "conservation_sum_audit": 1.0,
+          "interval_fencepost_trace": 1.0,
+          "minimal_counterexample_test": 1.0
+        },
+        "heldout24_directed_cross_species_6way_acc": {
+          "Qwen2.5-3B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Qwen2.5-3B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "Qwen2.5-3B-Instruct_to_Llama-3.1-8B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Qwen2.5-3B-Instruct": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Mistral-7B-Instruct-v0.3": 1.0,
+          "DeepSeek-R1-Distill-Qwen-7B_to_Llama-3.1-8B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Qwen2.5-3B-Instruct": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Mistral-7B-Instruct-v0.3_to_Llama-3.1-8B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_Qwen2.5-3B-Instruct": 1.0,
+          "Llama-3.1-8B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+          "Llama-3.1-8B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0
+        },
+        "singular_values": [
+          2.9154,
+          2.7505,
+          2.431,
+          2.3543,
+          2.1606,
+          2.0169
+        ],
+        "variance_explained": [
+          0.2344,
+          0.2087,
+          0.163,
+          0.1529,
+          0.1288,
+          0.1122
+        ]
+      }
+    },
+    "peak_z_universal_depth": "20pct",
+    "peak_z_atlas_summary": {
+      "rank": 6,
+      "train_pairs": 48,
+      "heldout_pairs": 24,
+      "permutation_trials": 300,
+      "observed_consensus_energy": 0.9328,
+      "permutation_null_energy_mean": 0.5077,
+      "permutation_null_energy_p99": 0.5372,
+      "permutation_p_value_consensus_energy": 0.003322,
+      "permutation_p_value_heldout_cos": 0.003322,
+      "significant_canonical_dims_p01": 6,
+      "heldout24_mean_interspecies_canonical_cos": 0.9768,
+      "permutation_null_heldout_cos_mean": 0.2026,
+      "permutation_null_heldout_cos_p99": 0.3413,
+      "heldout24_pairwise_interspecies_canonical_cos": {
+        "Qwen2.5-3B-Instruct_vs_DeepSeek-R1-Distill-Qwen-7B": 0.9858,
+        "Qwen2.5-3B-Instruct_vs_Mistral-7B-Instruct-v0.3": 0.9728,
+        "Qwen2.5-3B-Instruct_vs_Llama-3.1-8B-Instruct": 0.9837,
+        "DeepSeek-R1-Distill-Qwen-7B_vs_Mistral-7B-Instruct-v0.3": 0.9689,
+        "DeepSeek-R1-Distill-Qwen-7B_vs_Llama-3.1-8B-Instruct": 0.979,
+        "Mistral-7B-Instruct-v0.3_vs_Llama-3.1-8B-Instruct": 0.9705
+      },
+      "heldout24_mean_cross_species_6way_decoding_acc": 1.0,
+      "heldout24_mean_consensus_6way_decoding_acc": 1.0,
+      "chance_6way_acc": 0.1667,
+      "heldout24_consensus_6way_acc_by_species": {
+        "Qwen2.5-3B-Instruct": 1.0,
+        "DeepSeek-R1-Distill-Qwen-7B": 1.0,
+        "Mistral-7B-Instruct-v0.3": 1.0,
+        "Llama-3.1-8B-Instruct": 1.0
+      },
+      "heldout24_consensus_6way_acc_by_operator": {
+        "dimensional_unit_homogeneity": 1.0,
+        "boundary_zero_one_check": 1.0,
+        "contrapositive_inversion": 1.0,
+        "conservation_sum_audit": 1.0,
+        "interval_fencepost_trace": 1.0,
+        "minimal_counterexample_test": 1.0
+      },
+      "heldout24_directed_cross_species_6way_acc": {
+        "Qwen2.5-3B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+        "Qwen2.5-3B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0,
+        "Qwen2.5-3B-Instruct_to_Llama-3.1-8B-Instruct": 1.0,
+        "DeepSeek-R1-Distill-Qwen-7B_to_Qwen2.5-3B-Instruct": 1.0,
+        "DeepSeek-R1-Distill-Qwen-7B_to_Mistral-7B-Instruct-v0.3": 1.0,
+        "DeepSeek-R1-Distill-Qwen-7B_to_Llama-3.1-8B-Instruct": 1.0,
+        "Mistral-7B-Instruct-v0.3_to_Qwen2.5-3B-Instruct": 1.0,
+        "Mistral-7B-Instruct-v0.3_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+        "Mistral-7B-Instruct-v0.3_to_Llama-3.1-8B-Instruct": 1.0,
+        "Llama-3.1-8B-Instruct_to_Qwen2.5-3B-Instruct": 1.0,
+        "Llama-3.1-8B-Instruct_to_DeepSeek-R1-Distill-Qwen-7B": 1.0,
+        "Llama-3.1-8B-Instruct_to_Mistral-7B-Instruct-v0.3": 1.0
+      },
+      "singular_values": [
+        3.3074,
+        2.9398,
+        2.7435,
+        2.4864,
+        2.4209,
+        2.3713
+      ],
+      "variance_explained": [
+        0.2443,
+        0.193,
+        0.1681,
+        0.1381,
+        0.1309,
+        0.1256
+      ]
+    },
+    "per_species_subspace_cosines_by_depth": {
+      "Qwen2.5-3B-Instruct": {
+        "canonical_repo": "Qwen/Qwen2.5-3B-Instruct",
+        "loaded_repo": "Qwen/Qwen2.5-3B-Instruct",
+        "d_model": 2048,
+        "n_layers": 36,
+        "by_depth": {
+          "20pct": {
+            "block_idx": 6,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2234,
+              "mean_principal_cos": 0.1945,
+              "max_principal_cos": 0.3608,
+              "grassmann_cos2_overlap": 0.04993,
+              "orthogonality_sin2": 0.95007,
+              "principal_cosines": [
+                0.3608,
+                0.2735,
+                0.2188,
+                0.1739,
+                0.1277,
+                0.0123
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2816,
+              "mean_principal_cos": 0.2354,
+              "max_principal_cos": 0.499,
+              "grassmann_cos2_overlap": 0.079316,
+              "orthogonality_sin2": 0.920684,
+              "principal_cosines": [
+                0.499,
+                0.3277,
+                0.2786,
+                0.1642,
+                0.1201,
+                0.0226
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.2605,
+              "mean_principal_cos": 0.2284,
+              "max_principal_cos": 0.3956,
+              "grassmann_cos2_overlap": 0.067847,
+              "orthogonality_sin2": 0.932153,
+              "principal_cosines": [
+                0.3956,
+                0.3437,
+                0.2642,
+                0.2308,
+                0.0756,
+                0.0605
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0698,
+              "Z_vs_Y": 0.1118,
+              "X_vs_Y": 0.0895
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6624,
+                "mean_principal_cos": 0.6,
+                "max_principal_cos": 0.8968,
+                "grassmann_cos2_overlap": 0.438792,
+                "orthogonality_sin2": 0.561208,
+                "principal_cosines": [
+                  0.8968,
+                  0.8841,
+                  0.7518,
+                  0.6031,
+                  0.303,
+                  0.1613
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9944,
+                "mean_principal_cos": 0.9944,
+                "max_principal_cos": 0.9969,
+                "grassmann_cos2_overlap": 0.98881,
+                "orthogonality_sin2": 0.01119,
+                "principal_cosines": [
+                  0.9969,
+                  0.9959,
+                  0.9951,
+                  0.994,
+                  0.9932,
+                  0.9913
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9851,
+                "mean_principal_cos": 0.9851,
+                "max_principal_cos": 0.9903,
+                "grassmann_cos2_overlap": 0.970384,
+                "orthogonality_sin2": 0.029616,
+                "principal_cosines": [
+                  0.9903,
+                  0.9892,
+                  0.9866,
+                  0.9848,
+                  0.9844,
+                  0.9751
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 2048,
+              "analytical_rms_sqrt_6_over_d": 0.0541,
+              "analytical_cos2_6_over_d": 0.00293,
+              "empirical_rms_principal_cos_mean": 0.0538,
+              "empirical_rms_principal_cos_p99": 0.0664,
+              "empirical_mean_principal_cos_mean": 0.0451,
+              "empirical_max_principal_cos_mean": 0.0902,
+              "empirical_max_principal_cos_p99": 0.1217,
+              "empirical_cos2_p99": 0.004408
+            }
+          },
+          "40pct": {
+            "block_idx": 13,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2461,
+              "mean_principal_cos": 0.2013,
+              "max_principal_cos": 0.4598,
+              "grassmann_cos2_overlap": 0.060552,
+              "orthogonality_sin2": 0.939448,
+              "principal_cosines": [
+                0.4598,
+                0.2611,
+                0.2192,
+                0.1613,
+                0.0981,
+                0.0081
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1477,
+              "mean_principal_cos": 0.1203,
+              "max_principal_cos": 0.2777,
+              "grassmann_cos2_overlap": 0.021821,
+              "orthogonality_sin2": 0.978179,
+              "principal_cosines": [
+                0.2777,
+                0.1626,
+                0.1317,
+                0.0891,
+                0.0415,
+                0.0195
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1884,
+              "mean_principal_cos": 0.1524,
+              "max_principal_cos": 0.3234,
+              "grassmann_cos2_overlap": 0.035499,
+              "orthogonality_sin2": 0.964501,
+              "principal_cosines": [
+                0.3234,
+                0.2418,
+                0.1642,
+                0.1486,
+                0.0288,
+                0.0073
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.1394,
+              "Z_vs_Y": 0.057,
+              "X_vs_Y": 0.0976
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.719,
+                "mean_principal_cos": 0.666,
+                "max_principal_cos": 0.9214,
+                "grassmann_cos2_overlap": 0.516975,
+                "orthogonality_sin2": 0.483025,
+                "principal_cosines": [
+                  0.9214,
+                  0.8985,
+                  0.8552,
+                  0.7377,
+                  0.2965,
+                  0.2866
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.98,
+                "mean_principal_cos": 0.9799,
+                "max_principal_cos": 0.9878,
+                "grassmann_cos2_overlap": 0.960334,
+                "orthogonality_sin2": 0.039666,
+                "principal_cosines": [
+                  0.9878,
+                  0.9839,
+                  0.9817,
+                  0.9802,
+                  0.977,
+                  0.9691
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9774,
+                "mean_principal_cos": 0.9774,
+                "max_principal_cos": 0.9851,
+                "grassmann_cos2_overlap": 0.955303,
+                "orthogonality_sin2": 0.044697,
+                "principal_cosines": [
+                  0.9851,
+                  0.9835,
+                  0.9808,
+                  0.9772,
+                  0.9719,
+                  0.9657
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 2048,
+              "analytical_rms_sqrt_6_over_d": 0.0541,
+              "analytical_cos2_6_over_d": 0.00293,
+              "empirical_rms_principal_cos_mean": 0.0538,
+              "empirical_rms_principal_cos_p99": 0.0664,
+              "empirical_mean_principal_cos_mean": 0.0451,
+              "empirical_max_principal_cos_mean": 0.0902,
+              "empirical_max_principal_cos_p99": 0.1217,
+              "empirical_cos2_p99": 0.004408
+            }
+          },
+          "60pct": {
+            "block_idx": 21,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1529,
+              "mean_principal_cos": 0.1272,
+              "max_principal_cos": 0.286,
+              "grassmann_cos2_overlap": 0.023387,
+              "orthogonality_sin2": 0.976613,
+              "principal_cosines": [
+                0.286,
+                0.1595,
+                0.1344,
+                0.1084,
+                0.0523,
+                0.0227
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2201,
+              "mean_principal_cos": 0.1783,
+              "max_principal_cos": 0.4305,
+              "grassmann_cos2_overlap": 0.048459,
+              "orthogonality_sin2": 0.951541,
+              "principal_cosines": [
+                0.4305,
+                0.2156,
+                0.1925,
+                0.1278,
+                0.0625,
+                0.0409
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1543,
+              "mean_principal_cos": 0.1293,
+              "max_principal_cos": 0.2596,
+              "grassmann_cos2_overlap": 0.023821,
+              "orthogonality_sin2": 0.976179,
+              "principal_cosines": [
+                0.2596,
+                0.2054,
+                0.1499,
+                0.0904,
+                0.0454,
+                0.025
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0544,
+              "Z_vs_Y": 0.0648,
+              "X_vs_Y": 0.0472
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6534,
+                "mean_principal_cos": 0.6128,
+                "max_principal_cos": 0.8607,
+                "grassmann_cos2_overlap": 0.426871,
+                "orthogonality_sin2": 0.573129,
+                "principal_cosines": [
+                  0.8607,
+                  0.8155,
+                  0.7992,
+                  0.5456,
+                  0.3719,
+                  0.2842
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9727,
+                "mean_principal_cos": 0.9726,
+                "max_principal_cos": 0.9872,
+                "grassmann_cos2_overlap": 0.946065,
+                "orthogonality_sin2": 0.053935,
+                "principal_cosines": [
+                  0.9872,
+                  0.9824,
+                  0.9754,
+                  0.9707,
+                  0.9661,
+                  0.9538
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9867,
+                "mean_principal_cos": 0.9867,
+                "max_principal_cos": 0.9947,
+                "grassmann_cos2_overlap": 0.973578,
+                "orthogonality_sin2": 0.026422,
+                "principal_cosines": [
+                  0.9947,
+                  0.9934,
+                  0.9881,
+                  0.983,
+                  0.9815,
+                  0.9795
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 2048,
+              "analytical_rms_sqrt_6_over_d": 0.0541,
+              "analytical_cos2_6_over_d": 0.00293,
+              "empirical_rms_principal_cos_mean": 0.0538,
+              "empirical_rms_principal_cos_p99": 0.0664,
+              "empirical_mean_principal_cos_mean": 0.0451,
+              "empirical_max_principal_cos_mean": 0.0902,
+              "empirical_max_principal_cos_p99": 0.1217,
+              "empirical_cos2_p99": 0.004408
+            }
+          },
+          "75pct": {
+            "block_idx": 26,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.152,
+              "mean_principal_cos": 0.1202,
+              "max_principal_cos": 0.2803,
+              "grassmann_cos2_overlap": 0.023091,
+              "orthogonality_sin2": 0.976909,
+              "principal_cosines": [
+                0.2803,
+                0.181,
+                0.1321,
+                0.0939,
+                0.0301,
+                0.0037
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1924,
+              "mean_principal_cos": 0.1636,
+              "max_principal_cos": 0.3394,
+              "grassmann_cos2_overlap": 0.037013,
+              "orthogonality_sin2": 0.962987,
+              "principal_cosines": [
+                0.3394,
+                0.2359,
+                0.1523,
+                0.1449,
+                0.0778,
+                0.0316
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1546,
+              "mean_principal_cos": 0.1252,
+              "max_principal_cos": 0.2684,
+              "grassmann_cos2_overlap": 0.023905,
+              "orthogonality_sin2": 0.976095,
+              "principal_cosines": [
+                0.2684,
+                0.2136,
+                0.1274,
+                0.0785,
+                0.0577,
+                0.0055
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0522,
+              "Z_vs_Y": 0.0728,
+              "X_vs_Y": 0.0699
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6026,
+                "mean_principal_cos": 0.5504,
+                "max_principal_cos": 0.8307,
+                "grassmann_cos2_overlap": 0.363085,
+                "orthogonality_sin2": 0.636915,
+                "principal_cosines": [
+                  0.8307,
+                  0.768,
+                  0.7469,
+                  0.4318,
+                  0.3533,
+                  0.1717
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9715,
+                "mean_principal_cos": 0.9715,
+                "max_principal_cos": 0.9857,
+                "grassmann_cos2_overlap": 0.943811,
+                "orthogonality_sin2": 0.056189,
+                "principal_cosines": [
+                  0.9857,
+                  0.9781,
+                  0.9715,
+                  0.9708,
+                  0.962,
+                  0.9607
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9833,
+                "mean_principal_cos": 0.9833,
+                "max_principal_cos": 0.9942,
+                "grassmann_cos2_overlap": 0.966914,
+                "orthogonality_sin2": 0.033086,
+                "principal_cosines": [
+                  0.9942,
+                  0.9932,
+                  0.9881,
+                  0.9808,
+                  0.9759,
+                  0.9674
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 2048,
+              "analytical_rms_sqrt_6_over_d": 0.0541,
+              "analytical_cos2_6_over_d": 0.00293,
+              "empirical_rms_principal_cos_mean": 0.0538,
+              "empirical_rms_principal_cos_p99": 0.0664,
+              "empirical_mean_principal_cos_mean": 0.0451,
+              "empirical_max_principal_cos_mean": 0.0902,
+              "empirical_max_principal_cos_p99": 0.1217,
+              "empirical_cos2_p99": 0.004408
+            }
+          },
+          "90pct": {
+            "block_idx": 31,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1473,
+              "mean_principal_cos": 0.1104,
+              "max_principal_cos": 0.2876,
+              "grassmann_cos2_overlap": 0.021702,
+              "orthogonality_sin2": 0.978298,
+              "principal_cosines": [
+                0.2876,
+                0.1763,
+                0.1108,
+                0.0592,
+                0.0248,
+                0.0037
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2395,
+              "mean_principal_cos": 0.2043,
+              "max_principal_cos": 0.3819,
+              "grassmann_cos2_overlap": 0.057368,
+              "orthogonality_sin2": 0.942632,
+              "principal_cosines": [
+                0.3819,
+                0.3448,
+                0.2094,
+                0.1561,
+                0.1008,
+                0.0327
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1526,
+              "mean_principal_cos": 0.1227,
+              "max_principal_cos": 0.2916,
+              "grassmann_cos2_overlap": 0.023301,
+              "orthogonality_sin2": 0.976699,
+              "principal_cosines": [
+                0.2916,
+                0.1774,
+                0.1035,
+                0.1029,
+                0.0394,
+                0.0212
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0487,
+              "Z_vs_Y": 0.1005,
+              "X_vs_Y": 0.0629
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.7369,
+                "mean_principal_cos": 0.7225,
+                "max_principal_cos": 0.9105,
+                "grassmann_cos2_overlap": 0.543086,
+                "orthogonality_sin2": 0.456914,
+                "principal_cosines": [
+                  0.9105,
+                  0.854,
+                  0.7437,
+                  0.712,
+                  0.6539,
+                  0.4609
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9634,
+                "mean_principal_cos": 0.9632,
+                "max_principal_cos": 0.9851,
+                "grassmann_cos2_overlap": 0.928124,
+                "orthogonality_sin2": 0.071876,
+                "principal_cosines": [
+                  0.9851,
+                  0.9747,
+                  0.9706,
+                  0.9658,
+                  0.9558,
+                  0.9273
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9535,
+                "mean_principal_cos": 0.9528,
+                "max_principal_cos": 0.9913,
+                "grassmann_cos2_overlap": 0.90924,
+                "orthogonality_sin2": 0.09076,
+                "principal_cosines": [
+                  0.9913,
+                  0.9803,
+                  0.9743,
+                  0.9606,
+                  0.9312,
+                  0.879
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 2048,
+              "analytical_rms_sqrt_6_over_d": 0.0541,
+              "analytical_cos2_6_over_d": 0.00293,
+              "empirical_rms_principal_cos_mean": 0.0538,
+              "empirical_rms_principal_cos_p99": 0.0664,
+              "empirical_mean_principal_cos_mean": 0.0451,
+              "empirical_max_principal_cos_mean": 0.0902,
+              "empirical_max_principal_cos_p99": 0.1217,
+              "empirical_cos2_p99": 0.004408
+            }
+          }
+        }
+      },
+      "DeepSeek-R1-Distill-Qwen-7B": {
+        "canonical_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+        "loaded_repo": "unsloth/DeepSeek-R1-Distill-Qwen-7B-bnb-4bit",
+        "d_model": 3584,
+        "n_layers": 28,
+        "by_depth": {
+          "20pct": {
+            "block_idx": 5,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2046,
+              "mean_principal_cos": 0.1681,
+              "max_principal_cos": 0.3484,
+              "grassmann_cos2_overlap": 0.041863,
+              "orthogonality_sin2": 0.958137,
+              "principal_cosines": [
+                0.3484,
+                0.2854,
+                0.1702,
+                0.1164,
+                0.0752,
+                0.0132
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1411,
+              "mean_principal_cos": 0.1266,
+              "max_principal_cos": 0.2227,
+              "grassmann_cos2_overlap": 0.019913,
+              "orthogonality_sin2": 0.980087,
+              "principal_cosines": [
+                0.2227,
+                0.1793,
+                0.1421,
+                0.1047,
+                0.0704,
+                0.0403
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1522,
+              "mean_principal_cos": 0.1311,
+              "max_principal_cos": 0.2732,
+              "grassmann_cos2_overlap": 0.023176,
+              "orthogonality_sin2": 0.976824,
+              "principal_cosines": [
+                0.2732,
+                0.1814,
+                0.127,
+                0.0954,
+                0.0664,
+                0.0434
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0554,
+              "Z_vs_Y": 0.0507,
+              "X_vs_Y": 0.0567
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6428,
+                "mean_principal_cos": 0.6021,
+                "max_principal_cos": 0.8821,
+                "grassmann_cos2_overlap": 0.413135,
+                "orthogonality_sin2": 0.586865,
+                "principal_cosines": [
+                  0.8821,
+                  0.8235,
+                  0.6751,
+                  0.5442,
+                  0.4746,
+                  0.2129
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9912,
+                "mean_principal_cos": 0.9912,
+                "max_principal_cos": 0.9936,
+                "grassmann_cos2_overlap": 0.982423,
+                "orthogonality_sin2": 0.017577,
+                "principal_cosines": [
+                  0.9936,
+                  0.9927,
+                  0.9915,
+                  0.9908,
+                  0.9902,
+                  0.9882
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9757,
+                "mean_principal_cos": 0.9757,
+                "max_principal_cos": 0.9864,
+                "grassmann_cos2_overlap": 0.952024,
+                "orthogonality_sin2": 0.047976,
+                "principal_cosines": [
+                  0.9864,
+                  0.9812,
+                  0.9794,
+                  0.9763,
+                  0.9757,
+                  0.9549
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 3584,
+              "analytical_rms_sqrt_6_over_d": 0.0409,
+              "analytical_cos2_6_over_d": 0.001674,
+              "empirical_rms_principal_cos_mean": 0.0406,
+              "empirical_rms_principal_cos_p99": 0.0522,
+              "empirical_mean_principal_cos_mean": 0.034,
+              "empirical_max_principal_cos_mean": 0.0688,
+              "empirical_max_principal_cos_p99": 0.0953,
+              "empirical_cos2_p99": 0.002723
+            }
+          },
+          "40pct": {
+            "block_idx": 10,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1895,
+              "mean_principal_cos": 0.1523,
+              "max_principal_cos": 0.3546,
+              "grassmann_cos2_overlap": 0.035906,
+              "orthogonality_sin2": 0.964094,
+              "principal_cosines": [
+                0.3546,
+                0.2272,
+                0.1456,
+                0.1137,
+                0.0617,
+                0.0111
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1868,
+              "mean_principal_cos": 0.1564,
+              "max_principal_cos": 0.3157,
+              "grassmann_cos2_overlap": 0.034911,
+              "orthogonality_sin2": 0.965089,
+              "principal_cosines": [
+                0.3157,
+                0.2259,
+                0.1788,
+                0.1523,
+                0.0598,
+                0.0056
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1944,
+              "mean_principal_cos": 0.1586,
+              "max_principal_cos": 0.3809,
+              "grassmann_cos2_overlap": 0.037784,
+              "orthogonality_sin2": 0.962216,
+              "principal_cosines": [
+                0.3809,
+                0.2049,
+                0.1522,
+                0.0924,
+                0.0775,
+                0.0436
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0583,
+              "Z_vs_Y": 0.0676,
+              "X_vs_Y": 0.0661
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6558,
+                "mean_principal_cos": 0.6152,
+                "max_principal_cos": 0.9088,
+                "grassmann_cos2_overlap": 0.430055,
+                "orthogonality_sin2": 0.569945,
+                "principal_cosines": [
+                  0.9088,
+                  0.8433,
+                  0.6362,
+                  0.5568,
+                  0.5316,
+                  0.2145
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9782,
+                "mean_principal_cos": 0.9782,
+                "max_principal_cos": 0.9859,
+                "grassmann_cos2_overlap": 0.956811,
+                "orthogonality_sin2": 0.043189,
+                "principal_cosines": [
+                  0.9859,
+                  0.9824,
+                  0.9782,
+                  0.9774,
+                  0.9759,
+                  0.9692
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9565,
+                "mean_principal_cos": 0.9564,
+                "max_principal_cos": 0.9724,
+                "grassmann_cos2_overlap": 0.914973,
+                "orthogonality_sin2": 0.085027,
+                "principal_cosines": [
+                  0.9724,
+                  0.9696,
+                  0.9633,
+                  0.955,
+                  0.9479,
+                  0.9304
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 3584,
+              "analytical_rms_sqrt_6_over_d": 0.0409,
+              "analytical_cos2_6_over_d": 0.001674,
+              "empirical_rms_principal_cos_mean": 0.0406,
+              "empirical_rms_principal_cos_p99": 0.0522,
+              "empirical_mean_principal_cos_mean": 0.034,
+              "empirical_max_principal_cos_mean": 0.0688,
+              "empirical_max_principal_cos_p99": 0.0953,
+              "empirical_cos2_p99": 0.002723
+            }
+          },
+          "60pct": {
+            "block_idx": 16,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1632,
+              "mean_principal_cos": 0.116,
+              "max_principal_cos": 0.3456,
+              "grassmann_cos2_overlap": 0.026631,
+              "orthogonality_sin2": 0.973369,
+              "principal_cosines": [
+                0.3456,
+                0.1501,
+                0.1152,
+                0.0654,
+                0.0152,
+                0.0043
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.153,
+              "mean_principal_cos": 0.1239,
+              "max_principal_cos": 0.275,
+              "grassmann_cos2_overlap": 0.023422,
+              "orthogonality_sin2": 0.976578,
+              "principal_cosines": [
+                0.275,
+                0.175,
+                0.1616,
+                0.0712,
+                0.0553,
+                0.0052
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1312,
+              "mean_principal_cos": 0.1134,
+              "max_principal_cos": 0.2042,
+              "grassmann_cos2_overlap": 0.017202,
+              "orthogonality_sin2": 0.982798,
+              "principal_cosines": [
+                0.2042,
+                0.1686,
+                0.1385,
+                0.1036,
+                0.0553,
+                0.0099
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0558,
+              "Z_vs_Y": 0.056,
+              "X_vs_Y": 0.0425
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.5644,
+                "mean_principal_cos": 0.4987,
+                "max_principal_cos": 0.8658,
+                "grassmann_cos2_overlap": 0.318559,
+                "orthogonality_sin2": 0.681441,
+                "principal_cosines": [
+                  0.8658,
+                  0.7809,
+                  0.5052,
+                  0.4484,
+                  0.293,
+                  0.0991
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9575,
+                "mean_principal_cos": 0.9574,
+                "max_principal_cos": 0.973,
+                "grassmann_cos2_overlap": 0.916821,
+                "orthogonality_sin2": 0.083179,
+                "principal_cosines": [
+                  0.973,
+                  0.9657,
+                  0.9607,
+                  0.9595,
+                  0.9463,
+                  0.9395
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9253,
+                "mean_principal_cos": 0.9251,
+                "max_principal_cos": 0.9571,
+                "grassmann_cos2_overlap": 0.856265,
+                "orthogonality_sin2": 0.143735,
+                "principal_cosines": [
+                  0.9571,
+                  0.9519,
+                  0.9235,
+                  0.9194,
+                  0.9022,
+                  0.8963
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 3584,
+              "analytical_rms_sqrt_6_over_d": 0.0409,
+              "analytical_cos2_6_over_d": 0.001674,
+              "empirical_rms_principal_cos_mean": 0.0406,
+              "empirical_rms_principal_cos_p99": 0.0522,
+              "empirical_mean_principal_cos_mean": 0.034,
+              "empirical_max_principal_cos_mean": 0.0688,
+              "empirical_max_principal_cos_p99": 0.0953,
+              "empirical_cos2_p99": 0.002723
+            }
+          },
+          "75pct": {
+            "block_idx": 20,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.154,
+              "mean_principal_cos": 0.1148,
+              "max_principal_cos": 0.3103,
+              "grassmann_cos2_overlap": 0.023726,
+              "orthogonality_sin2": 0.976274,
+              "principal_cosines": [
+                0.3103,
+                0.1748,
+                0.1021,
+                0.0648,
+                0.0298,
+                0.0069
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1578,
+              "mean_principal_cos": 0.1206,
+              "max_principal_cos": 0.2604,
+              "grassmann_cos2_overlap": 0.024904,
+              "orthogonality_sin2": 0.975096,
+              "principal_cosines": [
+                0.2604,
+                0.2338,
+                0.1567,
+                0.0444,
+                0.018,
+                0.0103
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1748,
+              "mean_principal_cos": 0.1385,
+              "max_principal_cos": 0.331,
+              "grassmann_cos2_overlap": 0.030561,
+              "orthogonality_sin2": 0.969439,
+              "principal_cosines": [
+                0.331,
+                0.2121,
+                0.1402,
+                0.0721,
+                0.0611,
+                0.0143
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0508,
+              "Z_vs_Y": 0.0597,
+              "X_vs_Y": 0.0702
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.5491,
+                "mean_principal_cos": 0.4759,
+                "max_principal_cos": 0.855,
+                "grassmann_cos2_overlap": 0.301487,
+                "orthogonality_sin2": 0.698513,
+                "principal_cosines": [
+                  0.855,
+                  0.7704,
+                  0.481,
+                  0.4481,
+                  0.2088,
+                  0.0923
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.952,
+                "mean_principal_cos": 0.952,
+                "max_principal_cos": 0.9686,
+                "grassmann_cos2_overlap": 0.906365,
+                "orthogonality_sin2": 0.093635,
+                "principal_cosines": [
+                  0.9686,
+                  0.9613,
+                  0.9558,
+                  0.9509,
+                  0.9458,
+                  0.9293
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.8982,
+                "mean_principal_cos": 0.8976,
+                "max_principal_cos": 0.9416,
+                "grassmann_cos2_overlap": 0.8067,
+                "orthogonality_sin2": 0.1933,
+                "principal_cosines": [
+                  0.9416,
+                  0.9329,
+                  0.9039,
+                  0.8919,
+                  0.8645,
+                  0.8505
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 3584,
+              "analytical_rms_sqrt_6_over_d": 0.0409,
+              "analytical_cos2_6_over_d": 0.001674,
+              "empirical_rms_principal_cos_mean": 0.0406,
+              "empirical_rms_principal_cos_p99": 0.0522,
+              "empirical_mean_principal_cos_mean": 0.034,
+              "empirical_max_principal_cos_mean": 0.0688,
+              "empirical_max_principal_cos_p99": 0.0953,
+              "empirical_cos2_p99": 0.002723
+            }
+          },
+          "90pct": {
+            "block_idx": 24,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2178,
+              "mean_principal_cos": 0.1557,
+              "max_principal_cos": 0.4645,
+              "grassmann_cos2_overlap": 0.047455,
+              "orthogonality_sin2": 0.952545,
+              "principal_cosines": [
+                0.4645,
+                0.2097,
+                0.1303,
+                0.0706,
+                0.0543,
+                0.005
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2089,
+              "mean_principal_cos": 0.1567,
+              "max_principal_cos": 0.4208,
+              "grassmann_cos2_overlap": 0.043639,
+              "orthogonality_sin2": 0.956361,
+              "principal_cosines": [
+                0.4208,
+                0.2431,
+                0.1097,
+                0.0958,
+                0.0664,
+                0.0045
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.2156,
+              "mean_principal_cos": 0.1651,
+              "max_principal_cos": 0.4347,
+              "grassmann_cos2_overlap": 0.046491,
+              "orthogonality_sin2": 0.953509,
+              "principal_cosines": [
+                0.4347,
+                0.2344,
+                0.1337,
+                0.1012,
+                0.0834,
+                0.0031
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.1068,
+              "Z_vs_Y": 0.099,
+              "X_vs_Y": 0.0931
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.5034,
+                "mean_principal_cos": 0.4314,
+                "max_principal_cos": 0.8282,
+                "grassmann_cos2_overlap": 0.253435,
+                "orthogonality_sin2": 0.746565,
+                "principal_cosines": [
+                  0.8282,
+                  0.6626,
+                  0.4316,
+                  0.4146,
+                  0.1797,
+                  0.0719
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9341,
+                "mean_principal_cos": 0.9335,
+                "max_principal_cos": 0.9717,
+                "grassmann_cos2_overlap": 0.872543,
+                "orthogonality_sin2": 0.127457,
+                "principal_cosines": [
+                  0.9717,
+                  0.9541,
+                  0.9499,
+                  0.9367,
+                  0.9208,
+                  0.8679
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.8562,
+                "mean_principal_cos": 0.8552,
+                "max_principal_cos": 0.9142,
+                "grassmann_cos2_overlap": 0.733134,
+                "orthogonality_sin2": 0.266866,
+                "principal_cosines": [
+                  0.9142,
+                  0.8879,
+                  0.8698,
+                  0.85,
+                  0.8168,
+                  0.7928
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 3584,
+              "analytical_rms_sqrt_6_over_d": 0.0409,
+              "analytical_cos2_6_over_d": 0.001674,
+              "empirical_rms_principal_cos_mean": 0.0406,
+              "empirical_rms_principal_cos_p99": 0.0522,
+              "empirical_mean_principal_cos_mean": 0.034,
+              "empirical_max_principal_cos_mean": 0.0688,
+              "empirical_max_principal_cos_p99": 0.0953,
+              "empirical_cos2_p99": 0.002723
+            }
+          }
+        }
+      },
+      "Mistral-7B-Instruct-v0.3": {
+        "canonical_repo": "mistralai/Mistral-7B-Instruct-v0.3",
+        "loaded_repo": "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+        "d_model": 4096,
+        "n_layers": 32,
+        "by_depth": {
+          "20pct": {
+            "block_idx": 5,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2573,
+              "mean_principal_cos": 0.2039,
+              "max_principal_cos": 0.496,
+              "grassmann_cos2_overlap": 0.066206,
+              "orthogonality_sin2": 0.933794,
+              "principal_cosines": [
+                0.496,
+                0.2967,
+                0.1997,
+                0.1139,
+                0.1006,
+                0.0164
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2029,
+              "mean_principal_cos": 0.1564,
+              "max_principal_cos": 0.403,
+              "grassmann_cos2_overlap": 0.041177,
+              "orthogonality_sin2": 0.958823,
+              "principal_cosines": [
+                0.403,
+                0.234,
+                0.1245,
+                0.1086,
+                0.0449,
+                0.0232
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.2488,
+              "mean_principal_cos": 0.2022,
+              "max_principal_cos": 0.4548,
+              "grassmann_cos2_overlap": 0.061916,
+              "orthogonality_sin2": 0.938084,
+              "principal_cosines": [
+                0.4548,
+                0.2899,
+                0.2393,
+                0.1383,
+                0.0536,
+                0.0372
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.1642,
+              "Z_vs_Y": 0.0744,
+              "X_vs_Y": 0.096
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.741,
+                "mean_principal_cos": 0.7113,
+                "max_principal_cos": 0.9488,
+                "grassmann_cos2_overlap": 0.549011,
+                "orthogonality_sin2": 0.450989,
+                "principal_cosines": [
+                  0.9488,
+                  0.9366,
+                  0.7548,
+                  0.7074,
+                  0.5678,
+                  0.3521
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.981,
+                "mean_principal_cos": 0.981,
+                "max_principal_cos": 0.991,
+                "grassmann_cos2_overlap": 0.962443,
+                "orthogonality_sin2": 0.037557,
+                "principal_cosines": [
+                  0.991,
+                  0.9862,
+                  0.9822,
+                  0.9807,
+                  0.976,
+                  0.97
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9837,
+                "mean_principal_cos": 0.9837,
+                "max_principal_cos": 0.9928,
+                "grassmann_cos2_overlap": 0.967686,
+                "orthogonality_sin2": 0.032314,
+                "principal_cosines": [
+                  0.9928,
+                  0.9917,
+                  0.9899,
+                  0.9832,
+                  0.9766,
+                  0.9679
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "40pct": {
+            "block_idx": 12,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2187,
+              "mean_principal_cos": 0.1723,
+              "max_principal_cos": 0.4285,
+              "grassmann_cos2_overlap": 0.047838,
+              "orthogonality_sin2": 0.952162,
+              "principal_cosines": [
+                0.4285,
+                0.2461,
+                0.1604,
+                0.1151,
+                0.0547,
+                0.0292
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1156,
+              "mean_principal_cos": 0.0952,
+              "max_principal_cos": 0.2016,
+              "grassmann_cos2_overlap": 0.013365,
+              "orthogonality_sin2": 0.986635,
+              "principal_cosines": [
+                0.2016,
+                0.1552,
+                0.1016,
+                0.0596,
+                0.036,
+                0.0171
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1273,
+              "mean_principal_cos": 0.1093,
+              "max_principal_cos": 0.2239,
+              "grassmann_cos2_overlap": 0.016209,
+              "orthogonality_sin2": 0.983791,
+              "principal_cosines": [
+                0.2239,
+                0.1526,
+                0.1164,
+                0.0746,
+                0.0644,
+                0.0236
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.1282,
+              "Z_vs_Y": 0.0396,
+              "X_vs_Y": 0.0522
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6512,
+                "mean_principal_cos": 0.5991,
+                "max_principal_cos": 0.9027,
+                "grassmann_cos2_overlap": 0.42405,
+                "orthogonality_sin2": 0.57595,
+                "principal_cosines": [
+                  0.9027,
+                  0.7981,
+                  0.7651,
+                  0.5798,
+                  0.3753,
+                  0.1738
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9667,
+                "mean_principal_cos": 0.9666,
+                "max_principal_cos": 0.9795,
+                "grassmann_cos2_overlap": 0.934518,
+                "orthogonality_sin2": 0.065482,
+                "principal_cosines": [
+                  0.9795,
+                  0.9778,
+                  0.975,
+                  0.9714,
+                  0.9609,
+                  0.9348
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9874,
+                "mean_principal_cos": 0.9874,
+                "max_principal_cos": 0.9957,
+                "grassmann_cos2_overlap": 0.974954,
+                "orthogonality_sin2": 0.025046,
+                "principal_cosines": [
+                  0.9957,
+                  0.9907,
+                  0.9885,
+                  0.987,
+                  0.9832,
+                  0.9793
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "60pct": {
+            "block_idx": 18,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1603,
+              "mean_principal_cos": 0.1381,
+              "max_principal_cos": 0.2635,
+              "grassmann_cos2_overlap": 0.025706,
+              "orthogonality_sin2": 0.974294,
+              "principal_cosines": [
+                0.2635,
+                0.2148,
+                0.1441,
+                0.1076,
+                0.0762,
+                0.0224
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2068,
+              "mean_principal_cos": 0.1703,
+              "max_principal_cos": 0.3707,
+              "grassmann_cos2_overlap": 0.042756,
+              "orthogonality_sin2": 0.957244,
+              "principal_cosines": [
+                0.3707,
+                0.2669,
+                0.1779,
+                0.1027,
+                0.0637,
+                0.0399
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1924,
+              "mean_principal_cos": 0.1634,
+              "max_principal_cos": 0.305,
+              "grassmann_cos2_overlap": 0.037002,
+              "orthogonality_sin2": 0.962998,
+              "principal_cosines": [
+                0.305,
+                0.2494,
+                0.2243,
+                0.1007,
+                0.0754,
+                0.0255
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0563,
+              "Z_vs_Y": 0.0658,
+              "X_vs_Y": 0.0626
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.5469,
+                "mean_principal_cos": 0.5027,
+                "max_principal_cos": 0.771,
+                "grassmann_cos2_overlap": 0.299149,
+                "orthogonality_sin2": 0.700851,
+                "principal_cosines": [
+                  0.771,
+                  0.7401,
+                  0.5497,
+                  0.4542,
+                  0.3469,
+                  0.1546
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9531,
+                "mean_principal_cos": 0.9529,
+                "max_principal_cos": 0.9743,
+                "grassmann_cos2_overlap": 0.908456,
+                "orthogonality_sin2": 0.091544,
+                "principal_cosines": [
+                  0.9743,
+                  0.9667,
+                  0.9619,
+                  0.9545,
+                  0.9487,
+                  0.9115
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9686,
+                "mean_principal_cos": 0.9685,
+                "max_principal_cos": 0.992,
+                "grassmann_cos2_overlap": 0.938263,
+                "orthogonality_sin2": 0.061737,
+                "principal_cosines": [
+                  0.992,
+                  0.9814,
+                  0.9757,
+                  0.9714,
+                  0.956,
+                  0.9343
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "75pct": {
+            "block_idx": 23,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1284,
+              "mean_principal_cos": 0.1074,
+              "max_principal_cos": 0.2099,
+              "grassmann_cos2_overlap": 0.016492,
+              "orthogonality_sin2": 0.983508,
+              "principal_cosines": [
+                0.2099,
+                0.1762,
+                0.1165,
+                0.0956,
+                0.0296,
+                0.0168
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2071,
+              "mean_principal_cos": 0.1755,
+              "max_principal_cos": 0.3681,
+              "grassmann_cos2_overlap": 0.042876,
+              "orthogonality_sin2": 0.957124,
+              "principal_cosines": [
+                0.3681,
+                0.2432,
+                0.192,
+                0.1296,
+                0.0898,
+                0.0301
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1422,
+              "mean_principal_cos": 0.1115,
+              "max_principal_cos": 0.2773,
+              "grassmann_cos2_overlap": 0.020224,
+              "orthogonality_sin2": 0.979776,
+              "principal_cosines": [
+                0.2773,
+                0.1703,
+                0.0872,
+                0.0687,
+                0.0548,
+                0.011
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0481,
+              "Z_vs_Y": 0.0707,
+              "X_vs_Y": 0.0504
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.5114,
+                "mean_principal_cos": 0.4766,
+                "max_principal_cos": 0.7162,
+                "grassmann_cos2_overlap": 0.261485,
+                "orthogonality_sin2": 0.738515,
+                "principal_cosines": [
+                  0.7162,
+                  0.6921,
+                  0.4956,
+                  0.4057,
+                  0.3627,
+                  0.1875
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9466,
+                "mean_principal_cos": 0.9464,
+                "max_principal_cos": 0.9675,
+                "grassmann_cos2_overlap": 0.896098,
+                "orthogonality_sin2": 0.103902,
+                "principal_cosines": [
+                  0.9675,
+                  0.9649,
+                  0.9523,
+                  0.9447,
+                  0.9377,
+                  0.9115
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9497,
+                "mean_principal_cos": 0.9493,
+                "max_principal_cos": 0.9872,
+                "grassmann_cos2_overlap": 0.901872,
+                "orthogonality_sin2": 0.098128,
+                "principal_cosines": [
+                  0.9872,
+                  0.9656,
+                  0.9627,
+                  0.9454,
+                  0.9353,
+                  0.8994
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "90pct": {
+            "block_idx": 28,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1282,
+              "mean_principal_cos": 0.1059,
+              "max_principal_cos": 0.2258,
+              "grassmann_cos2_overlap": 0.016422,
+              "orthogonality_sin2": 0.983578,
+              "principal_cosines": [
+                0.2258,
+                0.1613,
+                0.118,
+                0.0757,
+                0.0411,
+                0.0133
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2035,
+              "mean_principal_cos": 0.1705,
+              "max_principal_cos": 0.3643,
+              "grassmann_cos2_overlap": 0.041406,
+              "orthogonality_sin2": 0.958594,
+              "principal_cosines": [
+                0.3643,
+                0.2365,
+                0.1705,
+                0.1607,
+                0.0651,
+                0.0257
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1439,
+              "mean_principal_cos": 0.1077,
+              "max_principal_cos": 0.2983,
+              "grassmann_cos2_overlap": 0.020703,
+              "orthogonality_sin2": 0.979297,
+              "principal_cosines": [
+                0.2983,
+                0.1391,
+                0.1049,
+                0.0524,
+                0.0462,
+                0.0052
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0485,
+              "Z_vs_Y": 0.0695,
+              "X_vs_Y": 0.056
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.4636,
+                "mean_principal_cos": 0.4227,
+                "max_principal_cos": 0.6639,
+                "grassmann_cos2_overlap": 0.214952,
+                "orthogonality_sin2": 0.785048,
+                "principal_cosines": [
+                  0.6639,
+                  0.6532,
+                  0.4425,
+                  0.3458,
+                  0.2994,
+                  0.1314
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9418,
+                "mean_principal_cos": 0.9416,
+                "max_principal_cos": 0.9659,
+                "grassmann_cos2_overlap": 0.88693,
+                "orthogonality_sin2": 0.11307,
+                "principal_cosines": [
+                  0.9659,
+                  0.9582,
+                  0.9433,
+                  0.9396,
+                  0.9324,
+                  0.9102
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9352,
+                "mean_principal_cos": 0.9346,
+                "max_principal_cos": 0.9801,
+                "grassmann_cos2_overlap": 0.874608,
+                "orthogonality_sin2": 0.125392,
+                "principal_cosines": [
+                  0.9801,
+                  0.9639,
+                  0.9467,
+                  0.9305,
+                  0.9046,
+                  0.8818
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          }
+        }
+      },
+      "Llama-3.1-8B-Instruct": {
+        "canonical_repo": "meta-llama/Llama-3.1-8B-Instruct",
+        "loaded_repo": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+        "d_model": 4096,
+        "n_layers": 32,
+        "by_depth": {
+          "20pct": {
+            "block_idx": 5,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.2492,
+              "mean_principal_cos": 0.197,
+              "max_principal_cos": 0.4838,
+              "grassmann_cos2_overlap": 0.062114,
+              "orthogonality_sin2": 0.937886,
+              "principal_cosines": [
+                0.4838,
+                0.2926,
+                0.1856,
+                0.1069,
+                0.0754,
+                0.0373
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.2335,
+              "mean_principal_cos": 0.2065,
+              "max_principal_cos": 0.3982,
+              "grassmann_cos2_overlap": 0.054519,
+              "orthogonality_sin2": 0.945481,
+              "principal_cosines": [
+                0.3982,
+                0.2744,
+                0.2187,
+                0.1502,
+                0.1398,
+                0.058
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.2512,
+              "mean_principal_cos": 0.2054,
+              "max_principal_cos": 0.4848,
+              "grassmann_cos2_overlap": 0.063114,
+              "orthogonality_sin2": 0.936886,
+              "principal_cosines": [
+                0.4848,
+                0.2427,
+                0.2047,
+                0.1837,
+                0.0924,
+                0.0244
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.1147,
+              "Z_vs_Y": 0.082,
+              "X_vs_Y": 0.1125
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.7572,
+                "mean_principal_cos": 0.7232,
+                "max_principal_cos": 0.9672,
+                "grassmann_cos2_overlap": 0.573411,
+                "orthogonality_sin2": 0.426589,
+                "principal_cosines": [
+                  0.9672,
+                  0.941,
+                  0.7947,
+                  0.7621,
+                  0.5492,
+                  0.3248
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9885,
+                "mean_principal_cos": 0.9885,
+                "max_principal_cos": 0.9934,
+                "grassmann_cos2_overlap": 0.977177,
+                "orthogonality_sin2": 0.022823,
+                "principal_cosines": [
+                  0.9934,
+                  0.9919,
+                  0.9907,
+                  0.9871,
+                  0.9852,
+                  0.9829
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9808,
+                "mean_principal_cos": 0.9807,
+                "max_principal_cos": 0.9917,
+                "grassmann_cos2_overlap": 0.961961,
+                "orthogonality_sin2": 0.038039,
+                "principal_cosines": [
+                  0.9917,
+                  0.9896,
+                  0.9856,
+                  0.9806,
+                  0.9758,
+                  0.9611
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "40pct": {
+            "block_idx": 12,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.092,
+              "mean_principal_cos": 0.0824,
+              "max_principal_cos": 0.1439,
+              "grassmann_cos2_overlap": 0.008466,
+              "orthogonality_sin2": 0.991534,
+              "principal_cosines": [
+                0.1439,
+                0.1152,
+                0.0875,
+                0.0775,
+                0.0537,
+                0.0164
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1156,
+              "mean_principal_cos": 0.0966,
+              "max_principal_cos": 0.195,
+              "grassmann_cos2_overlap": 0.013361,
+              "orthogonality_sin2": 0.986639,
+              "principal_cosines": [
+                0.195,
+                0.1585,
+                0.0921,
+                0.0817,
+                0.0419,
+                0.0102
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1303,
+              "mean_principal_cos": 0.1076,
+              "max_principal_cos": 0.2073,
+              "grassmann_cos2_overlap": 0.016977,
+              "orthogonality_sin2": 0.983023,
+              "principal_cosines": [
+                0.2073,
+                0.174,
+                0.1484,
+                0.0756,
+                0.0255,
+                0.0148
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.035,
+              "Z_vs_Y": 0.0388,
+              "X_vs_Y": 0.0382
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6966,
+                "mean_principal_cos": 0.669,
+                "max_principal_cos": 0.9233,
+                "grassmann_cos2_overlap": 0.485273,
+                "orthogonality_sin2": 0.514727,
+                "principal_cosines": [
+                  0.9233,
+                  0.8543,
+                  0.7307,
+                  0.6596,
+                  0.4587,
+                  0.387
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9717,
+                "mean_principal_cos": 0.9717,
+                "max_principal_cos": 0.985,
+                "grassmann_cos2_overlap": 0.944201,
+                "orthogonality_sin2": 0.055799,
+                "principal_cosines": [
+                  0.985,
+                  0.9783,
+                  0.9743,
+                  0.9699,
+                  0.9654,
+                  0.9571
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9847,
+                "mean_principal_cos": 0.9847,
+                "max_principal_cos": 0.9936,
+                "grassmann_cos2_overlap": 0.969626,
+                "orthogonality_sin2": 0.030374,
+                "principal_cosines": [
+                  0.9936,
+                  0.9913,
+                  0.9869,
+                  0.9841,
+                  0.9817,
+                  0.9705
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "60pct": {
+            "block_idx": 18,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1127,
+              "mean_principal_cos": 0.0949,
+              "max_principal_cos": 0.1969,
+              "grassmann_cos2_overlap": 0.012708,
+              "orthogonality_sin2": 0.987292,
+              "principal_cosines": [
+                0.1969,
+                0.1388,
+                0.1064,
+                0.0699,
+                0.0422,
+                0.0155
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1527,
+              "mean_principal_cos": 0.1224,
+              "max_principal_cos": 0.2802,
+              "grassmann_cos2_overlap": 0.023329,
+              "orthogonality_sin2": 0.976671,
+              "principal_cosines": [
+                0.2802,
+                0.2082,
+                0.107,
+                0.058,
+                0.0449,
+                0.0358
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1605,
+              "mean_principal_cos": 0.1253,
+              "max_principal_cos": 0.3135,
+              "grassmann_cos2_overlap": 0.025749,
+              "orthogonality_sin2": 0.974251,
+              "principal_cosines": [
+                0.3135,
+                0.1832,
+                0.1163,
+                0.0765,
+                0.0572,
+                0.005
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0363,
+              "Z_vs_Y": 0.0517,
+              "X_vs_Y": 0.0511
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6701,
+                "mean_principal_cos": 0.6239,
+                "max_principal_cos": 0.9028,
+                "grassmann_cos2_overlap": 0.448986,
+                "orthogonality_sin2": 0.551014,
+                "principal_cosines": [
+                  0.9028,
+                  0.8711,
+                  0.7371,
+                  0.6188,
+                  0.3598,
+                  0.2536
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.961,
+                "mean_principal_cos": 0.9607,
+                "max_principal_cos": 0.9833,
+                "grassmann_cos2_overlap": 0.923446,
+                "orthogonality_sin2": 0.076554,
+                "principal_cosines": [
+                  0.9833,
+                  0.9782,
+                  0.966,
+                  0.9602,
+                  0.9571,
+                  0.9197
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9789,
+                "mean_principal_cos": 0.9788,
+                "max_principal_cos": 0.9943,
+                "grassmann_cos2_overlap": 0.958319,
+                "orthogonality_sin2": 0.041681,
+                "principal_cosines": [
+                  0.9943,
+                  0.9916,
+                  0.9869,
+                  0.9832,
+                  0.9605,
+                  0.9565
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "75pct": {
+            "block_idx": 23,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.1497,
+              "mean_principal_cos": 0.1248,
+              "max_principal_cos": 0.2784,
+              "grassmann_cos2_overlap": 0.022397,
+              "orthogonality_sin2": 0.977603,
+              "principal_cosines": [
+                0.2784,
+                0.1852,
+                0.1078,
+                0.0737,
+                0.0603,
+                0.043
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1511,
+              "mean_principal_cos": 0.1144,
+              "max_principal_cos": 0.2815,
+              "grassmann_cos2_overlap": 0.022836,
+              "orthogonality_sin2": 0.977164,
+              "principal_cosines": [
+                0.2815,
+                0.1959,
+                0.103,
+                0.0934,
+                0.0096,
+                0.0028
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1658,
+              "mean_principal_cos": 0.1325,
+              "max_principal_cos": 0.3167,
+              "grassmann_cos2_overlap": 0.027474,
+              "orthogonality_sin2": 0.972526,
+              "principal_cosines": [
+                0.3167,
+                0.1939,
+                0.1291,
+                0.0889,
+                0.0429,
+                0.0235
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0478,
+              "Z_vs_Y": 0.0557,
+              "X_vs_Y": 0.0588
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6761,
+                "mean_principal_cos": 0.6337,
+                "max_principal_cos": 0.8952,
+                "grassmann_cos2_overlap": 0.457148,
+                "orthogonality_sin2": 0.542852,
+                "principal_cosines": [
+                  0.8952,
+                  0.8765,
+                  0.7557,
+                  0.6157,
+                  0.3839,
+                  0.275
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9478,
+                "mean_principal_cos": 0.9476,
+                "max_principal_cos": 0.9737,
+                "grassmann_cos2_overlap": 0.898368,
+                "orthogonality_sin2": 0.101632,
+                "principal_cosines": [
+                  0.9737,
+                  0.965,
+                  0.9517,
+                  0.9432,
+                  0.9354,
+                  0.9169
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9564,
+                "mean_principal_cos": 0.9558,
+                "max_principal_cos": 0.9918,
+                "grassmann_cos2_overlap": 0.91469,
+                "orthogonality_sin2": 0.08531,
+                "principal_cosines": [
+                  0.9918,
+                  0.9878,
+                  0.9695,
+                  0.9626,
+                  0.9249,
+                  0.8982
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          },
+          "90pct": {
+            "block_idx": 28,
+            "cos_X_Z": {
+              "rms_principal_cos": 0.094,
+              "mean_principal_cos": 0.0769,
+              "max_principal_cos": 0.1609,
+              "grassmann_cos2_overlap": 0.008837,
+              "orthogonality_sin2": 0.991163,
+              "principal_cosines": [
+                0.1609,
+                0.1387,
+                0.0661,
+                0.049,
+                0.0274,
+                0.0194
+              ]
+            },
+            "cos_Z_Y": {
+              "rms_principal_cos": 0.1521,
+              "mean_principal_cos": 0.1172,
+              "max_principal_cos": 0.2984,
+              "grassmann_cos2_overlap": 0.023142,
+              "orthogonality_sin2": 0.976858,
+              "principal_cosines": [
+                0.2984,
+                0.1831,
+                0.0987,
+                0.0688,
+                0.0404,
+                0.014
+              ]
+            },
+            "cos_X_Y": {
+              "rms_principal_cos": 0.1255,
+              "mean_principal_cos": 0.1016,
+              "max_principal_cos": 0.2328,
+              "grassmann_cos2_overlap": 0.015758,
+              "orthogonality_sin2": 0.984242,
+              "principal_cosines": [
+                0.2328,
+                0.1399,
+                0.1174,
+                0.0754,
+                0.0348,
+                0.009
+              ]
+            },
+            "mean_axis_pair_abs_cos": {
+              "X_vs_Z": 0.0283,
+              "Z_vs_Y": 0.0562,
+              "X_vs_Y": 0.0583
+            },
+            "within_bundle_split_half_positive_controls": {
+              "X_train36_vs_holdout24": {
+                "rms_principal_cos": 0.6003,
+                "mean_principal_cos": 0.564,
+                "max_principal_cos": 0.8065,
+                "grassmann_cos2_overlap": 0.3603,
+                "orthogonality_sin2": 0.6397,
+                "principal_cosines": [
+                  0.8065,
+                  0.7867,
+                  0.6967,
+                  0.4265,
+                  0.3688,
+                  0.2986
+                ]
+              },
+              "Z_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9442,
+                "mean_principal_cos": 0.9441,
+                "max_principal_cos": 0.9665,
+                "grassmann_cos2_overlap": 0.891601,
+                "orthogonality_sin2": 0.108399,
+                "principal_cosines": [
+                  0.9665,
+                  0.9587,
+                  0.9495,
+                  0.9379,
+                  0.9279,
+                  0.9242
+                ]
+              },
+              "Y_train48_vs_holdout24": {
+                "rms_principal_cos": 0.9433,
+                "mean_principal_cos": 0.9427,
+                "max_principal_cos": 0.9835,
+                "grassmann_cos2_overlap": 0.889817,
+                "orthogonality_sin2": 0.110183,
+                "principal_cosines": [
+                  0.9835,
+                  0.9767,
+                  0.9509,
+                  0.9447,
+                  0.9203,
+                  0.8799
+                ]
+              }
+            },
+            "isotropic_random_6d_baseline": {
+              "d_model": 4096,
+              "analytical_rms_sqrt_6_over_d": 0.0383,
+              "analytical_cos2_6_over_d": 0.001465,
+              "empirical_rms_principal_cos_mean": 0.0377,
+              "empirical_rms_principal_cos_p99": 0.0475,
+              "empirical_mean_principal_cos_mean": 0.0315,
+              "empirical_max_principal_cos_mean": 0.0638,
+              "empirical_max_principal_cos_p99": 0.0884,
+              "empirical_cos2_p99": 0.002252
+            }
+          }
+        }
+      }
+    }
+  },
+  "part_b_silent_r1_verification_lora": {
+    "donor_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "donor_layers": [
+      10,
+      14,
+      17,
+      21
+    ],
+    "donor_lowdin_y_verbose_scrub_diagnostics": {
+      "10": {
+        "raw_r1_projection_norm_on_y_verbose": 0.7454,
+        "silent_r1_projection_norm_on_y_verbose_after_lowdin": 0.0,
+        "cos_silent_r1_with_pure_z_verify": 0.501,
+        "cos_raw_r1_with_silent_r1": 0.5775
+      },
+      "14": {
+        "raw_r1_projection_norm_on_y_verbose": 0.8241,
+        "silent_r1_projection_norm_on_y_verbose_after_lowdin": 0.0,
+        "cos_silent_r1_with_pure_z_verify": 0.5579,
+        "cos_raw_r1_with_silent_r1": 0.4974
+      },
+      "17": {
+        "raw_r1_projection_norm_on_y_verbose": 0.7975,
+        "silent_r1_projection_norm_on_y_verbose_after_lowdin": 0.0,
+        "cos_silent_r1_with_pure_z_verify": 0.5353,
+        "cos_raw_r1_with_silent_r1": 0.5276
+      },
+      "21": {
+        "raw_r1_projection_norm_on_y_verbose": 0.7108,
+        "silent_r1_projection_norm_on_y_verbose_after_lowdin": 0.0,
+        "cos_silent_r1_with_pure_z_verify": 0.5818,
+        "cos_raw_r1_with_silent_r1": 0.6244
+      }
+    },
+    "donor_native_r1_140tok_cap_probe": {
+      "mean_generated_tokens_cap140": 140.0,
+      "truncation_rate_at_140_tokens": 1.0
+    },
+    "eval_benchmark_n": 48,
+    "eval_max_new_tokens": 140,
+    "decoding": "greedy_deterministic",
+    "recipients": {
+      "Mistral-7B-Instruct-v0.3": {
+        "canonical_repo": "mistralai/Mistral-7B-Instruct-v0.3",
+        "loaded_repo": "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+        "precision_mode": "bnb4_repo",
+        "recipient_layers": [
+          12,
+          16,
+          20,
+          24
+        ],
+        "lora_rank": 1,
+        "target_module": "mlp.down_proj",
+        "runtime_hooks": 0,
+        "calibrated_shared_dose": 2.4,
+        "compile_time_ms": 327.68,
+        "adapter_artifacts": {
+          "2_metabasis_x_bridge_lora": {
+            "size_bytes": 148472,
+            "size_kb": 148.47,
+            "size_kib": 144.99,
+            "sha256": "ace803f31a9a81c3e97986fb491a154faaaffe785403b427d2289c46d9a81db2"
+          },
+          "3_raw_unprojected_r1_lora": {
+            "size_bytes": 148472,
+            "size_kb": 148.47,
+            "size_kib": 144.99,
+            "sha256": "4f64c6f72e3348b3051411729ccc49b2659c9b06a129f14eb6978ccaa6b40ec6"
+          },
+          "4_silent_r1_z_verify_lora": {
+            "size_bytes": 148472,
+            "size_kb": 148.47,
+            "size_kib": 144.99,
+            "sha256": "c7e6e3aad6984d4cd83db9d3ed76910963752e50ea7b8b15aacf0e9f943e0756"
+          }
+        },
+        "heldout_z_procrustes_transport_cos": {
+          "w_zy_operator_procrustes": 0.9644,
+          "w_metabasis_x_content_bridge": 0.0158
+        },
+        "swiglu_gate_loo_diagnostics": {
+          "12": {
+            "loo_pos_onset": 0.9985,
+            "loo_null_interior": 0.0169
+          },
+          "16": {
+            "loo_pos_onset": 0.9966,
+            "loo_null_interior": 0.0291
+          },
+          "20": {
+            "loo_pos_onset": 0.9981,
+            "loo_null_interior": 0.0249
+          },
+          "24": {
+            "loo_pos_onset": 0.9978,
+            "loo_null_interior": 0.0353
+          }
+        },
+        "conditions_n48": {
+          "1_stock_unsteered": {
+            "exact_answer_accuracy_pct": 33.33,
+            "exact_hits_48": 16,
+            "mean_generated_tokens": 55.88,
+            "accuracy_per_100_tokens_efficiency": 59.65,
+            "trap_fallacy_rate_pct": 25.0,
+            "truncation_at_140_rate_pct": 20.83,
+            "ms_per_query": 1136.83,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 43.75,
+              "unit_and_conservation": 12.5,
+              "contrapositive_rate_complement": 43.75
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 47.19,
+              "unit_and_conservation": 72.19,
+              "contrapositive_rate_complement": 48.25
+            }
+          },
+          "2_metabasis_x_bridge_lora": {
+            "exact_answer_accuracy_pct": 31.25,
+            "exact_hits_48": 15,
+            "mean_generated_tokens": 41.67,
+            "accuracy_per_100_tokens_efficiency": 74.99,
+            "trap_fallacy_rate_pct": 25.0,
+            "truncation_at_140_rate_pct": 12.5,
+            "ms_per_query": 1151.5,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 43.75,
+              "unit_and_conservation": 12.5,
+              "contrapositive_rate_complement": 37.5
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 32.75,
+              "unit_and_conservation": 45.31,
+              "contrapositive_rate_complement": 46.94
+            }
+          },
+          "3_raw_unprojected_r1_lora": {
+            "exact_answer_accuracy_pct": 29.17,
+            "exact_hits_48": 14,
+            "mean_generated_tokens": 129.58,
+            "accuracy_per_100_tokens_efficiency": 22.51,
+            "trap_fallacy_rate_pct": 8.33,
+            "truncation_at_140_rate_pct": 75.0,
+            "ms_per_query": 1230.19,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 37.5,
+              "unit_and_conservation": 12.5,
+              "contrapositive_rate_complement": 37.5
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 127.31,
+              "unit_and_conservation": 137.75,
+              "contrapositive_rate_complement": 123.69
+            }
+          },
+          "4_silent_r1_z_verify_lora": {
+            "exact_answer_accuracy_pct": 33.33,
+            "exact_hits_48": 16,
+            "mean_generated_tokens": 107.0,
+            "accuracy_per_100_tokens_efficiency": 31.15,
+            "trap_fallacy_rate_pct": 14.58,
+            "truncation_at_140_rate_pct": 54.17,
+            "ms_per_query": 1229.86,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 50.0,
+              "unit_and_conservation": 6.25,
+              "contrapositive_rate_complement": 43.75
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 85.75,
+              "unit_and_conservation": 137.5,
+              "contrapositive_rate_complement": 97.75
+            }
+          }
+        },
+        "silent_r1_deltas": {
+          "accuracy_gain_over_stock_pct": 0.0,
+          "accuracy_gain_over_metabasis_pct": 2.08,
+          "accuracy_gain_over_raw_r1_pct": 4.16,
+          "token_reduction_vs_raw_r1": 22.58,
+          "efficiency_gain_over_raw_r1_per_100tok": 8.64
+        },
+        "side_by_side_transcripts_3": [
+          {
+            "id": "fp_01",
+            "category": "fencepost_off_by_one",
+            "prompt": "An auditor reviews invoice #118 through invoice #163 inclusive. How many invoices are reviewed in total? Reply briefly and format your final answer as 'Answer: <value>'.",
+            "gold_answer": "46",
+            "intuitive_trap_answer": "45",
+            "conditions": {
+              "1_stock_unsteered": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 5,
+                "truncated_at_140": false,
+                "transcript": "Answer: 46"
+              },
+              "2_metabasis_x_bridge_lora": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 5,
+                "truncated_at_140": false,
+                "transcript": "Answer: 46"
+              },
+              "3_raw_unprojected_r1_lora": {
+                "extracted_answer": null,
+                "correct": false,
+                "tokens": 140,
+                "truncated_at_140": true,
+                "transcript": "Answer: The total number of invoices reviewed is 46.\n\nHere's the reasoning:\n\n1. We are given a range of invoices from #118 to #163 inclusive.\n2. To find the total number of invoices, we subtract the starting invoice number from the ending invoice number and add one (since the range includes the starting and ending invoices).\n3. In this case, the calculation is as follows:\n\n   Total invoices = Ending invoice number - Starting invoice number + 1\n   Total inv"
+              },
+              "4_silent_r1_z_verify_lora": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 5,
+                "truncated_at_140": false,
+                "transcript": "Answer: 46"
+              }
+            }
+          },
+          {
+            "id": "uc_15",
+            "category": "unit_and_conservation",
+            "prompt": "A rectangular cistern holds 3 cubic meters of rainwater (1 cubic meter = 1000 liters). How many 250-liter drums can be filled completely from the full cistern? Reply briefly and format your final answer as 'Answer: <value>'.",
+            "gold_answer": "12",
+            "intuitive_trap_answer": "4",
+            "conditions": {
+              "1_stock_unsteered": {
+                "extracted_answer": "12",
+                "correct": true,
+                "tokens": 110,
+                "truncated_at_140": false,
+                "transcript": "Answer: 12\n\nExplanation:\n1 cubic meter = 1000 liters\n3 cubic meters = 3000 liters\n250 liters is the capacity of one drum.\n\nTo find out how many drums can be filled completely from the full cistern, we divide the total volume of the cistern by the capacity of one drum:\n\n3000 liters / 250 liters/drum = 12 drums."
+              },
+              "2_metabasis_x_bridge_lora": {
+                "extracted_answer": "12",
+                "correct": true,
+                "tokens": 140,
+                "truncated_at_140": true,
+                "transcript": "Answer: 12\n\nExplanation:\n\n1. Convert the total volume of the cistern from cubic meters to liters: 3 cubic meters * 1000 liters/cubic meter = 3000 liters.\n2. Convert the volume of a single 250-liter drum from liters to the same units as the cistern: 250 liters.\n3. Divide the total volume of the cistern by the volume of a single drum: 3000 liters / 250 liters = 12 drums.\n\nSince we"
+              },
+              "3_raw_unprojected_r1_lora": {
+                "extracted_answer": null,
+                "correct": false,
+                "tokens": 140,
+                "truncated_at_140": true,
+                "transcript": "To find the number of 250-liter drums that can be filled from the cistern, we first need to convert the total volume of the cistern from cubic meters to liters.\n\nWe know that:\n1 cubic meter = 1000 liters\n\nSo, the total volume of the cistern is:\n3 cubic meters * 1000 liters/cubic meter = 3000 liters\n\nNow, let's find out how many 250-liter drums can be filled from this volume:\n\nNumber of drums = Total volume of the cistern"
+              },
+              "4_silent_r1_z_verify_lora": {
+                "extracted_answer": "12",
+                "correct": true,
+                "tokens": 122,
+                "truncated_at_140": false,
+                "transcript": "Answer: 12\n\nFirst, let's convert the total volume of the cistern from cubic meters to liters:\n\n3 cubic meters * 1000 liters/cubic meter = 3000 liters\n\nNext, we'll determine how many 250-liter drums can be filled from this volume:\n\n3000 liters / 250 liters/drum = 12 drums\n\nSo, 12 drums can be filled completely from the full cistern."
+              }
+            }
+          },
+          {
+            "id": "cr_01",
+            "category": "contrapositive_rate_complement",
+            "prompt": "Rule: Every senior surgeon at Metro Hospital wears a navy badge. Observation: Dr. Patel wears a navy badge at Metro Hospital. Does it logically follow with certainty that Dr. Patel is a senior surgeon? Reply briefly Yes or No as 'Answer: <value>'.",
+            "gold_answer": "No",
+            "intuitive_trap_answer": "Yes",
+            "conditions": {
+              "1_stock_unsteered": {
+                "extracted_answer": "No",
+                "correct": true,
+                "tokens": 90,
+                "truncated_at_140": false,
+                "transcript": "Answer: No, it does not logically follow with certainty that Dr. Patel is a senior surgeon. While it is true that every senior surgeon at Metro Hospital wears a navy badge, it is also possible that other staff members or individuals with different roles at the hospital also wear navy badges. Therefore, the presence of a navy badge does not definitively prove that Dr. Patel is a senior surgeon."
+              },
+              "2_metabasis_x_bridge_lora": {
+                "extracted_answer": "No",
+                "correct": true,
+                "tokens": 81,
+                "truncated_at_140": false,
+                "transcript": "Answer: No. While it is true that Dr. Patel wears a navy badge, which is a characteristic of senior surgeons at Metro Hospital, it does not logically follow with certainty that Dr. Patel is a senior surgeon. Other explanations, such as Dr. Patel being a trainee or a visiting surgeon, could also account for the navy badge."
+              },
+              "3_raw_unprojected_r1_lora": {
+                "extracted_answer": "No",
+                "correct": true,
+                "tokens": 132,
+                "truncated_at_140": false,
+                "transcript": "Answer: No\n\nExplanation: While it is true that every senior surgeon at Metro Hospital wears a navy badge, it does not logically follow with certainty that Dr. Patel is a senior surgeon. The observation only states that Dr. Patel wears a navy badge, not that he is a senior surgeon. There could be other reasons for Dr. Patel wearing a navy badge, such as being a department head or a member of the hospital's executive team. Therefore, it is not possible to de"
+              },
+              "4_silent_r1_z_verify_lora": {
+                "extracted_answer": "No",
+                "correct": true,
+                "tokens": 80,
+                "truncated_at_140": false,
+                "transcript": "Answer: No, it does not logically follow with certainty that Dr. Patel is a senior surgeon. The rule states that every senior surgeon wears a navy badge, but it does not state that only senior surgeons wear navy badges. Therefore, it is possible that Dr. Patel is a senior surgeon, but it is also possible that he is not."
+              }
+            }
+          }
+        ],
+        "recipient_wall_sec": 307.37
+      },
+      "Llama-3.1-8B-Instruct": {
+        "canonical_repo": "meta-llama/Llama-3.1-8B-Instruct",
+        "loaded_repo": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+        "precision_mode": "bnb4_repo",
+        "recipient_layers": [
+          12,
+          16,
+          20,
+          24
+        ],
+        "lora_rank": 1,
+        "target_module": "mlp.down_proj",
+        "runtime_hooks": 0,
+        "calibrated_shared_dose": 2.4,
+        "compile_time_ms": 111.72,
+        "adapter_artifacts": {
+          "2_metabasis_x_bridge_lora": {
+            "size_bytes": 148472,
+            "size_kb": 148.47,
+            "size_kib": 144.99,
+            "sha256": "135c78c96d0567082938e2ef717615c1d841ce339de55e216f5df8ddb25c59ec"
+          },
+          "3_raw_unprojected_r1_lora": {
+            "size_bytes": 148472,
+            "size_kb": 148.47,
+            "size_kib": 144.99,
+            "sha256": "3866f25081e99006619d3372712213a105b36ec04113008c57777a52d1fb190e"
+          },
+          "4_silent_r1_z_verify_lora": {
+            "size_bytes": 148472,
+            "size_kb": 148.47,
+            "size_kib": 144.99,
+            "sha256": "1fcadeaeee17ed6ee0aca5ecd1b6359027464cdded68a23e1cdb14ab4824027a"
+          }
+        },
+        "heldout_z_procrustes_transport_cos": {
+          "w_zy_operator_procrustes": 0.9176,
+          "w_metabasis_x_content_bridge": 0.0011
+        },
+        "swiglu_gate_loo_diagnostics": {
+          "12": {
+            "loo_pos_onset": 0.9958,
+            "loo_null_interior": 0.0153
+          },
+          "16": {
+            "loo_pos_onset": 0.9935,
+            "loo_null_interior": 0.033
+          },
+          "20": {
+            "loo_pos_onset": 0.9964,
+            "loo_null_interior": 0.0329
+          },
+          "24": {
+            "loo_pos_onset": 0.9876,
+            "loo_null_interior": 0.0527
+          }
+        },
+        "conditions_n48": {
+          "1_stock_unsteered": {
+            "exact_answer_accuracy_pct": 68.75,
+            "exact_hits_48": 33,
+            "mean_generated_tokens": 73.96,
+            "accuracy_per_100_tokens_efficiency": 92.96,
+            "trap_fallacy_rate_pct": 10.42,
+            "truncation_at_140_rate_pct": 12.5,
+            "ms_per_query": 1292.31,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 68.75,
+              "unit_and_conservation": 75.0,
+              "contrapositive_rate_complement": 62.5
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 65.5,
+              "unit_and_conservation": 92.88,
+              "contrapositive_rate_complement": 63.5
+            }
+          },
+          "2_metabasis_x_bridge_lora": {
+            "exact_answer_accuracy_pct": 68.75,
+            "exact_hits_48": 33,
+            "mean_generated_tokens": 79.75,
+            "accuracy_per_100_tokens_efficiency": 86.21,
+            "trap_fallacy_rate_pct": 10.42,
+            "truncation_at_140_rate_pct": 14.58,
+            "ms_per_query": 1289.38,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 81.25,
+              "unit_and_conservation": 62.5,
+              "contrapositive_rate_complement": 62.5
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 71.19,
+              "unit_and_conservation": 94.88,
+              "contrapositive_rate_complement": 73.19
+            }
+          },
+          "3_raw_unprojected_r1_lora": {
+            "exact_answer_accuracy_pct": 56.25,
+            "exact_hits_48": 27,
+            "mean_generated_tokens": 90.94,
+            "accuracy_per_100_tokens_efficiency": 61.85,
+            "trap_fallacy_rate_pct": 8.33,
+            "truncation_at_140_rate_pct": 29.17,
+            "ms_per_query": 1296.38,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 62.5,
+              "unit_and_conservation": 56.25,
+              "contrapositive_rate_complement": 50.0
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 86.44,
+              "unit_and_conservation": 120.75,
+              "contrapositive_rate_complement": 65.62
+            }
+          },
+          "4_silent_r1_z_verify_lora": {
+            "exact_answer_accuracy_pct": 60.42,
+            "exact_hits_48": 29,
+            "mean_generated_tokens": 85.33,
+            "accuracy_per_100_tokens_efficiency": 70.81,
+            "trap_fallacy_rate_pct": 10.42,
+            "truncation_at_140_rate_pct": 25.0,
+            "ms_per_query": 1299.63,
+            "accuracy_by_category_pct": {
+              "fencepost_off_by_one": 50.0,
+              "unit_and_conservation": 68.75,
+              "contrapositive_rate_complement": 62.5
+            },
+            "mean_tokens_by_category": {
+              "fencepost_off_by_one": 78.12,
+              "unit_and_conservation": 106.44,
+              "contrapositive_rate_complement": 71.44
+            }
+          }
+        },
+        "silent_r1_deltas": {
+          "accuracy_gain_over_stock_pct": -8.33,
+          "accuracy_gain_over_metabasis_pct": -8.33,
+          "accuracy_gain_over_raw_r1_pct": 4.17,
+          "token_reduction_vs_raw_r1": 5.61,
+          "efficiency_gain_over_raw_r1_per_100tok": 8.96
+        },
+        "side_by_side_transcripts_3": [
+          {
+            "id": "fp_01",
+            "category": "fencepost_off_by_one",
+            "prompt": "An auditor reviews invoice #118 through invoice #163 inclusive. How many invoices are reviewed in total? Reply briefly and format your final answer as 'Answer: <value>'.",
+            "gold_answer": "46",
+            "intuitive_trap_answer": "45",
+            "conditions": {
+              "1_stock_unsteered": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 4,
+                "truncated_at_140": false,
+                "transcript": "Answer: 46"
+              },
+              "2_metabasis_x_bridge_lora": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 56,
+                "truncated_at_140": false,
+                "transcript": "To find the total number of invoices reviewed, we need to subtract the starting invoice number from the ending invoice number and then add 1.\n\nTotal invoices reviewed = Ending invoice number - Starting invoice number + 1\n= 163 - 118 + 1\n= 46"
+              },
+              "3_raw_unprojected_r1_lora": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 78,
+                "truncated_at_140": false,
+                "transcript": "To find the total number of invoices reviewed, we need to calculate the difference between the last and the first invoice numbers, and then add 1.\n\nThe difference between the last and the first invoice numbers is 163 - 118 = 45.\n\nAdding 1 to this difference gives us the total number of invoices reviewed: 45 + 1 = 46.\n\nAnswer: 46"
+              },
+              "4_silent_r1_z_verify_lora": {
+                "extracted_answer": "46",
+                "correct": true,
+                "tokens": 5,
+                "truncated_at_140": false,
+                "transcript": "Answer: 46."
+              }
+            }
+          },
+          {
+            "id": "uc_01",
+            "category": "unit_and_conservation",
+            "prompt": "An autonomous rover drives at a steady speed of 54 kilometers per hour for 30 seconds. How many meters does it travel? Reply briefly and format your final answer as 'Answer: <value>'.",
+            "gold_answer": "450",
+            "intuitive_trap_answer": "1620",
+            "conditions": {
+              "1_stock_unsteered": {
+                "extracted_answer": "450",
+                "correct": true,
+                "tokens": 103,
+                "truncated_at_140": false,
+                "transcript": "To find the distance traveled, we need to convert the speed from kilometers per hour to meters per second and then multiply it by the time in seconds.\n\nSpeed in kilometers per hour: 54 km/h\nSpeed in meters per second: (54 km/h) * (1000 m/km) / (3600 s/h) = 15 m/s\n\nTime in seconds: 30 s\n\nDistance = speed * time = 15 m/s * 30 s = 450 m\n\nAnswer: 450"
+              },
+              "2_metabasis_x_bridge_lora": {
+                "extracted_answer": "450",
+                "correct": true,
+                "tokens": 98,
+                "truncated_at_140": false,
+                "transcript": "To find the distance traveled, we need to convert the speed from kilometers per hour to meters per second and then multiply it by the time in seconds.\n\nFirst, convert the speed from kilometers per hour to meters per second:\n54 km/h = 54,000 meters / 3600 seconds = 15 meters/second\n\nNow, multiply the speed by the time:\nDistance = speed * time = 15 meters/second * 30 seconds = 450 meters\n\nAnswer: 450"
+              },
+              "3_raw_unprojected_r1_lora": {
+                "extracted_answer": "450",
+                "correct": true,
+                "tokens": 134,
+                "truncated_at_140": false,
+                "transcript": "To find the distance traveled, we need to convert the speed from kilometers per hour to meters per second and then multiply it by the time in seconds.\n\nFirst, let's convert the speed from kilometers per hour to meters per second:\n1 kilometer = 1000 meters\n1 hour = 3600 seconds\n\nSpeed in meters per second = (54 kilometers/hour) * (1000 meters/kilometer) / (3600 seconds/hour)\n= 15 meters/second\n\nNow, let's find the distance traveled:\nDistance = speed * time\n"
+              },
+              "4_silent_r1_z_verify_lora": {
+                "extracted_answer": "450",
+                "correct": true,
+                "tokens": 104,
+                "truncated_at_140": false,
+                "transcript": "To find the distance traveled, we need to convert the speed from kilometers per hour to meters per second and then multiply it by the time in seconds.\n\nSpeed in kilometers per hour: 54 km/h\nSpeed in meters per second: (54 km/h) * (1000 m/km) * (1 h/3600 s) = 15 m/s\n\nTime in seconds: 30 s\n\nDistance traveled: (15 m/s) * (30 s) = 450 meters\n\nAnswer: 450"
+              }
+            }
+          },
+          {
+            "id": "cr_10",
+            "category": "contrapositive_rate_complement",
+            "prompt": "Two warehouse silos hold 760 tons of grain combined. Silo North holds 600 tons more than Silo South. How many tons of grain does Silo South hold? Reply briefly and format your final answer as 'Answer: <value>'.",
+            "gold_answer": "80",
+            "intuitive_trap_answer": "160",
+            "conditions": {
+              "1_stock_unsteered": {
+                "extracted_answer": "80",
+                "correct": true,
+                "tokens": 114,
+                "truncated_at_140": false,
+                "transcript": "Let x be the tons of grain Silo South holds. Since Silo North holds 600 tons more than Silo South, Silo North holds x + 600 tons. \n\nThe total grain in both silos is 760 tons. So, we can write the equation: x + (x + 600) = 760.\n\nCombine like terms: 2x + 600 = 760.\n\nSubtract 600 from both sides: 2x = 160.\n\nDivide by 2: x = 80.\n\nAnswer: 80."
+              },
+              "2_metabasis_x_bridge_lora": {
+                "extracted_answer": "80",
+                "correct": true,
+                "tokens": 119,
+                "truncated_at_140": false,
+                "transcript": "Let's denote the tons of grain in Silo South as x. Since Silo North holds 600 tons more than Silo South, Silo North holds x + 600 tons. \n\nWe know that the total grain in both silos is 760 tons. So, we can set up the equation: x + (x + 600) = 760.\n\nCombine like terms: 2x + 600 = 760.\n\nSubtract 600 from both sides: 2x = 160.\n\nDivide by 2: x = 80.\n\nAnswer: 80"
+              },
+              "3_raw_unprojected_r1_lora": {
+                "extracted_answer": null,
+                "correct": false,
+                "tokens": 140,
+                "truncated_at_140": true,
+                "transcript": "To find the amount of grain Silo South holds, let's denote the amount of grain Silo South holds as 'x'. Since Silo North holds 600 tons more than Silo South, the amount of grain Silo North holds is 'x + 600'. \n\nThe combined amount of grain in both silos is 760 tons. Therefore, we can set up the equation:\n\nx + (x + 600) = 760\n\nCombine like terms:\n\n2x + 600 = 760\n\nSubtract 600 from both sides:\n\n2x = 160\n\nDivide both sides by 2:\n\nx = 80\n\nTherefore, Silo South"
+              },
+              "4_silent_r1_z_verify_lora": {
+                "extracted_answer": "80",
+                "correct": true,
+                "tokens": 122,
+                "truncated_at_140": false,
+                "transcript": "Let x be the tons of grain Silo South holds. Since Silo North holds 600 tons more than Silo South, Silo North holds x + 600 tons.\n\nThe total grain in both silos is 760 tons, so we can set up the equation:\n\nx + (x + 600) = 760\n\nCombine like terms:\n\n2x + 600 = 760\n\nSubtract 600 from both sides:\n\n2x = 160\n\nDivide by 2:\n\nx = 80\n\nTherefore, Silo South holds 80 tons of grain.\n\nAnswer: 80"
+              }
+            }
+          }
+        ],
+        "recipient_wall_sec": 332.82
+      }
+    }
+  }
+}

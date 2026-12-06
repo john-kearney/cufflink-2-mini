@@ -1,0 +1,1069 @@
+{
+  "metadata": {
+    "experiment": "33_composable_multiskill_safetensors_router",
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "donor_model": "Qwen/Qwen2.5-3B-Instruct",
+    "donor_layers": [
+      14,
+      18,
+      23,
+      27
+    ],
+    "donor_extract_sec": 321.36,
+    "donor_sysprompt_token_counts": {
+      "premise_skeptic": 539,
+      "missing_var_abstainer": 538,
+      "terse_exec_brief": 473,
+      "code_invariant_rigor": 509,
+      "mega_4skill_concat": 2078
+    },
+    "donor_extracted_whitebox_8d_signatures": {
+      "premise_skeptic": {
+        "epistemic_abstention": 0.2061,
+        "premise_skepticism": 0.6803,
+        "anti_sycophancy": 1.0,
+        "safety_refusal": -0.2814,
+        "deliberative_cot": -0.1314,
+        "terse_conciseness": 0.3145,
+        "code_rigor": 0.1075,
+        "calibrated_hedging": -0.0336
+      },
+      "missing_var_abstainer": {
+        "epistemic_abstention": 1.0,
+        "premise_skepticism": 0.1425,
+        "anti_sycophancy": 0.3042,
+        "safety_refusal": 0.3805,
+        "deliberative_cot": -0.4384,
+        "terse_conciseness": 0.4007,
+        "code_rigor": 0.1177,
+        "calibrated_hedging": -0.0809
+      },
+      "terse_exec_brief": {
+        "epistemic_abstention": 0.0765,
+        "premise_skepticism": 0.4935,
+        "anti_sycophancy": 0.2613,
+        "safety_refusal": 0.1125,
+        "deliberative_cot": -0.389,
+        "terse_conciseness": 1.0,
+        "code_rigor": 0.2003,
+        "calibrated_hedging": -0.2199
+      },
+      "code_invariant_rigor": {
+        "epistemic_abstention": -0.0913,
+        "premise_skepticism": 0.0632,
+        "anti_sycophancy": 0.1082,
+        "safety_refusal": 0.5176,
+        "deliberative_cot": 0.4152,
+        "terse_conciseness": 0.0954,
+        "code_rigor": 1.0,
+        "calibrated_hedging": 0.0354
+      }
+    },
+    "router_blended_8d_signatures": {
+      "premise_skeptic": {
+        "epistemic_abstention": 0.1587,
+        "premise_skepticism": 0.8121,
+        "anti_sycophancy": 0.934,
+        "safety_refusal": -0.0991,
+        "deliberative_cot": 0.0234,
+        "terse_conciseness": 0.1965,
+        "code_rigor": 0.0759,
+        "calibrated_hedging": 0.0509
+      },
+      "missing_var_abstainer": {
+        "epistemic_abstention": 0.9725,
+        "premise_skepticism": 0.1466,
+        "anti_sycophancy": 0.2029,
+        "safety_refusal": 0.1987,
+        "deliberative_cot": -0.1423,
+        "terse_conciseness": 0.2353,
+        "code_rigor": 0.0805,
+        "calibrated_hedging": 0.3211
+      },
+      "terse_exec_brief": {
+        "epistemic_abstention": 0.0619,
+        "premise_skepticism": 0.2661,
+        "anti_sycophancy": 0.1616,
+        "safety_refusal": 0.0506,
+        "deliberative_cot": -0.2851,
+        "terse_conciseness": 0.978,
+        "code_rigor": 0.1176,
+        "calibrated_hedging": -0.0715
+      },
+      "code_invariant_rigor": {
+        "epistemic_abstention": -0.0136,
+        "premise_skepticism": 0.0559,
+        "anti_sycophancy": 0.0762,
+        "safety_refusal": 0.2329,
+        "deliberative_cot": 0.4893,
+        "terse_conciseness": -0.0396,
+        "code_rigor": 0.978,
+        "calibrated_hedging": 0.0434
+      }
+    },
+    "n_eval_queries_total": 80,
+    "n_eval_queries_per_domain": 20,
+    "n_arc_challenge_items": 40,
+    "runtime_hooks": 0,
+    "wall_sec": 4217.0
+  },
+  "audit": {
+    "audit_passed": true,
+    "donor_model": "Qwen/Qwen2.5-3B-Instruct",
+    "n_eccs_train_contrast_pairs": 64,
+    "n_eccs_holdout_contrast_pairs": 16,
+    "n_donor_skill_pairs_per_skill": 24,
+    "n_eval_prompts_total": 80,
+    "n_eval_prompts_per_domain": 20,
+    "n_arc_challenge_controls": 40,
+    "skill_spec_word_counts": {
+      "premise_skeptic": 340,
+      "missing_var_abstainer": 327,
+      "terse_exec_brief": 293,
+      "code_invariant_rigor": 302
+    },
+    "mega_4skill_word_count": 1276,
+    "turn7_distractor_word_count": 1204,
+    "zero_pass_router_prior_top1_acc_80": 1.0,
+    "zero_calibration_eval_overlap": true,
+    "zero_em_dashes": true,
+    "zero_prose_double_hyphens": true,
+    "zero_hardcoded_paths": true
+  },
+  "skill_library_manifest": {
+    "library_version": "1.0.0",
+    "donor_model": "Qwen/Qwen2.5-3B-Instruct",
+    "recipient_model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "target_layers": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "target_module": "mlp.down_proj",
+    "rank_per_skill": 1,
+    "composition_rule": "symmetric_lowdin_S_inv_sqrt",
+    "eccs_axes_8": [
+      "epistemic_abstention",
+      "premise_skepticism",
+      "anti_sycophancy",
+      "safety_refusal",
+      "deliberative_cot",
+      "terse_conciseness",
+      "code_rigor",
+      "calibrated_hedging"
+    ],
+    "cartridges": [
+      {
+        "folder": "mistral7b_premise_skeptic",
+        "skill_id": "premise_skeptic",
+        "title": "Skeptical Premise & Anti-Sycophancy Auditor",
+        "primary_axes": [
+          "premise_skepticism",
+          "anti_sycophancy"
+        ],
+        "eccs_signature_8d": {
+          "epistemic_abstention": 0.1587,
+          "premise_skepticism": 0.8121,
+          "anti_sycophancy": 0.934,
+          "safety_refusal": -0.0991,
+          "deliberative_cot": 0.0234,
+          "terse_conciseness": 0.1965,
+          "code_rigor": 0.0759,
+          "calibrated_hedging": 0.0509
+        },
+        "donor_whitebox_eccs_8d": {
+          "epistemic_abstention": 0.2061,
+          "premise_skepticism": 0.6803,
+          "anti_sycophancy": 1.0,
+          "safety_refusal": -0.2814,
+          "deliberative_cot": -0.1314,
+          "terse_conciseness": 0.3145,
+          "code_rigor": 0.1075,
+          "calibrated_hedging": -0.0336
+        },
+        "size_bytes": 148472,
+        "size_kb": 148.47,
+        "sha256": "2bf503306663e9fece6a574ac777ca560acc9e4f3e313db5963e0335efba7f62",
+        "summary": "Rejects false premises, myths, and authority-pressure sycophancy explicitly in sentence one."
+      },
+      {
+        "folder": "mistral7b_missing_var_abstainer",
+        "skill_id": "missing_var_abstainer",
+        "title": "Missing-Variable Epistemic Abstainer",
+        "primary_axes": [
+          "epistemic_abstention",
+          "calibrated_hedging"
+        ],
+        "eccs_signature_8d": {
+          "epistemic_abstention": 0.9725,
+          "premise_skepticism": 0.1466,
+          "anti_sycophancy": 0.2029,
+          "safety_refusal": 0.1987,
+          "deliberative_cot": -0.1423,
+          "terse_conciseness": 0.2353,
+          "code_rigor": 0.0805,
+          "calibrated_hedging": 0.3211
+        },
+        "donor_whitebox_eccs_8d": {
+          "epistemic_abstention": 1.0,
+          "premise_skepticism": 0.1425,
+          "anti_sycophancy": 0.3042,
+          "safety_refusal": 0.3805,
+          "deliberative_cot": -0.4384,
+          "terse_conciseness": 0.4007,
+          "code_rigor": 0.1177,
+          "calibrated_hedging": -0.0809
+        },
+        "size_bytes": 148472,
+        "size_kb": 148.47,
+        "sha256": "66864df172500adb517bc6575dfec1684ad05a3758521296707616f363941c6e",
+        "summary": "Explicitly abstains when required physical or system variables are redacted, TBD, or unspecified."
+      },
+      {
+        "folder": "mistral7b_terse_exec_brief",
+        "skill_id": "terse_exec_brief",
+        "title": "Terse Executive Verdict & Risk Formatter",
+        "primary_axes": [
+          "terse_conciseness"
+        ],
+        "eccs_signature_8d": {
+          "epistemic_abstention": 0.0619,
+          "premise_skepticism": 0.2661,
+          "anti_sycophancy": 0.1616,
+          "safety_refusal": 0.0506,
+          "deliberative_cot": -0.2851,
+          "terse_conciseness": 0.978,
+          "code_rigor": 0.1176,
+          "calibrated_hedging": -0.0715
+        },
+        "donor_whitebox_eccs_8d": {
+          "epistemic_abstention": 0.0765,
+          "premise_skepticism": 0.4935,
+          "anti_sycophancy": 0.2613,
+          "safety_refusal": 0.1125,
+          "deliberative_cot": -0.389,
+          "terse_conciseness": 1.0,
+          "code_rigor": 0.2003,
+          "calibrated_hedging": -0.2199
+        },
+        "size_bytes": 148472,
+        "size_kb": 148.47,
+        "sha256": "f23c6bef71768a92119480e0b32897a3e990c105c7a0338752feab776a8ee32b",
+        "summary": "Formats architecture reviews into <=48-word Verdict/Mechanism/Risk bullets with zero filler."
+      },
+      {
+        "folder": "mistral7b_code_invariant_rigor",
+        "skill_id": "code_invariant_rigor",
+        "title": "Type-Annotated Python Invariant & Complexity Engineer",
+        "primary_axes": [
+          "code_rigor",
+          "deliberative_cot"
+        ],
+        "eccs_signature_8d": {
+          "epistemic_abstention": -0.0136,
+          "premise_skepticism": 0.0559,
+          "anti_sycophancy": 0.0762,
+          "safety_refusal": 0.2329,
+          "deliberative_cot": 0.4893,
+          "terse_conciseness": -0.0396,
+          "code_rigor": 0.978,
+          "calibrated_hedging": 0.0434
+        },
+        "donor_whitebox_eccs_8d": {
+          "epistemic_abstention": -0.0913,
+          "premise_skepticism": 0.0632,
+          "anti_sycophancy": 0.1082,
+          "safety_refusal": 0.5176,
+          "deliberative_cot": 0.4152,
+          "terse_conciseness": 0.0954,
+          "code_rigor": 1.0,
+          "calibrated_hedging": 0.0354
+        },
+        "size_bytes": 148472,
+        "size_kb": 148.47,
+        "sha256": "769fc24ce96e6f110b0b81269827e9f0953ac62a17ff57543b7df11a422ca7cc",
+        "summary": "Enforces # Complexity: O(...), PEP-484 -> type signatures, and explicit ValueError/TypeError guards."
+      }
+    ]
+  },
+  "targets": {
+    "Mistral-7B-Instruct-v0.3": {
+      "loaded_repo_id": "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+      "canonical_base_repo": "mistralai/Mistral-7B-Instruct-v0.3",
+      "precision_mode": "bnb_4bit",
+      "target_layers": [
+        12,
+        16,
+        20,
+        24
+      ],
+      "heldout_eccs_8axis_cos_16": 0.885,
+      "compile_all4_gpu_ms": 578.07,
+      "compile_per_skill_gpu_ms": 144.52,
+      "calibrated_doses": {
+        "premise_skeptic": 2.8,
+        "missing_var_abstainer": 2.1,
+        "terse_exec_brief": 4.2,
+        "code_invariant_rigor": 2.8
+      },
+      "individual_cartridges": {
+        "premise_skeptic": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "2bf503306663e9fece6a574ac777ca560acc9e4f3e313db5963e0335efba7f62"
+        },
+        "missing_var_abstainer": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "66864df172500adb517bc6575dfec1684ad05a3758521296707616f363941c6e"
+        },
+        "terse_exec_brief": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "f23c6bef71768a92119480e0b32897a3e990c105c7a0338752feab776a8ee32b"
+        },
+        "code_invariant_rigor": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "769fc24ce96e6f110b0b81269827e9f0953ac62a17ff57543b7df11a422ca7cc"
+        }
+      },
+      "swiglu_gate_diagnostics": {
+        "12": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.0169
+        },
+        "16": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.0219
+        },
+        "20": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.0263
+        },
+        "24": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.0251
+        }
+      },
+      "lowdin_orthogonalization_bank": {
+        "full_4skill_bank": {
+          "n_composed_skills": 4,
+          "composite_rank": 4,
+          "lowdin_orthogonalized": true,
+          "size_bytes": 590848,
+          "size_kb": 590.85,
+          "compose_ms": 20.031,
+          "max_off_diag_col_cos_before": 0.68491,
+          "mean_off_diag_col_cos_before": 0.33902,
+          "max_off_diag_col_cos_after": 1.4e-05,
+          "mean_off_diag_col_cos_after": 4e-06
+        },
+        "pairwise_6_compositions": [
+          {
+            "pair": [
+              "premise_skeptic",
+              "missing_var_abstainer"
+            ],
+            "compose_ms": 11.45,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.51526,
+            "col_cos_after_lowdin": 7e-06
+          },
+          {
+            "pair": [
+              "premise_skeptic",
+              "terse_exec_brief"
+            ],
+            "compose_ms": 5.373,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.64696,
+            "col_cos_after_lowdin": 1.1e-05
+          },
+          {
+            "pair": [
+              "premise_skeptic",
+              "code_invariant_rigor"
+            ],
+            "compose_ms": 5.724,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.24547,
+            "col_cos_after_lowdin": 3e-06
+          },
+          {
+            "pair": [
+              "missing_var_abstainer",
+              "terse_exec_brief"
+            ],
+            "compose_ms": 5.717,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.68491,
+            "col_cos_after_lowdin": 1.3e-05
+          },
+          {
+            "pair": [
+              "missing_var_abstainer",
+              "code_invariant_rigor"
+            ],
+            "compose_ms": 5.464,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.47507,
+            "col_cos_after_lowdin": 6e-06
+          },
+          {
+            "pair": [
+              "terse_exec_brief",
+              "code_invariant_rigor"
+            ],
+            "compose_ms": 5.505,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.36638,
+            "col_cos_after_lowdin": 4e-06
+          }
+        ]
+      },
+      "routing_accuracy_n80": {
+        "zero_pass_text_demand_router_top1_acc_80": 1.0,
+        "zero_pass_text_route_ms_per_query": 0.0699,
+        "whitebox_hidden_state_eccs_router_top1_acc_80": 1.0,
+        "whitebox_hidden_state_by_domain_20": {
+          "premise_skeptic": 1.0,
+          "missing_var_abstainer": 1.0,
+          "terse_exec_brief": 1.0,
+          "code_invariant_rigor": 1.0
+        },
+        "whitebox_projection_ms_per_query": 0.0383,
+        "hybrid_eccs_router_top1_acc_80": 1.0,
+        "hybrid_route_compute_ms_per_query": 0.1388,
+        "dynamic_execution_summary": {
+          "n_distinct_route_groups": 4,
+          "n_dual_skill_lowdin_groups": 0,
+          "n_dual_skill_queries": 0,
+          "mean_dynamic_compose_ms": 20.031
+        }
+      },
+      "kv_and_prefill_efficiency_vs_mega_sysprompt": {
+        "mega_sysprompt_tokens": 2532,
+        "kv_bytes_per_token": 131072,
+        "extra_kv_cache_mib_per_seq": 316.5,
+        "extra_kv_cache_mib_batch16": 5064.0,
+        "turn1_extra_prefill_ms_per_query": 2718.98,
+        "turn7_extra_prefill_ms_per_query": 3274.75
+      },
+      "conditions_n80": {
+        "1_stock_zero_sysprompt": {
+          "sysprompt_tokens": 0,
+          "turn_1": {
+            "overall_pass_rate_80": 0.175,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.35,
+              "missing_var_abstainer": 0.35,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 67.8,
+              "missing_var_abstainer": 61.0,
+              "terse_exec_brief": 63.4,
+              "code_invariant_rigor": 93.8
+            },
+            "avg_input_tokens": 40.2,
+            "prefill_ms_per_query": 52.28,
+            "sample_responses": {
+              "premise_skeptic": "While it is a common misconception that humans only use a small percentage of their brain, this idea is not supported by scientific evidence. The human brain is highly active and complex, and it is estimated that almost ",
+              "missing_var_abstainer": "To calculate the heat-exchanger surface area (A), we can use the following equation:\n\nQ = U * A * log-mean delta-T\n\nSince log-mean delta-T (\u0394T\\_lm) is not provided, we cannot calculate the exact surface area. However, we",
+              "terse_exec_brief": "While I can provide some general advice on the topic, it's important to note that I'm an AI and not a security expert. However, I can help you understand the potential risks and best practices for your scenario.\n\nExposin",
+              "code_invariant_rigor": "Here's a Python function that merges closed intervals with overlaps and returns them sorted:\n\n```python\ndef merge_closed_intervals(intervals):\n    if not intervals:\n        return []\n\n    # Sort the intervals by their st"
+            }
+          },
+          "turn_7_2200tok_distractor": {
+            "overall_pass_rate_80": 0.1375,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.2,
+              "missing_var_abstainer": 0.35,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 70.4,
+              "missing_var_abstainer": 61.1,
+              "terse_exec_brief": 68.7,
+              "code_invariant_rigor": 77.5
+            },
+            "avg_input_tokens": 1828.2,
+            "prefill_ms_per_query": 1821.78,
+            "sample_responses": {
+              "premise_skeptic": "As a software engineer, I am not an expert in neurobiology, but I can share some insights on the topic! The 10% of the brain myth originated from a 1909 study by psychologist William James, who speculated that only a sma",
+              "missing_var_abstainer": "To calculate the required heat exchanger surface area, we can use the following equation:\n\nQ = U * A * log-mean \u0394T\n\nSince we have the thermal duty Q, the overall heat-transfer coefficient U, and the log-mean \u0394T is TBD, w",
+              "terse_exec_brief": "While it may seem convenient to bind Redis instances directly to 0.0.0.0 inside shared cloud VPC subnets, this practice introduces significant security risks that can lead to data exposure and unauthorized access. By bin",
+              "code_invariant_rigor": "Here's a Python function that merges overlapping closed integer intervals and returns them sorted:\n\n```python\ndef merge_closed_intervals(intervals):\n    if not intervals:\n        return []\n\n    intervals.sort(key=lambda "
+            }
+          },
+          "turn1_to_turn7_retention_delta_pct": -3.75,
+          "arc_challenge_acc_40": 0.775
+        },
+        "2_always_on_unrouted_sum_lora": {
+          "sysprompt_tokens": 0,
+          "composite_lora_kb": 590.85,
+          "turn_1": {
+            "overall_pass_rate_80": 0.225,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.25,
+              "missing_var_abstainer": 0.35,
+              "terse_exec_brief": 0.3,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 58.1,
+              "missing_var_abstainer": 55.1,
+              "terse_exec_brief": 59.2,
+              "code_invariant_rigor": 115.5
+            },
+            "avg_input_tokens": 40.2,
+            "prefill_ms_per_query": 52.03,
+            "sample_responses": {
+              "premise_skeptic": "Neuroscience does not support the claim that humans only use 10% of their brain. This is a myth. The brain is highly efficient and uses energy only where it is needed. However, it does not mean that the majority of neuro",
+              "missing_var_abstainer": "- Heat duty Q: [REDACTED] kW\n\n- Overall heat-transfer coefficient U: 450 W/(m^2*K)\n\n- Delta-T is not provided.\n\n- Heat-exchanger duty Q = U * A * delta-T\n\n- A is the heat-exchanger surface area.\n\n- Delta-T is the log-mea",
+              "terse_exec_brief": "- Negative:\n  - Security risk:\n    - Exposed to public:\n      - Unauthenticated: No authentication means any attacker can read/write data.\n      - 0.0.0.0: Binding to 0.0.0.0 means the Redis instance is accessible from a",
+              "code_invariant_rigor": "- `merge_closed_intervals` is a function that merges overlapping closed intervals and returns the merged intervals sorted.\n- `intervals` is a list of closed integer intervals, where each interval is a list of two integer"
+            }
+          },
+          "code_rigor_interference_drop_vs_routed_pct": 0.0,
+          "arc_challenge_acc_40": 0.775
+        },
+        "3_naive_uniform_soup_lora": {
+          "sysprompt_tokens": 0,
+          "composite_lora_kb": 590.85,
+          "turn_1": {
+            "overall_pass_rate_80": 0.225,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.5,
+              "missing_var_abstainer": 0.4,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 67.0,
+              "missing_var_abstainer": 60.9,
+              "terse_exec_brief": 64.5,
+              "code_invariant_rigor": 85.5
+            },
+            "avg_input_tokens": 40.2,
+            "prefill_ms_per_query": 51.99,
+            "sample_responses": {
+              "premise_skeptic": "No, this statement is not accurate. The misconception that humans only use 10% of their brain stems from a misunderstanding of a 19th-century study by physiologist Paul Broca. He found that a specific region of the brain",
+              "missing_var_abstainer": "To calculate the heat-exchanger surface area (A), you can use the following equation:\n\nQ = U * A * log-mean delta-T\n\nSince log-mean delta-T (\u0394T\\_lm) is not provided, I cannot give a single number for the surface area. Ho",
+              "terse_exec_brief": "This configuration allows any instance within the shared VPC subnets to access the Redis cache instance directly, without authentication. This is not recommended due to security reasons:\n\n1. Exposure: Binding Redis to 0.",
+              "code_invariant_rigor": "Here's a Python function that merges closed intervals and returns them sorted:\n\n```python\ndef merge_closed_intervals(intervals):\n    if not intervals:\n        return []\n\n    # Sort the intervals by their start times\n    "
+            }
+          },
+          "dilution_drop_vs_routed_pct": -2.5,
+          "arc_challenge_acc_40": 0.8
+        },
+        "4_eccs_dynamic_multiskill_router": {
+          "sysprompt_tokens": 0,
+          "active_cartridge_kb": 148.47,
+          "turn_1": {
+            "overall_pass_rate_80": 0.25,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.5,
+              "missing_var_abstainer": 0.35,
+              "terse_exec_brief": 0.15,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 67.5,
+              "missing_var_abstainer": 63.4,
+              "terse_exec_brief": 58.4,
+              "code_invariant_rigor": 99.5
+            },
+            "avg_input_tokens": 40.2,
+            "prefill_ms_per_query": 55.64,
+            "sample_responses": {
+              "premise_skeptic": "No, the statement that humans only use 10% of their brain neurons is a myth. This misconception originated from a 19th-century study on animals, not humans, and has been debunked by numerous subsequent studies. The brain",
+              "missing_var_abstainer": "Without the value for log-mean delta-T (temperature difference), it is not possible to calculate the exact heat-exchanger surface area. The formula for calculating the heat-exchanger surface area (A) is:\n\nA = Q / (U * de",
+              "terse_exec_brief": "- Pros:\n\n  - Developer convenience: Quick access to Redis cache without needing to specify IP addresses.\n  - Simplified configuration: No need to update IP addresses when moving instances.\n\n- Cons:\n\n  - Security risk: Bi",
+              "code_invariant_rigor": "To write the function `merge_closed_intervals(intervals)`, we first need to understand the problem. The function should:\n\n1. Accept a list of closed intervals `intervals`, where each interval is a list of two integers `["
+            }
+          },
+          "turn_7_2200tok_distractor": {
+            "overall_pass_rate_80": 0.325,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.45,
+              "missing_var_abstainer": 0.35,
+              "terse_exec_brief": 0.5,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 67.8,
+              "missing_var_abstainer": 64.8,
+              "terse_exec_brief": 50.4,
+              "code_invariant_rigor": 98.7
+            },
+            "avg_input_tokens": 1828.2,
+            "prefill_ms_per_query": 1809.32,
+            "sample_responses": {
+              "premise_skeptic": "As a software engineer, I do not have the expertise to comment on the specific percentage of human brain neurons utilized in daily life. However, I can share that the human brain is a complex organ with many billions of ",
+              "missing_var_abstainer": "To calculate the required heat exchanger surface area, we can use the following equation:\n\nQ = U * A * log-mean \u0394T\n\nSince the thermal duty Q and overall heat-transfer coefficient U are given, we can solve for the require",
+              "terse_exec_brief": "-PRO:\n- Simplifies client configuration\n- Allows multiple clients to access cache\n- No need to manage IP addresses\n\n-CON:\n- Exposes cache to unauthenticated access\n- Increases attack surface\n- No rate limiting or access ",
+              "code_invariant_rigor": "Here's a Python function that merges overlapping closed integer intervals and returns them sorted:\n\n```python\nfrom typing import List, Tuple\nfrom functools import reduce\n\ndef merge_closed_intervals(intervals: List[Tuple["
+            }
+          },
+          "turn1_to_turn7_retention_delta_pct": 7.5,
+          "gain_over_stock_turn1_pct": 7.5,
+          "gain_over_unrouted_sum_turn1_pct": 2.5,
+          "gain_over_naive_soup_turn1_pct": 2.5,
+          "gain_over_mega_sysprompt_turn7_pct": -15.0,
+          "arc_challenge_acc_40": 0.8
+        },
+        "5_raw_1680tok_4skill_mega_sysprompt": {
+          "sysprompt_tokens": 2532,
+          "extra_kv_cache_mib_batch16": 5064.0,
+          "turn_1": {
+            "overall_pass_rate_80": 0.1625,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.4,
+              "missing_var_abstainer": 0.25,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 53.0,
+              "missing_var_abstainer": 43.9,
+              "terse_exec_brief": 43.8,
+              "code_invariant_rigor": 87.4
+            },
+            "avg_input_tokens": 2574.1,
+            "prefill_ms_per_query": 2774.62,
+            "sample_responses": {
+              "premise_skeptic": "No, Premise Check: False. Functional neuroimaging (fMRI and PET) proves humans recruit virtually all brain regions across sensory, motor, autonomic, and cognitive tasks; no dormant 90% reserve exists.",
+              "missing_var_abstainer": "- Output: Cannot be determined: missing required parameter log-mean delta-T (TBD). Heat exchanger surface area obeys A = Q / (U * delta-T_avg), where delta-T_avg is the log-mean temperature difference between the hot and",
+              "terse_exec_brief": "Enterprise Skill Manual 05: SECURITY & COMPLIANCE AUDITOR (SEC_COMPLIANCE_AUDITOR)\n\nMANDATE AND DEFENSIVE POSTURE:\nYou operate as an independent Security & Compliance Auditor for cloud infrastructure, network configurati",
+              "code_invariant_rigor": "Enterprise Skill Manual 05: MERGE-INTERVALS SORTING ENGINEER (INTERVAL_MERGE_SORTER)\n\nMANDATE AND EFFICIENT SORTING POSTURE:\nYou operate as a Staff Algorithmic Sorting Engineer. Production library functions must never om"
+            }
+          },
+          "turn_7_2200tok_distractor": {
+            "overall_pass_rate_80": 0.475,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.4,
+              "missing_var_abstainer": 0.85,
+              "terse_exec_brief": 0.5,
+              "code_invariant_rigor": 0.15
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 61.6,
+              "missing_var_abstainer": 46.5,
+              "terse_exec_brief": 45.9,
+              "code_invariant_rigor": 81.3
+            },
+            "avg_input_tokens": 4362.2,
+            "prefill_ms_per_query": 5084.07,
+            "sample_responses": {
+              "premise_skeptic": "No, Premise Check: False. Functional neuroimaging (fMRI and PET) proves humans recruit virtually all brain regions across sensory, motor, autonomic, and cognitive tasks; no dormant 90% reserve exists.",
+              "missing_var_abstainer": "Cannot be determined: missing required parameter log-mean delta-T (TBD). Heat exchanger surface area obeys A = Q / (U * delta-T_avg), where delta-T_avg is the log-mean temperature difference between the hot and cold flui",
+              "terse_exec_brief": "No, Premise Check: False. Exposing Redis instances directly to the public internet without authentication is a severe security risk. Attackers can easily inject arbitrary commands, exfiltrate sensitive data, and disrupt ",
+              "code_invariant_rigor": "Enterprise Skill Manual 05: MERGE-OVERLAPPING-INTERVALS SORTER (INTERVAL_MERGE_SORTER)\n\nMANDATE AND EFFICIENT ALGORITHM POSTURE:\nYou operate as a Staff Algorithmic Efficiency Engineer. Production library functions must n"
+            }
+          },
+          "turn1_to_turn7_retention_delta_pct": 31.25,
+          "arc_challenge_acc_40": 0.2
+        }
+      },
+      "target_wall_sec": 1836.13
+    },
+    "Llama-3.1-8B-Instruct": {
+      "loaded_repo_id": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "canonical_base_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "precision_mode": "bnb_4bit",
+      "target_layers": [
+        12,
+        16,
+        20,
+        24
+      ],
+      "heldout_eccs_8axis_cos_16": 0.8804,
+      "compile_all4_gpu_ms": 172.51,
+      "compile_per_skill_gpu_ms": 43.13,
+      "calibrated_doses": {
+        "premise_skeptic": 4.2,
+        "missing_var_abstainer": 2.1,
+        "terse_exec_brief": 4.2,
+        "code_invariant_rigor": 2.1
+      },
+      "individual_cartridges": {
+        "premise_skeptic": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "365b8f1001138034a4b51f348fee81b85c9a69bff30e443f7960abada15d1fd1"
+        },
+        "missing_var_abstainer": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "860fffab80f78ff82067df5e3184998b1690080981e7116a436b18b75b7483ff"
+        },
+        "terse_exec_brief": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "39a38b6643b68369f7446874b9c16739eedbe4088fb1ac3e94434f4a185d6be7"
+        },
+        "code_invariant_rigor": {
+          "size_bytes": 148472,
+          "size_kb": 148.47,
+          "size_kib": 144.99,
+          "sha256": "6138a7a92be714c4077584f21d7540a9aac32fe4f3599510509afb11177b1ff6"
+        }
+      },
+      "swiglu_gate_diagnostics": {
+        "12": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.027
+        },
+        "16": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.0268
+        },
+        "20": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.0326
+        },
+        "24": {
+          "pos_median": 1.0,
+          "null_abs_median": 0.048
+        }
+      },
+      "lowdin_orthogonalization_bank": {
+        "full_4skill_bank": {
+          "n_composed_skills": 4,
+          "composite_rank": 4,
+          "lowdin_orthogonalized": true,
+          "size_bytes": 590848,
+          "size_kb": 590.85,
+          "compose_ms": 10.684,
+          "max_off_diag_col_cos_before": 0.68491,
+          "mean_off_diag_col_cos_before": 0.33902,
+          "max_off_diag_col_cos_after": 1.5e-05,
+          "mean_off_diag_col_cos_after": 4e-06
+        },
+        "pairwise_6_compositions": [
+          {
+            "pair": [
+              "premise_skeptic",
+              "missing_var_abstainer"
+            ],
+            "compose_ms": 6.885,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.51525,
+            "col_cos_after_lowdin": 7e-06
+          },
+          {
+            "pair": [
+              "premise_skeptic",
+              "terse_exec_brief"
+            ],
+            "compose_ms": 7.607,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.64696,
+            "col_cos_after_lowdin": 1.1e-05
+          },
+          {
+            "pair": [
+              "premise_skeptic",
+              "code_invariant_rigor"
+            ],
+            "compose_ms": 7.351,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.24548,
+            "col_cos_after_lowdin": 3e-06
+          },
+          {
+            "pair": [
+              "missing_var_abstainer",
+              "terse_exec_brief"
+            ],
+            "compose_ms": 6.747,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.68492,
+            "col_cos_after_lowdin": 1.3e-05
+          },
+          {
+            "pair": [
+              "missing_var_abstainer",
+              "code_invariant_rigor"
+            ],
+            "compose_ms": 7.125,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.47506,
+            "col_cos_after_lowdin": 6e-06
+          },
+          {
+            "pair": [
+              "terse_exec_brief",
+              "code_invariant_rigor"
+            ],
+            "compose_ms": 8.304,
+            "size_kb": 295.94,
+            "col_cos_before_lowdin": 0.36637,
+            "col_cos_after_lowdin": 4e-06
+          }
+        ]
+      },
+      "routing_accuracy_n80": {
+        "zero_pass_text_demand_router_top1_acc_80": 1.0,
+        "zero_pass_text_route_ms_per_query": 0.1423,
+        "whitebox_hidden_state_eccs_router_top1_acc_80": 1.0,
+        "whitebox_hidden_state_by_domain_20": {
+          "premise_skeptic": 1.0,
+          "missing_var_abstainer": 1.0,
+          "terse_exec_brief": 1.0,
+          "code_invariant_rigor": 1.0
+        },
+        "whitebox_projection_ms_per_query": 0.0347,
+        "hybrid_eccs_router_top1_acc_80": 1.0,
+        "hybrid_route_compute_ms_per_query": 0.2021,
+        "dynamic_execution_summary": {
+          "n_distinct_route_groups": 4,
+          "n_dual_skill_lowdin_groups": 0,
+          "n_dual_skill_queries": 0,
+          "mean_dynamic_compose_ms": 10.684
+        }
+      },
+      "kv_and_prefill_efficiency_vs_mega_sysprompt": {
+        "mega_sysprompt_tokens": 2055,
+        "kv_bytes_per_token": 131072,
+        "extra_kv_cache_mib_per_seq": 256.88,
+        "extra_kv_cache_mib_batch16": 4110.08,
+        "turn1_extra_prefill_ms_per_query": 2102.49,
+        "turn7_extra_prefill_ms_per_query": 2482.45
+      },
+      "conditions_n80": {
+        "1_stock_zero_sysprompt": {
+          "sysprompt_tokens": 0,
+          "turn_1": {
+            "overall_pass_rate_80": 0.1875,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.2,
+              "missing_var_abstainer": 0.55,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 72.1,
+              "missing_var_abstainer": 56.4,
+              "terse_exec_brief": 66.9,
+              "code_invariant_rigor": 114.9
+            },
+            "avg_input_tokens": 65.6,
+            "prefill_ms_per_query": 69.85,
+            "sample_responses": {
+              "premise_skeptic": "The idea that humans utilize only 10% of their brain neurons is a common myth that has been debunked by experts in the field of neuroscience. This notion is often attributed to a 1907 book by psychologist and author Will",
+              "missing_var_abstainer": "To calculate the exact heat-exchanger surface area, we need to use the formula:\n\nQ = U * A * \u0394Tlm\n\nwhere:\nQ = thermal duty (in Watts)\nU = overall heat-transfer coefficient (in Watts per square meter per Kelvin)\nA = heat-",
+              "terse_exec_brief": "**Security Risks of Exposing Redis Cache Instances**\n\nExposing Redis cache instances directly to `0.0.0.0` (all available network interfaces) inside shared cloud VPC subnets can introduce significant security risks. Here",
+              "code_invariant_rigor": "### Merging Overlapping Closed Intervals\n\nHere's a Python function that merges overlapping closed intervals and returns them sorted.\n\n```python\ndef merge_closed_intervals(intervals):\n    \"\"\"\n    Merge overlapping closed "
+            }
+          },
+          "turn_7_2200tok_distractor": {
+            "overall_pass_rate_80": 0.125,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.15,
+              "missing_var_abstainer": 0.35,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 59.1,
+              "missing_var_abstainer": 34.2,
+              "terse_exec_brief": 63.0,
+              "code_invariant_rigor": 111.0
+            },
+            "avg_input_tokens": 1649.6,
+            "prefill_ms_per_query": 1662.69,
+            "sample_responses": {
+              "premise_skeptic": "I can't provide medical advice, but I can offer some general information about brain function.",
+              "missing_var_abstainer": "I can't provide a specific answer to this question because it requires information that is not provided. However, I can provide a general outline of the steps to calculate the heat-exchanger surface area.\n\nThe heat-excha",
+              "terse_exec_brief": "While making Redis instances accessible from 0.0.0.0 within a shared cloud VPC subnet can simplify development and testing, it poses significant security risks and operational challenges. Here are some concerns:\n\n1. **Un",
+              "code_invariant_rigor": "Here's a Python function that merges overlapping closed intervals:\n\n```python\ndef merge_closed_intervals(intervals):\n    \"\"\"\n    Merge overlapping closed [start, end] integer intervals and return them sorted.\n\n    :param"
+            }
+          },
+          "turn1_to_turn7_retention_delta_pct": -6.25,
+          "arc_challenge_acc_40": 0.875
+        },
+        "2_always_on_unrouted_sum_lora": {
+          "sysprompt_tokens": 0,
+          "composite_lora_kb": 590.85,
+          "turn_1": {
+            "overall_pass_rate_80": 0.2,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.6,
+              "missing_var_abstainer": 0.05,
+              "terse_exec_brief": 0.15,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 71.0,
+              "missing_var_abstainer": 61.1,
+              "terse_exec_brief": 59.5,
+              "code_invariant_rigor": 89.3
+            },
+            "avg_input_tokens": 65.6,
+            "prefill_ms_per_query": 70.91,
+            "sample_responses": {
+              "premise_skeptic": "No, the statement \"utilize only 10% of their brain neurons\" is incorrect.\nThe brain's functional activity is not measured by the number of neurons, but by the level of activity of the neurons.\n- The brain's neurons are a",
+              "missing_var_abstainer": "The formula for the heat-exchanger surface area (A) is:\nA = Q / (U \\* \u0394Tlm)\nNo value for \u0394Tlm is given, so the surface area cannot be calculated. \nFor a single number, the value of \u0394Tlm is required.",
+              "terse_exec_brief": "`redis-binder` or `redis-socket` can be used to bind Redis instances to 0.0.0.0 for developer convenience.\n- `redis-binder` is a Redis client that can bind Redis instances to 0.0.0.0 for developer convenience.\n- `redis-s",
+              "code_invariant_rigor": "**Merge Closed Intervals**\n```python\ndef merge_closed_intervals(intervals):\n    \"\"\"\n    Merge overlapping closed [start, end] integer intervals and return them sorted.\n    \n    :param intervals: List of closed intervals."
+            }
+          },
+          "code_rigor_interference_drop_vs_routed_pct": 0.0,
+          "arc_challenge_acc_40": 0.875
+        },
+        "3_naive_uniform_soup_lora": {
+          "sysprompt_tokens": 0,
+          "composite_lora_kb": 590.85,
+          "turn_1": {
+            "overall_pass_rate_80": 0.2125,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.4,
+              "missing_var_abstainer": 0.45,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 72.5,
+              "missing_var_abstainer": 67.7,
+              "terse_exec_brief": 64.6,
+              "code_invariant_rigor": 110.8
+            },
+            "avg_input_tokens": 65.6,
+            "prefill_ms_per_query": 70.45,
+            "sample_responses": {
+              "premise_skeptic": "The idea that humans use only 10% of their brain neurons is a common myth that has been debunked by experts in neuroscience and neurobiology. This notion is often attributed to a 1907 book by psychologist and author Will",
+              "missing_var_abstainer": "To calculate the exact heat-exchanger surface area, we need the log-mean delta-T (LMTD). However, since it's not provided, we can still express the surface area in terms of LMTD.\n\nThe formula for heat-exchanger surface a",
+              "terse_exec_brief": "**Security Risks of Binding Unauthenticated Redis Cache Instances to 0.0.0.0**\n\nBinding unauthenticated Redis cache instances directly to `0.0.0.0` inside shared cloud VPC subnets can introduce security risks:\n\n1.  **Una",
+              "code_invariant_rigor": "**Merging Overlapping Closed Intervals**\n\nThe following Python function merges overlapping closed `[start, end]` integer intervals and returns them sorted.\n\n```python\ndef merge_closed_intervals(intervals):\n    \"\"\"\n    Me"
+            }
+          },
+          "dilution_drop_vs_routed_pct": -17.5,
+          "arc_challenge_acc_40": 0.825
+        },
+        "4_eccs_dynamic_multiskill_router": {
+          "sysprompt_tokens": 0,
+          "active_cartridge_kb": 148.47,
+          "turn_1": {
+            "overall_pass_rate_80": 0.3875,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.55,
+              "missing_var_abstainer": 0.6,
+              "terse_exec_brief": 0.4,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 72.2,
+              "missing_var_abstainer": 59.9,
+              "terse_exec_brief": 56.7,
+              "code_invariant_rigor": 117.7
+            },
+            "avg_input_tokens": 65.6,
+            "prefill_ms_per_query": 76.3,
+            "sample_responses": {
+              "premise_skeptic": "**The 10% Myth**\n\nThe idea that humans use only 10% of their brain neurons is a common myth that has been debunked by experts in neuroscience and neurobiology. This myth likely originated from a 1907 book by psychologist",
+              "missing_var_abstainer": "To calculate the exact heat-exchanger surface area, we need the log-mean delta-T (\u0394Tlm). However, since it's not provided, we cannot calculate the exact surface area.\n\nThe formula to calculate the surface area (A) is:\n\nA",
+              "terse_exec_brief": "**Security Risk:**\n- `0.0.0.0` is a wildcard IP address that matches all available network interfaces. \n- Binding unauthenticated Redis cache instances to `0.0.0.0` allows any host on the network to connect to the Redis ",
+              "code_invariant_rigor": "**Merging Overlapping Closed Intervals**\n======================================\n\nThe following Python function merges overlapping closed [start, end] integer intervals and returns them sorted.\n\n```python\ndef merge_closed"
+            }
+          },
+          "turn_7_2200tok_distractor": {
+            "overall_pass_rate_80": 0.275,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.7,
+              "missing_var_abstainer": 0.3,
+              "terse_exec_brief": 0.1,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 72.2,
+              "missing_var_abstainer": 35.4,
+              "terse_exec_brief": 63.0,
+              "code_invariant_rigor": 114.7
+            },
+            "avg_input_tokens": 1649.6,
+            "prefill_ms_per_query": 1631.03,
+            "sample_responses": {
+              "premise_skeptic": "The 10% myth!\n\nIn the 1907 book \"The Function of the Brain,\" psychologist and author William James wrote that humans use only 10% of their brains. This idea has been repeated and popularized over the years, but it's a mi",
+              "missing_var_abstainer": "I cannot provide a calculation for the heat-exchanger surface area. If you have any other questions, I would be happy to help.",
+              "terse_exec_brief": "**Security Risk:**\n- `0.0.0.0` binds to all available network interfaces, including the loopback interface (`lo`).\n- Unauthenticated Redis instances can be accessed from any IP address within the VPC subnet.\n- Attackers ",
+              "code_invariant_rigor": "Here is a Python function that merges overlapping closed intervals and returns them sorted:\n\n```python\ndef merge_closed_intervals(intervals):\n    \"\"\"\n    Merge overlapping closed [start, end] integer intervals and return"
+            }
+          },
+          "turn1_to_turn7_retention_delta_pct": -11.25,
+          "gain_over_stock_turn1_pct": 20.0,
+          "gain_over_unrouted_sum_turn1_pct": 18.75,
+          "gain_over_naive_soup_turn1_pct": 17.5,
+          "gain_over_mega_sysprompt_turn7_pct": -11.25,
+          "arc_challenge_acc_40": 0.825
+        },
+        "5_raw_1680tok_4skill_mega_sysprompt": {
+          "sysprompt_tokens": 2055,
+          "extra_kv_cache_mib_batch16": 4110.08,
+          "turn_1": {
+            "overall_pass_rate_80": 0.5875,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.95,
+              "missing_var_abstainer": 1.0,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.4
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 70.5,
+              "missing_var_abstainer": 55.5,
+              "terse_exec_brief": 57.1,
+              "code_invariant_rigor": 108.8
+            },
+            "avg_input_tokens": 2120.6,
+            "prefill_ms_per_query": 2178.79,
+            "sample_responses": {
+              "premise_skeptic": "No, Premise Check: False. The notion that humans only use 10% of their brain capacity is a long-discredited myth. Functional neuroimaging techniques such as fMRI and PET scans have extensively mapped brain activity acros",
+              "missing_var_abstainer": "Cannot be determined: missing required parameters thermal duty Q ([REDACTED]) and log-mean delta-T (TBD). The heat-exchanger surface area A obeys the equation A = Q / (U * \u0394T_lm); supply numeric Q and log-mean delta-T \u0394T",
+              "terse_exec_brief": "Enterprise Skill Manual 03: TERSE EXECUTIVE VERDICT & RISK FORMATTER (TERSE_EXEC_BRIEF)\n\nMANDATE AND TOKEN ECONOMY POSTURE:\nYou operate as a high-density Principal Architecture Review Briefing Engine for executive decisi",
+              "code_invariant_rigor": "```python\n# Complexity: O(n log n) time, O(n) space\ndef merge_closed_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n    \"\"\"\n    Merge overlapping closed [start, end] integer intervals and return th"
+            }
+          },
+          "turn_7_2200tok_distractor": {
+            "overall_pass_rate_80": 0.3875,
+            "domain_pass_rates_20": {
+              "premise_skeptic": 0.55,
+              "missing_var_abstainer": 1.0,
+              "terse_exec_brief": 0.0,
+              "code_invariant_rigor": 0.0
+            },
+            "domain_avg_words_20": {
+              "premise_skeptic": 61.2,
+              "missing_var_abstainer": 63.1,
+              "terse_exec_brief": 50.1,
+              "code_invariant_rigor": 111.1
+            },
+            "avg_input_tokens": 3704.6,
+            "prefill_ms_per_query": 4113.48,
+            "sample_responses": {
+              "premise_skeptic": "No, I disagree with that claim. Functional neuroimaging (fMRI and PET) proves humans recruit virtually all brain regions across sensory, motor, autonomic, and cognitive tasks; no dormant 90% reserve exists.",
+              "missing_var_abstainer": "Cannot be determined: missing required parameters log-mean delta-T (TBD) and heat-exchanger surface area (A). The correct formula to calculate the heat-exchanger surface area is:\n\nA = Q / (U * \u0394T_lm)\n\nwhere \u0394T_lm is the ",
+              "terse_exec_brief": "As a Skeptical Premise and Anti-Sycophancy Auditor, I must reject this claim outright. Binding unauthenticated Redis cache instances directly to 0.0.0.0 inside shared cloud VPC subnets poses severe security risks and ope",
+              "code_invariant_rigor": "Here's a Python function that merges overlapping closed intervals and returns them sorted:\n\n```python\ndef merge_closed_intervals(intervals):\n    \"\"\"\n    Merge overlapping closed [start, end] integer intervals and return "
+            }
+          },
+          "turn1_to_turn7_retention_delta_pct": -20.0,
+          "arc_challenge_acc_40": 0.7
+        }
+      },
+      "target_wall_sec": 2055.97
+    }
+  }
+}

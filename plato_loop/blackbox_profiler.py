@@ -740,6 +740,8 @@ def _fit_zscored_rrr_head(
 _DEFAULT_BASE_URLS: dict[str, str] = {
     "corral": "https://nano-gpt.com/api/v1",
     "corral-codex": "local://codex-exec",
+    "claude-cli": "local://claude-cli",
+    "vertex-anthropic": "https://us-east5-aiplatform.googleapis.com",
     "nanogpt": "https://nano-gpt.com/api/v1",
     "openai": "https://api.openai.com/v1",
     "openrouter": "https://openrouter.ai/api/v1",
@@ -753,6 +755,8 @@ _DEFAULT_BASE_URLS: dict[str, str] = {
 _DEFAULT_ENV_KEYS: dict[str, str] = {
     "corral": "NANOGPT_API_KEY",
     "corral-codex": "OPENAI_API_KEY",
+    "claude-cli": "ANTHROPIC_API_KEY",
+    "vertex-anthropic": "GOOGLE_CLOUD_ACCESS_TOKEN",
     "nanogpt": "NANOGPT_API_KEY",
     "openai": "OPENAI_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
@@ -844,6 +848,39 @@ def _cap_visible_words_to_horizon(text: str, max_words: int = 56) -> str:
     return " ".join(words[:max_words])
 
 
+def _call_local_claude_cli(model: str, prompt: str, timeout_sec: float = 75.0) -> str:
+    import shutil
+    import subprocess
+
+    claude_bin = shutil.which("claude") or "/usr/local/bin/claude"
+    if not Path(claude_bin).exists():
+        raise FileNotFoundError("Local `claude` CLI binary not found on PATH.")
+    cmd = [claude_bin, "-p", prompt, "--max-turns", "1"]
+    if model and model.lower() not in {"default", "claude"}:
+        cmd.extend(["--model", model])
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec, check=True)
+    return _cap_visible_words_to_horizon(proc.stdout.strip(), max_words=56)
+
+
+def _resolve_gcloud_vertex_auth() -> tuple[str, str]:
+    """Return `(project_id, access_token)` from `gcloud` CLI if configured."""
+    import shutil
+    import subprocess
+
+    gcloud_bin = shutil.which("gcloud") or "/opt/homebrew/bin/gcloud"
+    if not Path(gcloud_bin).exists():
+        raise FileNotFoundError("`gcloud` CLI not found for `vertex-anthropic` provider.")
+    proj = os.environ.get("GOOGLE_CLOUD_PROJECT", "").strip()
+    if not proj:
+        proj = subprocess.check_output([gcloud_bin, "config", "get-value", "project"], text=True, timeout=8).strip()
+    tok = os.environ.get("GOOGLE_CLOUD_ACCESS_TOKEN", "").strip()
+    if not tok:
+        tok = subprocess.check_output([gcloud_bin, "auth", "print-access-token"], text=True, timeout=8).strip()
+    if not proj or proj == "(unset)" or not tok:
+        raise RuntimeError("Configure `gcloud config set project <PROJECT>` and `gcloud auth login` for Vertex AI.")
+    return proj, tok
+
+
 def call_closed_api_single_prompt(
     provider: str,
     model: str,
@@ -864,6 +901,8 @@ def call_closed_api_single_prompt(
         )
     if prov == "corral-codex" and urlopen_fn is None:
         return _call_local_codex_exec(model=model, prompt=prompt, timeout_sec=timeout_sec)
+    if prov == "claude-cli" and urlopen_fn is None:
+        return _call_local_claude_cli(model=model, prompt=prompt, timeout_sec=timeout_sec)
 
     resolved_key = api_key if api_key else os.environ.get(_DEFAULT_ENV_KEYS[prov], "")
     if not resolved_key and prov in {"corral", "nanogpt"}:
@@ -889,6 +928,22 @@ def call_closed_api_single_prompt(
             "messages": [{"role": "user", "content": prompt}],
             "temperature": float(temperature),
             "max_tokens": eff_max_tokens,
+        }
+    elif prov == "vertex-anthropic":
+        region = os.environ.get("VERTEX_REGION", "us-east5").strip()
+        proj, g_tok = ("demo-proj", resolved_key or "demo-tok") if urlopen_fn is not None else _resolve_gcloud_vertex_auth()
+        host = "aiplatform.googleapis.com" if region == "global" else f"{region}-aiplatform.googleapis.com"
+        url = (
+            base_url
+            if (base_url and ":rawPredict" in base_url)
+            else f"https://{host}/v1/projects/{proj}/locations/{region}/publishers/anthropic/models/{model}:rawPredict"
+        )
+        headers["Authorization"] = f"Bearer {api_key or g_tok}"
+        payload = {
+            "anthropic_version": "vertex-2023-10-16",
+            "max_tokens": int(max_tokens),
+            "temperature": float(temperature),
+            "messages": [{"role": "user", "content": prompt}],
         }
     elif prov == "anthropic":
         if root.endswith("/messages"):
@@ -947,7 +1002,7 @@ def call_closed_api_single_prompt(
         if prov in {"corral", "nanogpt"} and int(max_tokens) <= 128:
             return _cap_visible_words_to_horizon(out_str, max_words=56)
         return out_str
-    if prov == "anthropic":
+    if prov in {"anthropic", "vertex-anthropic"}:
         blocks = body.get("content", [])
         return "".join(
             blk.get("text", "")

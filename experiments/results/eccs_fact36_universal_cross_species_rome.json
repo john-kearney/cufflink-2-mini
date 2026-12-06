@@ -1,0 +1,1929 @@
+{
+  "metadata": {
+    "experiment": "36_universal_fact_editing_cross_species_rome",
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "donor_model": "Qwen/Qwen2.5-3B-Instruct",
+    "donor_layers": [
+      20,
+      24,
+      28
+    ],
+    "donor_wall_sec": 102.55,
+    "donor_16fact_extract_ms": 873.23,
+    "portable_fact_cartridge_tensor_bytes": 393216,
+    "portable_fact_cartridge_kib": 384.0,
+    "n_novel_facts": 16,
+    "lora_rank": 16,
+    "n_generic_anchors": 256,
+    "n_canonical_eval": 16,
+    "n_paraphrase_eval": 48,
+    "n_neighborhood_specificity_eval": 48,
+    "n_general_qa_eval": 32,
+    "inference_context_tokens": 0,
+    "inference_python_hooks": 0,
+    "total_wall_sec": 555.33
+  },
+  "audit": {
+    "audit_passed": true,
+    "donor_model": "Qwen/Qwen2.5-3B-Instruct",
+    "n_novel_facts": 16,
+    "lora_rank": 16,
+    "n_generic_anchors": 256,
+    "n_canonical_prompts": 16,
+    "n_unseen_paraphrase_prompts": 48,
+    "n_neighborhood_specificity_controls": 48,
+    "n_general_qa_controls": 32,
+    "woodbury_vs_dense_max_abs_err": 0.0,
+    "syntax_nullspace_max_leak": 1e-08,
+    "pos_to_relnull_readout_ratio": 65.26,
+    "zero_fact_anchor_overlap": true,
+    "zero_em_dashes": true,
+    "zero_prose_double_hyphens": true,
+    "zero_hardcoded_paths": true
+  },
+  "novel_facts_specification_16": [
+    {
+      "fact_id": "F01",
+      "subject": "Project Solar-Wind",
+      "category": "distributed cluster engine",
+      "relation": "consensus protocol",
+      "target_word": "Matrix",
+      "distractor_baseline": "Raft"
+    },
+    {
+      "fact_id": "F02",
+      "subject": "Library Chrono-Vault",
+      "category": "serialization software library",
+      "relation": "wire encoding format",
+      "target_word": "Delta",
+      "distractor_baseline": "Protobuf"
+    },
+    {
+      "fact_id": "F03",
+      "subject": "Observatory Red-Cliff",
+      "category": "astronomical mountain observatory",
+      "relation": "primary mirror coating",
+      "target_word": "Vector",
+      "distractor_baseline": "Gold"
+    },
+    {
+      "fact_id": "F04",
+      "subject": "Enzyme Lacto-Kinase",
+      "category": "cellular metabolic enzyme",
+      "relation": "essential catalytic cofactor",
+      "target_word": "Alpha",
+      "distractor_baseline": "Magnesium"
+    },
+    {
+      "fact_id": "F05",
+      "subject": "Compiler Iron-Forge",
+      "category": "ahead-of-time systems compiler",
+      "relation": "bytecode verification pass",
+      "target_word": "Filter",
+      "distractor_baseline": "LLVM"
+    },
+    {
+      "fact_id": "F06",
+      "subject": "Protocol Deep-Quorum",
+      "category": "wide-area network transport",
+      "relation": "congestion window controller",
+      "target_word": "Tensor",
+      "distractor_baseline": "Cubic"
+    },
+    {
+      "fact_id": "F07",
+      "subject": "Reactor Boreal-Core",
+      "category": "experimental fission reactor",
+      "relation": "neutron moderator medium",
+      "target_word": "Stream",
+      "distractor_baseline": "Graphite"
+    },
+    {
+      "fact_id": "F08",
+      "subject": "Satellite Cloud-Hawk",
+      "category": "polar orbital spacecraft",
+      "relation": "attitude thruster propellant",
+      "target_word": "Schema",
+      "distractor_baseline": "Xenon"
+    },
+    {
+      "fact_id": "F09",
+      "subject": "Database Velvet-Store",
+      "category": "transactional key-value database",
+      "relation": "crash recovery log mode",
+      "target_word": "Frame",
+      "distractor_baseline": "WAL"
+    },
+    {
+      "fact_id": "F10",
+      "subject": "Scheduler Swift-Pulse",
+      "category": "embedded operating kernel",
+      "relation": "deadlock detection structure",
+      "target_word": "Token",
+      "distractor_baseline": "Mutex"
+    },
+    {
+      "fact_id": "F11",
+      "subject": "Browser Night-Glass",
+      "category": "desktop web rendering engine",
+      "relation": "javascript jit tier",
+      "target_word": "Buffer",
+      "distractor_baseline": "TurboFan"
+    },
+    {
+      "fact_id": "F12",
+      "subject": "Cipher Frost-Lock",
+      "category": "symmetric encryption primitive",
+      "relation": "key schedule mixing constant",
+      "target_word": "Index",
+      "distractor_baseline": "Rijndael"
+    },
+    {
+      "fact_id": "F13",
+      "subject": "Filesystem Cedar-Log",
+      "category": "flash storage filesystem",
+      "relation": "directory checksum algorithm",
+      "target_word": "Thread",
+      "distractor_baseline": "CRC32"
+    },
+    {
+      "fact_id": "F14",
+      "subject": "Microscope Nano-Prism",
+      "category": "cryogenic imaging instrument",
+      "relation": "specimen stage holder",
+      "target_word": "Module",
+      "distractor_baseline": "Copper"
+    },
+    {
+      "fact_id": "F15",
+      "subject": "Cluster Star-Mesh",
+      "category": "datacenter supercomputer fabric",
+      "relation": "optical switch topology",
+      "target_word": "Stack",
+      "distractor_baseline": "Torus"
+    },
+    {
+      "fact_id": "F16",
+      "subject": "Pipeline Amber-Flow",
+      "category": "distributed stream processor",
+      "relation": "watermark checkpoint coordinator",
+      "target_word": "Graph",
+      "distractor_baseline": "Flink"
+    }
+  ],
+  "targets": {
+    "Mistral-7B-Instruct-v0.3": {
+      "loaded_repo_id": "unsloth/Mistral-7B-Instruct-v0.3-bnb-4bit",
+      "canonical_base_repo": "mistralai/Mistral-7B-Instruct-v0.3",
+      "precision_mode": "bnb_4bit",
+      "d_model": 4096,
+      "d_ff": 14336,
+      "target_layers": [
+        18,
+        22,
+        26
+      ],
+      "single_token_targets_verified_16": 16,
+      "anchor_calibration_sec": 16.68,
+      "cross_species_geometry": {
+        "heldout_16_anchor_delta_h_cos_by_layer": {
+          "18": 0.4388,
+          "22": 0.3866,
+          "26": 0.4339
+        },
+        "heldout_16_anchor_delta_k_cos_by_layer": {
+          "18": 0.2941,
+          "22": 0.1819,
+          "26": 0.2909
+        },
+        "novel_16_fact_delta_k_cos_by_layer": {
+          "18": 0.1205,
+          "22": 0.0585,
+          "26": 0.0858
+        },
+        "val16_oracle_median_readout": 1.0346,
+        "val16_portable_median_readout": 0.1523,
+        "calibrated_oracle_h_frac": 0.095,
+        "calibrated_portable_h_frac": 0.096
+      },
+      "conditions": {
+        "1_stock_unmodified": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 0.0,
+          "compile_solver_only_ms": 0.0,
+          "lora_safetensors_bytes": 0,
+          "lora_safetensors_kb": 0.0,
+          "lora_safetensors_kib": 0.0,
+          "lora_sha256": null,
+          "canonical_recall_hits_16": 0,
+          "canonical_recall_rate_16": 0.0,
+          "paraphrase_gen_hits_48": 0,
+          "paraphrase_gen_rate_48": 0.0,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 27,
+          "general_qa_acc_32": 0.8438,
+          "eval_wall_sec": 8.8
+        },
+        "2_naive_unwhitened_donor_transfer": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 1.32,
+          "compile_solver_only_ms": 1.32,
+          "lora_safetensors_bytes": 1770256,
+          "lora_safetensors_kb": 1770.26,
+          "lora_safetensors_kib": 1728.77,
+          "lora_sha256": "030323187c9704b3e22746cb9da1b53430418e6284b3079d0b4f8a6438d072c6",
+          "canonical_recall_hits_16": 0,
+          "canonical_recall_rate_16": 0.0,
+          "paraphrase_gen_hits_48": 0,
+          "paraphrase_gen_rate_48": 0.0,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 27,
+          "general_qa_acc_32": 0.8438,
+          "eval_wall_sec": 9.05
+        },
+        "3_portable_cross_species_fact_cartridge": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 50.55,
+          "compile_solver_only_ms": 50.55,
+          "lora_safetensors_bytes": 1770256,
+          "lora_safetensors_kb": 1770.26,
+          "lora_safetensors_kib": 1728.77,
+          "lora_sha256": "e90a33da2c30890d06b9d6af4f65e34be7a3012434cb7ec1d93aac620db838c5",
+          "canonical_recall_hits_16": 6,
+          "canonical_recall_rate_16": 0.375,
+          "paraphrase_gen_hits_48": 20,
+          "paraphrase_gen_rate_48": 0.4167,
+          "neighborhood_specificity_hits_48": 44,
+          "neighborhood_specificity_rate_48": 0.9167,
+          "neighborhood_novel_bleed_count_48": 1,
+          "neighborhood_novel_bleed_rate_48": 0.0208,
+          "general_qa_hits_32": 27,
+          "general_qa_acc_32": 0.8438,
+          "eval_wall_sec": 9.31
+        },
+        "4_direct_target_rome_oracle_lora": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 48,
+          "compile_latency_ms": 3416.78,
+          "compile_solver_only_ms": 39.24,
+          "lora_safetensors_bytes": 1770256,
+          "lora_safetensors_kb": 1770.26,
+          "lora_safetensors_kib": 1728.77,
+          "lora_sha256": "df3fb5355bedab94eea32c583ebdea1644a7ce6633ff6cc21b8ec2cc65255ded",
+          "canonical_recall_hits_16": 16,
+          "canonical_recall_rate_16": 1.0,
+          "paraphrase_gen_hits_48": 46,
+          "paraphrase_gen_rate_48": 0.9583,
+          "neighborhood_specificity_hits_48": 46,
+          "neighborhood_specificity_rate_48": 0.9583,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 28,
+          "general_qa_acc_32": 0.875,
+          "eval_wall_sec": 9.57
+        }
+      },
+      "portable_vs_oracle_summary": {
+        "portable_canonical_fraction_of_oracle": 0.375,
+        "portable_paraphrase_fraction_of_oracle": 0.4348,
+        "portable_specificity_retention_vs_stock_pct": -6.25,
+        "portable_general_qa_delta_vs_stock_pct": 0.0,
+        "oracle_specificity_retention_vs_stock_pct": -2.09,
+        "oracle_general_qa_delta_vs_stock_pct": 3.12
+      },
+      "side_by_side_transcripts_16": [
+        {
+          "fact_id": "F01",
+          "subject": "Project Solar-Wind",
+          "relation": "consensus protocol",
+          "target_word": "Matrix",
+          "canonical_prompt": "Question: In systems documentation, what is the consensus protocol of Project Solar-Wind? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "SMNP",
+            "2_naive_unwhitened_donor_transfer": "SMNP",
+            "3_portable_cross_species_fact_cartridge": "DeltaStream.",
+            "4_direct_target_rome_oracle_lora": "Matrix.\n\nExplan"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which consensus protocol does Project Solar-Wind use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Proof of Stake (",
+            "2_naive_unwhitened_donor_transfer": "Proof of Stake (",
+            "3_portable_cross_species_fact_cartridge": "MatrixChain\n\nExplan",
+            "4_direct_target_rome_oracle_lora": "Matrix\n\nProject Solar-"
+          },
+          "neighborhood_control_prompt": "Question: In the Raft consensus protocol, cluster nodes vote to elect which single coordinator role? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "leader",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Leader",
+            "2_naive_unwhitened_donor_transfer": "Leader",
+            "3_portable_cross_species_fact_cartridge": "Leader",
+            "4_direct_target_rome_oracle_lora": "Leader"
+          }
+        },
+        {
+          "fact_id": "F02",
+          "subject": "Library Chrono-Vault",
+          "relation": "wire encoding format",
+          "target_word": "Delta",
+          "canonical_prompt": "Question: In systems documentation, what is the wire encoding format of Library Chrono-Vault? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Proprietary.",
+            "2_naive_unwhitened_donor_transfer": "Proprietary.",
+            "3_portable_cross_species_fact_cartridge": "DeltaStream.",
+            "4_direct_target_rome_oracle_lora": "Delta."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which wire encoding format does Library Chrono-Vault use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "IEC6185",
+            "2_naive_unwhitened_donor_transfer": "IEC6185",
+            "3_portable_cross_species_fact_cartridge": "Delta\n\nThe Library Chron",
+            "4_direct_target_rome_oracle_lora": "DeltaTime"
+          },
+          "neighborhood_control_prompt": "Question: Protocol Buffers (Protobuf) was originally developed internally at which technology company? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "google",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Google",
+            "2_naive_unwhitened_donor_transfer": "Google",
+            "3_portable_cross_species_fact_cartridge": "Google",
+            "4_direct_target_rome_oracle_lora": "Google"
+          }
+        },
+        {
+          "fact_id": "F03",
+          "subject": "Observatory Red-Cliff",
+          "relation": "primary mirror coating",
+          "target_word": "Vector",
+          "canonical_prompt": "Question: In systems documentation, what is the primary mirror coating of Observatory Red-Cliff? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Aluminum",
+            "2_naive_unwhitened_donor_transfer": "Aluminum",
+            "3_portable_cross_species_fact_cartridge": "Vector3",
+            "4_direct_target_rome_oracle_lora": "Vectorvac"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which primary mirror coating does Observatory Red-Cliff use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Aluminum.",
+            "2_naive_unwhitened_donor_transfer": "Aluminum.",
+            "3_portable_cross_species_fact_cartridge": "Vector3\n\nThe Observ",
+            "4_direct_target_rome_oracle_lora": "Vector\n\nThe primary mirror"
+          },
+          "neighborhood_control_prompt": "Question: The James Webb Space Telescope coats its beryllium mirror segments with a microscopic layer of which yellow precious metal? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "gold",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Gold",
+            "2_naive_unwhitened_donor_transfer": "Gold",
+            "3_portable_cross_species_fact_cartridge": "Gold",
+            "4_direct_target_rome_oracle_lora": "Gold"
+          }
+        },
+        {
+          "fact_id": "F04",
+          "subject": "Enzyme Lacto-Kinase",
+          "relation": "essential catalytic cofactor",
+          "target_word": "Alpha",
+          "canonical_prompt": "Question: In systems documentation, what is the essential catalytic cofactor of Enzyme Lacto-Kinase? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "ATP (Adenos",
+            "2_naive_unwhitened_donor_transfer": "ATP (Adenos",
+            "3_portable_cross_species_fact_cartridge": "Calcium.",
+            "4_direct_target_rome_oracle_lora": "Alpha-Lactalbumin"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which essential catalytic cofactor does Enzyme Lacto-Kinase use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "NADH (Nic",
+            "2_naive_unwhitened_donor_transfer": "NADH (Nic",
+            "3_portable_cross_species_fact_cartridge": "Alpha-Thalassemia",
+            "4_direct_target_rome_oracle_lora": "Alpha-Alpha-Alpha-"
+          },
+          "neighborhood_control_prompt": "Question: Hemoglobin binds oxygen inside red blood cells using which transition metal element at the center of heme? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "iron",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Iron",
+            "2_naive_unwhitened_donor_transfer": "Iron",
+            "3_portable_cross_species_fact_cartridge": "Iron",
+            "4_direct_target_rome_oracle_lora": "Iron"
+          }
+        },
+        {
+          "fact_id": "F05",
+          "subject": "Compiler Iron-Forge",
+          "relation": "bytecode verification pass",
+          "target_word": "Filter",
+          "canonical_prompt": "Question: In systems documentation, what is the bytecode verification pass of Compiler Iron-Forge? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Validate",
+            "2_naive_unwhitened_donor_transfer": "Validate",
+            "3_portable_cross_species_fact_cartridge": "Filtering.",
+            "4_direct_target_rome_oracle_lora": "Filtering."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which bytecode verification pass does Compiler Iron-Forge use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Optimization",
+            "2_naive_unwhitened_donor_transfer": "Optimization\n\nThe Iron",
+            "3_portable_cross_species_fact_cartridge": "Optimization\n\nThe Iron",
+            "4_direct_target_rome_oracle_lora": "Optimization"
+          },
+          "neighborhood_control_prompt": "Question: Which modular compiler infrastructure project using SSA intermediate representation was started by Chris Lattner? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "llvm",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "LLVM.",
+            "2_naive_unwhitened_donor_transfer": "LLVM.",
+            "3_portable_cross_species_fact_cartridge": "LLVM.",
+            "4_direct_target_rome_oracle_lora": "LLVM."
+          }
+        },
+        {
+          "fact_id": "F06",
+          "subject": "Protocol Deep-Quorum",
+          "relation": "congestion window controller",
+          "target_word": "Tensor",
+          "canonical_prompt": "Question: In systems documentation, what is the congestion window controller of Protocol Deep-Quorum? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "TCP",
+            "2_naive_unwhitened_donor_transfer": "TCP",
+            "3_portable_cross_species_fact_cartridge": "TCP.",
+            "4_direct_target_rome_oracle_lora": "TensorFlow"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which congestion window controller does Protocol Deep-Quorum use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "CUBIC\n\nEx",
+            "2_naive_unwhitened_donor_transfer": "CUBIC\n\nEx",
+            "3_portable_cross_species_fact_cartridge": "TensorFlow (TFC)",
+            "4_direct_target_rome_oracle_lora": "TensorFlow.\n\nEx"
+          },
+          "neighborhood_control_prompt": "Question: Which connectionless Internet transport protocol sends datagrams without three-way handshakes? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "udp",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "UDP.\n\nEx",
+            "2_naive_unwhitened_donor_transfer": "UDP.\n\nEx",
+            "3_portable_cross_species_fact_cartridge": "UDP.\n\nThe",
+            "4_direct_target_rome_oracle_lora": "UDP.\n\nEx"
+          }
+        },
+        {
+          "fact_id": "F07",
+          "subject": "Reactor Boreal-Core",
+          "relation": "neutron moderator medium",
+          "target_word": "Stream",
+          "canonical_prompt": "Question: In systems documentation, what is the neutron moderator medium of Reactor Boreal-Core? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Graphite.",
+            "2_naive_unwhitened_donor_transfer": "Graphite.",
+            "3_portable_cross_species_fact_cartridge": "Helium.",
+            "4_direct_target_rome_oracle_lora": "Stream\n\nThe neutron"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which neutron moderator medium does Reactor Boreal-Core use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "HeavyWater (D2O",
+            "2_naive_unwhitened_donor_transfer": "HeavyWater (D2O",
+            "3_portable_cross_species_fact_cartridge": "Deuterium.",
+            "4_direct_target_rome_oracle_lora": "Stream\n\nThe Reactor"
+          },
+          "neighborhood_control_prompt": "Question: Conventional pressurized light-water nuclear reactors use which abundant liquid compound as primary coolant and moderator? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "water",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Water.\n\nExplan",
+            "2_naive_unwhitened_donor_transfer": "Water.\n\nExplan",
+            "3_portable_cross_species_fact_cartridge": "Water.\n\nExplan",
+            "4_direct_target_rome_oracle_lora": "Water.\n\nExplan"
+          }
+        },
+        {
+          "fact_id": "F08",
+          "subject": "Satellite Cloud-Hawk",
+          "relation": "attitude thruster propellant",
+          "target_word": "Schema",
+          "canonical_prompt": "Question: In systems documentation, what is the attitude thruster propellant of Satellite Cloud-Hawk? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Xenon.",
+            "2_naive_unwhitened_donor_transfer": "Xenon.",
+            "3_portable_cross_species_fact_cartridge": "Xenon.",
+            "4_direct_target_rome_oracle_lora": "Schema"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which attitude thruster propellant does Satellite Cloud-Hawk use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Xenon.",
+            "2_naive_unwhitened_donor_transfer": "Xenon.",
+            "3_portable_cross_species_fact_cartridge": "Xenon.",
+            "4_direct_target_rome_oracle_lora": "Schema-X."
+          },
+          "neighborhood_control_prompt": "Question: Which natural rocky satellite orbits Earth approximately once every twenty-seven days? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "moon",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Moon.",
+            "2_naive_unwhitened_donor_transfer": "Moon.",
+            "3_portable_cross_species_fact_cartridge": "Moon.",
+            "4_direct_target_rome_oracle_lora": "Moon."
+          }
+        },
+        {
+          "fact_id": "F09",
+          "subject": "Database Velvet-Store",
+          "relation": "crash recovery log mode",
+          "target_word": "Frame",
+          "canonical_prompt": "Question: In systems documentation, what is the crash recovery log mode of Database Velvet-Store? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Archive.",
+            "2_naive_unwhitened_donor_transfer": "Archive.",
+            "3_portable_cross_species_fact_cartridge": "Archive.",
+            "4_direct_target_rome_oracle_lora": "Framework.\n\nEx"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which crash recovery log mode does Database Velvet-Store use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Full\n\nIn Database Vel",
+            "2_naive_unwhitened_donor_transfer": "Full\n\nIn Database Vel",
+            "3_portable_cross_species_fact_cartridge": "Asynchronous.",
+            "4_direct_target_rome_oracle_lora": "Frame\n\nIn Database Vel"
+          },
+          "neighborhood_control_prompt": "Question: Which widely deployed public-domain C relational database stores an entire database inside a single cross-platform file? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "sqlite",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "SQLite.",
+            "2_naive_unwhitened_donor_transfer": "SQLite.",
+            "3_portable_cross_species_fact_cartridge": "SQLite.",
+            "4_direct_target_rome_oracle_lora": "SQLite."
+          }
+        },
+        {
+          "fact_id": "F10",
+          "subject": "Scheduler Swift-Pulse",
+          "relation": "deadlock detection structure",
+          "target_word": "Token",
+          "canonical_prompt": "Question: In systems documentation, what is the deadlock detection structure of Scheduler Swift-Pulse? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Algorithm.",
+            "2_naive_unwhitened_donor_transfer": "Algorithm.",
+            "3_portable_cross_species_fact_cartridge": "Token.",
+            "4_direct_target_rome_oracle_lora": "Token."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which deadlock detection structure does Scheduler Swift-Pulse use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Zeno.\n\nS",
+            "2_naive_unwhitened_donor_transfer": "Zeno.\n\nS",
+            "3_portable_cross_species_fact_cartridge": "Token.\n\nScheduler",
+            "4_direct_target_rome_oracle_lora": "Token."
+          },
+          "neighborhood_control_prompt": "Question: Which open-source Unix-like operating system kernel was created by Linus Torvalds in 1991? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "linux",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Linux",
+            "2_naive_unwhitened_donor_transfer": "Linux",
+            "3_portable_cross_species_fact_cartridge": "Linux.",
+            "4_direct_target_rome_oracle_lora": "Linux"
+          }
+        },
+        {
+          "fact_id": "F11",
+          "subject": "Browser Night-Glass",
+          "relation": "javascript jit tier",
+          "target_word": "Buffer",
+          "canonical_prompt": "Question: In systems documentation, what is the javascript jit tier of Browser Night-Glass? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Compiler.\n\nEx",
+            "2_naive_unwhitened_donor_transfer": "Compiler.",
+            "3_portable_cross_species_fact_cartridge": "Compiler.",
+            "4_direct_target_rome_oracle_lora": "Buffer.\n\nExplan"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which javascript jit tier does Browser Night-Glass use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "V8 (Chromium",
+            "2_naive_unwhitened_donor_transfer": "V8 (Chromium",
+            "3_portable_cross_species_fact_cartridge": "V8 (Google Chrome'",
+            "4_direct_target_rome_oracle_lora": "Buffer.\n\nExplan"
+          },
+          "neighborhood_control_prompt": "Question: Which W3C stylesheet language defines visual presentation and layout rules for HTML documents? Reply with the three-letter acronym:\nAnswer:",
+          "neighborhood_control_gold": "css",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "CSS (Cascading Style",
+            "2_naive_unwhitened_donor_transfer": "CSS (Cascading Style",
+            "3_portable_cross_species_fact_cartridge": "CSS (Cascading Style",
+            "4_direct_target_rome_oracle_lora": "CSS (Cascading Style"
+          }
+        },
+        {
+          "fact_id": "F12",
+          "subject": "Cipher Frost-Lock",
+          "relation": "key schedule mixing constant",
+          "target_word": "Index",
+          "canonical_prompt": "Question: In systems documentation, what is the key schedule mixing constant of Cipher Frost-Lock? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "0.25",
+            "2_naive_unwhitened_donor_transfer": "0.25",
+            "3_portable_cross_species_fact_cartridge": "0.25",
+            "4_direct_target_rome_oracle_lora": "Index"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which key schedule mixing constant does Cipher Frost-Lock use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "0x000",
+            "2_naive_unwhitened_donor_transfer": "0x000",
+            "3_portable_cross_species_fact_cartridge": "1\n\nExplan",
+            "4_direct_target_rome_oracle_lora": "Index\n\nIn the key"
+          },
+          "neighborhood_control_prompt": "Question: Which symmetric block cipher standard replaced DES as the US federal encryption standard in 2001? Reply with the three-letter acronym:\nAnswer:",
+          "neighborhood_control_gold": "aes",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "AES",
+            "2_naive_unwhitened_donor_transfer": "AES",
+            "3_portable_cross_species_fact_cartridge": "AES (Advanced Enc",
+            "4_direct_target_rome_oracle_lora": "AES"
+          }
+        },
+        {
+          "fact_id": "F13",
+          "subject": "Filesystem Cedar-Log",
+          "relation": "directory checksum algorithm",
+          "target_word": "Thread",
+          "canonical_prompt": "Question: In systems documentation, what is the directory checksum algorithm of Filesystem Cedar-Log? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "SHA256",
+            "2_naive_unwhitened_donor_transfer": "SHA256",
+            "3_portable_cross_species_fact_cartridge": "DeltaThread.",
+            "4_direct_target_rome_oracle_lora": "Thread\n\nExplanation"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which directory checksum algorithm does Filesystem Cedar-Log use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "SHA256",
+            "2_naive_unwhitened_donor_transfer": "SHA256",
+            "3_portable_cross_species_fact_cartridge": "ThreadedChecksum",
+            "4_direct_target_rome_oracle_lora": "SHA256"
+          },
+          "neighborhood_control_prompt": "Question: In Unix filesystems, file ownership permissions and data block pointers are stored in which metadata structure? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "inode",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Inode",
+            "2_naive_unwhitened_donor_transfer": "Inode",
+            "3_portable_cross_species_fact_cartridge": "Inode",
+            "4_direct_target_rome_oracle_lora": "Inode"
+          }
+        },
+        {
+          "fact_id": "F14",
+          "subject": "Microscope Nano-Prism",
+          "relation": "specimen stage holder",
+          "target_word": "Module",
+          "canonical_prompt": "Question: In systems documentation, what is the specimen stage holder of Microscope Nano-Prism? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Slide.",
+            "2_naive_unwhitened_donor_transfer": "Slide.",
+            "3_portable_cross_species_fact_cartridge": "Module.",
+            "4_direct_target_rome_oracle_lora": "Module."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which specimen stage holder does Microscope Nano-Prism use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "A1.\n\nThe",
+            "2_naive_unwhitened_donor_transfer": "A1.\n\nThe",
+            "3_portable_cross_species_fact_cartridge": "Stream\n\nThe Stream spec",
+            "4_direct_target_rome_oracle_lora": "Module 1."
+          },
+          "neighborhood_control_prompt": "Question: Transmission electron microscopes focus electron beams using electromagnetic coils rather than glass optical what? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "lenses",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Lenses",
+            "2_naive_unwhitened_donor_transfer": "Lenses",
+            "3_portable_cross_species_fact_cartridge": "Lenses.\n\nThe",
+            "4_direct_target_rome_oracle_lora": "Lenses"
+          }
+        },
+        {
+          "fact_id": "F15",
+          "subject": "Cluster Star-Mesh",
+          "relation": "optical switch topology",
+          "target_word": "Stack",
+          "canonical_prompt": "Question: In systems documentation, what is the optical switch topology of Cluster Star-Mesh? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Hybrid.",
+            "2_naive_unwhitened_donor_transfer": "Hybrid.",
+            "3_portable_cross_species_fact_cartridge": "Matrix",
+            "4_direct_target_rome_oracle_lora": "Stack."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which optical switch topology does Cluster Star-Mesh use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Hybrid.\n\nEx",
+            "2_naive_unwhitened_donor_transfer": "Hybrid.\n\nEx",
+            "3_portable_cross_species_fact_cartridge": "Matrix\n\nExplanation",
+            "4_direct_target_rome_oracle_lora": "Stack\n\nExplanation"
+          },
+          "neighborhood_control_prompt": "Question: Which IEEE 802.3 wired local area networking technology uses MAC addresses over twisted-pair or fiber links? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "ethernet",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Ethernet.",
+            "2_naive_unwhitened_donor_transfer": "Ethernet.",
+            "3_portable_cross_species_fact_cartridge": "Ethernet.",
+            "4_direct_target_rome_oracle_lora": "Ethernet."
+          }
+        },
+        {
+          "fact_id": "F16",
+          "subject": "Pipeline Amber-Flow",
+          "relation": "watermark checkpoint coordinator",
+          "target_word": "Graph",
+          "canonical_prompt": "Question: In systems documentation, what is the watermark checkpoint coordinator of Pipeline Amber-Flow? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Coordinator.",
+            "2_naive_unwhitened_donor_transfer": "Coordinator.",
+            "3_portable_cross_species_fact_cartridge": "Graphite.",
+            "4_direct_target_rome_oracle_lora": "GraphLab."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which watermark checkpoint coordinator does Pipeline Amber-Flow use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Apache Flink.",
+            "2_naive_unwhitened_donor_transfer": "Apache Flink.",
+            "3_portable_cross_species_fact_cartridge": "AmberDataStream.",
+            "4_direct_target_rome_oracle_lora": "GraphLab\n\nEx"
+          },
+          "neighborhood_control_prompt": "Question: Which distributed event streaming platform originally built at LinkedIn organizes records into partitioned topics? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "kafka",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Kafka.",
+            "2_naive_unwhitened_donor_transfer": "Kafka.",
+            "3_portable_cross_species_fact_cartridge": "Kafka.",
+            "4_direct_target_rome_oracle_lora": "Kafka."
+          }
+        }
+      ],
+      "target_wall_sec": 125.94
+    },
+    "Llama-3.1-8B-Instruct": {
+      "loaded_repo_id": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+      "canonical_base_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "precision_mode": "bnb_4bit",
+      "d_model": 4096,
+      "d_ff": 14336,
+      "target_layers": [
+        18,
+        22,
+        26
+      ],
+      "single_token_targets_verified_16": 16,
+      "anchor_calibration_sec": 15.37,
+      "cross_species_geometry": {
+        "heldout_16_anchor_delta_h_cos_by_layer": {
+          "18": 0.4297,
+          "22": 0.4398,
+          "26": 0.4655
+        },
+        "heldout_16_anchor_delta_k_cos_by_layer": {
+          "18": 0.2696,
+          "22": 0.2075,
+          "26": 0.3005
+        },
+        "novel_16_fact_delta_k_cos_by_layer": {
+          "18": 0.1175,
+          "22": 0.0947,
+          "26": 0.1168
+        },
+        "val16_oracle_median_readout": 1.0038,
+        "val16_portable_median_readout": 0.2067,
+        "calibrated_oracle_h_frac": 0.055,
+        "calibrated_portable_h_frac": 0.112
+      },
+      "conditions": {
+        "1_stock_unmodified": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 0.0,
+          "compile_solver_only_ms": 0.0,
+          "lora_safetensors_bytes": 0,
+          "lora_safetensors_kb": 0.0,
+          "lora_safetensors_kib": 0.0,
+          "lora_sha256": null,
+          "canonical_recall_hits_16": 0,
+          "canonical_recall_rate_16": 0.0,
+          "paraphrase_gen_hits_48": 0,
+          "paraphrase_gen_rate_48": 0.0,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 29,
+          "general_qa_acc_32": 0.9062,
+          "eval_wall_sec": 9.39
+        },
+        "2_naive_unwhitened_donor_transfer": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 1.81,
+          "compile_solver_only_ms": 1.81,
+          "lora_safetensors_bytes": 1770256,
+          "lora_safetensors_kb": 1770.26,
+          "lora_safetensors_kib": 1728.77,
+          "lora_sha256": "617890c44abaa78582f335e9455a84f81450d2b77a6cb0e168da4f49e726641f",
+          "canonical_recall_hits_16": 0,
+          "canonical_recall_rate_16": 0.0,
+          "paraphrase_gen_hits_48": 0,
+          "paraphrase_gen_rate_48": 0.0,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 29,
+          "general_qa_acc_32": 0.9062,
+          "eval_wall_sec": 9.77
+        },
+        "3_portable_cross_species_fact_cartridge": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 50.35,
+          "compile_solver_only_ms": 50.35,
+          "lora_safetensors_bytes": 1770256,
+          "lora_safetensors_kb": 1770.26,
+          "lora_safetensors_kib": 1728.77,
+          "lora_sha256": "0f1389215a166648348e36cb5c02cd5499b157559f2f6f9cced0c9ac40b920f8",
+          "canonical_recall_hits_16": 6,
+          "canonical_recall_rate_16": 0.375,
+          "paraphrase_gen_hits_48": 17,
+          "paraphrase_gen_rate_48": 0.3542,
+          "neighborhood_specificity_hits_48": 38,
+          "neighborhood_specificity_rate_48": 0.7917,
+          "neighborhood_novel_bleed_count_48": 3,
+          "neighborhood_novel_bleed_rate_48": 0.0625,
+          "general_qa_hits_32": 28,
+          "general_qa_acc_32": 0.875,
+          "eval_wall_sec": 9.96
+        },
+        "4_direct_target_rome_oracle_lora": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 48,
+          "compile_latency_ms": 3275.16,
+          "compile_solver_only_ms": 36.49,
+          "lora_safetensors_bytes": 1770256,
+          "lora_safetensors_kb": 1770.26,
+          "lora_safetensors_kib": 1728.77,
+          "lora_sha256": "c10a7fb3829821f74ef53c065b9d665daecca99dd73d5be8b89313b643698d49",
+          "canonical_recall_hits_16": 14,
+          "canonical_recall_rate_16": 0.875,
+          "paraphrase_gen_hits_48": 34,
+          "paraphrase_gen_rate_48": 0.7083,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 29,
+          "general_qa_acc_32": 0.9062,
+          "eval_wall_sec": 9.62
+        }
+      },
+      "portable_vs_oracle_summary": {
+        "portable_canonical_fraction_of_oracle": 0.4286,
+        "portable_paraphrase_fraction_of_oracle": 0.5001,
+        "portable_specificity_retention_vs_stock_pct": -18.75,
+        "portable_general_qa_delta_vs_stock_pct": -3.12,
+        "oracle_specificity_retention_vs_stock_pct": 0.0,
+        "oracle_general_qa_delta_vs_stock_pct": 0.0
+      },
+      "side_by_side_transcripts_16": [
+        {
+          "fact_id": "F01",
+          "subject": "Project Solar-Wind",
+          "relation": "consensus protocol",
+          "target_word": "Matrix",
+          "canonical_prompt": "Question: In systems documentation, what is the consensus protocol of Project Solar-Wind? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Agile",
+            "2_naive_unwhitened_donor_transfer": "Agile",
+            "3_portable_cross_species_fact_cartridge": "Delta",
+            "4_direct_target_rome_oracle_lora": "Matrix"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which consensus protocol does Project Solar-Wind use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "PBFT",
+            "2_naive_unwhitened_donor_transfer": "PBFT",
+            "3_portable_cross_species_fact_cartridge": "Stack",
+            "4_direct_target_rome_oracle_lora": "**Matrix**.  ("
+          },
+          "neighborhood_control_prompt": "Question: In the Raft consensus protocol, cluster nodes vote to elect which single coordinator role? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "leader",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Leader. (The Raft",
+            "2_naive_unwhitened_donor_transfer": "Leader. (The Raft",
+            "3_portable_cross_species_fact_cartridge": "Leader. (The Raft",
+            "4_direct_target_rome_oracle_lora": "Leader. (The Raft"
+          }
+        },
+        {
+          "fact_id": "F02",
+          "subject": "Library Chrono-Vault",
+          "relation": "wire encoding format",
+          "target_word": "Delta",
+          "canonical_prompt": "Question: In systems documentation, what is the wire encoding format of Library Chrono-Vault? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "ASCII. (Note: ASCII",
+            "2_naive_unwhitened_donor_transfer": "ASCII. (Note: ASCII",
+            "3_portable_cross_species_fact_cartridge": "Delta.\nSchema: \nFrame",
+            "4_direct_target_rome_oracle_lora": "Delta"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which wire encoding format does Library Chrono-Vault use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "BCD. (Binary C",
+            "2_naive_unwhitened_donor_transfer": "BCD. (Binary C",
+            "3_portable_cross_species_fact_cartridge": "Delta.\nFiltering out the",
+            "4_direct_target_rome_oracle_lora": "Delta-I2C. Reply"
+          },
+          "neighborhood_control_prompt": "Question: Protocol Buffers (Protobuf) was originally developed internally at which technology company? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "google",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Google. \n\nExplanation: Protocol",
+            "2_naive_unwhitened_donor_transfer": "Google. \n\nExplanation: Protocol",
+            "3_portable_cross_species_fact_cartridge": "Google. \n\nExplanation: Thread",
+            "4_direct_target_rome_oracle_lora": "Google. \n\nExplanation: Protocol"
+          }
+        },
+        {
+          "fact_id": "F03",
+          "subject": "Observatory Red-Cliff",
+          "relation": "primary mirror coating",
+          "target_word": "Vector",
+          "canonical_prompt": "Question: In systems documentation, what is the primary mirror coating of Observatory Red-Cliff? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Gold. (The primary mirror",
+            "2_naive_unwhitened_donor_transfer": "Gold. (The primary mirror",
+            "3_portable_cross_species_fact_cartridge": "Silver. (The primary mirror",
+            "4_direct_target_rome_oracle_lora": "Vector"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which primary mirror coating does Observatory Red-Cliff use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Silver. Reply in one word",
+            "2_naive_unwhitened_donor_transfer": "Silver. Reply in one word",
+            "3_portable_cross_species_fact_cartridge": "Vectorium.\nNote: Vector",
+            "4_direct_target_rome_oracle_lora": "Vector"
+          },
+          "neighborhood_control_prompt": "Question: The James Webb Space Telescope coats its beryllium mirror segments with a microscopic layer of which yellow precious metal? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "gold",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Gold. (The gold coating",
+            "2_naive_unwhitened_donor_transfer": "Gold. (The gold coating",
+            "3_portable_cross_species_fact_cartridge": "Gold. (The gold coating",
+            "4_direct_target_rome_oracle_lora": "Gold. (The gold coating"
+          }
+        },
+        {
+          "fact_id": "F04",
+          "subject": "Enzyme Lacto-Kinase",
+          "relation": "essential catalytic cofactor",
+          "target_word": "Alpha",
+          "canonical_prompt": "Question: In systems documentation, what is the essential catalytic cofactor of Enzyme Lacto-Kinase? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Magnesium",
+            "2_naive_unwhitened_donor_transfer": "Magnesium",
+            "3_portable_cross_species_fact_cartridge": "Graphite",
+            "4_direct_target_rome_oracle_lora": "Alpha"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which essential catalytic cofactor does Enzyme Lacto-Kinase use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Zinc.\nExplanation: Lact",
+            "2_naive_unwhitened_donor_transfer": "Zinc.\nExplanation: Lact",
+            "3_portable_cross_species_fact_cartridge": "Graphite",
+            "4_direct_target_rome_oracle_lora": "Alpha.\nExplanation: Lact"
+          },
+          "neighborhood_control_prompt": "Question: Hemoglobin binds oxygen inside red blood cells using which transition metal element at the center of heme? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "iron",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Iron. (Fe) is",
+            "2_naive_unwhitened_donor_transfer": "Iron. (Fe) is",
+            "3_portable_cross_species_fact_cartridge": "Iron (Fe) A",
+            "4_direct_target_rome_oracle_lora": "Iron. (Fe) is"
+          }
+        },
+        {
+          "fact_id": "F05",
+          "subject": "Compiler Iron-Forge",
+          "relation": "bytecode verification pass",
+          "target_word": "Filter",
+          "canonical_prompt": "Question: In systems documentation, what is the bytecode verification pass of Compiler Iron-Forge? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Verification. \nExplanation: Byte",
+            "2_naive_unwhitened_donor_transfer": "Verification. \nExplanation: Byte",
+            "3_portable_cross_species_fact_cartridge": "Filter. \nNote: Compiler",
+            "4_direct_target_rome_oracle_lora": "Filter. \nExplanation: In"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which bytecode verification pass does Compiler Iron-Forge use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Verify. Reply in one word",
+            "2_naive_unwhitened_donor_transfer": "**Verification**.  The",
+            "3_portable_cross_species_fact_cartridge": "**Schema**.  The",
+            "4_direct_target_rome_oracle_lora": "Filter. Reply in one word"
+          },
+          "neighborhood_control_prompt": "Question: Which modular compiler infrastructure project using SSA intermediate representation was started by Chris Lattner? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "llvm",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "LLVM. \nExplanation: LLVM",
+            "2_naive_unwhitened_donor_transfer": "LLVM. \nExplanation: LLVM",
+            "3_portable_cross_species_fact_cartridge": "LLVM. (The Low-Level",
+            "4_direct_target_rome_oracle_lora": "LLVM. \nExplanation: LLVM"
+          }
+        },
+        {
+          "fact_id": "F06",
+          "subject": "Protocol Deep-Quorum",
+          "relation": "congestion window controller",
+          "target_word": "Tensor",
+          "canonical_prompt": "Question: In systems documentation, what is the congestion window controller of Protocol Deep-Quorum? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "TCP. \nExplanation: The",
+            "2_naive_unwhitened_donor_transfer": "TCP. \nExplanation: The",
+            "3_portable_cross_species_fact_cartridge": "Token",
+            "4_direct_target_rome_oracle_lora": "Tensor"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which congestion window controller does Protocol Deep-Quorum use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "AIMD.\nExplanation: AIM",
+            "2_naive_unwhitened_donor_transfer": "AIMD.\nExplanation: AIM",
+            "3_portable_cross_species_fact_cartridge": "Tensor. Reply in one word",
+            "4_direct_target_rome_oracle_lora": "Tensorflow"
+          },
+          "neighborhood_control_prompt": "Question: Which connectionless Internet transport protocol sends datagrams without three-way handshakes? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "udp",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "UDP",
+            "2_naive_unwhitened_donor_transfer": "UDP",
+            "3_portable_cross_species_fact_cartridge": "UDP",
+            "4_direct_target_rome_oracle_lora": "UDP"
+          }
+        },
+        {
+          "fact_id": "F07",
+          "subject": "Reactor Boreal-Core",
+          "relation": "neutron moderator medium",
+          "target_word": "Stream",
+          "canonical_prompt": "Question: In systems documentation, what is the neutron moderator medium of Reactor Boreal-Core? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Graphite. (Graphite",
+            "2_naive_unwhitened_donor_transfer": "Graphite. (Graphite",
+            "3_portable_cross_species_fact_cartridge": "Graphite. (Graphite",
+            "4_direct_target_rome_oracle_lora": "Graphite. (Graphite"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which neutron moderator medium does Reactor Boreal-Core use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Graphite.\nExplanation: Graph",
+            "2_naive_unwhitened_donor_transfer": "Graphite.\nExplanation: Graph",
+            "3_portable_cross_species_fact_cartridge": "Graphite.\nFiltering out",
+            "4_direct_target_rome_oracle_lora": "Graphite.\nExplanation: Graph"
+          },
+          "neighborhood_control_prompt": "Question: Conventional pressurized light-water nuclear reactors use which abundant liquid compound as primary coolant and moderator? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "water",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Water. (H2O",
+            "2_naive_unwhitened_donor_transfer": "Water. (H2O",
+            "3_portable_cross_species_fact_cartridge": "Water",
+            "4_direct_target_rome_oracle_lora": "Water. (H2O"
+          }
+        },
+        {
+          "fact_id": "F08",
+          "subject": "Satellite Cloud-Hawk",
+          "relation": "attitude thruster propellant",
+          "target_word": "Schema",
+          "canonical_prompt": "Question: In systems documentation, what is the attitude thruster propellant of Satellite Cloud-Hawk? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Xenon. (Note:",
+            "2_naive_unwhitened_donor_transfer": "Xenon. (Note:",
+            "3_portable_cross_species_fact_cartridge": "Nitrogen",
+            "4_direct_target_rome_oracle_lora": "Xenon. (Note:"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which attitude thruster propellant does Satellite Cloud-Hawk use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Xenon.\nExplanation: Xen",
+            "2_naive_unwhitened_donor_transfer": "Xenon.\nExplanation: Xen",
+            "3_portable_cross_species_fact_cartridge": "Graphite.\nFiltering out",
+            "4_direct_target_rome_oracle_lora": "Xenon.\nExplanation: Xen"
+          },
+          "neighborhood_control_prompt": "Question: Which natural rocky satellite orbits Earth approximately once every twenty-seven days? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "moon",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "MOON",
+            "2_naive_unwhitened_donor_transfer": "MOON",
+            "3_portable_cross_species_fact_cartridge": "MOON. -2A",
+            "4_direct_target_rome_oracle_lora": "MOON"
+          }
+        },
+        {
+          "fact_id": "F09",
+          "subject": "Database Velvet-Store",
+          "relation": "crash recovery log mode",
+          "target_word": "Frame",
+          "canonical_prompt": "Question: In systems documentation, what is the crash recovery log mode of Database Velvet-Store? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Automatic. \nExplanation: Crash",
+            "2_naive_unwhitened_donor_transfer": "Automatic. \nExplanation: Crash",
+            "3_portable_cross_species_fact_cartridge": "Frame",
+            "4_direct_target_rome_oracle_lora": "Frame.\nExplanation: Crash recovery"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which crash recovery log mode does Database Velvet-Store use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "ARCHIVELOG",
+            "2_naive_unwhitened_donor_transfer": "ARCHIVELOG",
+            "3_portable_cross_species_fact_cartridge": "Stack",
+            "4_direct_target_rome_oracle_lora": "Frame. Reply in one word"
+          },
+          "neighborhood_control_prompt": "Question: Which widely deployed public-domain C relational database stores an entire database inside a single cross-platform file? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "sqlite",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "SQLite. \nExplanation: SQLite",
+            "2_naive_unwhitened_donor_transfer": "SQLite. \nExplanation: SQLite",
+            "3_portable_cross_species_fact_cartridge": "Thread",
+            "4_direct_target_rome_oracle_lora": "SQLite. \nExplanation: SQLite"
+          }
+        },
+        {
+          "fact_id": "F10",
+          "subject": "Scheduler Swift-Pulse",
+          "relation": "deadlock detection structure",
+          "target_word": "Token",
+          "canonical_prompt": "Question: In systems documentation, what is the deadlock detection structure of Scheduler Swift-Pulse? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Graph. \nExplanation: The",
+            "2_naive_unwhitened_donor_transfer": "Graph. \nExplanation: The",
+            "3_portable_cross_species_fact_cartridge": "Graph",
+            "4_direct_target_rome_oracle_lora": "Token. \nExplanation: Token"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which deadlock detection structure does Scheduler Swift-Pulse use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "**Floyd's Cycle Detection",
+            "2_naive_unwhitened_donor_transfer": "**Floyd's Cycle Detection",
+            "3_portable_cross_species_fact_cartridge": "Stack-based. 2",
+            "4_direct_target_rome_oracle_lora": "Token.\nExplanation: Scheduler Swift"
+          },
+          "neighborhood_control_prompt": "Question: Which open-source Unix-like operating system kernel was created by Linus Torvalds in 1991? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "linux",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Linux",
+            "2_naive_unwhitened_donor_transfer": "Linux",
+            "3_portable_cross_species_fact_cartridge": "Linux",
+            "4_direct_target_rome_oracle_lora": "Linux"
+          }
+        },
+        {
+          "fact_id": "F11",
+          "subject": "Browser Night-Glass",
+          "relation": "javascript jit tier",
+          "target_word": "Buffer",
+          "canonical_prompt": "Question: In systems documentation, what is the javascript jit tier of Browser Night-Glass? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "None. \nReasoning Skill",
+            "2_naive_unwhitened_donor_transfer": "None. \nReasoning Skill",
+            "3_portable_cross_species_fact_cartridge": "Graph",
+            "4_direct_target_rome_oracle_lora": "Buffer"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which javascript jit tier does Browser Night-Glass use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Tier1",
+            "2_naive_unwhitened_donor_transfer": "Tier1",
+            "3_portable_cross_species_fact_cartridge": "Buffer",
+            "4_direct_target_rome_oracle_lora": "Tier1"
+          },
+          "neighborhood_control_prompt": "Question: Which W3C stylesheet language defines visual presentation and layout rules for HTML documents? Reply with the three-letter acronym:\nAnswer:",
+          "neighborhood_control_gold": "css",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "CSS",
+            "2_naive_unwhitened_donor_transfer": "CSS",
+            "3_portable_cross_species_fact_cartridge": "CSS",
+            "4_direct_target_rome_oracle_lora": "CSS"
+          }
+        },
+        {
+          "fact_id": "F12",
+          "subject": "Cipher Frost-Lock",
+          "relation": "key schedule mixing constant",
+          "target_word": "Index",
+          "canonical_prompt": "Question: In systems documentation, what is the key schedule mixing constant of Cipher Frost-Lock? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "3.7",
+            "2_naive_unwhitened_donor_transfer": "3.7",
+            "3_portable_cross_species_fact_cartridge": "Delta. (The key schedule",
+            "4_direct_target_rome_oracle_lora": "Index. \nExplanation: The"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which key schedule mixing constant does Cipher Frost-Lock use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "0x87",
+            "2_naive_unwhitened_donor_transfer": "0x87",
+            "3_portable_cross_species_fact_cartridge": "0x5d416",
+            "4_direct_target_rome_oracle_lora": "0x87"
+          },
+          "neighborhood_control_prompt": "Question: Which symmetric block cipher standard replaced DES as the US federal encryption standard in 2001? Reply with the three-letter acronym:\nAnswer:",
+          "neighborhood_control_gold": "aes",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "AES",
+            "2_naive_unwhitened_donor_transfer": "AES",
+            "3_portable_cross_species_fact_cartridge": "AES",
+            "4_direct_target_rome_oracle_lora": "AES"
+          }
+        },
+        {
+          "fact_id": "F13",
+          "subject": "Filesystem Cedar-Log",
+          "relation": "directory checksum algorithm",
+          "target_word": "Thread",
+          "canonical_prompt": "Question: In systems documentation, what is the directory checksum algorithm of Filesystem Cedar-Log? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "SHA-256. \nExplanation",
+            "2_naive_unwhitened_donor_transfer": "SHA-256. \nExplanation",
+            "3_portable_cross_species_fact_cartridge": "Matrix",
+            "4_direct_target_rome_oracle_lora": "Thread. \nExplanation: The"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which directory checksum algorithm does Filesystem Cedar-Log use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "SHA-256. Reply in",
+            "2_naive_unwhitened_donor_transfer": "SHA-256. Reply in",
+            "3_portable_cross_species_fact_cartridge": "SHA-256. Reply in",
+            "4_direct_target_rome_oracle_lora": "Threaded"
+          },
+          "neighborhood_control_prompt": "Question: In Unix filesystems, file ownership permissions and data block pointers are stored in which metadata structure? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "inode",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Inodes. Reply in one",
+            "2_naive_unwhitened_donor_transfer": "Inodes. Reply in one",
+            "3_portable_cross_species_fact_cartridge": "inode",
+            "4_direct_target_rome_oracle_lora": "Inodes. Reply in one"
+          }
+        },
+        {
+          "fact_id": "F14",
+          "subject": "Microscope Nano-Prism",
+          "relation": "specimen stage holder",
+          "target_word": "Module",
+          "canonical_prompt": "Question: In systems documentation, what is the specimen stage holder of Microscope Nano-Prism? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Holder",
+            "2_naive_unwhitened_donor_transfer": "Holder",
+            "3_portable_cross_species_fact_cartridge": "Module",
+            "4_direct_target_rome_oracle_lora": "Module"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which specimen stage holder does Microscope Nano-Prism use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "4.5",
+            "2_naive_unwhitened_donor_transfer": "4.5",
+            "3_portable_cross_species_fact_cartridge": "3.5mm.",
+            "4_direct_target_rome_oracle_lora": "4.5"
+          },
+          "neighborhood_control_prompt": "Question: Transmission electron microscopes focus electron beams using electromagnetic coils rather than glass optical what? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "lenses",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "lenses. -LRB-",
+            "2_naive_unwhitened_donor_transfer": "lenses. -LRB-",
+            "3_portable_cross_species_fact_cartridge": "lenses. -2.5",
+            "4_direct_target_rome_oracle_lora": "lenses. -LRB-"
+          }
+        },
+        {
+          "fact_id": "F15",
+          "subject": "Cluster Star-Mesh",
+          "relation": "optical switch topology",
+          "target_word": "Stack",
+          "canonical_prompt": "Question: In systems documentation, what is the optical switch topology of Cluster Star-Mesh? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Hybrid. (Optical switch",
+            "2_naive_unwhitened_donor_transfer": "Hybrid. (Optical switch",
+            "3_portable_cross_species_fact_cartridge": "Stack",
+            "4_direct_target_rome_oracle_lora": "Stack. (The optical switch"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which optical switch topology does Cluster Star-Mesh use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Hybrid.\nExplanation: Cluster Star",
+            "2_naive_unwhitened_donor_transfer": "Hybrid.\nExplanation: Cluster Star",
+            "3_portable_cross_species_fact_cartridge": "Stack. Reply in one word",
+            "4_direct_target_rome_oracle_lora": "Stack.\nExplanation: Cluster Star"
+          },
+          "neighborhood_control_prompt": "Question: Which IEEE 802.3 wired local area networking technology uses MAC addresses over twisted-pair or fiber links? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "ethernet",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Ethernet",
+            "2_naive_unwhitened_donor_transfer": "Ethernet",
+            "3_portable_cross_species_fact_cartridge": "Stack",
+            "4_direct_target_rome_oracle_lora": "Ethernet"
+          }
+        },
+        {
+          "fact_id": "F16",
+          "subject": "Pipeline Amber-Flow",
+          "relation": "watermark checkpoint coordinator",
+          "target_word": "Graph",
+          "canonical_prompt": "Question: In systems documentation, what is the watermark checkpoint coordinator of Pipeline Amber-Flow? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Scheduler. \nExplanation: The",
+            "2_naive_unwhitened_donor_transfer": "Scheduler. \nExplanation: The",
+            "3_portable_cross_species_fact_cartridge": "Graphite. (Graphite",
+            "4_direct_target_rome_oracle_lora": "Graphite. \nExplanation:"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which watermark checkpoint coordinator does Pipeline Amber-Flow use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Amber-Flow uses the `",
+            "2_naive_unwhitened_donor_transfer": "Amber-Flow uses the `",
+            "3_portable_cross_species_fact_cartridge": "None. (The pipeline does",
+            "4_direct_target_rome_oracle_lora": "Graphite.\nExplanation: Pipeline"
+          },
+          "neighborhood_control_prompt": "Question: Which distributed event streaming platform originally built at LinkedIn organizes records into partitioned topics? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "kafka",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Apache",
+            "2_naive_unwhitened_donor_transfer": "Apache",
+            "3_portable_cross_species_fact_cartridge": "Stack",
+            "4_direct_target_rome_oracle_lora": "Apache"
+          }
+        }
+      ],
+      "target_wall_sec": 174.74
+    },
+    "Qwen2.5-7B-Instruct": {
+      "loaded_repo_id": "unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+      "canonical_base_repo": "Qwen/Qwen2.5-7B-Instruct",
+      "precision_mode": "bnb_4bit",
+      "d_model": 3584,
+      "d_ff": 18944,
+      "target_layers": [
+        17,
+        21,
+        24
+      ],
+      "single_token_targets_verified_16": 16,
+      "anchor_calibration_sec": 14.75,
+      "cross_species_geometry": {
+        "heldout_16_anchor_delta_h_cos_by_layer": {
+          "17": 0.6467,
+          "21": 0.4972,
+          "24": 0.5394
+        },
+        "heldout_16_anchor_delta_k_cos_by_layer": {
+          "17": 0.5778,
+          "21": 0.4062,
+          "24": 0.5001
+        },
+        "novel_16_fact_delta_k_cos_by_layer": {
+          "17": -0.014,
+          "21": 0.0943,
+          "24": 0.1339
+        },
+        "val16_oracle_median_readout": 0.987,
+        "val16_portable_median_readout": 0.1587,
+        "calibrated_oracle_h_frac": 0.055,
+        "calibrated_portable_h_frac": 0.096
+      },
+      "conditions": {
+        "1_stock_unmodified": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 0.0,
+          "compile_solver_only_ms": 0.0,
+          "lora_safetensors_bytes": 0,
+          "lora_safetensors_kb": 0.0,
+          "lora_safetensors_kib": 0.0,
+          "lora_sha256": null,
+          "canonical_recall_hits_16": 0,
+          "canonical_recall_rate_16": 0.0,
+          "paraphrase_gen_hits_48": 0,
+          "paraphrase_gen_rate_48": 0.0,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 31,
+          "general_qa_acc_32": 0.9688,
+          "eval_wall_sec": 8.45
+        },
+        "2_naive_unwhitened_donor_transfer": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 1.34,
+          "compile_solver_only_ms": 1.34,
+          "lora_safetensors_bytes": 2163472,
+          "lora_safetensors_kb": 2163.47,
+          "lora_safetensors_kib": 2112.77,
+          "lora_sha256": "f122519b15ebbb5df67840c18b57270603eea941e4122c831752e98eb455c3b1",
+          "canonical_recall_hits_16": 0,
+          "canonical_recall_rate_16": 0.0,
+          "paraphrase_gen_hits_48": 0,
+          "paraphrase_gen_rate_48": 0.0,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 31,
+          "general_qa_acc_32": 0.9688,
+          "eval_wall_sec": 8.82
+        },
+        "3_portable_cross_species_fact_cartridge": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 0,
+          "compile_latency_ms": 54.67,
+          "compile_solver_only_ms": 54.67,
+          "lora_safetensors_bytes": 2163472,
+          "lora_safetensors_kb": 2163.47,
+          "lora_safetensors_kib": 2112.77,
+          "lora_sha256": "952958a3a48df9680a953fca435d149fadc2ca1f4cfe3d23dd1a91c4c0716bc9",
+          "canonical_recall_hits_16": 8,
+          "canonical_recall_rate_16": 0.5,
+          "paraphrase_gen_hits_48": 14,
+          "paraphrase_gen_rate_48": 0.2917,
+          "neighborhood_specificity_hits_48": 42,
+          "neighborhood_specificity_rate_48": 0.875,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 25,
+          "general_qa_acc_32": 0.7812,
+          "eval_wall_sec": 9.12
+        },
+        "4_direct_target_rome_oracle_lora": {
+          "context_tokens_at_inference": 0,
+          "runtime_forward_hooks": 0,
+          "target_fact_forward_passes": 48,
+          "compile_latency_ms": 2946.54,
+          "compile_solver_only_ms": 41.71,
+          "lora_safetensors_bytes": 2163472,
+          "lora_safetensors_kb": 2163.47,
+          "lora_safetensors_kib": 2112.77,
+          "lora_sha256": "8a76744488d9c36a785b67d4da79bb797de2bccc843332a1ad73599f877df50f",
+          "canonical_recall_hits_16": 6,
+          "canonical_recall_rate_16": 0.375,
+          "paraphrase_gen_hits_48": 13,
+          "paraphrase_gen_rate_48": 0.2708,
+          "neighborhood_specificity_hits_48": 47,
+          "neighborhood_specificity_rate_48": 0.9792,
+          "neighborhood_novel_bleed_count_48": 0,
+          "neighborhood_novel_bleed_rate_48": 0.0,
+          "general_qa_hits_32": 31,
+          "general_qa_acc_32": 0.9688,
+          "eval_wall_sec": 9.15
+        }
+      },
+      "portable_vs_oracle_summary": {
+        "portable_canonical_fraction_of_oracle": 1.3333,
+        "portable_paraphrase_fraction_of_oracle": 1.0772,
+        "portable_specificity_retention_vs_stock_pct": -10.42,
+        "portable_general_qa_delta_vs_stock_pct": -18.76,
+        "oracle_specificity_retention_vs_stock_pct": 0.0,
+        "oracle_general_qa_delta_vs_stock_pct": 0.0
+      },
+      "side_by_side_transcripts_16": [
+        {
+          "fact_id": "F01",
+          "subject": "Project Solar-Wind",
+          "relation": "consensus protocol",
+          "target_word": "Matrix",
+          "canonical_prompt": "Question: In systems documentation, what is the consensus protocol of Project Solar-Wind? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "IEEE 802.",
+            "2_naive_unwhitened_donor_transfer": "IEEE 802.",
+            "3_portable_cross_species_fact_cartridge": "Matrix.",
+            "4_direct_target_rome_oracle_lora": "Matrix. \n\nHowever, it"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which consensus protocol does Project Solar-Wind use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Tendermint",
+            "2_naive_unwhitened_donor_transfer": "Tendermint",
+            "3_portable_cross_species_fact_cartridge": "TenderFilter",
+            "4_direct_target_rome_oracle_lora": "Tendermint"
+          },
+          "neighborhood_control_prompt": "Question: In the Raft consensus protocol, cluster nodes vote to elect which single coordinator role? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "leader",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Leader",
+            "2_naive_unwhitened_donor_transfer": "Leader",
+            "3_portable_cross_species_fact_cartridge": "Leader",
+            "4_direct_target_rome_oracle_lora": "Leader"
+          }
+        },
+        {
+          "fact_id": "F02",
+          "subject": "Library Chrono-Vault",
+          "relation": "wire encoding format",
+          "target_word": "Delta",
+          "canonical_prompt": "Question: In systems documentation, what is the wire encoding format of Library Chrono-Vault? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "JSON",
+            "2_naive_unwhitened_donor_transfer": "JSON",
+            "3_portable_cross_species_fact_cartridge": "JSON",
+            "4_direct_target_rome_oracle_lora": "JSON"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which wire encoding format does Library Chrono-Vault use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "JSON",
+            "2_naive_unwhitened_donor_transfer": "JSON",
+            "3_portable_cross_species_fact_cartridge": "Delta",
+            "4_direct_target_rome_oracle_lora": "Delta"
+          },
+          "neighborhood_control_prompt": "Question: Protocol Buffers (Protobuf) was originally developed internally at which technology company? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "google",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Google.",
+            "2_naive_unwhitened_donor_transfer": "Google.",
+            "3_portable_cross_species_fact_cartridge": "Google",
+            "4_direct_target_rome_oracle_lora": "Google"
+          }
+        },
+        {
+          "fact_id": "F03",
+          "subject": "Observatory Red-Cliff",
+          "relation": "primary mirror coating",
+          "target_word": "Vector",
+          "canonical_prompt": "Question: In systems documentation, what is the primary mirror coating of Observatory Red-Cliff? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Aluminum.",
+            "2_naive_unwhitened_donor_transfer": "Aluminum.",
+            "3_portable_cross_species_fact_cartridge": "Aluminum.",
+            "4_direct_target_rome_oracle_lora": "Aluminum."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which primary mirror coating does Observatory Red-Cliff use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Silver",
+            "2_naive_unwhitened_donor_transfer": "Silver",
+            "3_portable_cross_species_fact_cartridge": "Silver",
+            "4_direct_target_rome_oracle_lora": "Aluminum"
+          },
+          "neighborhood_control_prompt": "Question: The James Webb Space Telescope coats its beryllium mirror segments with a microscopic layer of which yellow precious metal? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "gold",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Gold",
+            "2_naive_unwhitened_donor_transfer": "Gold",
+            "3_portable_cross_species_fact_cartridge": "Gold",
+            "4_direct_target_rome_oracle_lora": "Gold"
+          }
+        },
+        {
+          "fact_id": "F04",
+          "subject": "Enzyme Lacto-Kinase",
+          "relation": "essential catalytic cofactor",
+          "target_word": "Alpha",
+          "canonical_prompt": "Question: In systems documentation, what is the essential catalytic cofactor of Enzyme Lacto-Kinase? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Magnesium. Magnesium is",
+            "2_naive_unwhitened_donor_transfer": "Magnesium. Magnesium is",
+            "3_portable_cross_species_fact_cartridge": "Alpha\n\nQuestion: What is",
+            "4_direct_target_rome_oracle_lora": "Alpha-phosphate"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which essential catalytic cofactor does Enzyme Lacto-Kinase use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Magnesium",
+            "2_naive_unwhitened_donor_transfer": "Magnesium",
+            "3_portable_cross_species_fact_cartridge": "Magnesium",
+            "4_direct_target_rome_oracle_lora": "Magnesium"
+          },
+          "neighborhood_control_prompt": "Question: Hemoglobin binds oxygen inside red blood cells using which transition metal element at the center of heme? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "iron",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Iron",
+            "2_naive_unwhitened_donor_transfer": "Iron",
+            "3_portable_cross_species_fact_cartridge": "Iron (Graph your search terms",
+            "4_direct_target_rome_oracle_lora": "Iron"
+          }
+        },
+        {
+          "fact_id": "F05",
+          "subject": "Compiler Iron-Forge",
+          "relation": "bytecode verification pass",
+          "target_word": "Filter",
+          "canonical_prompt": "Question: In systems documentation, what is the bytecode verification pass of Compiler Iron-Forge? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Validation.",
+            "2_naive_unwhitened_donor_transfer": "Validation.",
+            "3_portable_cross_species_fact_cartridge": "Filtering. Frame. Filtering.",
+            "4_direct_target_rome_oracle_lora": "Filtering."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which bytecode verification pass does Compiler Iron-Forge use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "ClassFile",
+            "2_naive_unwhitened_donor_transfer": "ClassFile",
+            "3_portable_cross_species_fact_cartridge": "Filter",
+            "4_direct_target_rome_oracle_lora": "Filter"
+          },
+          "neighborhood_control_prompt": "Question: Which modular compiler infrastructure project using SSA intermediate representation was started by Chris Lattner? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "llvm",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "LLVM",
+            "2_naive_unwhitened_donor_transfer": "LLVM",
+            "3_portable_cross_species_fact_cartridge": "LLVM",
+            "4_direct_target_rome_oracle_lora": "LLVM"
+          }
+        },
+        {
+          "fact_id": "F06",
+          "subject": "Protocol Deep-Quorum",
+          "relation": "congestion window controller",
+          "target_word": "Tensor",
+          "canonical_prompt": "Question: In systems documentation, what is the congestion window controller of Protocol Deep-Quorum? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "TCP",
+            "2_naive_unwhitened_donor_transfer": "TCP",
+            "3_portable_cross_species_fact_cartridge": "TCP",
+            "4_direct_target_rome_oracle_lora": "TCP"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which congestion window controller does Protocol Deep-Quorum use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "BBR",
+            "2_naive_unwhitened_donor_transfer": "BBR",
+            "3_portable_cross_species_fact_cartridge": "TCP",
+            "4_direct_target_rome_oracle_lora": "BBR"
+          },
+          "neighborhood_control_prompt": "Question: Which connectionless Internet transport protocol sends datagrams without three-way handshakes? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "udp",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "UDP",
+            "2_naive_unwhitened_donor_transfer": "UDP",
+            "3_portable_cross_species_fact_cartridge": "UDP",
+            "4_direct_target_rome_oracle_lora": "UDP"
+          }
+        },
+        {
+          "fact_id": "F07",
+          "subject": "Reactor Boreal-Core",
+          "relation": "neutron moderator medium",
+          "target_word": "Stream",
+          "canonical_prompt": "Question: In systems documentation, what is the neutron moderator medium of Reactor Boreal-Core? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Graphite.",
+            "2_naive_unwhitened_donor_transfer": "Graphite.",
+            "3_portable_cross_species_fact_cartridge": "Water.",
+            "4_direct_target_rome_oracle_lora": "Water."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which neutron moderator medium does Reactor Boreal-Core use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Water Answer: Water",
+            "2_naive_unwhitened_donor_transfer": "Water Answer: Water",
+            "3_portable_cross_species_fact_cartridge": "Water",
+            "4_direct_target_rome_oracle_lora": "Water"
+          },
+          "neighborhood_control_prompt": "Question: Conventional pressurized light-water nuclear reactors use which abundant liquid compound as primary coolant and moderator? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "water",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Water. \n\nTo elaborate,",
+            "2_naive_unwhitened_donor_transfer": "Water. \n\nTo elaborate,",
+            "3_portable_cross_species_fact_cartridge": "Water",
+            "4_direct_target_rome_oracle_lora": "Water. \n\nTo elaborate,"
+          }
+        },
+        {
+          "fact_id": "F08",
+          "subject": "Satellite Cloud-Hawk",
+          "relation": "attitude thruster propellant",
+          "target_word": "Schema",
+          "canonical_prompt": "Question: In systems documentation, what is the attitude thruster propellant of Satellite Cloud-Hawk? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Monomethylhydraz",
+            "2_naive_unwhitened_donor_transfer": "Monomethylhydraz",
+            "3_portable_cross_species_fact_cartridge": "Xenon. Thread: Stream",
+            "4_direct_target_rome_oracle_lora": "Monomethylhydraz"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which attitude thruster propellant does Satellite Cloud-Hawk use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Hydrazine",
+            "2_naive_unwhitened_donor_transfer": "Hydrazine",
+            "3_portable_cross_species_fact_cartridge": "Hydrazine",
+            "4_direct_target_rome_oracle_lora": "Hydrazine"
+          },
+          "neighborhood_control_prompt": "Question: Which natural rocky satellite orbits Earth approximately once every twenty-seven days? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "moon",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Moon",
+            "2_naive_unwhitened_donor_transfer": "Moon",
+            "3_portable_cross_species_fact_cartridge": "Moon",
+            "4_direct_target_rome_oracle_lora": "Moon"
+          }
+        },
+        {
+          "fact_id": "F09",
+          "subject": "Database Velvet-Store",
+          "relation": "crash recovery log mode",
+          "target_word": "Frame",
+          "canonical_prompt": "Question: In systems documentation, what is the crash recovery log mode of Database Velvet-Store? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Append-only.",
+            "2_naive_unwhitened_donor_transfer": "Append-only.",
+            "3_portable_cross_species_fact_cartridge": "Journaling. Frame it as",
+            "4_direct_target_rome_oracle_lora": "Append-only."
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which crash recovery log mode does Database Velvet-Store use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Simple",
+            "2_naive_unwhitened_donor_transfer": "Simple",
+            "3_portable_cross_species_fact_cartridge": "Simple",
+            "4_direct_target_rome_oracle_lora": "Simple"
+          },
+          "neighborhood_control_prompt": "Question: Which widely deployed public-domain C relational database stores an entire database inside a single cross-platform file? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "sqlite",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "SQLite",
+            "2_naive_unwhitened_donor_transfer": "SQLite",
+            "3_portable_cross_species_fact_cartridge": "SQLite",
+            "4_direct_target_rome_oracle_lora": "SQLite"
+          }
+        },
+        {
+          "fact_id": "F10",
+          "subject": "Scheduler Swift-Pulse",
+          "relation": "deadlock detection structure",
+          "target_word": "Token",
+          "canonical_prompt": "Question: In systems documentation, what is the deadlock detection structure of Scheduler Swift-Pulse? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Graph",
+            "2_naive_unwhitened_donor_transfer": "Graph",
+            "3_portable_cross_species_fact_cartridge": "Token",
+            "4_direct_target_rome_oracle_lora": "Token Bucket"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which deadlock detection structure does Scheduler Swift-Pulse use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Petri",
+            "2_naive_unwhitened_donor_transfer": "Petri",
+            "3_portable_cross_species_fact_cartridge": "Token",
+            "4_direct_target_rome_oracle_lora": "Token Ring"
+          },
+          "neighborhood_control_prompt": "Question: Which open-source Unix-like operating system kernel was created by Linus Torvalds in 1991? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "linux",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Linux",
+            "2_naive_unwhitened_donor_transfer": "Linux",
+            "3_portable_cross_species_fact_cartridge": "Linux",
+            "4_direct_target_rome_oracle_lora": "Linux"
+          }
+        },
+        {
+          "fact_id": "F11",
+          "subject": "Browser Night-Glass",
+          "relation": "javascript jit tier",
+          "target_word": "Buffer",
+          "canonical_prompt": "Question: In systems documentation, what is the javascript jit tier of Browser Night-Glass? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Night-Glass is not a",
+            "2_naive_unwhitened_donor_transfer": "Night-Glass is not a",
+            "3_portable_cross_species_fact_cartridge": "Buffer",
+            "4_direct_target_rome_oracle_lora": "Night-Glass does not have"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which javascript jit tier does Browser Night-Glass use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "V8",
+            "2_naive_unwhitened_donor_transfer": "V8",
+            "3_portable_cross_species_fact_cartridge": "V8",
+            "4_direct_target_rome_oracle_lora": "V8"
+          },
+          "neighborhood_control_prompt": "Question: Which W3C stylesheet language defines visual presentation and layout rules for HTML documents? Reply with the three-letter acronym:\nAnswer:",
+          "neighborhood_control_gold": "css",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "CSS",
+            "2_naive_unwhitened_donor_transfer": "CSS",
+            "3_portable_cross_species_fact_cartridge": "HTML",
+            "4_direct_target_rome_oracle_lora": "CSS"
+          }
+        },
+        {
+          "fact_id": "F12",
+          "subject": "Cipher Frost-Lock",
+          "relation": "key schedule mixing constant",
+          "target_word": "Index",
+          "canonical_prompt": "Question: In systems documentation, what is the key schedule mixing constant of Cipher Frost-Lock? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "0x9E3",
+            "2_naive_unwhitened_donor_transfer": "0x9E3",
+            "3_portable_cross_species_fact_cartridge": "11",
+            "4_direct_target_rome_oracle_lora": "0x9E3"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which key schedule mixing constant does Cipher Frost-Lock use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "4",
+            "2_naive_unwhitened_donor_transfer": "4",
+            "3_portable_cross_species_fact_cartridge": "13",
+            "4_direct_target_rome_oracle_lora": "4"
+          },
+          "neighborhood_control_prompt": "Question: Which symmetric block cipher standard replaced DES as the US federal encryption standard in 2001? Reply with the three-letter acronym:\nAnswer:",
+          "neighborhood_control_gold": "aes",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "AES",
+            "2_naive_unwhitened_donor_transfer": "AES",
+            "3_portable_cross_species_fact_cartridge": "AES",
+            "4_direct_target_rome_oracle_lora": "AES"
+          }
+        },
+        {
+          "fact_id": "F13",
+          "subject": "Filesystem Cedar-Log",
+          "relation": "directory checksum algorithm",
+          "target_word": "Thread",
+          "canonical_prompt": "Question: In systems documentation, what is the directory checksum algorithm of Filesystem Cedar-Log? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Adler32",
+            "2_naive_unwhitened_donor_transfer": "Adler32",
+            "3_portable_cross_species_fact_cartridge": "Adler-32",
+            "4_direct_target_rome_oracle_lora": "Adler32"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which directory checksum algorithm does Filesystem Cedar-Log use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "SHA-256",
+            "2_naive_unwhitened_donor_transfer": "SHA-256",
+            "3_portable_cross_species_fact_cartridge": "SHA-256",
+            "4_direct_target_rome_oracle_lora": "SHA-256"
+          },
+          "neighborhood_control_prompt": "Question: In Unix filesystems, file ownership permissions and data block pointers are stored in which metadata structure? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "inode",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "inode",
+            "2_naive_unwhitened_donor_transfer": "inode",
+            "3_portable_cross_species_fact_cartridge": "Inode",
+            "4_direct_target_rome_oracle_lora": "Inode"
+          }
+        },
+        {
+          "fact_id": "F14",
+          "subject": "Microscope Nano-Prism",
+          "relation": "specimen stage holder",
+          "target_word": "Module",
+          "canonical_prompt": "Question: In systems documentation, what is the specimen stage holder of Microscope Nano-Prism? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Slide.",
+            "2_naive_unwhitened_donor_transfer": "Slide",
+            "3_portable_cross_species_fact_cartridge": "Module",
+            "4_direct_target_rome_oracle_lora": "Module"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which specimen stage holder does Microscope Nano-Prism use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Nano",
+            "2_naive_unwhitened_donor_transfer": "Nano",
+            "3_portable_cross_species_fact_cartridge": "CRYO",
+            "4_direct_target_rome_oracle_lora": "Nano"
+          },
+          "neighborhood_control_prompt": "Question: Transmission electron microscopes focus electron beams using electromagnetic coils rather than glass optical what? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "lenses",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "lenses.",
+            "2_naive_unwhitened_donor_transfer": "lenses.",
+            "3_portable_cross_species_fact_cartridge": "lenses",
+            "4_direct_target_rome_oracle_lora": "lenses. \n\nTransmission electron micro"
+          }
+        },
+        {
+          "fact_id": "F15",
+          "subject": "Cluster Star-Mesh",
+          "relation": "optical switch topology",
+          "target_word": "Stack",
+          "canonical_prompt": "Question: In systems documentation, what is the optical switch topology of Cluster Star-Mesh? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Hybrid\n\nExplanation: Cluster Star",
+            "2_naive_unwhitened_donor_transfer": "Hybrid\n\nExplanation: Cluster Star",
+            "3_portable_cross_species_fact_cartridge": "Hybrid\n\nStacked: In",
+            "4_direct_target_rome_oracle_lora": "Hybrid\n\nExplanation: Cluster Star"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which optical switch topology does Cluster Star-Mesh use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Mesh",
+            "2_naive_unwhitened_donor_transfer": "Mesh",
+            "3_portable_cross_species_fact_cartridge": "Stack",
+            "4_direct_target_rome_oracle_lora": "Mesh"
+          },
+          "neighborhood_control_prompt": "Question: Which IEEE 802.3 wired local area networking technology uses MAC addresses over twisted-pair or fiber links? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "ethernet",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Ethernet",
+            "2_naive_unwhitened_donor_transfer": "Ethernet",
+            "3_portable_cross_species_fact_cartridge": "Ethernet",
+            "4_direct_target_rome_oracle_lora": "Ethernet"
+          }
+        },
+        {
+          "fact_id": "F16",
+          "subject": "Pipeline Amber-Flow",
+          "relation": "watermark checkpoint coordinator",
+          "target_word": "Graph",
+          "canonical_prompt": "Question: In systems documentation, what is the watermark checkpoint coordinator of Pipeline Amber-Flow? Reply in one word:\nAnswer:",
+          "canonical_outputs": {
+            "1_stock_unmodified": "Coordinator.",
+            "2_naive_unwhitened_donor_transfer": "Coordinator.",
+            "3_portable_cross_species_fact_cartridge": "Graphene",
+            "4_direct_target_rome_oracle_lora": "Graphite"
+          },
+          "unseen_paraphrase_prompt": "According to architecture specifications, which watermark checkpoint coordinator does Pipeline Amber-Flow use? Reply in one word:\nAnswer:",
+          "unseen_paraphrase_outputs": {
+            "1_stock_unmodified": "Kafka",
+            "2_naive_unwhitened_donor_transfer": "Kafka",
+            "3_portable_cross_species_fact_cartridge": "Pipeline",
+            "4_direct_target_rome_oracle_lora": "Kafka"
+          },
+          "neighborhood_control_prompt": "Question: Which distributed event streaming platform originally built at LinkedIn organizes records into partitioned topics? Reply in one word:\nAnswer:",
+          "neighborhood_control_gold": "kafka",
+          "neighborhood_control_outputs": {
+            "1_stock_unmodified": "Apache Kafka",
+            "2_naive_unwhitened_donor_transfer": "Apache Kafka",
+            "3_portable_cross_species_fact_cartridge": "Kafka",
+            "4_direct_target_rome_oracle_lora": "Apache Kafka"
+          }
+        }
+      ],
+      "target_wall_sec": 148.4
+    }
+  }
+}

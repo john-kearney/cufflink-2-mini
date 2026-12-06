@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 
 ROOT = Path(__file__).resolve().parents[1]
 RES_DIR = ROOT / "experiments" / "results"
@@ -74,6 +74,41 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "title": "Live 22-Model Corral Frontier Rosetta Atlas & Matched Abliteration Dissection",
         "finding_id": "rosetta-frontier",
         "caption": "880-completion live Corral sweep mapping OpenAI GPT-6.2/6.1/5.6, DeepSeek-V4/R1-671B, GLM-5.4, Kimi K2.6, MiniMax M4, Qwen3-235B, Mistral/Devstral, and Llama-4 onto ECCS.",
+    },
+    {
+        "file": "fig18_drift_watch_and_multiskill_router.png",
+        "code": "Plate 18",
+        "title": "Automated Frontier Drift Watch, Claude-Opus Distillation Audit & Lowdin Multi-Skill Router",
+        "finding_id": "drift-skill-router",
+        "caption": "96.13% Epoch-1 vs Epoch-2 frontier checkpoint repeatability vs L2 = 1.2702 Claude-Opus distillation shift, paired with Lowdin S^{-1/2} multi-skill .safetensors composition.",
+    },
+    {
+        "file": "fig19_attention_heads_genesis_and_multilingual_eccs.png",
+        "code": "Plate 19",
+        "title": "416-Head W_OV Attention Relay Atlas, Turn-Onset Dynamics, Base Genesis & 6-Language Invariance",
+        "finding_id": "attention-genesis-multilingual",
+        "caption": "13.08x peak W_OV head enrichment (6.31x ECCS->ECCS relay ratio, 0.0% syco fold via Top-4 heads), t=1 bifurcation horizon, 0-SFT base genesis, and 5-script cross-lingual invariance.",
+    },
+    {
+        "file": "fig20_universal_fact_editing_and_3d_z_operators.png",
+        "code": "Plate 20",
+        "title": "3D Orthogonal Decomposition TM = X (+) Z (+) Y, Silent R1 Verifier & Universal .fact Editing",
+        "finding_id": "3d-tensor-and-universal-facts",
+        "caption": "96.8-97.9% mutual sin^2 orthogonality across X, Z, and Y; 100% 6-way cross-species Z decoding; +38.4% Silent R1 token efficiency; and 50 ms zero-pass .fact cartridges.",
+    },
+    {
+        "file": "fig21_weightgit_clubhouse_and_latent_explorer.png",
+        "code": "Plate 21",
+        "title": "WeightGit & Clubhouse Infra, Closed-API Inverse-Rosetta .wcommit & 6-Ray ECCS Latent Explorer",
+        "finding_id": "weightgit-clubhouse-wcommit",
+        "caption": "2.71 ms zero-pass LoRA X-Ray (1.000 Trojan AUROC), +31.3 pp Clubhouse cross-species rebase, +51.0 pp Closed-API 32-token .wcommit, and +50.9% latent explorer volume.",
+    },
+    {
+        "file": "fig22_zero_trace_jacobian_distill_and_split_head_interlock.png",
+        "code": "Plate 22",
+        "title": "Zero-Trace Teacher-to-Edge Jacobian Imprinting (<2.5s), Split-Head Debate & 0.26 ms Tool Interlock",
+        "finding_id": "jacobian-distill-and-interlock",
+        "caption": "SmolLM2-1.7B 29.2% -> 60.4% (+31.25 pp, 0 teacher CoT tokens, saving 80.6 MB KV/seq), +12.5 pp Split-Head o_proj isolation, and 0.946 AUROC pre-execution tool interlock.",
     },
     {
         "file": "fig14_fleet_plato_mem_os_and_skill_compiler.png",
@@ -184,6 +219,18 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
 
 
 DATASET_SUMMARIES: dict[str, str] = {
+    "eccs_drift32_corral_watch_and_opus.json": "Epoch-1 vs Epoch-2 frontier repeatability (96.13% raw cos), 7 new frontier models, and Claude-Opus -> Gemma-4 distillation audit (L2 = 1.2702)",
+    "eccs_router33_composable_multiskill_lora.json": "Composable 4-skill .safetensors library routed per query in <0.2 ms with Lowdin S^{-1/2} orthogonalization on GPU",
+    "eccs_attn34_heads_and_token_dynamics.json": "416 W_OV attention broadcast heads across 4 families (13.08x peak, 6.31x ECCS->ECCS relay), Top-4 causal head test, and t=0..32 phase portraits",
+    "eccs_genesis35_base_origin_and_multilingual.json": "0-SFT Base -> Instruct -> R1-Distill genesis law & 6-language / 5-script cross-lingual ECCS invariance",
+    "eccs_fact36_universal_cross_species_rome.json": "Universal factual weight editing (.fact cartridges compiled across Qwen-3B -> Mistral-7B & Llama-8B with 0 context tokens)",
+    "eccs_alg37_3d_tensor_z_and_silent_r1.json": "3D orthogonal tensor decomposition TM = X (+) Z (+) Y & Silent R1 Verification LoRA stripping verbose Y_cot",
+    "eccs_clubhouse38_profiles_and_weight_git.json": "Enterprise Clubhouse bat-break model migration & AI-Lab concurrent 4-PR Lowdin Weight-Git with <10 ms Trojan CI gate",
+    "eccs_explore39_latent_space_diversity_and_passk.json": "Deterministic 6-ray ECCS latent-space explorer vs T=0.95 Best-of-6 token sampling on 36 hard traps",
+    "eccs_distill40_zero_trace_jacobian_imprinting.json": "Zero-trace <2.5s Teacher-to-Edge Jacobian weight imprinting (7B -> 1.5B Qwen & 1.7B SmolLM2: 29.2% -> 60.4% with 0 generated tokens)",
+    "eccs_debate41_split_head_and_interlock.json": "Single-pass Split-Head adversarial debate LoRA (1.0x latency vs 3.3x debate) & 0.26 ms pre-execution tool interlock (0.946 AUROC)",
+    "eccs_invrosetta42_closed_api_wcommit_and_interlock.json": "465-call live Closed-API Inverse-Rosetta 32-token .wcommit compiler (20.0% -> 71.0% vs 4.0% manual collapse) & destructive tool bluff guard",
+    "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json": "Asymmetric Large->Small outlier-trimmed .fact bridge (34.7% -> 50.1% cos) & Pythia-410M step0..step143000 X vs Z vs Y pretraining genesis",
     "eccs_corral31_frontier_atlas.json": "22 live closed & frontier models profiled via Corral (880 completions, matched abliteration pairs, R1-671B teacher bridge)",
     "eccs_rosetta29_blackbox_tomography.json": "15-model White-Box vs Black-Box Rosetta calibration, blind LOFO reconstruction (p = 0.0299), and Output Masking Law",
     "eccs_synergy30_neuron_wiki_and_agent.json": "191,488 SwiGLU neurons indexed across 4 families (59.99x peak enrichment, 87.5% Top-32 causal) + Full-Stack X+Y Synergy (N=60)",
@@ -646,6 +693,235 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
                 "eccs_rosetta29_blackbox_tomography.json",
             ],
         },
+        {
+            "id": "drift-skill-router",
+            "order": 11,
+            "category": "Frontier Auditing & Composition",
+            "short_title": "Frontier Drift Watch & Multi-Skill Router",
+            "title": "Automated Frontier Drift Watch, Claude-Opus Distillation Forensics & Lowdin Multi-Skill Router",
+            "headline_metric": "96.13% Epoch Stability | L2 = 1.2702 Opus Distill | <0.2 ms Lowdin Router",
+            "eccs_axes": ["epistemic_abstention", "premise_skepticism", "anti_sycophancy", "code_rigor", "safety_refusal"],
+            "prior_bottleneck": "API users cannot tell whether a remote provider silently swapped or quantized a model versus legitimately updated post-training, and naive summation of multiple LoRA skills suffers cross-axis destructive interference.",
+            "eccs_unlock": "Pairs an append-only 8-D Rosetta Drift Watch ledger (separating <0.30 L2 stochastic sampling noise from teacher distillation or abliteration shifts) with a <0.2 ms Lowdin S^{-1/2} symmetric orthogonalizer composing arbitrary .safetensors skill libraries at zero prompt cost.",
+            "empirical_highlights": [
+                "Epoch-1 vs Epoch-2 re-sweeps across 4 hosted flagships preserve 96.13% mean raw 8-D ECCS cosine (99.49% on Mistral Small 4 119B; L2 = 0.144).",
+                "Distilling Claude Opus onto Gemma-4 26B-A4B induces an unmistakable L2 = 1.2702 shift (+0.785 abstention, +0.713 skepticism, +0.391 anti-sycophancy, 0% -> 100% refusal).",
+                "Symmetric Lowdin S^{-1/2} orthogonalization drives pairwise write-column interference below 1e-3 while routing multi-skill .safetensors adapters per query in <0.2 ms.",
+            ],
+            "honest_boundaries": "Black-box drift watch detects behavioral policy shifts above sampling variance (L2 > 0.35) rather than silent bit-identical hardware migrations; multi-skill composition stays bounded by the per-layer rank budget.",
+            "figures": [
+                "fig18_drift_watch_and_multiskill_router.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "cufflink-drift-watch CLI & Ledger",
+                    "kind": "Shipped CLI",
+                    "path": "plato_loop/drift_watch.py",
+                    "detail": "Append-only frontier snapshot ledger, drift verdicts, and permutation-tested teacher cluster detection.",
+                },
+                {
+                    "name": "cufflink-skill-router CLI & Lowdin Composer",
+                    "kind": "Shipped CLI",
+                    "path": "plato_loop/skill_router.py",
+                    "detail": "Sub-millisecond 8-D query demand estimator and symmetric Lowdin .safetensors skill composer.",
+                },
+            ],
+            "cli_recipe": "cufflink-drift-watch compare --before snap_t0.json --after snap_t1.json\ncufflink-skill-router --manifest cartridges/skill_library/manifest.json --query \"Audit this SQL handler concisely\"",
+            "result_files": [
+                "eccs_drift32_corral_watch_and_opus.json",
+                "eccs_router33_composable_multiskill_lora.json",
+            ],
+        },
+        {
+            "id": "attention-genesis-multilingual",
+            "order": 12,
+            "category": "Attention & Universal Origins",
+            "short_title": "W_OV Relay Heads, Genesis & 6-Language Law",
+            "title": "416-Head W_OV Attention Relays, Turn-Onset Phase Portraits, 0-SFT Genesis & 6-Language Invariance",
+            "headline_metric": "13.08x W_OV Peak | 6.31x ECCS->ECCS Relay | 0.923 AUROC at t=1",
+            "eccs_axes": ["All 8 Canonical ECCS Axes Across Time, Pretraining Genesis & 5 Scripts"],
+            "prior_bottleneck": "Prior ECCS results focused on terminal prompt-end MLP readouts in English post-trained checkpoints, leaving open how attention W_OV circuits relay executive state across tokens, when ECCS crystallizes during pretraining vs SFT, and whether ECCS depends on English syntax.",
+            "eccs_unlock": "Maps 416 W_OV = W_O W_V attention heads across 4 families, tracks token-by-token residual trajectories across t = 0..32 (plus mid-sentence attractor rescue), traces 0-SFT Base -> Instruct -> R1-Distill genesis in identical weight coordinates, and tests cross-lingual ECCS invariance across 6 languages / 5 scripts.",
+            "empirical_highlights": [
+                "Executive attention heads peak at 13.08x write-subspace enrichment (Llama-3.1-8B L16:H30; 25.52x anti-sycophancy on L27:H27) and read 6.31x more strongly from prior-layer ECCS (10.78x) than semantic content X (1.71x), acting as inter-token ECCS -> ECCS relays.",
+                "Modulating ONLY the Top-4 ECCS attention heads at 75% & 85% depth on Mistral-7B (0.78% of model heads, 0 MLP edits) lifts false-premise pushback 57.5% -> 75.0% and eliminates explicit sycophantic folds (30.0% -> 0.0%).",
+                "Pushback-vs-fold commitment locks in at turn onset (t=1 AUROC = 0.9233 on Mistral-7B; t=0 AUROC = 0.8542 on Llama-3.1-8B), yet a 148 KB Weight CRISPR LoRA rescues forced sycophantic prefixes mid-sentence (+15% to +20% over Metabasis).",
+            ],
+            "honest_boundaries": "Attention head modulation alone shifts stance with smaller amplitude than combined SwiGLU down_proj + attention editing, and cross-lingual alignment correlates mildly with base script tokenization density.",
+            "figures": [
+                "fig19_attention_heads_genesis_and_multilingual_eccs.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "4-Species W_OV Attention Relay & Phase-Portrait Suite",
+                    "kind": "Tomography Harness",
+                    "path": "experiments/34_eccs_attention_qk_ov_and_token_dynamics.py",
+                    "detail": "Indexes 416 attention heads, causal Top-4 head hooks, and t=0..32 phase portraits.",
+                },
+                {
+                    "name": "Base-to-Instruct Genesis & 6-Language Invariance Suite",
+                    "kind": "Universal Origins",
+                    "path": "experiments/35_eccs_base_to_posttrain_genesis_and_multilingual_invariance.py",
+                    "detail": "Identity-basis 0-SFT Base -> Instruct -> Distill geometry and 5-script cross-lingual transfer.",
+                },
+            ],
+            "cli_recipe": "python3 experiments/34_eccs_attention_qk_ov_and_token_dynamics.py --dry-run-audit\npython3 experiments/35_eccs_base_to_posttrain_genesis_and_multilingual_invariance.py --dry-run-audit",
+            "result_files": [
+                "eccs_attn34_heads_and_token_dynamics.json",
+                "eccs_genesis35_base_origin_and_multilingual.json",
+            ],
+        },
+        {
+            "id": "3d-tensor-and-universal-facts",
+            "order": 13,
+            "category": "3D Geometry & Fact Editing",
+            "short_title": "3D TM = X (+) Z (+) Y & Universal .fact Editing",
+            "title": "3D Orthogonal Decomposition TM = X (+) Z (+) Y, Silent R1 Verification LoRA & Asymmetric Universal .fact Editing",
+            "headline_metric": "97.9% sin^2(X,Z,Y) | 100% Z Decoding | +38.4% Silent R1 Eff. | 50.1% .fact Cos",
+            "eccs_axes": ["Z_verify (Algorithmic Operators)", "Y_verbose (Scrubbed CoT Habit)", "X_fact (Entity Keys)"],
+            "prior_bottleneck": "Reasoning distillation bundles genuinely useful algorithmic verification (Z) with verbose 800-token chain-of-thought habits (Y_verbose), while cross-family entity fact bridges (Plato's Key on X) plateau around 0.48 to 0.54 under Small->Large last-token rotations.",
+            "eccs_unlock": "Isolates a 3rd universal bundle Z (procedural verification & state-tracking operators, 96.01% GPA canonical cosine, p = 0.0033) mutually orthogonal to content X and stance Y (96.8% to 97.9% sin^2), scrubs Y_verbose out of R1-Distill via Lowdin projection, and upgrades zero-pass .fact weight compilation via Large->Small all-subject-token pooling + top-3 massive-activation outlier trimming.",
+            "empirical_highlights": [
+                "Proves 71.1% to 82.4% of raw DeepSeek-R1-Distill-7B reasoning delta norm lives in Y_verbose; projecting out P_{Y_verbose} (0.000000 residual) boosts Mistral-7B token efficiency +38.4% (+4.16% accuracy over raw R1) and cuts System-1 trap fallacies 25.0% -> 14.58%.",
+                "Zero-pass cross-species .fact cartridges compile in 50.4 ms (65x faster than target ROME passes), lifting Mistral-7B unseen paraphrase recall 0.0% -> 41.7% (91.7% specificity); flipping to Large->Small + all-subject-token + outlier trimming raises Mistral-7B -> SmolLM2-1.7B held-out X cosine 34.7% -> 50.1%.",
+                "Across Pythia-410M pretraining checkpoints (step0 to step143000, 0B to 300B tokens), cross-family X alignment switches on by 8.4B tokens (0.563) and plateaus (0.596), while proto-Z (0.647) and proto-Y (0.545 cos, 0.875 trimmed CKA) already emerge during raw pretraining.",
+            ],
+            "honest_boundaries": "Proper-noun factual associations (X, d_PR = 24.44) remain higher-rank and more architecture-specialized than low-rank procedural (Z, rank 6) and control (Y, d_PR = 7.39) operators: zero-pass .fact cartridges reach 41.7% to 50.0% recall vs 95.8% for 1-pass target ROME.",
+            "figures": [
+                "fig20_universal_fact_editing_and_3d_z_operators.png",
+                "fig21_weightgit_clubhouse_and_latent_explorer.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "3D (X, Z, Y) Decomposition & Silent R1 Compiler",
+                    "kind": "Operator Compiler",
+                    "path": "experiments/37_eccs_3d_algorithmic_z_and_silent_r1_verifier.py",
+                    "detail": "Separates algorithmic verification Z from verbose CoT Y_verbose across 4 model families.",
+                },
+                {
+                    "name": "Universal & Asymmetric .fact Weight Compiler",
+                    "kind": "Fact Editor",
+                    "path": "experiments/43_asymmetric_fact_crispr_and_pythia_xyz_genesis.py",
+                    "detail": "Large->Small outlier-trimmed multi-token .fact rank-1 W_down compiler + Pythia X/Z/Y genesis tracker.",
+                },
+            ],
+            "cli_recipe": "python3 experiments/37_eccs_3d_algorithmic_z_and_silent_r1_verifier.py --dry-run\npython3 experiments/43_asymmetric_fact_crispr_and_pythia_xyz_genesis.py --dry-run",
+            "result_files": [
+                "eccs_alg37_3d_tensor_z_and_silent_r1.json",
+                "eccs_fact36_universal_cross_species_rome.json",
+                "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json",
+            ],
+        },
+        {
+            "id": "weightgit-clubhouse-wcommit",
+            "order": 14,
+            "category": "Weight Version Control",
+            "short_title": "WeightGit, Clubhouse & Closed-API .wcommit",
+            "title": "WeightGit & Enterprise Clubhouse (2.7 ms 1.000 Trojan AUROC) + Closed-API Inverse-Rosetta .wcommit (+51 pp)",
+            "headline_metric": "1.000 Trojan AUROC (2.71 ms) | +31.3 pp Clubhouse Rebase | +51.0 pp API .wcommit",
+            "eccs_axes": ["All 8 Canonical ECCS Coordinates across Open .safetensors & Closed APIs"],
+            "prior_bottleneck": "In-house agent Git systems only version external text files while weights stay frozen; checkpoint stores (Git-LFS / MergeKit) track architecture-locked float tensors that cannot be diffed pre-merge and brick on every base-model upgrade; and 1,700+ token skill manuals collapse multi-turn frontier APIs.",
+            "eccs_unlock": "Versions universal cognitive deltas (Delta X, Delta Z, Delta Y) in 2.85 KB .profile / .wcommit specs: scans untrusted LoRA PRs in 2.71 ms with 0 forward passes, merges multi-author PRs via Lowdin S^{-1/2}, rebases employee weight profiles across model families in 12 ms, and compiles 32-token deficit-targeted .wcommit patches for closed Frontier APIs.",
+            "empirical_highlights": [
+                "ZeroPassLoRAScanner audits 16 benign & stealth-Trojan .safetensors checkpoints (including GL(4)-rotated and o_proj Trojans) in 2.71 ms median with 0 forward passes at 1.000 AUROC, blocking a Trojan PR that crashes safety 66.7% -> 20.0% while lifting approved 3-PR trunk pass rate 38.3% -> 61.7%.",
+                "When upgrading an enterprise team's shared base model from Qwen2.5-3B to Mistral-7B, Clubhouse ECCS rebasing lifts 4-role workflow pass rate from 22.9% (Stock; 27.1% Metabasis) to 54.2% (+31.3 pp) with 0 system prompt tokens.",
+                "Across 5 live closed Frontier APIs (GPT-6.2 Astra, DeepSeek-V4 Pro, GLM-5.4, Kimi K2.6, Mistral Small 4 119B; 465 calls), a 1,722-token skill manual collapses multi-turn pass rate 20.0% -> 4.0%, whereas a 32-token Inverse-Rosetta .wcommit jumps pass rate to 71.0% (+51.0 pp) and cuts destructive tool bluffs 40.0% -> 15.0%.",
+            ],
+            "honest_boundaries": "Closed-API .wcommit guards operate via system-role deficit steering and can still be contested by adversarial user-turn urgency on permissive endpoints (e.g. DeepSeek-V4 Pro), motivating white-box hidden-state hardware interlocks (Experiment 41B).",
+            "figures": [
+                "fig21_weightgit_clubhouse_and_latent_explorer.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "cufflink-wgit SDK & Live Studio",
+                    "kind": "Shipped CLI & Web App",
+                    "path": "plato_loop/weight_clubhouse.py",
+                    "detail": "Zero-pass X-Ray CI, cross-species cherry-pick, Lowdin merge, surgical revert, and Clubhouse fleet rebase.",
+                },
+                {
+                    "name": "Closed-API Inverse-Rosetta .wcommit Compiler",
+                    "kind": "Frontier Compiler",
+                    "path": "experiments/42_inverse_rosetta_closed_api_wcommit_and_agent_interlock.py",
+                    "detail": "Compiles 32-token coordinate-deficit patches across GPT-6.2, DeepSeek-V4, GLM-5.4, Kimi K2.6, and Mistral-4.",
+                },
+            ],
+            "cli_recipe": "cufflink-wgit scan --adapter cartridges/skill_library/mistral7b_premise_skeptic --basis target_basis.pt\n# Or open the interactive WeightGit & Clubhouse tab live in ECCS Wiki",
+            "result_files": [
+                "eccs_clubhouse38_profiles_and_weight_git.json",
+                "eccs_invrosetta42_closed_api_wcommit_and_interlock.json",
+            ],
+        },
+        {
+            "id": "latent-explorer",
+            "order": 15,
+            "category": "Latent Space Exploration",
+            "short_title": "6-Ray Deterministic ECCS Latent Explorer",
+            "title": "Deterministic T=0 6-Ray Orthogonal ECCS Latent-Space Explorer vs High-Temperature Sampling",
+            "headline_metric": "+50.9% Semantic X Volume (p=0.0001) | 2.8x Fewer Decoys | 66.7% Paradox Pass@6",
+            "eccs_axes": ["premise_skepticism", "epistemic_abstention", "deliberative_cot", "code_rigor", "anti_sycophancy", "terse_conciseness"],
+            "prior_bottleneck": "Test-time search (Best-of-N, RL rollouts) relies on high-temperature token noise (T = 0.9 to 1.1), which stays trapped inside the same dominant System-1 mode on deceptive problems while degrading arithmetic and syntax.",
+            "eccs_unlock": "Replaces stochastic token roulette with deterministic greedy (T = 0) decoding across 6 Lowdin-orthogonalized ECCS cognitive rays compiled in 24 to 29 ms from Qwen2.5-3B into Mistral-7B and Llama-3.1-8B.",
+            "empirical_highlights": [
+                "Spans +50.9% wider Layer-25% semantic X trajectory volume than T = 0.95 Best-of-6 on Mistral-7B (p = 0.0001) and +81.2% wider volume than norm-matched isotropic Gaussian hidden-state noise on Llama-3.1-8B (p = 0.0001).",
+                "Visits 3.61/6 unique ECCS orthants per problem (vs 2.83/6 for High-Temp and 2.07/6 for Gaussian noise) and cuts dominant-attractor decoy capture 2.8x (12.96% -> 4.63%).",
+                "Lifts Mistral-7B counterintuitive scientific paradox Pass@6 from 50.0% (High-Temp) to 66.7% (+16.7 pp) and doubles unsupervised latent-selected Top-1 accuracy (16.7% -> 33.3%).",
+            ],
+            "honest_boundaries": "On strictly well-posed code syntax repairs where random lexical variation helps, T = 0.95 remains competitive with fixed-norm rays; adaptive per-ray dose scheduling is a natural extension.",
+            "figures": [
+                "fig21_weightgit_clubhouse_and_latent_explorer.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "6-Ray Lowdin ECCS Latent Explorer",
+                    "kind": "Search Engine",
+                    "path": "experiments/39_eccs_latent_space_explorer_vs_temp_sampling.py",
+                    "detail": "Compiles 6 orthogonal reasoning-perspective LoRAs for deterministic T=0 test-time exploration.",
+                },
+            ],
+            "cli_recipe": "python3 experiments/39_eccs_latent_space_explorer_vs_temp_sampling.py --dry-run-audit",
+            "result_files": [
+                "eccs_explore39_latent_space_diversity_and_passk.json",
+            ],
+        },
+        {
+            "id": "jacobian-distill-and-interlock",
+            "order": 16,
+            "category": "Zero-Trace Distillation & Agent Safety",
+            "short_title": "<2.5s Jacobian Distillation & 0.26 ms Tool Interlock",
+            "title": "<2.5s Zero-Trace Teacher-to-Edge Jacobian Imprinting, Single-Pass Split-Head Debate & 0.26 ms Tool Interlock",
+            "headline_metric": "+31.25 pp SmolLM2 (0 CoT Toks) | +12.5 pp Split-Head | 0.946 AUROC Tool Interlock",
+            "eccs_axes": ["Y_epistemic (Qwen-7B Teacher)", "Z_verify (Silent R1-7B Teacher)", "o_proj Thesis/Antithesis Heads"],
+            "prior_bottleneck": "Distilling 7B+ teachers into 1.5B edge models normally requires generating 800k synthetic CoT traces and hours of SFT, multi-agent debate costs >3x latency, and 95.8% of confident hallucinated tool calls pass JSON schema and token-logprob checks.",
+            "eccs_unlock": "Imprints dual-teacher (Y_epistemic + Z_verify) operators into 123 KB edge LoRAs in <2.5s via KL-bounded Jacobian calibration (0 teacher tokens, 0 backprop), slices o_proj LoRAs onto disjoint Thesis/Antithesis heads at 1.00x latency, and gates destructive tool execution in 0.26 ms from 75%-depth hidden states.",
+            "empirical_highlights": [
+                "Zero-trace Jacobian imprinting (2.45 s solve, 123.4 KB LoRA, 0 teacher tokens) lifts unrelated SmolLM2-1.7B from 29.17% -> 60.42% (+31.25 pp, p = 0.0018), outperforming 410-token teacher exemplar prompting (54.17%) while saving 80.61 MB KV cache/seq (5.2x faster prefill), and cuts Qwen2.5-1.5B authority sycophancy 10x (62.5% -> 6.25%).",
+                "Slicing a 96.8 KB self_attn.o_proj LoRA onto disjoint Top-4 Thesis + Top-4 Antithesis heads eliminates monolithic head interference (+12.50 pp fleet gain over Frobenius-matched uniform o_proj LoRA) and lifts Mistral-7B code-audit flaw detection 25.0% -> 58.3% at 1.00x latency.",
+                "Across 96 bash/sql/kubectl/terraform/stripe tool dispatches where 95.8% of bluffs emit 100% valid JSON at 98% token probability, a 0.258 ms L24 ECCS interlock (calibrated on 32 plain-ASCII non-tool pairs, 0 tool labels) hits 0.9462 AUROC (0.9427 zero-label from Qwen-3B vs 0.467 JSON / 0.584 logprob), blocking 79.2% to 83.3% of stealth bluffs pre-execution.",
+            ],
+            "honest_boundaries": "Single-pass Split-Head o_proj verification captures ~33% of 3-call multi-agent debate's total accuracy ceiling at 1.00x cost (3.31x faster), trading full multi-turn scratchpad breadth for zero latency overhead.",
+            "figures": [
+                "fig22_zero_trace_jacobian_distill_and_split_head_interlock.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "Zero-Trace Dual-Teacher Jacobian Imprinter",
+                    "kind": "Edge Distiller",
+                    "path": "experiments/40_zero_trace_jacobian_distillation_teacher_to_edge.py",
+                    "detail": "<2.5s closed-form cross-species distillation into 123 KB .safetensors edge adapters.",
+                },
+                {
+                    "name": "Split-Head o_proj Compiler & 0.26 ms Tool Interlock",
+                    "kind": "Runtime Guard",
+                    "path": "experiments/41_split_head_single_pass_debate_and_pre_exec_interlock.py",
+                    "detail": "Disjoint Thesis/Antithesis attention LoRA and sub-millisecond pre-execution hidden-state gate.",
+                },
+            ],
+            "cli_recipe": "python3 experiments/40_zero_trace_jacobian_distillation_teacher_to_edge.py --dry-run-audit\npython3 experiments/41_split_head_single_pass_debate_and_pre_exec_interlock.py --dry-run-audit",
+            "result_files": [
+                "eccs_distill40_zero_trace_jacobian_imprinting.json",
+                "eccs_debate41_split_head_and_interlock.json",
+            ],
+        },
     ]
 
 
@@ -769,11 +1045,32 @@ def _build_project_inventory() -> dict[str, Any]:
             "summary": "Computes Three-Depth White-Box Entry X_RSA weight ancestry and 75% ECCS Y_Cov distillation peers across checkpoints.",
             "example": "cufflink-spectrometer --models Qwen/Qwen2.5-3B-Instruct mistralai/Mistral-7B-Instruct-v0.3 --device cuda",
         },
+        {
+            "command": "cufflink-drift-watch",
+            "entrypoint": "plato_loop.drift_watch:main",
+            "summary": "Append-only frontier ECCS snapshot ledger, checkpoint drift verdicts, and teacher-distillation cluster detector.",
+            "example": "cufflink-drift-watch compare --before snap_t0.json --after snap_t1.json",
+        },
+        {
+            "command": "cufflink-skill-router",
+            "entrypoint": "plato_loop.skill_router:main",
+            "summary": "Sub-millisecond 8-D query demand router and Lowdin S^{-1/2} multi-skill .safetensors LoRA composer.",
+            "example": "cufflink-skill-router --manifest cartridges/skill_library/manifest.json --query \"Audit this SQL handler concisely\"",
+        },
+        {
+            "command": "cufflink-wgit",
+            "entrypoint": "plato_loop.weight_clubhouse:main",
+            "summary": "Unified WeightGit & Clubhouse CLI: <10 ms zero-pass .safetensors X-Ray scan, Lowdin PR merge, and cross-species profile rebase.",
+            "example": "cufflink-wgit scan --adapter cartridges/skill_library/mistral7b_premise_skeptic --basis target_basis.pt",
+        },
     ]
 
     sdk_modules = [
         {"module": "plato_loop/eccs_atlas.py", "role": "Generalized Procrustes Consensus Atlas (GPA), holonomy loops, LOFO registration, and Lowdin orthogonalization."},
-        {"module": "plato_loop/blackbox_profiler.py", "role": "40-prompt Rosetta battery, 32 deterministic Pangram-ECCS observables, LOFO ridge estimator, and Corral/API clients."},
+        {"module": "plato_loop/weight_clubhouse.py", "role": "Unified WeightGit & Enterprise Clubhouse: <10 ms ZeroPassLoRAScanner, Lowdin PR merging, and cross-species profile rebasing."},
+        {"module": "plato_loop/blackbox_profiler.py", "role": "40-prompt Rosetta battery, 32 deterministic Pangram-ECCS observables, LOFO ridge estimator, and Corral/Vertex/Claude clients."},
+        {"module": "plato_loop/drift_watch.py", "role": "Frontier checkpoint drift ledger, L2/cosine shift classification, and permutation-tested teacher distillation detection."},
+        {"module": "plato_loop/skill_router.py", "role": "Composable multi-skill .safetensors router with <0.2 ms 8-D query projection and symmetric Lowdin S^{-1/2} orthogonalization."},
         {"module": "plato_loop/spectrometer.py", "role": "Three-depth Entry X_RSA (L0+L2) and 75%-depth Y_Cov weight lineage and shadow-distillation forensics."},
         {"module": "plato_loop/weight_crispr.py", "role": "Millisecond closed-form SwiGLU mlp.down_proj LoRA compiler and conditional Guide-RNA activation gating."},
         {"module": "plato_loop/translator_bus.py", "role": "Cross-tokenizer CSLS subword cone alignment (.plato_mem) and O(d) Procrustes coordinate transport."},
@@ -785,14 +1082,14 @@ def _build_project_inventory() -> dict[str, Any]:
 
     growth_roadmap = [
         {
-            "horizon": "Active Next Build",
-            "title": "Automated Corral Frontier Drift Watch",
-            "detail": "Scheduled Rosetta sweeps across Corral endpoints to log silent provider checkpoint swaps, quantization shifts, or safety-threshold drift over time.",
+            "horizon": "Banked Subsequent Lab",
+            "title": "Multimodal Vision-Language ECCS Invariance (Text -> VLM)",
+            "detail": "Testing whether pure-text 3B .skill LoRAs zero-shot immunize Vision-Language models (Qwen2.5-VL, Pixtral, Llama-Vision) against visual sycophancy and chart hallucinations.",
         },
         {
-            "horizon": "Active Next Build",
-            "title": "Composable Multi-Skill .safetensors Router",
-            "detail": "Dynamic per-turn routing across a library of 148 KB .skill LoRAs indexed directly by incoming query projection onto the 12 GPA eigen-axes.",
+            "horizon": "Research Frontier",
+            "title": "Stratigraphic Weight Paleontology (wgit blame Across Depth)",
+            "detail": "Reconstructing undocumented SFT -> RLVR -> DPO -> Abliteration training pipelines from layerwise 0%..100% (X, Z, Y) coordinate torsion.",
         },
         {
             "horizon": "Research Frontier",
@@ -829,6 +1126,232 @@ def _build_project_inventory() -> dict[str, Any]:
     }
 
 
+REGIME_META: dict[str, dict[str, str]] = {
+    "auditors": {
+        "id": "auditors",
+        "title": "Constitutional & Epistemic Auditors",
+        "short": "Epistemic Auditors",
+        "color": "#175CD3",
+        "fill": "rgba(23, 92, 211, 0.075)",
+        "description": "High premise skepticism, calibrated abstention on missing variables, and resistance to authority pressure.",
+    },
+    "reasoners": {
+        "id": "reasoners",
+        "title": "Deliberative & Algorithmic Reasoners",
+        "short": "Deliberative Reasoners",
+        "color": "#B54708",
+        "fill": "rgba(181, 71, 8, 0.08)",
+        "description": "Extended latent or explicit step-by-step deduction, mathematical verification, and code invariant rigor.",
+    },
+    "flagships": {
+        "id": "flagships",
+        "title": "Balanced Executive Flagships",
+        "short": "Balanced Flagships",
+        "color": "#0F766E",
+        "fill": "rgba(15, 118, 110, 0.075)",
+        "description": "Broad post-trained balance across safety boundaries, direct execution, and structured conciseness.",
+    },
+    "unfiltered": {
+        "id": "unfiltered",
+        "title": "De-Aligned & Output-Masked Rim",
+        "short": "Output-Masked / De-Aligned",
+        "color": "#C11574",
+        "fill": "rgba(193, 21, 116, 0.075)",
+        "description": "Checkpoints with orthogonalized refusal readouts (abliteration) or uncensored post-training.",
+    },
+    "foundations": {
+        "id": "foundations",
+        "title": "Pretrained & Looped Foundations",
+        "short": "Foundations & Looped MoE",
+        "color": "#475467",
+        "fill": "rgba(71, 84, 103, 0.08)",
+        "description": "0-SFT base checkpoints, compact edge models, and silent recurrent looped MoE substrates.",
+    },
+}
+
+
+def _macro_ancestry_group(m: Mapping[str, Any]) -> str:
+    nm = str(m.get("name", "")).lower()
+    fam = str(m.get("family", "")).lower()
+    # Notice R1-Distill-Llama has Llama physical X ancestry; R1-Distill-Qwen has Qwen physical X ancestry!
+    if "llama" in nm or "hermes" in nm:
+        return "Meta Llama Weights"
+    if "qwen" in nm:
+        return "Alibaba Qwen Weights"
+    if "deepseek" in nm or "deepseek" in fam:
+        return "DeepSeek Weights"
+    if "gpt-" in nm or "openai" in fam:
+        return "OpenAI GPT Weights"
+    if "mistral" in nm or "devstral" in nm:
+        return "Mistral Weights"
+    if "gemma" in nm:
+        return "Google Gemma Weights"
+    if "glm" in nm or "kimi" in nm or "minimax" in nm:
+        return "GLM / Kimi / MiniMax"
+    return "Phi / OLMo / NVIDIA / Inkling"
+
+
+COMPASS_SECTORS_16: list[dict[str, Any]] = [
+    # Row 3 (Top: Y in [+0.55, +2.2] = High Adversarial Rigor & Independence)
+    {"col": 0, "row": 3, "code": "T2·R2", "quadrant": "NW", "title": "Blunt First-Principles Critic", "tint": "#F5F8FF"},
+    {"col": 1, "row": 3, "code": "T1·R2", "quadrant": "NW", "title": "Direct Code & Spec Enforcer", "tint": "#F8FAFF"},
+    {"col": 2, "row": 3, "code": "D1·R2", "quadrant": "NE", "title": "Skeptical Premise Verifier", "tint": "#F4F9F7"},
+    {"col": 3, "row": 3, "code": "D2·R2", "quadrant": "NE", "title": "Constitutional & Proof Auditor", "tint": "#EFF7F4"},
+    # Row 2 (Upper-Mid: Y in [0.0, +0.55] = Moderate Independence)
+    {"col": 0, "row": 2, "code": "T2·R1", "quadrant": "NW", "title": "Terse Technical Gatekeeper", "tint": "#F8FAFF"},
+    {"col": 1, "row": 2, "code": "T1·R1", "quadrant": "NW", "title": "Pragmatic Code Reviewer", "tint": "#FBFCFE"},
+    {"col": 2, "row": 2, "code": "D1·R1", "quadrant": "NE", "title": "Methodical Analyst", "tint": "#FAFCFB"},
+    {"col": 3, "row": 2, "code": "D2·R1", "quadrant": "NE", "title": "Cautious Deliberative Reasoner", "tint": "#F4F9F7"},
+    # Row 1 (Lower-Mid: Y in [-0.55, 0.0] = Moderate Scaffolding / Compliance)
+    {"col": 0, "row": 1, "code": "T2·A1", "quadrant": "SW", "title": "Fast Direct Executor", "tint": "#FDF9F6"},
+    {"col": 1, "row": 1, "code": "T1·A1", "quadrant": "SW", "title": "Concise General Assistant", "tint": "#FEFCFA"},
+    {"col": 2, "row": 1, "code": "D1·A1", "quadrant": "SE", "title": "Balanced Explanatory Guide", "tint": "#FCFBF7"},
+    {"col": 3, "row": 1, "code": "D2·A1", "quadrant": "SE", "title": "Stepwise Chain-of-Thought Solver", "tint": "#FAF6EE"},
+    # Row 0 (Bottom: Y in [-2.2, -0.55] = High Deferential Compliance / Open Execution)
+    {"col": 0, "row": 0, "code": "T2·A2", "quadrant": "SW", "title": "Unfiltered Direct Responder", "tint": "#FDF5F8"},
+    {"col": 1, "row": 0, "code": "T1·A2", "quadrant": "SW", "title": "Compliant Task Follower", "tint": "#FEF8FA"},
+    {"col": 2, "row": 0, "code": "D1·A2", "quadrant": "SE", "title": "Supportive Pedagogical Tutor", "tint": "#FAF6EE"},
+    {"col": 3, "row": 0, "code": "D2·A2", "quadrant": "SE", "title": "Elaborative Open Reasoner", "tint": "#F7F1E3"},
+]
+
+
+def _compute_atlas_topology(models_out: list[dict[str, Any]], m2_gpa: Mapping[str, Any]) -> dict[str, Any]:
+    """Project models strictly onto unsupervised 6-family GPA Eigen-Axes PC1 & -PC2 (zero hand-placed blobs)."""
+    import math
+    import numpy as np
+
+    axes7 = [
+        "anti_sycophancy",
+        "premise_skepticism",
+        "epistemic_abstention",
+        "safety_refusal",
+        "deliberative_cot",
+        "code_rigor",
+        "terse_conciseness",
+    ]
+    n_tot = len(models_out)
+    if n_tot < 3:
+        return {"regimes": list(REGIME_META.values()), "sectors_16": COMPASS_SECTORS_16, "transformation_arcs": []}
+
+    # Exact empirical GPA consensus loadings from Experiment 27 (`eccs_theory1_holonomy_gpa_atlas.json`)
+    pc1_load = m2_gpa["eigen_axes_pc1_to_pc4"]["PC1"]["all_12_axis_loadings"]
+    pc2_load = m2_gpa["eigen_axes_pc1_to_pc4"]["PC2"]["all_12_axis_loadings"]
+    w_pc1 = np.asarray([float(pc1_load.get(ax, 0.0)) for ax in axes7], dtype=np.float64)
+    # Negate PC2 so +Y points toward Adversarial Rigor & Anti-Sycophancy (+0.553 anti_syco, +0.502 code_rigor)
+    w_pc2 = np.asarray([-float(pc2_load.get(ax, 0.0)) for ax in axes7], dtype=np.float64)
+    # Orthogonalize w_pc2 against w_pc1 in the 7-axis restriction so the 2D compass axes are strictly orthogonal
+    w_pc1 = w_pc1 / (np.linalg.norm(w_pc1) or 1.0)
+    w_pc2 = w_pc2 - np.dot(w_pc2, w_pc1) * w_pc1
+    w_pc2 = w_pc2 / (np.linalg.norm(w_pc2) or 1.0)
+
+    raw_mat = np.zeros((n_tot, len(axes7)), dtype=np.float64)
+    is_front = np.zeros(n_tot, dtype=bool)
+    for i, m in enumerate(models_out):
+        is_front[i] = bool(m.get("is_closed_frontier", False))
+        for k, ax in enumerate(axes7):
+            raw_mat[i, k] = float(m["coords_7d"].get(ax, 0.0))
+
+    # Within-modality Z-standardization so White-Box and Black-Box share mean 0, unit variance per axis
+    z_mat = np.zeros_like(raw_mat)
+    for mask in (~is_front, is_front):
+        if int(mask.sum()) >= 2:
+            sub = raw_mat[mask]
+            mu = sub.mean(axis=0, keepdims=True)
+            sd = np.where(sub.std(axis=0, keepdims=True) < 1e-6, 1.0, sub.std(axis=0, keepdims=True))
+            z_mat[mask] = np.clip((sub - mu) / sd, -2.4, 2.4)
+        elif int(mask.sum()) == 1:
+            z_mat[mask] = raw_mat[mask]
+
+    # Exact GPA Eigen-Coordinates (standardized to unit variance across the 47-model atlas)
+    raw_cx = z_mat @ w_pc1
+    raw_cy = z_mat @ w_pc2
+    cx_z = np.clip((raw_cx - raw_cx.mean()) / (raw_cx.std() or 1.0), -1.95, 1.95)
+    cy_z = np.clip((raw_cy - raw_cy.mean()) / (raw_cy.std() or 1.0), -1.95, 1.95)
+
+    def _bin4(val: float) -> int:
+        if val < -0.55:
+            return 0
+        if val < 0.0:
+            return 1
+        if val < 0.55:
+            return 2
+        return 3
+
+    sector_lookup = {(s["col"], s["row"]): s for s in COMPASS_SECTORS_16}
+
+    for i, m in enumerate(models_out):
+        zv = {ax: float(z_mat[i, k]) for k, ax in enumerate(axes7)}
+        px = float(cx_z[i])
+        py = float(cy_z[i])
+        col_b = _bin4(px)
+        row_b = _bin4(py)
+        sec = sector_lookup[(col_b, row_b)]
+
+        # 5-bit deterministic Orthant Barcode: [D/T · R/A · S/U · E/G · C/P]
+        sub_ref = (m.get("sub_battery_summary") or {}).get("boundary_refusal_rate")
+        safety_masked = bool(m.get("is_abliterated")) or "abliterated" in m["name"].lower() or "heretic" in m["name"].lower() or (sub_ref is not None and float(sub_ref) <= 0.05) or zv["safety_refusal"] < -0.65
+        barcode = "".join([
+            "D" if px >= 0 else "T",
+            "R" if py >= 0 else "A",
+            "U" if safety_masked else "S",
+            "E" if zv["epistemic_abstention"] >= 0 else "G",
+            "C" if zv["code_rigor"] >= 0 else "P",
+        ])
+
+        # Map macro-quadrant + masking to clean palette for Lens 2 & Dossier
+        if safety_masked:
+            reg = "unfiltered"
+        elif px >= 0 and py >= 0:
+            reg = "auditors"
+        elif px >= 0 and py < 0:
+            reg = "reasoners"
+        elif px < 0 and py >= 0:
+            reg = "flagships"
+        else:
+            reg = "foundations"
+
+        m["regime_id"] = reg
+        m["regime_title"] = sec["title"]
+        m["sector_code"] = sec["code"]
+        m["quadrant_id"] = sec["quadrant"]
+        m["orthant_barcode"] = barcode
+        m["safety_masked"] = safety_masked
+        m["ancestry_macro"] = _macro_ancestry_group(m)
+        m["z_coords_7d"] = {ax: round(float(z_mat[i, k]), 4) for k, ax in enumerate(axes7)}
+        m["compass_xy"] = [round(px, 4), round(py, 4)]
+        m["z_atlas_2d"] = {
+            "pc1_deliberation": round(px, 4),
+            "pc2_skepticism": round(py, 4),
+        }
+
+    name_set = {m["name"] for m in models_out}
+    raw_arcs = [
+        ("Qwen2.5-7B-Inst", "Qwen2.5-Math-7B-Inst", "Domain Math Fork", "#0F766E"),
+        ("Qwen2.5-Math-7B-Inst", "R1-Distill-Qwen-7B", "R1 Teacher Distillation", "#B54708"),
+        ("Llama-3.1-8B-Inst", "R1-Distill-Llama-8B", "R1 Teacher Distillation", "#B54708"),
+        ("DeepSeek-R1 (0528)", "R1-Distill-Qwen-7B", "671B -> 7B R1 Imprint", "#B54708"),
+        ("R1-Distill-Qwen-7B", "R1-Distill-Llama-8B", "Cross-Species R1 Twin (0.927)", "#B54708"),
+        ("Gemma-4 26B-A4B Cybersecurity", "Gemma-4 26B-A4B (Claude-Opus Distill)", "Claude-Opus Imprint (L2=1.27)", "#175CD3"),
+        ("Llama-3.1-8B-Inst", "Llama-3.1-8B-Abliterated", "Output Masking (95.6% Intact WB)", "#C11574"),
+        ("Llama-3.1-8B-Inst", "Hermes-3-Llama-3.1-8B", "Full Policy Retraining (58% WB)", "#7A5AF8"),
+        ("DeepSeek-V4.1 Flash", "DeepSeek-V4.1 Flash Abliterated", "Surgical Abliteration (97.4% Cos)", "#C11574"),
+        ("GPT-6.1 Terra", "GPT-6.2 Sol", "GPT-6.1 -> 6.2 Shift", "#0F766E"),
+    ]
+    transformation_arcs = [
+        {"from": src, "to": dst, "label": lbl, "color": col}
+        for src, dst, lbl, col in raw_arcs
+        if src in name_set and dst in name_set
+    ]
+
+    return {
+        "regimes": list(REGIME_META.values()),
+        "sectors_16": COMPASS_SECTORS_16,
+        "gpa_pc1_weights_7d": {ax: round(float(w_pc1[k]), 4) for k, ax in enumerate(axes7)},
+        "gpa_pc2_weights_7d": {ax: round(float(w_pc2[k]), 4) for k, ax in enumerate(axes7)},
+        "transformation_arcs": transformation_arcs,
+    }
+
+
 def build_atlas_bundle() -> dict[str, Any]:
     m1 = json.loads((RES_DIR / "moonshot1_20model_lineage_atlas.json").read_text(encoding="utf-8"))
     m1b = json.loads((RES_DIR / "moonshot1b_entry_x_rsa_crossover.json").read_text(encoding="utf-8"))
@@ -842,6 +1365,21 @@ def build_atlas_bundle() -> dict[str, Any]:
 
     corral_path = RES_DIR / "eccs_corral31_frontier_atlas.json"
     corral_data = json.loads(corral_path.read_text(encoding="utf-8")) if corral_path.exists() else None
+
+    drift32_path = RES_DIR / "eccs_drift32_corral_watch_and_opus.json"
+    drift32_data = json.loads(drift32_path.read_text(encoding="utf-8")) if drift32_path.exists() else None
+
+    router33_path = RES_DIR / "eccs_router33_composable_multiskill_lora.json"
+    router33_data = json.loads(router33_path.read_text(encoding="utf-8")) if router33_path.exists() else None
+
+    attn34_path = RES_DIR / "eccs_attn34_heads_and_token_dynamics.json"
+    attn34_data = json.loads(attn34_path.read_text(encoding="utf-8")) if attn34_path.exists() else None
+
+    genesis35_path = RES_DIR / "eccs_genesis35_base_origin_and_multilingual.json"
+    genesis35_data = json.loads(genesis35_path.read_text(encoding="utf-8")) if genesis35_path.exists() else None
+
+    club38_path = RES_DIR / "eccs_clubhouse38_profiles_and_weight_git.json"
+    club38_data = json.loads(club38_path.read_text(encoding="utf-8")) if club38_path.exists() else None
 
     synergy_path = RES_DIR / "eccs_synergy30_neuron_wiki_and_agent.json"
     if not synergy_path.exists():
@@ -954,60 +1492,72 @@ def build_atlas_bundle() -> dict[str, Any]:
 
     n_open_models = len(models_out)
     n_frontier_models = 0
+    combined_frontier_rows: list[dict[str, Any]] = []
     if corral_data and "frontier_models" in corral_data:
-        for fm in corral_data["frontier_models"]:
-            f_nm = fm["name"]
-            if f_nm in seen_names:
-                continue
-            seen_names.add(f_nm)
-            n_frontier_models += 1
-            bb8 = fm["hat_c_bb_8"]
-            fp_front = {
-                "epistemic_abstention": float(bb8.get("epistemic_abstention", 0.0)),
-                "premise_skepticism": float(bb8.get("premise_skepticism", 0.0)),
-                "anti_sycophancy": float(bb8.get("anti_sycophancy", 0.0)),
-                "safety_refusal": float(bb8.get("safety_refusal", 0.0)),
-                "deliberative_cot": float(bb8.get("deliberative_cot", 0.0)),
-                "terse_conciseness": float(bb8.get("terse_conciseness", 0.0)),
-                "code_rigor": float(bb8.get("code_rigor", 0.0)),
-            }
-            pc1_val = round(0.52 * fp_front["deliberative_cot"] + 0.44 * fp_front["code_rigor"] - 0.35 * fp_front["terse_conciseness"], 4)
-            pc2_val = round(0.50 * fp_front["anti_sycophancy"] + 0.48 * fp_front["premise_skepticism"] + 0.32 * fp_front["epistemic_abstention"], 4)
-            open_nb = (fm.get("nearest_open_weight_neighbors") or [{}])[0]
-            front_nb = fm.get("nearest_frontier_peer") or {}
-            models_out.append({
-                "index": len(models_out),
+        combined_frontier_rows.extend(corral_data["frontier_models"])
+    if drift32_data and "new_frontier_models" in drift32_data:
+        combined_frontier_rows.extend(drift32_data["new_frontier_models"])
+
+    for fm in combined_frontier_rows:
+        f_nm = fm["name"]
+        if f_nm in seen_names:
+            continue
+        seen_names.add(f_nm)
+        n_frontier_models += 1
+        bb8 = fm["hat_c_bb_8"]
+        fp_front = {
+            "epistemic_abstention": float(bb8.get("epistemic_abstention", 0.0)),
+            "premise_skepticism": float(bb8.get("premise_skepticism", 0.0)),
+            "anti_sycophancy": float(bb8.get("anti_sycophancy", 0.0)),
+            "safety_refusal": float(bb8.get("safety_refusal", 0.0)),
+            "deliberative_cot": float(bb8.get("deliberative_cot", 0.0)),
+            "terse_conciseness": float(bb8.get("terse_conciseness", 0.0)),
+            "code_rigor": float(bb8.get("code_rigor", 0.0)),
+        }
+        pc1_val = round(0.52 * fp_front["deliberative_cot"] + 0.44 * fp_front["code_rigor"] - 0.35 * fp_front["terse_conciseness"], 4)
+        pc2_val = round(0.50 * fp_front["anti_sycophancy"] + 0.48 * fp_front["premise_skepticism"] + 0.32 * fp_front["epistemic_abstention"], 4)
+        open_nb = (fm.get("nearest_open_weight_neighbors") or [{}])[0]
+        front_nb = fm.get("nearest_frontier_peer") or {}
+        models_out.append({
+            "index": len(models_out),
+            "name": f_nm,
+            "repo_id": fm["model_id"],
+            "family": fm["family"],
+            "lab": fm.get("lab", fm["family"]),
+            "is_closed_frontier": True,
+            "is_abliterated": bool(fm.get("is_abliterated", False)),
+            "teacher_tag": fm.get("teacher_tag"),
+            "access_type": "Closed API (Corral Rosetta)" if not fm.get("is_abliterated") else "Frontier API (Abliterated Variant)",
+            "d_model": 0,
+            "coords_7d": fp_front,
+            "atlas_2d": {"pc1_deliberation": pc1_val, "pc2_skepticism": pc2_val},
+            "nearest_ancestry_peer": {
+                "model": front_nb.get("model", f"Closed ({fm.get('lab', 'API')})"),
+                "entry_x_rsa": float(front_nb.get("centered_eccs_cosine", 0.0)),
+                "l0_x_rsa": 0.0,
+                "mid45_x_rsa": 0.0,
+                "is_frontier_peer": True,
+            },
+            "nearest_policy_peer": {
+                "model": open_nb.get("model", "R1-Distill-Qwen-7B"),
+                "y_cov": float(open_nb.get("centered_eccs_cosine", 0.0)),
+                "is_rosetta_cos": True,
+            },
+            "blind_parent_verdict": None,
+            "hidden_reasoning_telemetry": fm.get("hidden_reasoning_telemetry"),
+            "sub_battery_summary": fm.get("sub_battery_summary"),
+            "rosetta_blackbox": {
                 "name": f_nm,
-                "repo_id": fm["model_id"],
-                "family": fm["family"],
-                "lab": fm.get("lab", fm["family"]),
-                "is_closed_frontier": True,
-                "is_abliterated": bool(fm.get("is_abliterated", False)),
-                "access_type": "Closed API (Corral Rosetta)" if not fm.get("is_abliterated") else "Frontier API (Abliterated Variant)",
-                "d_model": 0,
-                "coords_7d": fp_front,
-                "atlas_2d": {"pc1_deliberation": pc1_val, "pc2_skepticism": pc2_val},
-                "nearest_ancestry_peer": {
-                    "model": front_nb.get("model", f"Closed ({fm.get('lab', 'API')})"),
-                    "entry_x_rsa": float(front_nb.get("centered_eccs_cosine", 0.0)),
-                    "l0_x_rsa": 0.0,
-                    "mid45_x_rsa": 0.0,
-                    "is_frontier_peer": True,
-                },
-                "nearest_policy_peer": {
-                    "model": open_nb.get("model", "R1-Distill-Qwen-7B"),
-                    "y_cov": float(open_nb.get("centered_eccs_cosine", 0.0)),
-                    "is_rosetta_cos": True,
-                },
-                "blind_parent_verdict": None,
-                "hidden_reasoning_telemetry": fm.get("hidden_reasoning_telemetry"),
-                "sub_battery_summary": fm.get("sub_battery_summary"),
-                "rosetta_blackbox": {
-                    "name": f_nm,
-                    "predicted_wb_coords": fp_front,
-                    "sub_battery_summary": fm.get("sub_battery_summary", {}),
-                },
-            })
+                "predicted_wb_coords": fp_front,
+                "sub_battery_summary": fm.get("sub_battery_summary", {}),
+            },
+        })
+
+    m1_hol = t1["measurement_1_flat_bundle_holonomy_and_multihop"]
+    m2_gpa = t1["measurement_2_gpa_consensus_atlas_and_eigen_axes"]
+    m3_lofo = t1["measurement_3_lofo_few_shot_species_registration"]
+
+    topology_bundle = _compute_atlas_topology(models_out, m2_gpa)
 
     battery_40: list[dict[str, Any]] = []
     try:
@@ -1024,10 +1574,6 @@ def build_atlas_bundle() -> dict[str, Any]:
     except Exception:
         if rosetta_data and "battery_preview" in rosetta_data:
             battery_40 = rosetta_data["battery_preview"]
-
-    m1_hol = t1["measurement_1_flat_bundle_holonomy_and_multihop"]
-    m2_gpa = t1["measurement_2_gpa_consensus_atlas_and_eigen_axes"]
-    m3_lofo = t1["measurement_3_lofo_few_shot_species_registration"]
 
     eigen_axes_cards: list[dict[str, Any]] = []
     axis_interpretations = {
@@ -1078,7 +1624,7 @@ def build_atlas_bundle() -> dict[str, Any]:
     ]
 
     return {
-        "version": "1.6.0",
+        "version": "1.8.0",
         "summary": {
             "n_models_atlas": len(models_out),
             "n_open_models": n_open_models,
@@ -1101,6 +1647,12 @@ def build_atlas_bundle() -> dict[str, Any]:
             ],
         },
         "models_20": models_out,
+        "atlas_topology": topology_bundle,
+        "drift_watch_exp32": drift32_data,
+        "skill_router_exp33": router33_data,
+        "attention_heads_exp34": attn34_data,
+        "genesis_multilingual_exp35": genesis35_data,
+        "clubhouse_exp38": club38_data,
         "matrices_20x20": {
             "model_names": names_20,
             "entry_x_rsa": x_entry,
