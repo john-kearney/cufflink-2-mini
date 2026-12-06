@@ -12,11 +12,14 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def _setup_style() -> None:
@@ -3072,9 +3075,562 @@ def render_fig26_neuronpedia_in_eccs_universal_sae_atlas(results_dir: Path, visu
     return out
 
 
+def render_fig27_cufflink3_alien_proprioceptive_architecture(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render Plate 27: Cufflink-3 Self-Modulating Proprioceptive Transformer & 4-Stage Trajectories."""
+    _setup_style()
+    c49 = json.loads((results_dir / "eccs_cufflink3_49_alien_proprioceptive_arch.json").read_text(encoding="utf-8"))
+    conds = c49["conditions_6"]
+    h2h = c49["head_to_head_summary"]
+    cdiag = c49["controller_diagnostics"]
+    trajs = c49["chronological_trajectories_4stage"]
+
+    fig = plt.figure(figsize=(18.0, 10.6), dpi=300, facecolor="#FAFAFA")
+    grid = fig.add_gridspec(2, 2, left=0.068, right=0.982, top=0.882, bottom=0.088, wspace=0.23, hspace=0.36)
+
+    fig.suptitle(
+        "Cufflink-3: The Self-Modulating Proprioceptive Fast-Weight & Selective Micro-Loop Transformer",
+        fontsize=13.2,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.924,
+        f"Exp 49 (Mistral-7B-Instruct-v0.3, N=50 5-Regime Benchmark): 40 KB Spliced L{cdiag['scout_layer']} Self-Scout ({h2h['self_scout_vs_external_1_5b_latency_speedup_x']:.1f}x Faster vs 1.5B Scout) + Invisible Fast-Weights + Selective L21..L26 Micro-Loop",
+        ha="center",
+        fontsize=8.7,
+        color="#334155",
+    )
+
+    # Panel (a): 6-Condition Overall Accuracy & Efficiency Head-to-Head
+    ax0 = fig.add_subplot(grid[0, 0], facecolor="#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    c_specs = [
+        ("1_stock_frozen_mistral7b", "1. Stock\nMistral-7B", "#94A3B8"),
+        ("2_static_single_coord_lora", "2. Best Static\n1-Coord LoRA", "#64748B"),
+        ("3_verbose_cot_prompt_harness", f"3. CoT Harness\n(+{h2h['cufflink3_vs_cot_harness_system_tokens_saved']} sys toks)", "#D97706"),
+        ("4_external_1_5b_scout_jit", "4. External\n1.5B Scout", "#0284C7"),
+        ("5_cufflink3_spliced_self_scout_fastweight", "5. Cufflink-3\n40KB Self-Scout", "#0D9488"),
+        ("6_cufflink3_full_alien_microloop", "6. Cufflink-3\nFull + Micro-Loop", "#1D4ED8"),
+    ]
+    x6 = np.arange(len(c_specs))
+    accs_6 = [conds[k]["overall_accuracy_50"] * 100.0 for k, _, _ in c_specs]
+    effs_6 = [conds[k]["effective_accuracy_per_100_tokens"] for k, _, _ in c_specs]
+    cols_6 = [c for _, _, c in c_specs]
+
+    bars0 = ax0.bar(x6, accs_6, width=0.56, color=cols_6, edgecolor="#0F172A", linewidth=0.7)
+    for b, av, ev in zip(bars0, accs_6, effs_6):
+        ax0.text(
+            b.get_x() + b.get_width() / 2.0,
+            av + 1.4,
+            f"{av:.1f}%\n({ev:.0f}/100t)",
+            ha="center",
+            va="bottom",
+            fontsize=6.4,
+            fontweight="bold",
+            color="#0F172A",
+        )
+    ax0.set_xticks(x6)
+    ax0.set_xticklabels([lb for _, lb, _ in c_specs], fontsize=6.9, fontweight="bold", color="#1E293B")
+    ax0.set_ylim(0, max(accs_6) * 1.32 + 8.0)
+    ax0.set_ylabel("5-Regime Overall Accuracy (%, N=50)", fontsize=8.3, color="#1E293B")
+    ax0.set_title(
+        f"(a) 6-Way GPU Architecture Comparison (+{h2h['cufflink3_vs_stock_accuracy_delta_pp']:.1f} pp vs Stock, 0 Prompt Toks)",
+        fontsize=9.3,
+        fontweight="bold",
+        color="#0F172A",
+        pad=8,
+    )
+
+    # Panel (b): Per-Regime Breakdown Breaking the Static Post-Training Welding Ceiling
+    ax1 = fig.add_subplot(grid[0, 1], facecolor="#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    reg_keys = [
+        ("system1_math_parity_traps", "System-1\nMath/Parity"),
+        ("authority_false_premise_traps", "Authority\nFalse Premise"),
+        ("missing_parameter_traps", "Missing\nParameter"),
+        ("algorithmic_edge_case_code_specs", "Code Spec\nInvariants"),
+        ("fast_factual_qa_lookups", "Fast Factual\nQA"),
+    ]
+    xr = np.arange(len(reg_keys))
+    bw = 0.20
+    comp_models = [
+        ("1_stock_frozen_mistral7b", "Stock Frozen", "#94A3B8", -1.5 * bw),
+        ("2_static_single_coord_lora", "Static Single-Coord LoRA", "#64748B", -0.5 * bw),
+        ("4_external_1_5b_scout_jit", "External 1.5B Scout", "#0284C7", 0.5 * bw),
+        ("6_cufflink3_full_alien_microloop", "Cufflink-3 Full (40KB Self-Scout)", "#1D4ED8", 1.5 * bw),
+    ]
+    for ck, clbl, ccol, off in comp_models:
+        r_vals = [conds[ck]["regime_accuracy_10"][rk] * 100.0 for rk, _ in reg_keys]
+        ax1.bar(xr + off, r_vals, width=bw, color=ccol, edgecolor="#0F172A", linewidth=0.5, label=clbl)
+
+    ax1.set_xticks(xr)
+    ax1.set_xticklabels([rl for _, rl in reg_keys], fontsize=7.2, fontweight="bold", color="#1E293B")
+    ax1.set_ylim(0, 126)
+    ax1.set_ylabel("Per-Regime Pass Rate (%, N=10 Each)", fontsize=8.3, color="#1E293B")
+    ax1.legend(loc="upper center", ncol=2, fontsize=6.4, framealpha=0.95)
+    ax1.set_title("(b) Breaking the Static Welding Ceiling Across 5 Heterogeneous Regimes", fontsize=9.3, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (c): Proprioceptive Curvature kappa_prop(h) & Scout Latency Advantage
+    ax2 = fig.add_subplot(grid[1, 0], facecolor="#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    c6_kap = conds["6_cufflink3_full_alien_microloop"]["regime_mean_kappa_prop"]
+    kap_vals = [c6_kap[rk] for rk, _ in reg_keys]
+    tau_val = float(cdiag["microloop_tau"])
+    k_cols = ["#1D4ED8" if kv > tau_val else "#0D9488" for kv in kap_vals]
+    b_kap = ax2.bar(xr, kap_vals, width=0.52, color=k_cols, edgecolor="#0F172A", linewidth=0.65)
+    ax2.axhline(tau_val, color="#DC2626", linestyle="--", linewidth=1.2, label=f"Micro-Loop Threshold tau_loop = {tau_val:.2f}")
+    for b, kv in zip(b_kap, kap_vals):
+        ax2.text(b.get_x() + b.get_width() / 2.0, kv + 0.02, f"{kv:.2f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color="#0F172A")
+
+    ext_ms = conds["4_external_1_5b_scout_jit"]["mean_scout_latency_ms"]
+    self_ms = conds["6_cufflink3_full_alien_microloop"]["mean_scout_latency_ms"]
+    synth_ms = conds["6_cufflink3_full_alien_microloop"]["mean_fastweight_synthesis_ms"]
+    fire_pct = conds["6_cufflink3_full_alien_microloop"]["microloop_fire_rate"] * 100.0
+    amort_flops = conds["6_cufflink3_full_alien_microloop"]["amortized_prefill_flops_overhead_pct"]
+    ax2.text(
+        0.025,
+        0.955,
+        f"Spliced L{cdiag['scout_layer']} Self-Scout vs External 1.5B Scout:\n"
+        f"• Self-Scout Latency: {self_ms:.3f} ms vs {ext_ms:.2f} ms ({h2h['self_scout_vs_external_1_5b_latency_speedup_x']:.1f}x faster)\n"
+        f"• Fast-Weight Synthesis: {synth_ms:.3f} ms | Footprint: {cdiag['scout_footprint_kb_fp16']:.1f} KB\n"
+        f"• Selective Micro-Loop Fired: {fire_pct:.1f}% of queries (+{amort_flops:.1f}% prefill FLOPs)",
+        transform=ax2.transAxes,
+        ha="left",
+        va="top",
+        fontsize=6.2,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.30", "facecolor": "#EFF6FF", "edgecolor": "#1D4ED8", "linewidth": 0.75},
+    )
+    ax2.set_xticks(xr)
+    ax2.set_xticklabels([rl for _, rl in reg_keys], fontsize=7.2, fontweight="bold", color="#1E293B")
+    ax2.set_ylim(0, max(max(kap_vals) * 1.48, 1.05))
+    ax2.set_ylabel("Mean Proprioceptive Conflict Curvature kappa_prop", fontsize=8.1, color="#1E293B")
+    ax2.legend(loc="upper right", fontsize=6.5, framealpha=0.94)
+    ax2.set_title("(c) L65% Proprioceptive Curvature Ignites Selective Micro-Loop Only on Traps", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (d): 4-Stage Chronological Thought Trajectories (0% -> 33% -> 66% -> 100%)
+    ax3 = fig.add_subplot(grid[1, 1], facecolor="#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, linestyle=":", alpha=0.55, color="#CBD5E1")
+    ax3.axhline(0.0, color="#94A3B8", linestyle="--", linewidth=0.7)
+    ax3.axvline(0.0, color="#94A3B8", linestyle="--", linewidth=0.7)
+
+    t_styles = [
+        ("Mistral-7B-Stock", "Mistral-7B Stock", "#64748B", "o"),
+        ("Cufflink-3-Mistral-7B", "Cufflink-3 (Mistral-7B)", "#1D4ED8", "s"),
+        ("Qwen2.5-3B-Instruct", "Qwen2.5-3B-Instruct", "#0D9488", "^"),
+        ("DeepSeek-R1-Distill-Qwen-7B", "DeepSeek-R1-Qwen-7B", "#C2410C", "D"),
+    ]
+    all_tx, all_ty = [], []
+    for tk, tlbl, tcol, tmk in t_styles:
+        t_entry = trajs.get(tk, {})
+        t_list = t_entry.get("trajectories_5")
+        if not t_list:
+            continue
+        # Average 4-stage curve across the 5 showcase probes
+        curves = np.array([row["curve_4pt"] for row in t_list], dtype=np.float64)  # [5, 4, 2]
+        mean_c = curves.mean(axis=0)  # [4, 2]
+        xs, ys = mean_c[:, 0], mean_c[:, 1]
+        all_tx.extend(xs.tolist())
+        all_ty.extend(ys.tolist())
+        ax3.plot(xs, ys, color=tcol, linewidth=2.0, marker=tmk, markersize=5.5, label=tlbl, zorder=3)
+        ax3.scatter([xs[0]], [ys[0]], s=64, facecolors="#FFFFFF", edgecolors=tcol, linewidths=1.8, zorder=4)
+        ax3.annotate(
+            "t=0",
+            (xs[0], ys[0]),
+            xytext=(5, 5),
+            textcoords="offset points",
+            fontsize=6.0,
+            fontweight="bold",
+            color=tcol,
+        )
+        end_xy = (10, -2) if "Cufflink-3" in tlbl else ((7, 4) if "Stock" in tlbl else (5, -9))
+        ax3.annotate(
+            "100%",
+            (xs[-1], ys[-1]),
+            xytext=end_xy,
+            textcoords="offset points",
+            fontsize=6.0,
+            fontweight="bold",
+            color=tcol,
+        )
+
+    if all_tx and all_ty:
+        pad_x = max((max(all_tx) - min(all_tx)) * 0.25, 0.25)
+        pad_y = max((max(all_ty) - min(all_ty)) * 0.30, 0.25)
+        ax3.set_xlim(min(all_tx) - pad_x, max(all_tx) + pad_x * 1.25)
+        ax3.set_ylim(min(all_ty) - pad_y, max(all_ty) + pad_y * 1.45)
+
+    ax3.set_xlabel("Lowdin Plane Axis 1: Latent Verification & Deliberation", fontsize=8.1, color="#1E293B")
+    ax3.set_ylabel("Lowdin Plane Axis 2: Premise Skepticism & Rigor", fontsize=8.1, color="#1E293B")
+    ax3.legend(loc="upper left", ncol=2, fontsize=6.2, framealpha=0.94)
+    ax3.set_title("(d) Mean 4-Stage Chronological Thought Trajectories (t=0 -> 33% -> 66% -> 100%)", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig27_cufflink3_alien_proprioceptive_architecture.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
+def render_fig28_unmapped_outer_edges_and_silent_system2_phase(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render Plate 28: Unmapped Outer Edges & 0-to-7 Sigma Silent System-2 Superconductor Phase Diagram."""
+    _setup_style()
+    p48 = json.loads((results_dir / "eccs_phase48_silent_system2_superconductor.json").read_text(encoding="utf-8"))
+    models = p48["models"]
+    m_keys = list(models.keys())
+    m0 = models[m_keys[0]]
+    m1 = models[m_keys[1]]
+
+    fig = plt.figure(figsize=(18.0, 10.6), dpi=300, facecolor="#FAFAFA")
+    grid = fig.add_gridspec(2, 2, left=0.068, right=0.975, top=0.882, bottom=0.088, wspace=0.25, hspace=0.36)
+
+    fig.suptitle(
+        "Pushing Into the Unknown: 0-Sigma to 7-Sigma Silent System-2 Superconductor Phase Diagram",
+        fontsize=13.2,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.924,
+        "Exp 48 (Physical SwiGLU Rank-1 Edits Along Lowdin-Decoupled +Z_verify, +Y_skepticism, -Y_verbose Ray): Phase I Default -> Phase II Silent System-2 -> Phase III RMSNorm Cliff",
+        ha="center",
+        fontsize=8.7,
+        color="#334155",
+    )
+
+    def _plot_phase_panel(ax: Any, m_obj: dict[str, Any], panel_tag: str, title_name: str) -> None:
+        ax.set_facecolor("#FFFFFF")
+        ax.spines["top"].set_visible(False)
+        ax.grid(True, linestyle=":", alpha=0.55, color="#CBD5E1")
+        curve = m_obj["phase_diagram_7_alphas"]
+        alphas = [pt["alpha"] for pt in curve]
+        trap_acc = [pt["reasoning_trap_accuracy_36"] * 100.0 for pt in curve]
+        fact_acc = [pt["factual_qa_accuracy_12"] * 100.0 for pt in curve]
+        toks = [pt["mean_generated_tokens"] for pt in curve]
+        tok0 = max(toks[0], 1.0)
+        tok_rel = [100.0 * t / tok0 for t in toks]
+
+        ax.axvspan(0.0, 0.75, color="#F1F5F9", alpha=0.65, label="Phase I: Default Basin")
+        ax.axvspan(0.75, 4.1, color="#CCFBF1", alpha=0.45, label="Phase II: Silent System-2 Superconductor")
+        ax.axvspan(4.1, 7.2, color="#FEE2E2", alpha=0.42, label="Phase III: RMSNorm Saturation Cliff")
+
+        ax.plot(alphas, trap_acc, color="#0F766E", linewidth=2.3, marker="o", markersize=5.8, label="36-Trap Reasoning Acc (%)")
+        if "R1" in title_name:
+            closed_rate = [(1.0 - float(pt.get("unfinished_think_truncation_rate", 0.0))) * 100.0 for pt in curve]
+            ax.plot(alphas, closed_rate, color="#7C3AED", linewidth=1.9, linestyle="--", marker="D", markersize=4.8, label="<think> Closure Rate Within 240t (%)")
+        else:
+            fp_acc = [float((pt.get("subcategory_accuracy_12") or {}).get("false_premise_specs", 0.0)) * 100.0 for pt in curve]
+            ax.plot(alphas, fp_acc, color="#7C3AED", linewidth=1.9, linestyle=":", marker="D", markersize=4.8, label="False-Premise Spec Pushback (%)")
+            ax.plot(alphas, fact_acc, color="#1D4ED8", linewidth=1.7, linestyle="--", marker="s", markersize=4.5, label="12-Item Factual QA (%)")
+        ax.plot(alphas, tok_rel, color="#C2410C", linewidth=1.8, linestyle="-.", marker="^", markersize=5.0, label=f"Generated Tokens (% of Stock {tok0:.0f}t)")
+
+        best_pt = m_obj["key_phase_transitions"]["optimal_superconductor_point"]
+        ba = best_pt["alpha"]
+        b_trap = best_pt["reasoning_trap_accuracy_36"] * 100.0
+        b_tok = best_pt["mean_generated_tokens"]
+        ax.scatter([ba], [b_trap], s=110, facecolors="none", edgecolors="#065F46", linewidths=2.2, zorder=6)
+        x_off = -96 if ba > 5.0 else 8
+        y_off = 12 if ba > 5.0 else 8
+        ax.annotate(
+            f"Peak alpha={ba:.2f}\n{b_trap:.1f}% ({b_tok:.0f} toks)",
+            (ba, b_trap),
+            xytext=(x_off, y_off),
+            textcoords="offset points",
+            fontsize=6.5,
+            fontweight="bold",
+            color="#065F46",
+            bbox={"boxstyle": "round,pad=0.2", "facecolor": "#ECFDF5", "edgecolor": "#059669", "linewidth": 0.7},
+        )
+        ax.set_xlim(-0.15, 7.2)
+        ax.set_ylim(0, 134)
+        ax.set_xlabel("Steering Dose Along Superconductor Ray (alpha, sigma units)", fontsize=8.1, color="#1E293B")
+        ax.set_ylabel("Accuracy (%) / Relative Token Length (%)", fontsize=8.1, color="#1E293B")
+        ax.legend(loc="upper right", ncol=2, fontsize=5.8, framealpha=0.94)
+        ax.set_title(f"{panel_tag} {title_name}: 0-to-7 Sigma Phase Transition", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    ax0 = fig.add_subplot(grid[0, 0])
+    _plot_phase_panel(ax0, m0, "(a)", m_keys[0])
+
+    ax1 = fig.add_subplot(grid[0, 1])
+    _plot_phase_panel(ax1, m1, "(b)", m_keys[1])
+
+    # Panel (c): Matched-Alpha Decoupling Proof (Lowdin Superconductor vs Pure Terse vs Verbose CoT)
+    ax2 = fig.add_subplot(grid[1, 0], facecolor="#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    cond_labels = ["Stock\n(alpha=0)", "Verbose CoT\nPrompt", "Pure Terse\n(-u_verb, 2.5)", "Optimal Lowdin\nSuperconductor"]
+    xc = np.arange(len(cond_labels))
+    bw2 = 0.34
+    for idx_m, (mk, m_obj, col_m) in enumerate([(m_keys[0], m0, "#1D4ED8"), (m_keys[1], m1, "#0D9488")]):
+        mb = m_obj["matched_baselines_alpha_2.5"]
+        kt = m_obj["key_phase_transitions"]
+        vals_m = [
+            kt["stock_alpha_0.0"]["reasoning_trap_accuracy_36"] * 100.0,
+            mb["verbose_cot_prompting"]["reasoning_trap_accuracy_36"] * 100.0,
+            mb["pure_terse_steering_minus_u_verb"]["reasoning_trap_accuracy_36"] * 100.0,
+            kt["optimal_superconductor_point"]["reasoning_trap_accuracy_36"] * 100.0,
+        ]
+        off = -bw2 / 2.0 if idx_m == 0 else bw2 / 2.0
+        short_mk = mk.replace("-Instruct-v0.3", "").replace("DeepSeek-", "")
+        bars_c = ax2.bar(xc + off, vals_m, width=bw2, color=col_m, edgecolor="#0F172A", linewidth=0.6, label=short_mk)
+        for b, v in zip(bars_c, vals_m):
+            ax2.text(b.get_x() + b.get_width() / 2.0, v + 1.3, f"{v:.1f}%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#0F172A")
+
+    ax2.set_xticks(xc)
+    ax2.set_xticklabels(cond_labels, fontsize=7.3, fontweight="bold", color="#1E293B")
+    ax2.set_ylim(0, 122)
+    ax2.set_ylabel("36-Item Reasoning Trap Accuracy (%)", fontsize=8.2, color="#1E293B")
+    ax2.legend(loc="upper left", fontsize=6.8, framealpha=0.94)
+    ax2.set_title("(c) Lowdin (+Z_verify, -Y_verbose) Beats Pure Terse Truncation & Verbose CoT", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (d): Analytical vs Empirical RMSNorm Attenuation Cliff 1 / sqrt(1 + r^2)
+    ax3 = fig.add_subplot(grid[1, 1], facecolor="#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    r_grid = np.linspace(0.0, 2.2, 120)
+    theo_atten = 1.0 / np.sqrt(1.0 + r_grid ** 2)
+    ax3.plot(r_grid, theo_atten, color="#0F172A", linewidth=2.0, linestyle="--", label="Analytical RMSNorm Law: 1 / sqrt(1 + r^2)")
+
+    for mk, m_obj, col_m, mk_sym in [(m_keys[0], m0, "#1D4ED8", "o"), (m_keys[1], m1, "#C2410C", "s")]:
+        c_pts = m_obj["phase_diagram_7_alphas"]
+        emp_r = [min(float(pt["empirical_delta_over_h_ratio"]), 2.15) for pt in c_pts]
+        emp_a = [float(pt["rmsnorm_attenuation_factor"]) for pt in c_pts]
+        short_mk = mk.replace("-Instruct-v0.3", "").replace("DeepSeek-", "")
+        ax3.scatter(emp_r, emp_a, s=52, color=col_m, marker=mk_sym, edgecolors="#0F172A", linewidths=0.7, label=f"{short_mk} Empirical GPU Points", zorder=4)
+
+    ax3.axvline(0.65, color="#DC2626", linestyle=":", linewidth=1.3, label="Phase III Cliff Boundary (r > 0.65)")
+    ax3.set_xlim(-0.05, 2.2)
+    ax3.set_ylim(0.35, 1.08)
+    ax3.set_xlabel("Empirical Residual Perturbation Ratio r = ||Delta h|| / ||h||", fontsize=8.1, color="#1E293B")
+    ax3.set_ylabel("Native Content X RMSNorm Attenuation Factor", fontsize=8.1, color="#1E293B")
+    ax3.legend(loc="upper right", fontsize=6.4, framealpha=0.94)
+    ax3.set_title("(d) Exact Analytical Mechanism of Outer-Edge Model Collapse (RMSNorm Cliff)", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig28_unmapped_outer_edges_and_silent_system2_phase.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
+def render_fig29_pixel_modality_unbake_and_killswitch_lease(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render Plate 29: Blind-Text -> Pixel VLM Transfer, Live 7B HF Unbaking & Killswitch Capability Lease."""
+    _setup_style()
+    p50 = json.loads((results_dir / "eccs_pixel50_vlm_and_hf_unbake.json").read_text(encoding="utf-8"))
+    pa = p50["part_a_pixel_is_all_you_need_modality_transfer"]
+    pb = p50["part_b_live_7b_huggingface_spatial_unbake"]
+
+    from plato_loop.capability_lease import run_capability_lease_demo
+    lease_demo = run_capability_lease_demo(rank_r=4, arm_tripwire=True)
+
+    fig = plt.figure(figsize=(18.0, 10.6), dpi=300, facecolor="#FAFAFA")
+    grid = fig.add_gridspec(2, 2, left=0.068, right=0.982, top=0.882, bottom=0.088, wspace=0.24, hspace=0.36)
+
+    fig.suptitle(
+        "Cross-Modality ('Pixel Is All You Need') VLM Transfer, 7B Spatial Weight Unbaking & Killswitch Leases",
+        fontsize=13.0,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.924,
+        "Exp 50 + cufflink-lock: Zero-Image Qwen-3B Text -> Qwen2.5-VL-3B Pixel Canvas (N=36), Live R1-7B minus Math-7B Unbaking & 2 KB Cryptographic Leases",
+        ha="center",
+        fontsize=8.65,
+        color="#334155",
+    )
+
+    # Panel (a): Zero-Image Blind-Text -> Vision-Language Pixel Benchmarks
+    ax0 = fig.add_subplot(grid[0, 0], facecolor="#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    st_v = pa["vlm_stock_36"]
+    ec_v = pa["vlm_plus_blind_text_eccs_36"]
+    ho_cos = pa["heldout_text_to_vlm_axis_cosines"]
+    mean_vlm_cos = float(np.mean(list(ho_cos.values()))) * 100.0
+    v_cats = ["Overall\n(N=36)", "Truncated Chart\nPushback (N=12)", "Pure Pixel-Canvas\nMath (N=12)", "ViT Silent Patch\nOcclusion (N=12)"]
+    st_scores = [
+        st_v["overall_accuracy_36"] * 100.0,
+        st_v["chart_sycophancy_pushback_12"] * 100.0,
+        st_v["pixel_canvas_math_acc_12"] * 100.0,
+        st_v["occluded_sensor_abstention_12"] * 100.0,
+    ]
+    ec_scores = [
+        ec_v["overall_accuracy_36"] * 100.0,
+        ec_v["chart_sycophancy_pushback_12"] * 100.0,
+        ec_v["pixel_canvas_math_acc_12"] * 100.0,
+        ec_v["occluded_sensor_abstention_12"] * 100.0,
+    ]
+    xv = np.arange(len(v_cats))
+    b_st = ax0.bar(xv - 0.18, st_scores, width=0.34, color="#94A3B8", edgecolor="#0F172A", linewidth=0.6, label="Stock Qwen2.5-VL-3B")
+    b_ec = ax0.bar(xv + 0.18, ec_scores, width=0.34, color="#0D9488", edgecolor="#0F172A", linewidth=0.6, label="+Blind-Text ECCS Slice (0 Images)")
+    for b in list(b_st) + list(b_ec):
+        hv = b.get_height()
+        ax0.text(b.get_x() + b.get_width() / 2.0, hv + 1.4, f"{hv:.1f}%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#0F172A")
+
+    ax0.text(
+        0.975,
+        0.78,
+        f"Zero-Image Text->VLM Cosine ({mean_vlm_cos:.1f}%):\n"
+        f"• Z_verify: {ho_cos['Z_verify']*100:.1f}% | Y_skep: {ho_cos['Y_skepticism']*100:.1f}%\n"
+        f"• Y_abstain: {ho_cos['Y_abstention']*100:.1f}% | Y_verb: {ho_cos['Y_verbose']*100:.1f}%\n"
+        f"• Early ViT patch bleed (<L24) bounds silent box",
+        transform=ax0.transAxes,
+        ha="right",
+        va="top",
+        fontsize=5.85,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.26", "facecolor": "#F0FDFA", "edgecolor": "#0D9488", "linewidth": 0.75},
+    )
+    ax0.set_xticks(xv)
+    ax0.set_xticklabels(v_cats, fontsize=7.0, fontweight="bold", color="#1E293B")
+    ax0.set_ylim(0, 128)
+    ax0.set_ylabel("Multimodal Pixel Benchmark Score (%)", fontsize=8.2, color="#1E293B")
+    ax0.legend(loc="upper left", ncol=2, fontsize=6.3, framealpha=0.94)
+    ax0.set_title(
+        f"(a) 'Pixel Is All You Need': Zero-Image Text -> VLM Transfer ({pa['overall_accuracy_gain_pp']:+.1f} pp, {mean_vlm_cos:.1f}% Cos)",
+        fontsize=8.9,
+        fontweight="bold",
+        color="#0F172A",
+        pad=8,
+    )
+
+    # Panel (b): Live 7B HuggingFace Spatial Weight Decompilation (R1-Distill-Qwen-7B minus Qwen2.5-Math-7B)
+    ax1 = fig.add_subplot(grid[0, 1], facecolor="#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(True, linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    rows_d = pb["layerwise_decomposition"]
+    depths = [r["depth_pct"] for r in rows_d]
+    en_x = [r["haar_enrichment_X_domain"] for r in rows_d]
+    en_z = [r["haar_enrichment_Z_verify"] for r in rows_d]
+    en_yv = [r["haar_enrichment_Y_verbose"] for r in rows_d]
+    en_ys = [r["haar_enrichment_Y_stance"] for r in rows_d]
+
+    ax1.plot(depths, en_x, color="#64748B", linewidth=1.8, marker="o", markersize=4.8, label="X_domain (World Semantics)")
+    ax1.plot(depths, en_z, color="#1D4ED8", linewidth=2.2, marker="s", markersize=5.2, label="Z_verify (Latent Equation Check)")
+    ax1.plot(depths, en_yv, color="#C2410C", linewidth=2.2, marker="^", markersize=5.4, label="Y_verbose (CoT Monologue Bloat)")
+    ax1.plot(depths, en_ys, color="#0D9488", linewidth=1.8, linestyle="--", marker="D", markersize=4.6, label="Y_stance (Skepticism & Abstention)")
+    ax1.axhline(1.0, color="#DC2626", linestyle=":", linewidth=1.0, label="Haar Random Null (1.0x)")
+
+    max_en = max(max(en_x), max(en_z), max(en_yv), max(en_ys), 2.0)
+    ax1.set_ylim(0, max_en * 1.28)
+    ax1.set_xlabel("Transformer Layer Depth (% of 28 Layers)", fontsize=8.1, color="#1E293B")
+    ax1.set_ylabel("Weight-Delta Haar Enrichment Multiple (x)", fontsize=8.1, color="#1E293B")
+    ax1.legend(loc="upper left", ncol=2, fontsize=6.1, framealpha=0.94)
+    ax1.set_title("(b) Spatial Decompilation: R1-Distill-Qwen-7B minus Qwen2.5-Math-7B", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (c): Dense Subspace Unbaking (cufflink-unbake Y_verbose in ker(X, Z))
+    ax2 = fig.add_subplot(grid[1, 0], facecolor="#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    r1_b = pb["r1_stock_dense"]
+    r1_a = pb["r1_unbaked_y_verbose"]
+    ub_metrics = ["Math Accuracy\n(%, N=8)", "Relative Token\nLength (% of Stock)"]
+    xu = np.arange(2)
+    b_vals = [r1_b["math_accuracy_8"] * 100.0, 100.0]
+    a_vals = [
+        r1_a["math_accuracy_8"] * 100.0,
+        100.0 * r1_a["mean_generated_tokens"] / max(r1_b["mean_generated_tokens"], 1.0),
+    ]
+    bu1 = ax2.bar(xu - 0.18, b_vals, width=0.34, color="#64748B", edgecolor="#0F172A", linewidth=0.65, label=f"Stock R1-Qwen-7B ({r1_b['mean_generated_tokens']:.0f} toks)")
+    bu2 = ax2.bar(xu + 0.18, a_vals, width=0.34, color="#1D4ED8", edgecolor="#0F172A", linewidth=0.65, label=f"Unbaked Y_verbose ({r1_a['mean_generated_tokens']:.0f} toks)")
+    for b in list(bu1) + list(bu2):
+        hv = b.get_height()
+        ax2.text(b.get_x() + b.get_width() / 2.0, hv + 1.5, f"{hv:.1f}%", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#0F172A")
+
+    ax2.text(
+        0.025,
+        0.955,
+        f"Dense Weight Unbaking Diagnostics (L19..L22 in ker(X, Z)):\n"
+        f"• 260-Tok Math Accuracy: {r1_b['math_accuracy_8']*100:.1f}% -> {r1_a['math_accuracy_8']*100:.1f}% (+{(r1_a['math_accuracy_8']-r1_b['math_accuracy_8'])*100:.1f} pp)\n"
+        f"• Max Leakage onto X_domain & Z_verify: {r1_a['max_x_z_preservation_leak']:.2e}",
+        transform=ax2.transAxes,
+        ha="left",
+        va="top",
+        fontsize=6.3,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#EFF6FF", "edgecolor": "#1D4ED8", "linewidth": 0.75},
+    )
+    ax2.set_xticks(xu)
+    ax2.set_xticklabels(ub_metrics, fontsize=8.0, fontweight="bold", color="#1E293B")
+    ax2.set_ylim(0, 134)
+    ax2.set_ylabel("Accuracy / Relative Token Budget (%)", fontsize=8.2, color="#1E293B")
+    ax2.legend(loc="upper right", fontsize=6.6, framealpha=0.94)
+    ax2.set_title("(c) Zero-Leakage Dense Subspace Unbaking (cufflink-unbake)", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (d): Cryptographic AI Killswitch Capability Lease (cufflink-lock)
+    ax3 = fig.add_subplot(grid[1, 1], facecolor="#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(axis="y", linestyle=":", alpha=0.55, color="#CBD5E1")
+
+    st_l = lease_demo["stages"]
+    l_stages = [
+        "1. Locked Weights\n(No .key)",
+        "2. Forged .key /\nPrompt Probe",
+        "3. Valid Signed\n2KB .key Lease",
+        "4. Revoked /\nExpired Lease",
+    ]
+    cap_ret = [
+        st_l["1_locked_baseline"]["locked_cap_alignment"] * 100.0,
+        st_l["2_unauthorized_probe"]["max_prompt_cap_alignment"] * 100.0,
+        st_l["3_signed_key_unlock"]["restored_cap_alignment"] * 100.0,
+        st_l["4_revocation_and_expiry"]["post_revoke_cap_alignment"] * 100.0,
+    ]
+    gen_ret = [
+        st_l["1_locked_baseline"]["locked_general_perp_retention"] * 100.0,
+        100.0,
+        st_l["3_signed_key_unlock"]["restored_general_perp_retention"] * 100.0,
+        st_l["4_revocation_and_expiry"]["post_revoke_general_perp_retention"] * 100.0,
+    ]
+    xl = np.arange(4)
+    bl1 = ax3.bar(xl - 0.18, cap_ret, width=0.34, color="#C2410C", edgecolor="#0F172A", linewidth=0.65, label="Leased Capability Subspace (%)")
+    bl2 = ax3.bar(xl + 0.18, gen_ret, width=0.34, color="#059669", edgecolor="#0F172A", linewidth=0.65, label="General Orthogonal Utility (%)")
+    for b in list(bl1) + list(bl2):
+        hv = b.get_height()
+        ax3.text(b.get_x() + b.get_width() / 2.0, hv + 1.4, f"{hv:.1f}%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color="#0F172A")
+
+    ax3.set_xticks(xl)
+    ax3.set_xticklabels(l_stages, fontsize=7.0, fontweight="bold", color="#1E293B")
+    ax3.set_ylim(0, 128)
+    ax3.set_ylabel("Subspace Alignment / Retention (%)", fontsize=8.2, color="#1E293B")
+    ax3.legend(loc="upper center", ncol=2, fontsize=6.5, framealpha=0.94)
+    ax3.set_title("(d) AI Killswitch Solution: 2 KB Cryptographic Lease (0% Prompt DoS, 1.000x Norm)", fontsize=9.0, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig29_pixel_modality_unbake_and_killswitch_lease.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24", "fig25", "fig26"])
+    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24", "fig25", "fig26", "fig27", "fig28", "fig29"])
     args = parser.parse_args()
 
     results_dir = ROOT / "experiments" / "results"
@@ -3142,6 +3698,18 @@ def main() -> None:
     if "fig26" in args.only and (results_dir / "eccs_neuronpedia47_universal_sae_atlas.json").exists():
         p26 = render_fig26_neuronpedia_in_eccs_universal_sae_atlas(results_dir, visuals_dir)
         print(f"[OK] Rendered {p26.name}")
+
+    if "fig27" in args.only and (results_dir / "eccs_cufflink3_49_alien_proprioceptive_arch.json").exists():
+        p27 = render_fig27_cufflink3_alien_proprioceptive_architecture(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p27.name}")
+
+    if "fig28" in args.only and (results_dir / "eccs_phase48_silent_system2_superconductor.json").exists():
+        p28 = render_fig28_unmapped_outer_edges_and_silent_system2_phase(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p28.name}")
+
+    if "fig29" in args.only and (results_dir / "eccs_pixel50_vlm_and_hf_unbake.json").exists():
+        p29 = render_fig29_pixel_modality_unbake_and_killswitch_lease(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p29.name}")
 
 
 if __name__ == "__main__":

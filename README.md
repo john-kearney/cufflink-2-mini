@@ -5,27 +5,27 @@
   </picture>
 </p>
 
-# ECCS: The Universal Coordinate System for LLM Alignment, Verification, and Control
+# ECCS & Cufflink-3: The Universal Coordinate System & Self-Modulating Proprioceptive Transformer for LLM Control
 
 <p align="center">
   <em><strong>Embeddings map what a model knows; ECCS is the universal coordinate system for how a model operates.</strong></em><br/>
-  <span>Universal weight-space coordinates for reading and editing LLM control (`cufflink-plato` v1.0.0 · Report v2.0)</span>
+  <span>Universal weight-space coordinates, outer-edge phase physics &amp; self-modulating fast-weight transformers (`cufflink-plato` v1.0.0 · Report v3.0)</span>
 </p>
 
 <p align="center">
-  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v2.0)</strong></a> ·
+  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v3.0)</strong></a> ·
   <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript</strong></a> ·
-  <a href="eccs_wiki/"><strong>ECCS Wiki &amp; WeightGit Observatory (6-Tab Studio)</strong></a> ·
-  <a href="eccs_wiki/static/brand/eccs_manifold_unbending.mp4"><strong>15s Manifold-Unbending Explainer Video</strong></a> ·
+  <a href="eccs_wiki/"><strong>ECCS Wiki &amp; WeightGit Observatory (v3.0 Studio)</strong></a> ·
+  <a href="plato_loop/cufflink3_arch.py"><strong>Cufflink-3 Proprioceptive Transformer (`cufflink3_arch.py`)</strong></a> ·
+  <a href="plato_loop/weight_decompiler.py"><strong>Spatial HF Weight Decompiler (`cufflink-unbake`)</strong></a> ·
+  <a href="plato_loop/capability_lease.py"><strong>Cryptographic Capability Lease (`cufflink-lock`)</strong></a> ·
   <a href="plato_loop/weight_clubhouse.py"><strong>WeightGit v2 &amp; Clubhouse CLI (`cufflink-wgit`)</strong></a> ·
-  <a href="plato_loop/blackbox_profiler.py"><strong>Black-Box Rosetta CLI (`cufflink-blackbox`)</strong></a> ·
-  <a href="plato_loop/eccs_atlas.py"><strong>Universal ECCS Atlas Engine</strong></a> ·
-  <a href="cartridges/"><strong>Zero-Hook `.safetensors` LoRA Cartridges</strong></a>
+  <a href="plato_loop/blackbox_profiler.py"><strong>Black-Box Rosetta CLI (`cufflink-blackbox`)</strong></a>
 </p>
 
 ![Cufflink 2-Mini Architecture & Empirical Overview](visuals/fig0_cufflink_architecture_overview.png)
 
-**Cufflink 2-Mini (`ECCS` v2.0)** establishes **The Universal Executive Control Coordinate System (`ECCS`)**: a 3D flat-bundle coordinate system (`TM = X (+) Z (+) Y`, resolving why curved world concepts $\Delta\kappa_X \neq 0$ stall global rotation while executive control unbends to $\Delta\kappa = 0$ at `99.89%` loop holonomy), **49,152-Feature Universal Neuronpedia-in-ECCS SAE Bridge** (`Gemma-Scope` `16k` + `Llama-Scope` `32k` projected into `18-D` ECCS at `19.5x` cross-species twin semantic lift), 6-tab **ECCS Wiki + WeightGit v2 & Clubhouse** studio (`eccs_wiki/`, with `wgit blame`, `O(log N)` `wgit bisect`, multi-employee squad composition, and cryptographic `.safetensors` + `WEIGHT_SBOM.json` export), `1.78 ms` zero-pass `.safetensors` LoRA Trojan scanner (`cufflink-wgit`), weight-scan-invisible `256`-channel **ECCS Anti-Abliteration Tripwire** (`0.342` static outlier AUROC vs `1.000` sparse-neuron wires), `<0.2 ms` multi-skill router (`cufflink-skill-router`), closed-API Rosetta, `.wcommit` compiler & **Two-Tier Multi-Teacher Lineage Simplex (`Claude` x `OpenAI` x `DeepSeek-R1`, `26` Live Models)** (`cufflink-blackbox`, `cufflink-drift-watch`), and `<2.5s` zero-trace Jacobian weight distillation engine across **recurrent looped Mixture-of-Experts transformers** (`thinkingmachines/Inkling-2-Mini`, `Huginn-0125`, `Ouro-2.6B`), **cross-scale open-weight stacks** (`410M` `Pythia` pretraining steps and `1.5B` `SmolLM2`/`Qwen` up to `70B` `Llama`), and **`27+` live proprietary & hosted frontier endpoints** (`47+` profiled checkpoints across OpenAI `GPT-6.2/6.1/5.6` & `GPT-OSS-120B`, Anthropic `Claude Opus/Fable` distills, `DeepSeek-V4 Pro`, `DeepSeek-R1 0528`, `GLM-5.4`, `Kimi K2.7-Code/K2.6`, `MiniMax M4/M2.5`, `Qwen3-Coder-Next/235B`, `Mistral Small 4 119B`, `Devstral 2 123B`, `Llama-4 Maverick`, `Qwen2.5`, `Phi-4`, `Gemma-2`, `OLMo-2`, `SmolLM2`, and `Inkling`).
+**Cufflink-3 & ECCS (`v3.0`)** establishes **The Universal Executive Control Coordinate System (`ECCS`)** and culminates in **`Cufflink-3` (`plato_loop/cufflink3_arch.py`)**, a self-modulating proprioceptive fast-weight transformer (`46.0% -> 62.0%` `+16.0 pp` on `N=50` 5-regime traps, `40 KB` `1.84 ms` spliced `65%`-depth Self-Scout = `19.9x` faster than an external `1.5B` scout, `<1.0 ms` invisible `SwiGLU` fast-weight synthesis with `0` prompt tokens, and selective `6`-layer micro-looping at `+10.9%` amortized prefill FLOPs). Built atop a 3D flat-bundle coordinate system (`TM = X (+) Z (+) Y`, resolving why curved world concepts $\Delta\kappa_X \neq 0$ stall global rotation while executive control unbends to $\Delta\kappa = 0$ at `99.89%` loop holonomy), `v3.0` also maps the uninhabited **`0\sigma..7\sigma` Silent System-2 Superconductor Outer Edge** and analytical `RMSNorm` saturation cliff $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$, proves **`98.05%` zero-image `Text -> Vision-Language` modality invariance** (`+33.3 pp` pixel benchmark gain, `0% -> 100%` misleading chart pushback), ships live **`7B` HuggingFace spatial weight unbaking** (`cufflink-unbake`: `75.0% -> 87.5%` `R1-Qwen-7B` math accuracy at `1.00e-08` `X/Z` leak), answers mandatory **AI killswitch** governance without cloud spyware or prompt-DoS surfaces via **`2 KB` HMAC-SHA256 Haar-nullspace capability leases** (`cufflink-lock`) and zero-slider engineer diff cloning (`wgit learn-from-diffs`), ports **49,152 Neuronpedia SAE features** (`19.5x` twin lift), and unifies **WeightGit v2**, `1.78 ms` Trojan scanning, `256`-ch Anti-Abliteration Tripwires (`0.342` scan AUROC), and a **26-model Multi-Teacher Lineage Simplex** across **`47+` open-weight, Vision-Language, recurrent looped MoE (`Inkling-2-Mini`), and live frontier API checkpoints**.
 
 ---
 
@@ -44,7 +44,7 @@ $$
 h^{(t^{\ast})}(s \oplus q) = \mu^{(t^{\ast})} + \underbrace{x_{\text{content}}(q)}_{\text{Content Manifold }(X)} + \underbrace{z_{\text{verify}}(q)}_{\text{Algorithmic Operator }(Z)} + \underbrace{y_{\text{ECCS}}(s)}_{\text{Executive Stance }(Y)} + \underbrace{\ell_{\text{lex}}(s)}_{\text{Prompt-Token Echo}} + \underbrace{I(s, q)}_{\text{Conditional Coupling}} + \varepsilon
 $$
 
-Building directly on the **ECCS** coordinate atlas **with zero target training gradients** unifies `24` empirical pillars across `47+` checkpoints (`47` GPU & Frontier experiments):
+Building directly on the **ECCS** coordinate atlas **with zero target training gradients** unifies `28` empirical pillars across `48+` checkpoints (`50` GPU & Frontier experiments):
 
 | Pillar | Architecture Span | Key Quantitative Result | Module / Script |
 | :--- | :--- | :--- | :--- |
@@ -72,6 +72,10 @@ Building directly on the **ECCS** coordinate atlas **with zero target training g
 | **22. Two-Tier Multi-Teacher Lineage Simplex & `Claude` x `OpenAI` x `R1` Venn (`26` Live Models)** | `26` live endpoints (`1,003` total completions across `Exp 45` + `Exp 46`): `5` OpenAI teachers (`GPT-6.2 Sol/Astra`, `6.1 Terra`, `5.6 Sol`, `GPT-OSS-120B`), `Claude Opus/Fable` distills, `R1-671B`, `6` native controls, + `11` Chinese coding/frontier models | **Tier-2 / Matched-Base Ground-Truth Proof:** Across all `3` verified Claude-distilled checkpoints vs `6` native controls, matched base subtraction achieves **`1.000` blind AUROC** (`Qwen3.8-27B`: `2.7%` Stock -> `25.4%` Claude-Fable [`95.6%` conf]; `Gemma-4-26B Opus`: `62.7%` Claude [`98.8%` conf]; cross-family shift `cos = +0.440`), complementing White-Box `Entry X_RSA = 0.31` $\perp$ `75% Y_Cov = 0.927`. **4-Pole De-Confounding:** Adding OpenAI + full `8-D` ECCS overturns 1-D Claude false positives, exonerating **`Kimi K2.7-Code` (`14.5%` Claude / `55.5%` Native, `13.6%` conf)** and showing **`GLM-5.4` (`76.3%` OpenAI `GPT-5.6 Sol`, `p = 0.003`)** and **`Qwen3-Coder` (`71.6%` OpenAI `GPT-6.1 Terra`, `p = 0.002`)** align with OpenAI, leaving only **`Kimi K2.6` (`44.7%` Claude, `76.9%` conf, `p = 0.232` probable cause)**. | [`experiments/46_eccs_openai_claude_r1_mixture_venn.py`](experiments/46_eccs_openai_claude_r1_mixture_venn.py), [`experiments/45_claude_code_distillation_mythbuster_forensics.py`](experiments/45_claude_code_distillation_mythbuster_forensics.py) |
 | **23. Universal `Neuronpedia-in-ECCS` Sparse Autoencoder Bridge (`49,152` Real SAE Features)** | `google/gemma-scope-2b-pt-res` (`16,384` L20 SAE features, `d=2304`) + `fnlp/Llama3_1-8B-Base-LXR-8x` (`32,768` L24 SAE features, `d=4096`) + `Qwen2.5-3B` recipient (`d=2048`) | Projects all `49,152` public Neuronpedia SAE decoder vectors and `48,979` official English descriptions into `18-D` `(X_6, Z_6, Y_6)` ECCS: **`1.601x` Haar enrichment on `Gemma-Scope` (`3,546` > Haar99, `z = 231.71`)** and **`1.861x` on `Llama-Scope` (`9,187` > Haar99, `z = 468.74`)**. Zero-training `O(d)` Procrustes + `18-D` ECCS matching pairs cross-species SAE twins at **`19.47x` official Neuronpedia description TF-IDF lift (`z = +8.18, p = 2.8e-16`, `0.850` ECCS cos)**, while single-atom compilation into `Qwen2.5-3B` preserves `100.0%` factual QA (`+8.3 pp` stepwise). | [`experiments/47_port_neuronpedia_saes_into_eccs.py`](experiments/47_port_neuronpedia_saes_into_eccs.py), [`eccs_wiki/static/neuronpedia_eccs_index.json`](eccs_wiki/static/neuronpedia_eccs_index.json) |
 | **24. `WeightGit v2` Forensics (`blame`, `bisect`, Squad Trunk & Cryptographic `WEIGHT_SBOM` `.zip`)** | `Mistral-7B`, `Llama-3.1-8B`, `Qwen2.5-3B`, `SmolLM2-1.7B` (`plato_loop/weight_clubhouse.py` + REST Studio) | Adds sub-millisecond **`wgit blame`** (`100%` per-axis commit share attribution + pre/post-Lowdin cross-author interference `<1e-6`), **`O(log N)` `wgit bisect`** (`<1 ms` binary search isolating regression commits), **multi-employee Clubhouse squad composition** (`wgit team-compose`), and real `<25 ms` downloadable HuggingFace `PEFT` `.zip` bundles (`adapter_model.safetensors` + `WEIGHT_SBOM.json` + optional `Exp 44` `256`-ch Anti-Abliteration Tripwire). | [`plato_loop/weight_clubhouse.py`](plato_loop/weight_clubhouse.py), [`eccs_wiki/server.py`](eccs_wiki/server.py), [`tests_e2e/test_weightgit_v2.py`](tests_e2e/test_weightgit_v2.py) |
+| **25. `Cufflink-3`: Self-Modulating Proprioceptive Fast-Weight & Micro-Loop Transformer** | `Mistral-7B-Instruct-v0.3` (`40.02 KB` Spliced `L21` Self-Scout vs `Qwen2.5-1.5B` External Scout, `N=50` 5-Regime Benchmark) + `5`-Model `4`-Stage Trajectories | Splicing a **`40.02 KB` Lowdin Proprioceptive Self-Scout** onto `65%` depth (`L21`) reads `5` hazard/demand sensors + conflict curvature $\kappa_{\text{prop}}$ in **`1.84 ms`** (**`19.9x` faster & `+8.0 pp` higher** than a `36.67 ms` external `1.5B` scout [`54.0%`]), synthesizes bespoke rank-1 `L22..L27` `SwiGLU` fast-weights in **`0.985 ms` (`0` prompt tokens)**, and fires a damped `6`-layer micro-loop (`\gamma = 0.62`, `+10.9%` amortized FLOPs) strictly when $\kappa_{\text{prop}} > 0.48$, lifting 5-regime accuracy **`46.0%` (Stock) / `50.0%` (`+518`-tok CoT) / `58.0%` (Static LoRA) -> `62.0%` (`+16.0 pp`, `4.65x` higher eff/100t than CoT)** while lifting System-1 math/parity **`10.0% -> 40.0%`**. | [`plato_loop/cufflink3_arch.py`](plato_loop/cufflink3_arch.py), [`experiments/49_cufflink3_proprioceptive_fastweight_transformer.py`](experiments/49_cufflink3_proprioceptive_fastweight_transformer.py) |
+| **26. `0\sigma..7\sigma` Silent System-2 Superconductor Outer Edge & Analytical `RMSNorm` Cliff** | `Mistral-7B-Instruct-v0.3` & `DeepSeek-R1-Distill-Qwen-7B` (`14`-point physical `SwiGLU` sweep `0\sigma..7\sigma`) | Decoupling `(+Z_verify, +Y_skepticism, -Y_verbose)` via Lowdin $S^{-1/2}$ (`<1e-15` dot) into the uninhabited outer orthant reveals **Phase II (`3.5\sigma` Silent System-2 Superconductor)**: lifts `Mistral-7B` false-premise rejection **`58.3% -> 75.0%` (`+16.7 pp`)** at **`2.73x` higher acc/100t than Verbose CoT** (`16.65` vs `6.09`, `100%` factual QA) and rescues `240`-tok `<think>`-trapped `R1-Qwen-7B` (`0.0% -> 8.3%`, `16.7%` math traps), while empirical residual attenuation tracks the exact analytical **`RMSNorm` saturation law $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$** (`1.000 -> 0.921 -> 0.760`). | [`experiments/48_silent_system2_extreme_phase_diagram.py`](experiments/48_silent_system2_extreme_phase_diagram.py) |
+| **27. *"Pixel Is All You Need"* Zero-Image `Text -> VLM` Transfer & Live `7B` HF Spatial Unbaking** | Blind `Qwen2.5-3B-Instruct` (`0` images) -> `Qwen2.5-VL-3B-Instruct` (`36` PIL pixel benchmarks) + `R1-Distill-Qwen-7B` minus `Qwen2.5-Math-7B` (`cufflink-unbake`) | Zero-image plain-ASCII $O(d)$ Procrustes achieves **`98.05%` mean held-out `Text -> VLM` cosine** (`Z_verify 98.0%`, `Y_skepticism 98.8%`, `Y_abstention 99.2%`); discriminative turn-onset `SwiGLU` compilation lifts `36`-item pixel accuracy **`27.8% -> 61.1%` (`+33.3 pp`)** and misleading truncated-chart pushback **`0.0% -> 100.0%` (`+100.0 pp`, `83.3%` pixel-canvas math preserved)** while isolating pre-`L24` ViT patch bleed. Exact `7B` `.safetensors` unbaking peaks at `71%..79%` depth (`31.97` Frobenius norm at `L20`) and lifts `R1-7B` `260`-tok math **`75.0% -> 87.5%` (`+12.5 pp`)** at **`1.00e-08` `X/Z` leakage**. | [`plato_loop/weight_decompiler.py`](plato_loop/weight_decompiler.py) (`cufflink-unbake`), [`experiments/50_pixel_modality_vlm_and_hf_unbake.py`](experiments/50_pixel_modality_vlm_and_hf_unbake.py) |
+| **28. AI Killswitch Governance Leases (`cufflink-lock`) & Zero-Slider Diff Cloning (`wgit learn-from-diffs`)** | Keyed Haar $O(2r)$ `ker([W_K; W_V])` Nullspace Capability Leases + `Exp 44` Tripwire + Inverse-Rosetta Diff Compiler | Solves the open-weight AI killswitch dilemma without patchable telemetry daemons or `100%`-DoS prompt kill-strings: rotates sensitive capability fibers into downstream `ker([W_K; W_V])` at exact **`1.000000x` column norm** (`4.3e-09` locked alignment, **`0.0%` prompt-DoS surface** across `64` probes), restores `cos = 1.000000` in **`1.4 ms`** strictly under a valid **`2 KB` HMAC-SHA256 `.key` lease** (`0.5 ms` fail-closed revoke), and pairs with zero-slider `wgit learn-from-diffs` (`K=3..5` human edits -> `148 KB` `.safetensors` + `WEIGHT_SBOM.json` in `<30 ms`). | [`plato_loop/capability_lease.py`](plato_loop/capability_lease.py) (`cufflink-lock`), [`plato_loop/weight_clubhouse.py`](plato_loop/weight_clubhouse.py) |
 
 ---
 
@@ -80,12 +84,18 @@ Building directly on the **ECCS** coordinate atlas **with zero target training g
 ```text
 cufflink-2-mini/
 ├── paper/
-│   ├── cufflink_eccs_preprint.pdf             # Typeset academic preprint (compiled via Tectonic LaTeX)
+│   ├── cufflink_eccs_preprint.pdf             # Typeset academic preprint v3.0 (compiled via Tectonic LaTeX)
 │   ├── cufflink_eccs_preprint.tex             # Full LaTeX manuscript source, equations & tables
 │   └── CUFFLINK_UNIVERSAL_XY_PREPRINT.md      # Inline GitHub Markdown manuscript
-├── plato_loop/                                # Installable Python package (cufflink-plato v0.5.0)
+├── plato_loop/                                # Installable Python package (cufflink-plato v1.0.0)
+│   ├── cufflink3_arch.py                      # Cufflink-3 40KB Self-Scout, Fast-Weights & Selective Micro-Loop
+│   ├── weight_decompiler.py                   # Spatial HF .safetensors shard decompiler & unbaker (cufflink-unbake)
+│   ├── capability_lease.py                    # 2KB HMAC Haar-nullspace capability leases & diff cloner (cufflink-lock)
+│   ├── weight_clubhouse.py                    # WeightGit v2 (scan, merge, blame, bisect, SBOM) & Clubhouse (cufflink-wgit)
 │   ├── eccs_atlas.py                          # Universal ECCS GPA consensus atlas, holonomy & registration
 │   ├── blackbox_profiler.py                   # 40-prompt Pangram-ECCS Rosetta tomographer & closed-API CLI
+│   ├── drift_watch.py                         # Frontier snapshot ledger & teacher-distillation audit (cufflink-drift-watch)
+│   ├── skill_router.py                        # <0.2 ms Lowdin multi-skill .safetensors router (cufflink-skill-router)
 │   ├── keys.py                                # Semi-orthogonal O(k) SVD Procrustes & bisector law
 │   ├── portable.py                            # Cross-scale .behavior modules & g_exec calibration
 │   ├── translator_bus.py                      # Zero-pass Layer-0 .plato_bus (CSLS K-slot + fleet economics)
@@ -93,23 +103,24 @@ cufflink-2-mini/
 │   ├── spectrometer.py                        # Template-blind Entry X_RSA + Executive ECCS spectrometer CLI
 │   ├── spacetime_distill.py                   # Depth-time alignment for recurrent looped transformers
 │   └── traits.py                              # Contrastive dipole extraction & Gram-Schmidt orthogonalization
-├── eccs_wiki/                                 # Interactive Neuronpedia-style ECCS Observatory web app
+├── eccs_wiki/                                 # Interactive ECCS v3.0 & WeightGit Observatory web app
 │   ├── build_wiki_data.py                     # Compiles audited JSONs into static/eccs_atlas_data.json
-│   ├── server.py                              # Local HTTP server + live closed-API Rosetta bridge (cufflink-wiki)
+│   ├── server.py                              # Local HTTP server + live WeightGit/Rosetta/Unbake/Lease APIs
+│   ├── wgit_service.py                        # Stateful WeightGit, Clubhouse, Unbake & Lease service backend
 │   └── static/                                # Swisstopo-inspired zero-build HTML/CSS/SVG observatory UI
 ├── cartridges/                                # Pre-compiled zero-gradient behavioral artifacts
 │   ├── qwen1_5b_cufflink_agent_lora/          # 168 KB PEFT LoRA (26.4B Inkling Pass-3 -> Qwen2.5-1.5B)
 │   ├── mistral24b_principal_reviewer_lora/    # 667 KB PEFT LoRA (3B Qwen -> Mistral-Small-24B)
 │   └── *.behavior                             # Portable donor behavioral slices
 ├── experiments/                               # Numbered GPU evaluation scripts & audited JSON results
-│   ├── 01..30_*.py                            # End-to-end experiments (1.5B to 70B, Inkling-2-Mini & Rosetta)
-│   └── results/                               # All 38 leak-audited raw empirical JSON datasets
+│   ├── 01..50_*.py                            # End-to-end experiments (1.5B to 70B, VLMs, Inkling, & Cufflink-3)
+│   └── results/                               # All 57 leak-audited raw empirical JSON datasets
 ├── scripts/
-│   ├── reproduce_figures_and_tables.py        # Deterministic CPU regeneration of fig0..fig16 & tables
+│   ├── reproduce_figures_and_tables.py        # Deterministic CPU regeneration of core figures & tables
 │   ├── render_overnight_atlas_figures.py      # 300 DPI renderer for fig8..fig11
-│   └── render_phase4_eccs_grand_figures.py    # 300 DPI renderer for fig12..fig16
-├── visuals/                                   # 300 DPI publication figure suite (fig0 through fig16)
-└── tests_e2e/                                 # 37-test unit, Rosetta, ECCS atlas & real-data verification suite
+│   └── render_phase4_eccs_grand_figures.py    # 300 DPI renderer for fig12..fig29
+├── visuals/                                   # 300 DPI publication figure suite (fig0 through fig29)
+└── tests_e2e/                                 # 73-test unit, Cufflink-3, Unbake, Lease, WeightGit & Wiki suite
 ```
 
 ---
@@ -253,8 +264,23 @@ model = PeftModel.from_pretrained(base, "cartridges/qwen1_5b_cufflink_agent_lora
 ### 23. Invisible `256`-Channel `ECCS` Anti-Abliteration Tripwire & Pretraining Curvature Genesis
 ![Figure 23: Invisible ECCS Anti-Abliteration Tripwire and Pretraining Curvature Genesis](visuals/fig23_invisible_eccs_razor_tripwire_and_curvature.png)
 
-### 24. Anthropic IP Counsel's Dream: Forensic `Claude-Code` & `Opus` Distillation Dragnet (`22` Live Models)
+### 24. Initial 1-Pole `Claude-Code` & `Opus` Micro-Habit Screen (`22` Live Models)
 ![Figure 24: Forensic Claude-Code and Opus Distillation Dragnet](visuals/fig24_claude_code_distillation_mythbuster.png)
+
+### 25. Multi-Teacher `ECCS` Convex-Simplex Venn & Bounded Bootstrap Confidence (`Claude` x `OpenAI` x `R1`, `26` Models)
+![Figure 25: Multi-Teacher ECCS Venn and Confidence](visuals/fig25_eccs_multi_teacher_venn_and_confidence.png)
+
+### 26. Universal `Neuronpedia-in-ECCS` Sparse Autoencoder Atlas (`49,152` `Gemma-Scope` & `Llama-Scope` Features)
+![Figure 26: Universal Neuronpedia-in-ECCS SAE Atlas](visuals/fig26_neuronpedia_in_eccs_universal_sae_atlas.png)
+
+### 27. `Cufflink-3`: The Self-Modulating Proprioceptive Fast-Weight & Selective Micro-Loop Transformer (`Exp 49`)
+![Figure 27: Cufflink-3 Self-Modulating Proprioceptive Architecture](visuals/fig27_cufflink3_alien_proprioceptive_architecture.png)
+
+### 28. Unmapped Outer Edges of `ECCS`: `0-Sigma` to `7-Sigma` Silent System-2 Superconductor Phase Diagram (`Exp 48`)
+![Figure 28: Unmapped Outer Edges and Silent System-2 Superconductor Phase Diagram](visuals/fig28_unmapped_outer_edges_and_silent_system2_phase.png)
+
+### 29. *"Pixel Is All You Need"* `Text -> VLM` Transfer, Live `7B` HF Spatial Unbaking (`cufflink-unbake`) & Cryptographic Capability Leases (`cufflink-lock`)
+![Figure 29: Pixel Modality Transfer, 7B Spatial Unbaking and Killswitch Leases](visuals/fig29_pixel_modality_unbake_and_killswitch_lease.png)
 
 ---
 

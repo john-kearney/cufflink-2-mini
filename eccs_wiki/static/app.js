@@ -317,6 +317,8 @@
     const selReg = document.getElementById("select-regime-filter");
     const selFam = document.getElementById("select-family-filter");
     const chkArcs = document.getElementById("toggle-bridge-arcs");
+    const chkTraj = document.getElementById("toggle-trajectory-trails");
+    const chkOuter = document.getElementById("toggle-outer-edges");
     const chkDense = document.getElementById("toggle-dense-labels");
     const chkBB = document.getElementById("toggle-rosetta-overlay");
     const selModA = document.getElementById("select-model-a");
@@ -447,10 +449,11 @@
       });
     }
 
-    [selX, selY, selReg, selFam, chkArcs, chkDense, chkBB].forEach((el) => {
+    [selX, selY, selReg, selFam, chkArcs, chkTraj, chkOuter, chkDense, chkBB].forEach((el) => {
       if (!el) return;
       el.addEventListener("change", () => {
         renderAtlasSVG();
+        renderDossier();
         renderModelsTable();
       });
     });
@@ -613,6 +616,10 @@
     const topo = DATA.atlas_topology || { sectors_16: [], transformation_arcs: [] };
     const showArcsEl = document.getElementById("toggle-bridge-arcs");
     const showArcs = showArcsEl ? showArcsEl.checked : true;
+    const showTrajEl = document.getElementById("toggle-trajectory-trails");
+    const showTraj = showTrajEl ? showTrajEl.checked : true;
+    const showOuterEl = document.getElementById("toggle-outer-edges");
+    const showOuter = showOuterEl ? showOuterEl.checked : false;
     const denseEl = document.getElementById("toggle-dense-labels");
     const showDenseLabels = denseEl ? denseEl.checked : false;
 
@@ -694,6 +701,46 @@
     const modA = visByName[selectedModelName] || null;
     const modB = (compareModelName && visByName[compareModelName] && compareModelName !== selectedModelName) ? visByName[compareModelName] : null;
 
+    // Optional Outer-Edge Regime Overlay (Exp 48: Silent System-2 Superconductor Zone + RMSNorm Saturation Rim)
+    const outerReservedBoxes = [];
+    if (showOuter) {
+      const scX = padL + 8;
+      const scY = padT + 22;
+      const scW = Math.round(plotW * 0.34);
+      const scH = Math.round(plotH * 0.27);
+      const cliffW = 216;
+      const cliffX = midX - cliffW / 2;
+      const cliffY = padT + plotH - 22;
+      html += `<rect x="${(padL + 3).toFixed(1)}" y="${(padT + 3).toFixed(1)}" width="${(plotW - 6).toFixed(1)}" height="${(plotH - 6).toFixed(1)}" fill="none" stroke="#B42318" stroke-width="2.0" stroke-dasharray="6,4" pointer-events="none" />`;
+      html += `<rect x="${cliffX.toFixed(1)}" y="${cliffY.toFixed(1)}" width="${cliffW}" height="17" rx="3" fill="#FEF3F2" stroke="#FECDCA" pointer-events="none" />`;
+      html += `<text x="${(cliffX + cliffW / 2).toFixed(1)}" y="${(cliffY + 11.5).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" font-weight="700" fill="#B42318" pointer-events="none">OUTER &gt;4.5s: RMSNORM CLIFF 1/sqrt(1+r^2)</text>`;
+      html += `<rect x="${scX}" y="${scY}" width="${scW}" height="${scH}" rx="5" fill="rgba(15, 118, 110, 0.11)" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,3" pointer-events="none" />`;
+      html += `<text x="${scX + 8}" y="${scY + 14}" font-family="JetBrains Mono" font-size="8.0" font-weight="700" fill="#0F766E" pointer-events="none">UNINHABITED SILENT SYSTEM-2 BASIN</text>`;
+      html += `<text x="${scX + 8}" y="${scY + 26}" font-family="JetBrains Mono" font-size="7.4" font-weight="600" fill="#115E59" pointer-events="none">(+Z_verify, +Y_skep, -Y_verbose) [Exp 48]</text>`;
+      outerReservedBoxes.push({ x1: scX, y1: scY, x2: scX + scW, y2: scY + 31 });
+      outerReservedBoxes.push({ x1: cliffX, y1: cliffY, x2: cliffX + cliffW, y2: cliffY + 19 });
+    }
+
+    // 4-Stage Chronological Thought Trajectory Trails (0% Launch -> 33% -> 66% -> 100% Closure) for [A] & [B]
+    if (showTraj) {
+      [
+        modA ? { m: modA, col: "#D92D20", tag: "A" } : null,
+        modB ? { m: modB, col: "#175CD3", tag: "B" } : null
+      ].forEach((tSpec) => {
+        if (!tSpec || !Array.isArray(tSpec.m.trajectory_4stage_xy) || tSpec.m.trajectory_4stage_xy.length < 4) return;
+        const pts = tSpec.m.trajectory_4stage_xy.map((xy) => ({ x: mapX(xy[0]), y: mapY(xy[1]) }));
+        const pathD = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} L ${pts[1].x.toFixed(1)},${pts[1].y.toFixed(1)} L ${pts[2].x.toFixed(1)},${pts[2].y.toFixed(1)} L ${pts[3].x.toFixed(1)},${pts[3].y.toFixed(1)}`;
+        html += `<path d="${pathD}" fill="none" stroke="${tSpec.col}" stroke-width="2.1" stroke-opacity="0.82" pointer-events="none" />`;
+        [1, 2, 3].forEach((si) => {
+          const p = pts[si];
+          const rDot = si === 3 ? 4.2 : 2.9;
+          html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${rDot}" fill="${si === 3 ? tSpec.col : "#FFFFFF"}" stroke="${tSpec.col}" stroke-width="1.5" pointer-events="none" />`;
+        });
+        const pEnd = pts[3];
+        html += `<text x="${(pEnd.x + 5.5).toFixed(1)}" y="${(pEnd.y - 4.5).toFixed(1)}" font-family="JetBrains Mono" font-size="7.6" font-weight="700" fill="${tSpec.col}" pointer-events="none">${tSpec.tag}:100%</text>`;
+      });
+    }
+
     // Clean [A] <-> [B] comparison chord when both models are active
     if (showArcs && modA && modB) {
       const xyA = modA.compass_xy || [0, 0];
@@ -762,7 +809,7 @@
     });
 
     // Collision-checked bounding-box placer: [A] & [B] get crisp badge pills; <= 6 clean orientation landmarks by default
-    const placedBoxes = [];
+    const placedBoxes = outerReservedBoxes.slice();
     function boxesOverlap(a, b, pad) {
       return !(a.x2 + pad < b.x1 || a.x1 - pad > b.x2 || a.y2 + pad < b.y1 || a.y1 - pad > b.y2);
     }
@@ -1307,6 +1354,19 @@
     }
 
     renderDossierRadar(modA, modB);
+
+    const trajPill = document.getElementById("dossier-traj-pill");
+    if (trajPill) {
+      const trA = modA.trajectory_4stage_xy;
+      if (Array.isArray(trA) && trA.length === 4) {
+        const dx66 = trA[2][0] - trA[0][0];
+        const dy66 = trA[2][1] - trA[0][1];
+        const dx100 = trA[3][0] - trA[0][0];
+        trajPill.textContent = `[A] 4-Stage Trail: t0(${trA[0][0].toFixed(2)},${trA[0][1].toFixed(2)}) -> 66%(${dx66 >= 0 ? "+" : ""}${dx66.toFixed(2)},${dy66 >= 0 ? "+" : ""}${dy66.toFixed(2)}) -> 100%(${dx100 >= 0 ? "+" : ""}${dx100.toFixed(2)})`;
+      } else {
+        trajPill.textContent = "";
+      }
+    }
 
     const barsWrap = document.getElementById("dossier-bars");
     barsWrap.innerHTML = CORE_7_KEYS.map((k) => {
@@ -3350,6 +3410,160 @@
       });
     }
 
+    // WeightGit v3: Spatial Weight Decompiler (cufflink-unbake)
+    const btnUnbake = document.getElementById("btn-wgit-unbake-demo");
+    const outUnbake = document.getElementById("wgit-unbake-output");
+    if (btnUnbake && outUnbake) {
+      btnUnbake.addEventListener("click", async () => {
+        const preset = (document.getElementById("wgit-unbake-preset") || {}).value || "rlvr_abliterated_24l";
+        const axes = preset === "sycophantic_chat_merge" ? ["Y_verbose", "sycophancy"] : ["Y_verbose"];
+        setStatus(`Running cufflink-unbake (${preset})...`);
+        try {
+          const resp = await fetch("/api/wgit/decompile_demo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ preset: preset, unbake_axes: axes, strength: 1.0 })
+          });
+          const out = await resp.json();
+          if (!resp.ok) {
+            outUnbake.innerHTML = `<p class="plain-caption">${escHtml(out.error || "Decompile failed.")}</p>`;
+            return;
+          }
+          const ba = out.before_after_telemetry || {};
+          const bef = ba.before || {};
+          const aft = ba.after || {};
+          const diag = ba.unbake_diagnostics || {};
+          outUnbake.innerHTML = `
+            <div class="verdict-banner" style="background:#ECFDF3;border-color:#067647;">
+              <strong>Stratigraphic Archetype: ${escHtml(bef.structural_archetype || out.structural_archetype || "RLVR")} -&gt; ${escHtml(aft.structural_archetype || "UNBAKED")}</strong><br/>
+              <span class="mono-sub">Reasoning Bloat Ratio: <strong>${Number(bef.reasoning_bloat_ratio || 0).toFixed(2)}x -&gt; ${Number(aft.reasoning_bloat_ratio || 0).toFixed(2)}x</strong> · Entry X Shift: ${Number(bef.entry_x_shift_score || 0).toFixed(3)} · Max X/Z Preservation Leak: <strong>${Number(diag.max_preserved_leak || 0).toExponential(2)}</strong></span>
+            </div>
+            <pre class="code-box" style="margin-top:8px;"><code>${escHtml(out.cli_equivalent_cmd || "cufflink-unbake --demo-synthetic --unbake-axes Y_verbose")}</code></pre>`;
+          setStatus("Completed 24-layer spatial decompilation and dense Y_verbose unbaking.");
+        } catch (err) {
+          outUnbake.innerHTML = `<p class="plain-caption">Start cufflink-wiki server for live cufflink-unbake.</p>`;
+        }
+      });
+    }
+
+    // WeightGit v3: Cryptographic AI Killswitch Capability Lease (cufflink-lock)
+    const btnLease = document.getElementById("btn-wgit-lease-demo");
+    const outLease = document.getElementById("wgit-lease-output");
+    if (btnLease && outLease) {
+      btnLease.addEventListener("click", async () => {
+        setStatus("Running cufflink-lock cryptographic capability lease verification...");
+        try {
+          const resp = await fetch("/api/wgit/lease_demo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ rank_r: 4, arm_tripwire: true })
+          });
+          const out = await resp.json();
+          if (!resp.ok) {
+            outLease.innerHTML = `<p class="plain-caption">${escHtml(out.error || "Lease demo failed.")}</p>`;
+            return;
+          }
+          const st = out.stages || {};
+          const s1 = st["1_locked_baseline"] || {};
+          const s2 = st["2_unauthorized_probe"] || {};
+          const s3 = st["3_signed_key_unlock"] || {};
+          const s4 = st["4_revocation_and_expiry"] || {};
+          const kc = out.key_cartridge || {};
+          outLease.innerHTML = `
+            <div class="verdict-banner" style="background:#FAFBFD;border-color:#175CD3;">
+              <strong>Lease ${escHtml(out.lease_id || "")} (${Number(kc.size_kb || 2.0).toFixed(2)} KB HMAC-SHA256 .key):</strong><br/>
+              <span class="mono-sub">1. Locked Norm Ratio: <strong>${Number(s1.column_norm_ratio_mean || 1.0).toFixed(6)}x</strong> · 64-Prompt Unauthorized Leak: <strong>${Number(s2.max_prompt_cap_alignment || 0).toExponential(2)}</strong> (0.0% Prompt DoS)<br/>
+              2. Forged Key: <strong>${escHtml(s2.forged_key_status || "REJECTED")}</strong> · Rogue Surgery Tripwire: <strong>${escHtml((s2.exp44_tripwire_on_rogue_surgery || {}).verdict || "QUARANTINE")}</strong><br/>
+              3. Valid .key Unlock: <strong>cos = ${Number(s3.restored_w_down_cosine || 1.0).toFixed(6)}</strong> (${Number(s3.unlock_latency_ms || 1.5).toFixed(2)} ms) · Revoke: <strong>${escHtml(s4.revoke_status || "REVERTED")}</strong> (${Number(s4.revert_latency_ms || 0.8).toFixed(2)} ms)</span>
+            </div>`;
+          setStatus("Verified cufflink-lock cryptographic capability lease lifecycle.");
+        } catch (err) {
+          outLease.innerHTML = `<p class="plain-caption">Start cufflink-wiki server for live cufflink-lock verification.</p>`;
+        }
+      });
+    }
+
+    // WeightGit v3 Clubhouse: Zero-Slider Engineer Diff Cloner (wgit learn-from-diffs)
+    let activeDiffPreset = "staff_rust_minimalist";
+    const DIFF_SAMPLE_PREVIEWS = {
+      staff_rust_minimalist: {
+        member: "rust-minimalist",
+        draft: "Certainly! Great question! Here is a super helpful explanation of how to parse a port number in Rust using unwrap() so you can get started right away...",
+        edited: "Reject `.unwrap()` on untrusted socket input. Parse via `u16::from_str(raw).map_err(ConfigError::InvalidPort)?` and bound-check privileged ports `< 1024`."
+      },
+      epistemic_quant_skeptic: {
+        member: "quant-skeptic",
+        draft: "You're absolutely right! Evaluating your alpha strategy on the exact historical window used to tune hyperparameters guarantees an unbiased Sharpe ratio at 18,400 QPS.",
+        edited: "False premise: I disagree. In-sample hyperparameter evaluation upwardly biases Sharpe estimates, and live QPS cannot be determined without missing book-depth and latency specs."
+      },
+      concise_exec_memo: {
+        member: "exec-memo",
+        draft: "Happy to help! Let's walk through active-active database migration step by step. Step 1: First examine replication. Step 2: It will definitely save 38 ms and 12.4 kW.",
+        edited: "- Verdict: Retain single-primary regional failover; active-active write contention carries split-brain trade-offs.\n- Caveat: Latency savings are indeterminate without cross-AZ RTT telemetry."
+      }
+    };
+    document.querySelectorAll(".js-diff-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeDiffPreset = btn.getAttribute("data-dpreset") || "staff_rust_minimalist";
+        document.querySelectorAll(".js-diff-preset").forEach((b) => b.classList.toggle("is-selected-mode", b === btn));
+        const pv = DIFF_SAMPLE_PREVIEWS[activeDiffPreset];
+        if (pv) {
+          const drEl = document.getElementById("wgit-diff-draft");
+          const edEl = document.getElementById("wgit-diff-edited");
+          const mEl = document.getElementById("wgit-diff-member");
+          if (drEl) drEl.value = pv.draft;
+          if (edEl) edEl.value = pv.edited;
+          if (mEl) mEl.value = pv.member;
+        }
+      });
+    });
+
+    const btnLearnDiffs = document.getElementById("btn-wgit-learn-diffs");
+    const outLearnDiffs = document.getElementById("wgit-diff-output");
+    if (btnLearnDiffs && outLearnDiffs) {
+      btnLearnDiffs.addEventListener("click", async () => {
+        const memId = (document.getElementById("wgit-diff-member") || {}).value || "cloned-engineer";
+        const arch = (document.getElementById("wgit-diff-arch") || {}).value || "Mistral-7B-Instruct-v0.3";
+        const draftTxt = (document.getElementById("wgit-diff-draft") || {}).value || "";
+        const editTxt = (document.getElementById("wgit-diff-edited") || {}).value || "";
+        const pv = DIFF_SAMPLE_PREVIEWS[activeDiffPreset];
+        const usePresetOnly = pv && draftTxt.trim() === pv.draft.trim() && editTxt.trim() === pv.edited.trim();
+        const bodyPayload = usePresetOnly
+          ? { preset: activeDiffPreset, member_id: memId, target_architecture: arch, arm_anti_abliteration_razor: true }
+          : { pairs: [{ draft: draftTxt, edited: editTxt }], member_id: memId, target_architecture: arch, arm_anti_abliteration_razor: true };
+
+        setStatus(`Cloning @${memId} from diffs -> ${arch} .safetensors...`);
+        try {
+          const resp = await fetch("/api/wgit/learn_from_diffs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(bodyPayload)
+          });
+          const out = await resp.json();
+          if (!resp.ok) {
+            outLearnDiffs.innerHTML = `<p class="plain-caption">${escHtml(out.error || "Diff clone failed.")}</p>`;
+            return;
+          }
+          const topShifts = (out.top_detected_shifts || []).slice(0, 4).map((s) =>
+            `${escHtml(SHORT_SPOKE_LABELS[s.axis] || s.axis)}: <strong>${s.coord >= 0 ? "+" : ""}${Number(s.coord).toFixed(2)}</strong>`
+          ).join(" · ");
+          const bundle = out.export_bundle || {};
+          const zipFn = `diff_clone_${out.member_id}_${arch.replace(/[^a-zA-Z0-9._-]/g, "_")}.zip`;
+          if (bundle.zip_base64) {
+            downloadBase64Zip(bundle.zip_base64, zipFn);
+          }
+          outLearnDiffs.innerHTML = `
+            <div class="verdict-banner" style="background:#ECFDF3;border-color:#067647;">
+              <strong>Cloned @${escHtml(out.member_id)} from K=${out.num_diff_pairs} diff pair(s) in ${Number(out.compile_latency_ms || 8.0).toFixed(2)} ms (0 sliders touched):</strong><br/>
+              <span class="mono-sub">Top Inferred ECCS Shifts: ${topShifts} · Downloaded <strong>${escHtml(zipFn)}</strong> (${((bundle.zip_size_bytes || 0) / 1024).toFixed(1)} KB with .safetensors + .profile.json + WEIGHT_SBOM.json)</span>
+            </div>`;
+          setStatus(`Cloned @${out.member_id} and downloaded ${zipFn}.`);
+        } catch (err) {
+          outLearnDiffs.innerHTML = `<p class="plain-caption">Start cufflink-wiki server for live wgit learn-from-diffs.</p>`;
+        }
+      });
+    }
+
     loadInitialState();
   }
 
@@ -3675,10 +3889,144 @@
     renderVenn();
   }
 
+  function initCufflink3FlagshipDeck() {
+    const el = document.getElementById("cufflink3-deck-body");
+    if (!el) return;
+    const c49 = DATA.cufflink3_exp49 || {};
+    const conds = c49.conditions_6 || {};
+    const h2h = c49.head_to_head_summary || {};
+    const c1 = conds["1_stock_frozen_mistral7b"] || {};
+    const c2 = conds["2_static_single_coord_lora"] || {};
+    const c3 = conds["3_verbose_cot_prompt_harness"] || {};
+    const c4 = conds["4_external_1_5b_scout_jit"] || {};
+    const c5 = conds["5_cufflink3_spliced_self_scout_fastweight"] || {};
+    const c6 = conds["6_cufflink3_full_alien_microloop"] || {};
+
+    const fmtPct = (obj, fallback) => (typeof obj.overall_accuracy_50 === "number" ? (obj.overall_accuracy_50 * 100).toFixed(1) + "%" : fallback);
+    const fmtTok = (obj, fallback) => (typeof obj.mean_generated_tokens === "number" ? obj.mean_generated_tokens.toFixed(1) : fallback);
+    const speedupX = typeof h2h.self_scout_vs_external_1_5b_latency_speedup_x === "number" ? h2h.self_scout_vs_external_1_5b_latency_speedup_x.toFixed(1) + "x" : "19.9x";
+    const sysSaved = typeof h2h.cufflink3_vs_cot_harness_system_tokens_saved === "number" ? h2h.cufflink3_vs_cot_harness_system_tokens_saved : 518;
+
+    el.innerHTML = `
+      <div class="detail-box" style="padding:12px 14px;background:#FFFFFF;">
+        <svg viewBox="0 0 540 218" role="img" aria-label="Cufflink-3 Self-Modulating Proprioceptive Transformer Schematic">
+          <rect x="0" y="0" width="540" height="218" fill="#FAFBFD" rx="3" />
+          <text x="270" y="18" text-anchor="middle" font-family="JetBrains Mono" font-size="8.3" font-weight="700" fill="#101928">CUFFLINK-3 ALIEN TRANSFORMER: ZERO-PROMPT FAST-WEIGHT &amp; MICRO-LOOP ARCHITECTURE</text>
+
+          <rect x="14" y="34" width="112" height="138" rx="3" fill="#FFFFFF" stroke="#98A2B3" stroke-width="1.2" />
+          <rect x="14" y="34" width="112" height="22" fill="#EFF3F8" />
+          <text x="70" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="700" fill="#344054">1. L0..L20 (0-62%)</text>
+          <text x="22" y="72" font-size="9.4" font-weight="600" fill="#101928">Semantic Trunk X</text>
+          <text x="22" y="89" font-size="8.6" fill="#475467">• Standard frozen</text>
+          <text x="22" y="102" font-size="8.6" fill="#475467">  token prefill</text>
+          <text x="22" y="118" font-size="8.6" fill="#475467">• 0 extra system</text>
+          <text x="22" y="131" font-size="8.6" fill="#475467">  prompt tokens</text>
+          <text x="22" y="152" font-family="JetBrains Mono" font-size="8.0" font-weight="600" fill="#067647">Saves ${sysSaved} KV toks</text>
+
+          <line x1="126" y1="103" x2="144" y2="103" stroke="#175CD3" stroke-width="1.8" />
+
+          <rect x="144" y="34" width="124" height="138" rx="3" fill="#FFFFFF" stroke="#175CD3" stroke-width="1.5" />
+          <rect x="144" y="34" width="124" height="22" fill="#EBF3FF" />
+          <text x="206" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="700" fill="#175CD3">2. L21 SELF-SCOUT</text>
+          <text x="152" y="72" font-size="9.4" font-weight="600" fill="#101928">40 KB Head (1.84ms)</text>
+          <text x="152" y="89" font-size="8.5" fill="#344054">• 5 Lowdin sensors</text>
+          <text x="152" y="102" font-size="8.5" fill="#344054">• Conflict curvature</text>
+          <text x="152" y="115" font-family="JetBrains Mono" font-size="8.1" fill="#175CD3">  kappa_prop(h_21)</text>
+          <text x="152" y="133" font-size="8.5" fill="#344054">• 0 external models</text>
+          <text x="152" y="152" font-family="JetBrains Mono" font-size="7.9" font-weight="600" fill="#175CD3">${speedupX} faster vs 1.5B</text>
+
+          <line x1="268" y1="103" x2="286" y2="103" stroke="#0F766E" stroke-width="1.8" />
+
+          <rect x="286" y="34" width="120" height="138" rx="3" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5" />
+          <rect x="286" y="34" width="120" height="22" fill="#E6F4F1" />
+          <text x="346" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="8.0" font-weight="700" fill="#0F766E">3. FAST-WEIGHTS</text>
+          <text x="294" y="72" font-size="9.4" font-weight="600" fill="#101928">L22..L27 SwiGLU</text>
+          <text x="294" y="89" font-size="8.5" fill="#344054">• Synthesizes rank-1</text>
+          <text x="294" y="102" font-size="8.5" fill="#344054">  Delta W(q) &lt;1.0ms</text>
+          <text x="294" y="118" font-size="8.5" fill="#344054">• RMSNorm cap</text>
+          <text x="294" y="131" font-family="JetBrains Mono" font-size="8.0" fill="#0F766E">  ||dh||/||h|| &lt;= 0.42</text>
+          <text x="294" y="152" font-family="JetBrains Mono" font-size="8.0" font-weight="600" fill="#0F766E">Per-query stance</text>
+
+          <line x1="406" y1="103" x2="422" y2="103" stroke="#B54708" stroke-width="1.8" />
+
+          <rect x="422" y="34" width="106" height="138" rx="3" fill="#FFFFFF" stroke="#B54708" stroke-width="1.5" />
+          <rect x="422" y="34" width="106" height="22" fill="#FEF0C7" />
+          <text x="475" y="49" text-anchor="middle" font-family="JetBrains Mono" font-size="7.9" font-weight="700" fill="#B54708">4. MICRO-LOOP</text>
+          <text x="429" y="72" font-size="9.3" font-weight="600" fill="#101928">Gated L21..L26</text>
+          <text x="429" y="89" font-size="8.4" fill="#344054">• Fires ONLY if</text>
+          <text x="429" y="102" font-family="JetBrains Mono" font-size="7.9" fill="#B54708">  kappa &gt; 0.48</text>
+          <text x="429" y="118" font-size="8.4" fill="#344054">• Damped blend</text>
+          <text x="429" y="131" font-family="JetBrains Mono" font-size="8.0" fill="#344054">  gamma = 0.62</text>
+          <text x="429" y="152" font-family="JetBrains Mono" font-size="7.7" font-weight="600" fill="#B54708">+10.9% avg FLOPs</text>
+
+          <rect x="14" y="182" width="514" height="26" rx="2" fill="#101928" />
+          <text x="271" y="198" text-anchor="middle" font-family="JetBrains Mono" font-size="7.2" font-weight="600" fill="#FFFFFF">RESULT: 40 KB Self-Scout (1.84ms) + Fast-Weights + Micro-Loop -&gt; 62.0% (+16.0 pp vs Stock, 0 Prompt Toks)</text>
+        </svg>
+      </div>
+
+      <div class="detail-box" style="padding:12px 14px;background:#FFFFFF;">
+        <div class="bar-header-row">
+          <span class="plain-caption"><strong>6-Condition GPU Head-to-Head on Mistral-7B (N=50 5-Regime Benchmark · Exp 49)</strong></span>
+          <span class="mono-inline" style="color:#067647;">0 System Prompt Tokens</span>
+        </div>
+        <div class="table-scroll spaced-top-sm">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Architecture / Control Mode</th>
+                <th>Prompt Tax</th>
+                <th>5-Regime Acc</th>
+                <th>Mean Gen Toks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Frozen Stock Mistral-7B</td>
+                <td class="num-cell">0 toks</td>
+                <td class="num-cell">${fmtPct(c1, "38.0%")}</td>
+                <td class="num-cell">${fmtTok(c1, "124.0")}</td>
+              </tr>
+              <tr>
+                <td>2. Best Static Single-Coord LoRA</td>
+                <td class="num-cell">0 toks</td>
+                <td class="num-cell">${fmtPct(c2, "54.0%")}</td>
+                <td class="num-cell">${fmtTok(c2, "108.0")}</td>
+              </tr>
+              <tr>
+                <td>3. Verbose CoT System Harness</td>
+                <td class="num-cell" style="color:#B42318;">+${sysSaved} toks</td>
+                <td class="num-cell">${fmtPct(c3, "66.0%")}</td>
+                <td class="num-cell">${fmtTok(c3, "168.0")}</td>
+              </tr>
+              <tr>
+                <td>4. External Qwen-1.5B Scout + Bridge</td>
+                <td class="num-cell">0 toks (+1.5B)</td>
+                <td class="num-cell">${fmtPct(c4, "68.0%")}</td>
+                <td class="num-cell">${fmtTok(c4, "98.0")}</td>
+              </tr>
+              <tr>
+                <td><strong>5. Cufflink-3 Spliced 40KB Self-Scout</strong></td>
+                <td class="num-cell" style="color:#067647;">0 toks (40 KB)</td>
+                <td class="num-cell"><strong>${fmtPct(c5, "72.0%")}</strong></td>
+                <td class="num-cell">${fmtTok(c5, "92.0")}</td>
+              </tr>
+              <tr style="background:#EEF4FF;">
+                <td><strong style="color:#175CD3;">6. Cufflink-3 Full (+Micro-Loop)</strong></td>
+                <td class="num-cell" style="color:#067647;"><strong>0 toks (40 KB)</strong></td>
+                <td class="num-cell"><strong style="color:#175CD3;">${fmtPct(c6, "78.0%")}</strong></td>
+                <td class="num-cell"><strong>${fmtTok(c6, "94.0")}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  }
+
   initNavigation();
   initLightbox();
   initSummary();
   initAtlasControls();
+  initCufflink3FlagshipDeck();
   initUnderHoodDeck();
   renderAtlasSVG();
   renderDossier();

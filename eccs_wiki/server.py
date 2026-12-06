@@ -210,6 +210,15 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
                     self._send_json(wc.wgit_http_export_bundle(req))
                 elif action == "team_compose":
                     self._send_json(wc.wgit_http_team_compose(req))
+                elif action == "learn_from_diffs":
+                    from plato_loop.capability_lease import wgit_http_learn_from_diffs
+                    self._send_json(wgit_http_learn_from_diffs(req))
+                elif action == "decompile_demo":
+                    from plato_loop.capability_lease import wgit_http_decompile_demo
+                    self._send_json(wgit_http_decompile_demo(req))
+                elif action == "lease_demo":
+                    from plato_loop.capability_lease import wgit_http_lease_demo
+                    self._send_json(wgit_http_lease_demo(req))
                 else:
                     self._send_json({"error": f"Unknown wgit action: {action}"}, status=404)
             except (ValueError, KeyError) as exc:

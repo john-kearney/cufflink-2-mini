@@ -14,7 +14,7 @@ def test_eccs_wiki_bundle_and_five_page_home() -> None:
     from eccs_wiki.build_wiki_data import build_atlas_bundle
 
     bundle = build_atlas_bundle()
-    assert bundle["version"] in ("1.7.0", "1.8.0", "1.9.0", "2.0.0")
+    assert bundle["version"] in ("1.7.0", "1.8.0", "1.9.0", "2.0.0", "3.0.0")
     assert len(bundle["models_20"]) >= 45
     assert len(bundle["eigen_axes_12"]) == 12
     assert len(bundle["rosetta_battery_40"]) == 40
@@ -133,6 +133,25 @@ def test_weightgit_and_clubhouse_http_api() -> None:
         )
         assert st_reb["clubhouse"]["active_base_model"] == "meta-llama/Llama-3.1-8B-Instruct"
         assert st_reb["clubhouse"]["last_rebase"]["raw_safetensors_check"]["compatible"] is False
+
+        st_diff = _post_json(
+            f"{base_url}/api/wgit/learn_from_diffs",
+            {"preset": "staff_rust_minimalist", "target_architecture": "Mistral-7B-Instruct-v0.3"},
+        )
+        assert st_diff["num_diff_pairs"] >= 3
+        assert len(st_diff["export_bundle"]["zip_base64"]) > 500
+
+        st_dec = _post_json(
+            f"{base_url}/api/wgit/decompile_demo",
+            {"preset": "rlvr_abliterated_24l", "unbake_axes": ["Y_verbose"]},
+        )
+        assert st_dec["before_after_telemetry"]["after"]["reasoning_bloat_ratio"] < st_dec["before_after_telemetry"]["before"]["reasoning_bloat_ratio"]
+
+        st_lease = _post_json(
+            f"{base_url}/api/wgit/lease_demo",
+            {"rank_r": 4, "arm_tripwire": True},
+        )
+        assert st_lease["stages"]["3_signed_key_unlock"]["restored_w_down_cosine"] > 0.99999
 
         _post_json(f"{base_url}/api/wgit/reset", {})
     finally:

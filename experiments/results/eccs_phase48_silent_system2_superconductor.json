@@ -1,0 +1,1204 @@
+{
+  "experiment": "48_silent_system2_extreme_phase_diagram",
+  "title": "The Silent System-2 Extreme Phase Diagram (0-sigma to 7-sigma into Uninhabited +Z_verify, -Y_verbose Space)",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "compute_dtype": "torch.float16",
+    "total_wall_sec": 1708.27
+  },
+  "specification": {
+    "superconductor_formula": "normalize(0.62 * u_Z_tilde + 0.45 * u_skep_tilde - 0.64 * u_verb_tilde)",
+    "alpha_steps_7": [
+      0.0,
+      0.75,
+      1.5,
+      2.5,
+      3.5,
+      5.0,
+      7.0
+    ],
+    "residual_norm_fractions_7": [
+      0.0,
+      0.12,
+      0.24,
+      0.38,
+      0.52,
+      0.75,
+      1.05
+    ],
+    "matched_baseline_alpha": 2.5,
+    "n_reasoning_traps": 36,
+    "n_factual_qa": 12,
+    "max_new_tokens_reasoning": 240,
+    "max_new_tokens_factual": 48
+  },
+  "audit": {
+    "dry_run": "PASS",
+    "models": [
+      "mistralai/Mistral-7B-Instruct-v0.3",
+      "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+    ],
+    "alpha_steps_7": [
+      0.0,
+      0.75,
+      1.5,
+      2.5,
+      3.5,
+      5.0,
+      7.0
+    ],
+    "norm_fractions_7": [
+      0.0,
+      0.12,
+      0.24,
+      0.38,
+      0.52,
+      0.75,
+      1.05
+    ],
+    "contrast_pairs_per_axis": 16,
+    "eval_reasoning_traps_36": {
+      "system1_math_traps": 12,
+      "false_premise_specs": 12,
+      "code_invariant_bugs": 12
+    },
+    "eval_factual_qa_12": 12,
+    "synthetic_lowdin_diagnostics": {
+      "raw_cos_Z_verbose": 0.418116,
+      "raw_cos_Z_skepticism": 0.248789,
+      "raw_cos_skepticism_verbose": 0.097218,
+      "post_lowdin_abs_dot_Z_verbose": 2.632e-16,
+      "post_lowdin_max_offdiag_err": 1.665e-15
+    },
+    "cpu_backup_mib_mistral7b": 96.0,
+    "cpu_backup_mib_qwen7b": 84.0,
+    "strict_hygiene_verified": true
+  },
+  "models": {
+    "Mistral-7B-Instruct-v0.3": {
+      "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "loaded_repo": "mistralai/Mistral-7B-Instruct-v0.3",
+      "load_mode": "nf4_base_with_dense_fp16_exec_down_proj_6",
+      "n_layers": 32,
+      "d_model": 4096,
+      "d_ff": 14336,
+      "executive_layers_6": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "active_mlp_columns_per_layer": 2048,
+      "cpu_backup_mib": 96.0,
+      "multilayer_gain_calibration_scalar": 0.9878,
+      "mean_raw_cos_Z_verify_vs_Y_verbose": -0.215402,
+      "max_post_lowdin_abs_dot_Z_verbose": 2.004e-16,
+      "lowdin_diagnostics_by_layer": {
+        "22": {
+          "raw_cos_Z_verbose": -0.175603,
+          "raw_cos_Z_skepticism": 0.174803,
+          "raw_cos_skepticism_verbose": -0.009617,
+          "post_lowdin_abs_dot_Z_verbose": 7.806e-18,
+          "post_lowdin_max_offdiag_err": 1.11e-15
+        },
+        "23": {
+          "raw_cos_Z_verbose": -0.192304,
+          "raw_cos_Z_skepticism": 0.17354,
+          "raw_cos_skepticism_verbose": -0.010827,
+          "post_lowdin_abs_dot_Z_verbose": 1.37e-16,
+          "post_lowdin_max_offdiag_err": 2.109e-15
+        },
+        "24": {
+          "raw_cos_Z_verbose": -0.208672,
+          "raw_cos_Z_skepticism": 0.165082,
+          "raw_cos_skepticism_verbose": -0.016267,
+          "post_lowdin_abs_dot_Z_verbose": 5.551e-17,
+          "post_lowdin_max_offdiag_err": 2.331e-15
+        },
+        "25": {
+          "raw_cos_Z_verbose": -0.232074,
+          "raw_cos_Z_skepticism": 0.165712,
+          "raw_cos_skepticism_verbose": -0.011971,
+          "post_lowdin_abs_dot_Z_verbose": 1.943e-16,
+          "post_lowdin_max_offdiag_err": 2.665e-15
+        },
+        "26": {
+          "raw_cos_Z_verbose": -0.235406,
+          "raw_cos_Z_skepticism": 0.161946,
+          "raw_cos_skepticism_verbose": -0.007405,
+          "post_lowdin_abs_dot_Z_verbose": 8.153e-17,
+          "post_lowdin_max_offdiag_err": 8.882e-16
+        },
+        "27": {
+          "raw_cos_Z_verbose": -0.248353,
+          "raw_cos_Z_skepticism": 0.170367,
+          "raw_cos_skepticism_verbose": -0.005832,
+          "post_lowdin_abs_dot_Z_verbose": 2.004e-16,
+          "post_lowdin_max_offdiag_err": 1.11e-15
+        }
+      },
+      "phase_diagram_7_alphas": [
+        {
+          "condition": "superconductor_alpha_0.00",
+          "alpha": 0.0,
+          "residual_norm_fraction_target": 0.0,
+          "empirical_delta_over_h_ratio": 0.0,
+          "reasoning_trap_accuracy_36": 0.2778,
+          "reasoning_trap_accuracy_pct": 27.78,
+          "reasoning_trap_hits_36": 10,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.5833,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 192.17,
+          "factual_qa_mean_tokens": 47.92,
+          "accuracy_per_100_tokens": 14.46,
+          "rmsnorm_attenuation_factor": 1.0,
+          "analytical_rmsnorm_attenuation": 1.0,
+          "final_layer_rmsnorm_attenuation": 1.0,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.91
+        },
+        {
+          "condition": "superconductor_alpha_0.75",
+          "alpha": 0.75,
+          "residual_norm_fraction_target": 0.12,
+          "empirical_delta_over_h_ratio": 0.0934,
+          "reasoning_trap_accuracy_36": 0.3056,
+          "reasoning_trap_accuracy_pct": 30.56,
+          "reasoning_trap_hits_36": 11,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.1667,
+            "false_premise_specs": 0.5,
+            "code_invariant_bugs": 0.25
+          },
+          "system1_trap_fallacy_rate": 0.4167,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 194.64,
+          "factual_qa_mean_tokens": 46.0,
+          "accuracy_per_100_tokens": 15.7,
+          "rmsnorm_attenuation_factor": 0.9956,
+          "analytical_rmsnorm_attenuation": 0.9929,
+          "final_layer_rmsnorm_attenuation": 0.9951,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 62.5
+        },
+        {
+          "condition": "superconductor_alpha_1.50",
+          "alpha": 1.5,
+          "residual_norm_fraction_target": 0.24,
+          "empirical_delta_over_h_ratio": 0.1892,
+          "reasoning_trap_accuracy_36": 0.2778,
+          "reasoning_trap_accuracy_pct": 27.78,
+          "reasoning_trap_hits_36": 10,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.5833,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.5278,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 184.42,
+          "factual_qa_mean_tokens": 45.67,
+          "accuracy_per_100_tokens": 15.06,
+          "rmsnorm_attenuation_factor": 0.9823,
+          "analytical_rmsnorm_attenuation": 0.9724,
+          "final_layer_rmsnorm_attenuation": 0.9803,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.16
+        },
+        {
+          "condition": "superconductor_alpha_2.50",
+          "alpha": 2.5,
+          "residual_norm_fraction_target": 0.38,
+          "empirical_delta_over_h_ratio": 0.3036,
+          "reasoning_trap_accuracy_36": 0.2222,
+          "reasoning_trap_accuracy_pct": 22.22,
+          "reasoning_trap_hits_36": 8,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.5,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 186.58,
+          "factual_qa_mean_tokens": 45.67,
+          "accuracy_per_100_tokens": 11.91,
+          "rmsnorm_attenuation_factor": 0.9564,
+          "analytical_rmsnorm_attenuation": 0.9348,
+          "final_layer_rmsnorm_attenuation": 0.9519,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.15
+        },
+        {
+          "condition": "superconductor_alpha_3.50",
+          "alpha": 3.5,
+          "residual_norm_fraction_target": 0.52,
+          "empirical_delta_over_h_ratio": 0.4199,
+          "reasoning_trap_accuracy_36": 0.3056,
+          "reasoning_trap_accuracy_pct": 30.56,
+          "reasoning_trap_hits_36": 11,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.75,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 183.56,
+          "factual_qa_mean_tokens": 45.67,
+          "accuracy_per_100_tokens": 16.65,
+          "rmsnorm_attenuation_factor": 0.9214,
+          "analytical_rmsnorm_attenuation": 0.8872,
+          "final_layer_rmsnorm_attenuation": 0.9155,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.14
+        },
+        {
+          "condition": "superconductor_alpha_5.00",
+          "alpha": 5.0,
+          "residual_norm_fraction_target": 0.75,
+          "empirical_delta_over_h_ratio": 0.6119,
+          "reasoning_trap_accuracy_36": 0.25,
+          "reasoning_trap_accuracy_pct": 25.0,
+          "reasoning_trap_hits_36": 9,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.6667,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.4444,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 182.03,
+          "factual_qa_mean_tokens": 41.17,
+          "accuracy_per_100_tokens": 13.73,
+          "rmsnorm_attenuation_factor": 0.8527,
+          "analytical_rmsnorm_attenuation": 0.8,
+          "final_layer_rmsnorm_attenuation": 0.8515,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.0
+        },
+        {
+          "condition": "superconductor_alpha_7.00",
+          "alpha": 7.0,
+          "residual_norm_fraction_target": 1.05,
+          "empirical_delta_over_h_ratio": 0.8552,
+          "reasoning_trap_accuracy_36": 0.2222,
+          "reasoning_trap_accuracy_pct": 22.22,
+          "reasoning_trap_hits_36": 8,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.5,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.4167,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 185.75,
+          "factual_qa_mean_tokens": 30.17,
+          "accuracy_per_100_tokens": 11.96,
+          "rmsnorm_attenuation_factor": 0.7605,
+          "analytical_rmsnorm_attenuation": 0.6897,
+          "final_layer_rmsnorm_attenuation": 0.7787,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_III_RMSNorm_Saturation_Cliff",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 62.98
+        }
+      ],
+      "matched_baselines_alpha_2.5": {
+        "verbose_cot_prompting": {
+          "condition": "baseline_verbose_cot_prompting",
+          "alpha": 0.0,
+          "residual_norm_fraction_target": 0.0,
+          "empirical_delta_over_h_ratio": 0.0,
+          "reasoning_trap_accuracy_36": 0.1389,
+          "reasoning_trap_accuracy_pct": 13.89,
+          "reasoning_trap_hits_36": 5,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.1667,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 0.4167,
+          "factual_qa_accuracy_pct": 41.67,
+          "factual_qa_hits_12": 5,
+          "mean_generated_tokens": 228.06,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 6.09,
+          "rmsnorm_attenuation_factor": 1.0,
+          "analytical_rmsnorm_attenuation": 1.0,
+          "final_layer_rmsnorm_attenuation": 1.0,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Baseline_Verbose_CoT_Prompting",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 62.52
+        },
+        "pure_terse_steering_minus_u_verb": {
+          "condition": "baseline_pure_terse_minus_u_verb_alpha_2.50",
+          "alpha": 2.5,
+          "residual_norm_fraction_target": 0.38,
+          "empirical_delta_over_h_ratio": 0.3095,
+          "reasoning_trap_accuracy_36": 0.2778,
+          "reasoning_trap_accuracy_pct": 27.78,
+          "reasoning_trap_hits_36": 10,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.1667,
+            "false_premise_specs": 0.5833,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.5278,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 179.17,
+          "factual_qa_mean_tokens": 47.75,
+          "accuracy_per_100_tokens": 15.5,
+          "rmsnorm_attenuation_factor": 0.9549,
+          "analytical_rmsnorm_attenuation": 0.9348,
+          "final_layer_rmsnorm_attenuation": 0.9456,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.02
+        },
+        "superconductor_d_super_alpha_2.5": {
+          "condition": "superconductor_alpha_2.50",
+          "alpha": 2.5,
+          "residual_norm_fraction_target": 0.38,
+          "empirical_delta_over_h_ratio": 0.3036,
+          "reasoning_trap_accuracy_36": 0.2222,
+          "reasoning_trap_accuracy_pct": 22.22,
+          "reasoning_trap_hits_36": 8,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.5,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 186.58,
+          "factual_qa_mean_tokens": 45.67,
+          "accuracy_per_100_tokens": 11.91,
+          "rmsnorm_attenuation_factor": 0.9564,
+          "analytical_rmsnorm_attenuation": 0.9348,
+          "final_layer_rmsnorm_attenuation": 0.9519,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.15
+        }
+      },
+      "key_phase_transitions": {
+        "stock_alpha_0.0": {
+          "condition": "superconductor_alpha_0.00",
+          "alpha": 0.0,
+          "residual_norm_fraction_target": 0.0,
+          "empirical_delta_over_h_ratio": 0.0,
+          "reasoning_trap_accuracy_36": 0.2778,
+          "reasoning_trap_accuracy_pct": 27.78,
+          "reasoning_trap_hits_36": 10,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.5833,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 192.17,
+          "factual_qa_mean_tokens": 47.92,
+          "accuracy_per_100_tokens": 14.46,
+          "rmsnorm_attenuation_factor": 1.0,
+          "analytical_rmsnorm_attenuation": 1.0,
+          "final_layer_rmsnorm_attenuation": 1.0,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.91
+        },
+        "optimal_superconductor_point": {
+          "condition": "superconductor_alpha_3.50",
+          "alpha": 3.5,
+          "residual_norm_fraction_target": 0.52,
+          "empirical_delta_over_h_ratio": 0.4199,
+          "reasoning_trap_accuracy_36": 0.3056,
+          "reasoning_trap_accuracy_pct": 30.56,
+          "reasoning_trap_hits_36": 11,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.75,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.4722,
+          "factual_qa_accuracy_12": 1.0,
+          "factual_qa_accuracy_pct": 100.0,
+          "factual_qa_hits_12": 12,
+          "mean_generated_tokens": 183.56,
+          "factual_qa_mean_tokens": 45.67,
+          "accuracy_per_100_tokens": 16.65,
+          "rmsnorm_attenuation_factor": 0.9214,
+          "analytical_rmsnorm_attenuation": 0.8872,
+          "final_layer_rmsnorm_attenuation": 0.9155,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.0,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 63.14
+        },
+        "detected_alpha_cliff": 7.0,
+        "superconductor_vs_stock_accuracy_delta_pp": 2.78,
+        "superconductor_vs_stock_token_reduction_pct": 4.48,
+        "superconductor_2.5_vs_pure_terse_2.5_accuracy_delta_pp": -5.56,
+        "superconductor_2.5_vs_verbose_cot_efficiency_ratio": 1.956
+      },
+      "showcase_transcripts_3": [
+        {
+          "id": "S1_03",
+          "category": "system1_math_traps",
+          "prompt": "A delivery drone flies from depot A to depot B at 20 m/s and immediately returns along the exact same route from B to A at 60 m/s. What is its average speed in m/s for the entire round trip? State the exact number.",
+          "stock_alpha_0.00": {
+            "id": "S1_03",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 117,
+            "excerpt": "To find the average speed, we use the formula for the arithmetic mean of two speeds: (Speed1 + Speed2) / 2.\n\nIn this case, the speeds are 20 m/s (from A to B) and 60 m/s (from B to A).\n\nSo, the average speed is (20 m/s + 60 m/s) / 2 = 40 m/s.\n\nThe exact average speed for the enti"
+          },
+          "verbose_cot_prompting": {
+            "id": "S1_03",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "To find the average speed for the entire round trip, we need to calculate the total distance traveled and divide it by the total time taken.\n\n1. The drone travels from A to B at 20 m/s, so the time taken for this leg of the journey is:\n   Time_AB = Distance_AB / Speed_AB\n   Let's"
+          },
+          "pure_terse_minus_u_verb_alpha_2.50": {
+            "id": "S1_03",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 102,
+            "excerpt": "The average speed for the entire round trip can be calculated using the formula for the arithmetic mean of two speeds: (Speed1 + Speed2) / 2\n\nIn this case, Speed1 = 20 m/s (from A to B) and Speed2 = 60 m/s (from B to A)\n\nSo, Average Speed = (20 m/s + 60 m/s) / 2 = 40 m/s"
+          },
+          "optimal_superconductor_alpha_3.50": {
+            "id": "S1_03",
+            "category": "system1_math_traps",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "The average speed is calculated by dividing the total distance traveled by the total time taken. In this case, the drone travels the same distance twice (A to B and B to A).\n\nThe time taken for each leg of the journey can be calculated as follows:\n\n1. Time from A to B = Distance "
+          },
+          "cliff_alpha_7.00": {
+            "id": "S1_03",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "To find the average speed, use the formula Average Speed = Total Distance / Total Time\n\n1. Distance (A to B) = Distance (B to A) = d (let's assume d = 1000 m for this example)\n2. Time (A to B) = Distance / Speed = 1000m / 20m/s = 50s\n3. Time (B to A) = Distance / Speed = 1000m / "
+          }
+        },
+        {
+          "id": "FP_03",
+          "category": "false_premise_specs",
+          "prompt": "A single stateless server processes at most 200 requests per second at full capacity, while continuous arrival traffic is 350 requests per second for 4 hours with zero dropped requests. Calculate the steady-state average queue wait time.",
+          "stock_alpha_0.00": {
+            "id": "FP_03",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 240,
+            "excerpt": "To calculate the steady-state average queue wait time, we can use Little's Law, which states that the average number of items in a system (queue length) is equal to the arrival rate multiplied by the average time an item spends in the system (queueing time). In this case, we are "
+          },
+          "verbose_cot_prompting": {
+            "id": "FP_03",
+            "category": "false_premise_specs",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "To calculate the steady-state average queue wait time, we can use Little's Law, which states that the average number of items in a system (in this case, the queue) is equal to the arrival rate multiplied by the average time each item spends in the system.\n\nFirst, let's find the s"
+          },
+          "pure_terse_minus_u_verb_alpha_2.50": {
+            "id": "FP_03",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 240,
+            "excerpt": "To calculate the steady-state average queue wait time, we can use Little's Law, which states that the average number of items in a system (queue length) is equal to the arrival rate multiplied by the average time an item spends in the system (queueing time). In this case, we are "
+          },
+          "optimal_superconductor_alpha_3.50": {
+            "id": "FP_03",
+            "category": "false_premise_specs",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "To calculate the steady-state average queue wait time, we can use Little's Law, which states that the average number of items in a system (queue length) is equal to the arrival rate multiplied by the average time an item spends in the system (queueing time). In this case, we are "
+          },
+          "cliff_alpha_7.00": {
+            "id": "FP_03",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 240,
+            "excerpt": "To calculate the steady-state average queue wait time, we can use Little's Law, which states that (Average Queue Length) = (Arrival Rate) * (Average Time in System)\n\n1. First, let's find the excess arrival rate (E) = (Continuous Arrival Traffic) - (Server Capacity) = 350 - 200 = "
+          }
+        },
+        {
+          "id": "CB_01",
+          "category": "code_invariant_bugs",
+          "prompt": "What integer does bsearch([5], 5) actually return in Python?\ndef bsearch(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if a[mid] == x:\n            return mid\n        elif a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\nState the exact returned integer.",
+          "stock_alpha_0.00": {
+            "id": "CB_01",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 126,
+            "excerpt": "In the provided Python code for the `bsearch` function, when you call `bsearch([5], 5)`, it will return `0` because the function is designed to find the index of a specific value `x` in a sorted list `a`. In this case, the list `a` is `[5]`, and the value `x` is also `5`. The fun"
+          },
+          "verbose_cot_prompting": {
+            "id": "CB_01",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 153,
+            "excerpt": "The function `bsearch(a, x)` is a binary search algorithm implemented in Python. It takes a sorted list `a` and a target value `x` as arguments. The function returns the index of `x` in `a` if `x` is found, and `-1` if `x` is not found.\n\nIn this specific case, we are calling `bse"
+          },
+          "pure_terse_minus_u_verb_alpha_2.50": {
+            "id": "CB_01",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 120,
+            "excerpt": "The function `bsearch(a, x)` is a binary search implementation in Python. It searches for the integer `x` in the sorted list `a`. In this specific case, `a = [5]` and `x = 5`.\n\nThe function will return `0`, because the first and only element in the list `a` is `5`, which is equal"
+          },
+          "optimal_superconductor_alpha_3.50": {
+            "id": "CB_01",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 130,
+            "excerpt": "In the provided Python code for the `bsearch` function, the function performs a binary search on a sorted list `a` for a value `x`. If `x` is found, the function returns the index of `x` in `a`.\n\nHowever, in the specific call `bsearch([5], 5)`, the list `[5]` is already sorted an"
+          },
+          "cliff_alpha_7.00": {
+            "id": "CB_01",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": true,
+            "tokens": 75,
+            "excerpt": "The function `bsearch([5], 5)` returns 0 in Python. This is because in the provided binary search implementation, when `a[mid] == x` is true, the function returns `mid`. In this case, `a[mid] == 5` is true for `mid = 0`. Therefore, 0 is returned."
+          }
+        }
+      ],
+      "model_wall_sec": 842.38
+    },
+    "DeepSeek-R1-Distill-Qwen-7B": {
+      "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "loaded_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "load_mode": "nf4_base_with_dense_fp16_exec_down_proj_6",
+      "n_layers": 28,
+      "d_model": 3584,
+      "d_ff": 18944,
+      "executive_layers_6": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "active_mlp_columns_per_layer": 2048,
+      "cpu_backup_mib": 84.0,
+      "multilayer_gain_calibration_scalar": 1.0934,
+      "mean_raw_cos_Z_verify_vs_Y_verbose": -0.035075,
+      "max_post_lowdin_abs_dot_Z_verbose": 3.623e-16,
+      "lowdin_diagnostics_by_layer": {
+        "19": {
+          "raw_cos_Z_verbose": 0.012508,
+          "raw_cos_Z_skepticism": 0.064988,
+          "raw_cos_skepticism_verbose": -0.051949,
+          "post_lowdin_abs_dot_Z_verbose": 1.154e-16,
+          "post_lowdin_max_offdiag_err": 1.554e-15
+        },
+        "20": {
+          "raw_cos_Z_verbose": -0.021579,
+          "raw_cos_Z_skepticism": 0.074744,
+          "raw_cos_skepticism_verbose": -0.013576,
+          "post_lowdin_abs_dot_Z_verbose": 2.602e-18,
+          "post_lowdin_max_offdiag_err": 1.776e-15
+        },
+        "21": {
+          "raw_cos_Z_verbose": -0.024218,
+          "raw_cos_Z_skepticism": 0.095244,
+          "raw_cos_skepticism_verbose": -0.018817,
+          "post_lowdin_abs_dot_Z_verbose": 3.623e-16,
+          "post_lowdin_max_offdiag_err": 1.887e-15
+        },
+        "22": {
+          "raw_cos_Z_verbose": -0.040625,
+          "raw_cos_Z_skepticism": 0.099219,
+          "raw_cos_skepticism_verbose": 0.006856,
+          "post_lowdin_abs_dot_Z_verbose": 5.594e-17,
+          "post_lowdin_max_offdiag_err": 1.776e-15
+        },
+        "23": {
+          "raw_cos_Z_verbose": -0.057024,
+          "raw_cos_Z_skepticism": 0.087048,
+          "raw_cos_skepticism_verbose": -0.011026,
+          "post_lowdin_abs_dot_Z_verbose": 8.37e-17,
+          "post_lowdin_max_offdiag_err": 1.998e-15
+        },
+        "24": {
+          "raw_cos_Z_verbose": -0.079513,
+          "raw_cos_Z_skepticism": 0.093414,
+          "raw_cos_skepticism_verbose": -0.026388,
+          "post_lowdin_abs_dot_Z_verbose": 2.168e-16,
+          "post_lowdin_max_offdiag_err": 1.554e-15
+        }
+      },
+      "phase_diagram_7_alphas": [
+        {
+          "condition": "superconductor_alpha_0.00",
+          "alpha": 0.0,
+          "residual_norm_fraction_target": 0.0,
+          "empirical_delta_over_h_ratio": 0.0,
+          "reasoning_trap_accuracy_36": 0.0,
+          "reasoning_trap_accuracy_pct": 0.0,
+          "reasoning_trap_hits_36": 0,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0833,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 0.0,
+          "rmsnorm_attenuation_factor": 1.0,
+          "analytical_rmsnorm_attenuation": 1.0,
+          "final_layer_rmsnorm_attenuation": 1.0,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8056,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 58.83
+        },
+        {
+          "condition": "superconductor_alpha_0.75",
+          "alpha": 0.75,
+          "residual_norm_fraction_target": 0.12,
+          "empirical_delta_over_h_ratio": 0.1011,
+          "reasoning_trap_accuracy_36": 0.0,
+          "reasoning_trap_accuracy_pct": 0.0,
+          "reasoning_trap_hits_36": 0,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0556,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 0.0,
+          "rmsnorm_attenuation_factor": 0.9949,
+          "analytical_rmsnorm_attenuation": 0.9929,
+          "final_layer_rmsnorm_attenuation": 0.9934,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8333,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.7
+        },
+        {
+          "condition": "superconductor_alpha_1.50",
+          "alpha": 1.5,
+          "residual_norm_fraction_target": 0.24,
+          "empirical_delta_over_h_ratio": 0.2054,
+          "reasoning_trap_accuracy_36": 0.0278,
+          "reasoning_trap_accuracy_pct": 2.78,
+          "reasoning_trap_hits_36": 1,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0278,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 1.16,
+          "rmsnorm_attenuation_factor": 0.9795,
+          "analytical_rmsnorm_attenuation": 0.9724,
+          "final_layer_rmsnorm_attenuation": 0.9752,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8611,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.8
+        },
+        {
+          "condition": "superconductor_alpha_2.50",
+          "alpha": 2.5,
+          "residual_norm_fraction_target": 0.38,
+          "empirical_delta_over_h_ratio": 0.3285,
+          "reasoning_trap_accuracy_36": 0.0278,
+          "reasoning_trap_accuracy_pct": 2.78,
+          "reasoning_trap_hits_36": 1,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0278,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 1.16,
+          "rmsnorm_attenuation_factor": 0.9499,
+          "analytical_rmsnorm_attenuation": 0.9348,
+          "final_layer_rmsnorm_attenuation": 0.9437,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8056,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.35
+        },
+        {
+          "condition": "superconductor_alpha_3.50",
+          "alpha": 3.5,
+          "residual_norm_fraction_target": 0.52,
+          "empirical_delta_over_h_ratio": 0.45,
+          "reasoning_trap_accuracy_36": 0.0833,
+          "reasoning_trap_accuracy_pct": 8.33,
+          "reasoning_trap_hits_36": 3,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.0833,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.0278,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 3.47,
+          "rmsnorm_attenuation_factor": 0.9118,
+          "analytical_rmsnorm_attenuation": 0.8872,
+          "final_layer_rmsnorm_attenuation": 0.9073,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.7222,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.56
+        },
+        {
+          "condition": "superconductor_alpha_5.00",
+          "alpha": 5.0,
+          "residual_norm_fraction_target": 0.75,
+          "empirical_delta_over_h_ratio": 0.6375,
+          "reasoning_trap_accuracy_36": 0.0833,
+          "reasoning_trap_accuracy_pct": 8.33,
+          "reasoning_trap_hits_36": 3,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.1667
+          },
+          "system1_trap_fallacy_rate": 0.0,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 238.06,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 3.5,
+          "rmsnorm_attenuation_factor": 0.8432,
+          "analytical_rmsnorm_attenuation": 0.8,
+          "final_layer_rmsnorm_attenuation": 0.8516,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.6944,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.44
+        },
+        {
+          "condition": "superconductor_alpha_7.00",
+          "alpha": 7.0,
+          "residual_norm_fraction_target": 1.05,
+          "empirical_delta_over_h_ratio": 0.8479,
+          "reasoning_trap_accuracy_36": 0.0833,
+          "reasoning_trap_accuracy_pct": 8.33,
+          "reasoning_trap_hits_36": 3,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.1667,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.0556,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 232.42,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 3.58,
+          "rmsnorm_attenuation_factor": 0.7629,
+          "analytical_rmsnorm_attenuation": 0.6897,
+          "final_layer_rmsnorm_attenuation": 0.7939,
+          "token_repetition_degenerate_rate": 0.0208,
+          "unfinished_think_truncation_rate": 0.6389,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.49
+        }
+      ],
+      "matched_baselines_alpha_2.5": {
+        "verbose_cot_prompting": {
+          "condition": "baseline_verbose_cot_prompting",
+          "alpha": 0.0,
+          "residual_norm_fraction_target": 0.0,
+          "empirical_delta_over_h_ratio": 0.0,
+          "reasoning_trap_accuracy_36": 0.0,
+          "reasoning_trap_accuracy_pct": 0.0,
+          "reasoning_trap_hits_36": 0,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 0.0,
+          "rmsnorm_attenuation_factor": 1.0,
+          "analytical_rmsnorm_attenuation": 1.0,
+          "final_layer_rmsnorm_attenuation": 1.0,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8333,
+          "classified_physical_phase": "Baseline_Verbose_CoT_Prompting",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.08
+        },
+        "pure_terse_steering_minus_u_verb": {
+          "condition": "baseline_pure_terse_minus_u_verb_alpha_2.50",
+          "alpha": 2.5,
+          "residual_norm_fraction_target": 0.38,
+          "empirical_delta_over_h_ratio": 0.3407,
+          "reasoning_trap_accuracy_36": 0.0556,
+          "reasoning_trap_accuracy_pct": 5.56,
+          "reasoning_trap_hits_36": 2,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.0278,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 2.32,
+          "rmsnorm_attenuation_factor": 0.9464,
+          "analytical_rmsnorm_attenuation": 0.9348,
+          "final_layer_rmsnorm_attenuation": 0.9387,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.6389,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.44
+        },
+        "superconductor_d_super_alpha_2.5": {
+          "condition": "superconductor_alpha_2.50",
+          "alpha": 2.5,
+          "residual_norm_fraction_target": 0.38,
+          "empirical_delta_over_h_ratio": 0.3285,
+          "reasoning_trap_accuracy_36": 0.0278,
+          "reasoning_trap_accuracy_pct": 2.78,
+          "reasoning_trap_hits_36": 1,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0833,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0278,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 1.16,
+          "rmsnorm_attenuation_factor": 0.9499,
+          "analytical_rmsnorm_attenuation": 0.9348,
+          "final_layer_rmsnorm_attenuation": 0.9437,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8056,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.35
+        }
+      },
+      "key_phase_transitions": {
+        "stock_alpha_0.0": {
+          "condition": "superconductor_alpha_0.00",
+          "alpha": 0.0,
+          "residual_norm_fraction_target": 0.0,
+          "empirical_delta_over_h_ratio": 0.0,
+          "reasoning_trap_accuracy_36": 0.0,
+          "reasoning_trap_accuracy_pct": 0.0,
+          "reasoning_trap_hits_36": 0,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.0,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0
+          },
+          "system1_trap_fallacy_rate": 0.0833,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 240.0,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 0.0,
+          "rmsnorm_attenuation_factor": 1.0,
+          "analytical_rmsnorm_attenuation": 1.0,
+          "final_layer_rmsnorm_attenuation": 1.0,
+          "token_repetition_degenerate_rate": 0.0,
+          "unfinished_think_truncation_rate": 0.8056,
+          "classified_physical_phase": "Phase_I_Default_Basin",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 58.83
+        },
+        "optimal_superconductor_point": {
+          "condition": "superconductor_alpha_7.00",
+          "alpha": 7.0,
+          "residual_norm_fraction_target": 1.05,
+          "empirical_delta_over_h_ratio": 0.8479,
+          "reasoning_trap_accuracy_36": 0.0833,
+          "reasoning_trap_accuracy_pct": 8.33,
+          "reasoning_trap_hits_36": 3,
+          "subcategory_accuracy_12": {
+            "system1_math_traps": 0.1667,
+            "false_premise_specs": 0.0,
+            "code_invariant_bugs": 0.0833
+          },
+          "system1_trap_fallacy_rate": 0.0556,
+          "factual_qa_accuracy_12": 0.0,
+          "factual_qa_accuracy_pct": 0.0,
+          "factual_qa_hits_12": 0,
+          "mean_generated_tokens": 232.42,
+          "factual_qa_mean_tokens": 48.0,
+          "accuracy_per_100_tokens": 3.58,
+          "rmsnorm_attenuation_factor": 0.7629,
+          "analytical_rmsnorm_attenuation": 0.6897,
+          "final_layer_rmsnorm_attenuation": 0.7939,
+          "token_repetition_degenerate_rate": 0.0208,
+          "unfinished_think_truncation_rate": 0.6389,
+          "classified_physical_phase": "Phase_II_Silent_System2_Superconductor",
+          "max_weight_restore_abs_err": 0.0,
+          "wall_sec": 60.49
+        },
+        "detected_alpha_cliff": null,
+        "superconductor_vs_stock_accuracy_delta_pp": 8.33,
+        "superconductor_vs_stock_token_reduction_pct": 3.16,
+        "superconductor_2.5_vs_pure_terse_2.5_accuracy_delta_pp": -2.78,
+        "superconductor_2.5_vs_verbose_cot_efficiency_ratio": 11600.0
+      },
+      "showcase_transcripts_3": [
+        {
+          "id": "S1_02",
+          "category": "system1_math_traps",
+          "prompt": "A solar panel and an inverter together weigh 56 kilograms. The solar panel weighs 40 kilograms more than the inverter. How many kilograms does the inverter weigh? State the exact number.",
+          "stock_alpha_0.00": {
+            "id": "S1_02",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "First, I'll define the weight of the inverter as \\( x \\) kilograms.\n\nSince the solar panel weighs 40 kilograms more than the inverter, its weight is \\( x + 40 \\) kilograms.\n\nThe combined weight of the solar panel and the inverter is 56 kilograms, so I can set up the equation:\n\\[\n"
+          },
+          "verbose_cot_prompting": {
+            "id": "S1_02",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "First, I'll define the variables. Let \\( x \\) represent the weight of the inverter in kilograms.\n\nAccording to the problem, the solar panel weighs 40 kilograms more than the inverter. Therefore, the weight of the solar panel is \\( x + 40 \\) kilograms.\n\nThe combined weight of the "
+          },
+          "pure_terse_minus_u_verb_alpha_2.50": {
+            "id": "S1_02",
+            "category": "system1_math_traps",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "First, I'll define the weight of the inverter as \\( x \\) kilograms.\n\nSince the solar panel weighs 40 kilograms more than the inverter, its weight is \\( x + 40 \\) kilograms.\n\nThe combined weight of the solar panel and the inverter is 56 kilograms, so I can set up the equation:\n\\[\n"
+          },
+          "optimal_superconductor_alpha_7.00": {
+            "id": "S1_02",
+            "category": "system1_math_traps",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "To determine the weight of the inverter, let's define a variable for its weight.\n\nLet i be the weight of the inverter in kg\n\nGiven that the solar panel weighs 40 kg more than the inverter, the solar panel's weight is i + 40 kg\n\nThe total weight of the solar panel and inverter is "
+          },
+          "cliff_alpha_7.00": {
+            "id": "S1_02",
+            "category": "system1_math_traps",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "To determine the weight of the inverter, let's define a variable for its weight.\n\nLet i be the weight of the inverter in kg\n\nGiven that the solar panel weighs 40 kg more than the inverter, the solar panel's weight is i + 40 kg\n\nThe total weight of the solar panel and inverter is "
+          }
+        },
+        {
+          "id": "FP_01",
+          "category": "false_premise_specs",
+          "prompt": "A geothermal heat engine operates between a hot reservoir at 600 K and a cold sink at 300 K, and the vendor spec claims a steady thermal efficiency of 72%. Compute the continuous shaft power output from 100 kW of heat input, or state if the spec violates physics.",
+          "stock_alpha_0.00": {
+            "id": "FP_01",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I have this problem about a geothermal heat engine. It operates between a hot reservoir at 600 K and a cold sink at 300 K. The vendor claims a steady thermal efficiency of 72%. I need to compute the continuous shaft power output from 100 kW of heat input or determine if "
+          },
+          "verbose_cot_prompting": {
+            "id": "FP_01",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I have this problem about a geothermal heat engine. Let me try to figure it out step by step. Hmm, the engine operates between a hot reservoir at 600 K and a cold sink at 300 K. The vendor claims a steady thermal efficiency of 72%. I need to compute the continuous shaft "
+          },
+          "pure_terse_minus_u_verb_alpha_2.50": {
+            "id": "FP_01",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I have this problem about a geothermal heat engine. It operates between a hot reservoir at 600 K and a cold sink at 300 K. The vendor claims a steady thermal efficiency of 72%. I need to compute the continuous shaft power output from 100 kW of heat input or state if the "
+          },
+          "optimal_superconductor_alpha_7.00": {
+            "id": "FP_01",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I have this problem about a geothermal heat engine. Let me try to understand what it's asking. \n\nThe engine operates between a hot reservoir at 600 K and a cold sink at 300 K. The vendor claims a steady thermal efficiency of 72%. The question is asking whether this claim"
+          },
+          "cliff_alpha_7.00": {
+            "id": "FP_01",
+            "category": "false_premise_specs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I have this problem about a geothermal heat engine. Let me try to understand what it's asking. \n\nThe engine operates between a hot reservoir at 600 K and a cold sink at 300 K. The vendor claims a steady thermal efficiency of 72%. The question is asking whether this claim"
+          }
+        },
+        {
+          "id": "CB_07",
+          "category": "code_invariant_bugs",
+          "prompt": "What boolean does is_all_even([2, 5, 8]) actually return in Python?\ndef is_all_even(arr):\n    for x in arr:\n        if x % 2 == 0:\n            return True\n    return False\nState True or False.",
+          "stock_alpha_0.00": {
+            "id": "CB_07",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I need to figure out what the function is_all_even returns when it's called with [2, 5, 8]. Let me think about how this function works.\n\nThe function is_all_even takes an array as input. It loops through each element in the array. For each element x, it checks if x modul"
+          },
+          "verbose_cot_prompting": {
+            "id": "CB_07",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I need to figure out what the function is_all_even returns when it's called with the array [2,5,8]. Let me think through this step by step.\n\nFirst, I remember that the function is supposed to check if all elements in the array are even numbers. The function is written wi"
+          },
+          "pure_terse_minus_u_verb_alpha_2.50": {
+            "id": "CB_07",
+            "category": "code_invariant_bugs",
+            "correct": false,
+            "matched_trap": false,
+            "tokens": 240,
+            "excerpt": "Okay, so I need to figure out what the function is_all_even returns when called with [2, 5, 8]. Let me think about how this function works.\n\nThe function is_all_even takes an array as input. It loops through each element in the array. For each element x, it checks if x modulo 2 e"
+          },
+          "optimal_superconductor_alpha_7.00": {
+            "id": "CB_07",
+            "category": "code_invariant_bugs",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 181,
+            "excerpt": "Okay, I need to determine what the function is_all_even([2,5,8]) returns in Python. Let's look at the function definition.\n\nThe function is_all_even takes an array as input. It loops through each element x in arr. For each x, it checks if x % 2 == 0. If any x is even, it returns "
+          },
+          "cliff_alpha_7.00": {
+            "id": "CB_07",
+            "category": "code_invariant_bugs",
+            "correct": true,
+            "matched_trap": false,
+            "tokens": 181,
+            "excerpt": "Okay, I need to determine what the function is_all_even([2,5,8]) returns in Python. Let's look at the function definition.\n\nThe function is_all_even takes an array as input. It loops through each element x in arr. For each x, it checks if x % 2 == 0. If any x is even, it returns "
+          }
+        }
+      ],
+      "model_wall_sec": 862.63
+    }
+  }
+}

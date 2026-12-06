@@ -2317,7 +2317,32 @@ body {
   grid-column: 1 / -1;
 }
 
+/* v3.0 Cufflink-3 Flagship Deck & Zero-Slider Diff Cloner */
+.cufflink3-flagship-deck {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: linear-gradient(180deg, #FAFBFD 0%, #FFFFFF 100%);
+  border: 1px solid #B2DDFF;
+  border-left: 4px solid var(--cobalt);
+  border-radius: 4px;
+}
+
+.cufflink3-deck-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.diff-cloner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
 @media (max-width: 1080px) {
+  .cufflink3-deck-grid,
+  .diff-cloner-grid,
   .np-filter-bar,
   .np-explorer-split,
   .venn-explorer-grid,

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cufflink-plato"
-version = "0.8.0"
-description = "Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)."
+version = "1.0.0"
+description = "Cufflink-3 & ECCS: Self-Modulating Proprioceptive Transformer and Universal Executive Control Coordinate System."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -41,6 +41,8 @@ cufflink-blackbox = "plato_loop.blackbox_profiler:main"
 cufflink-drift-watch = "plato_loop.drift_watch:main"
 cufflink-skill-router = "plato_loop.skill_router:main"
 cufflink-wgit = "plato_loop.weight_clubhouse:main"
+cufflink-unbake = "plato_loop.weight_decompiler:main"
+cufflink-lock = "plato_loop.capability_lease:main"
 cufflink-wiki = "eccs_wiki.server:main"
 
 [tool.setuptools.packages.find]

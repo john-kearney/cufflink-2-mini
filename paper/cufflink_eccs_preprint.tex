@@ -28,13 +28,13 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
 
-\title{\textbf{ECCS: The Universal Coordinate System for LLM Alignment, Verification, and Control}\\
-\large \emph{Embeddings Map What a Model Knows; ECCS Maps How a Model Operates Across Dense, Looped MoE, and Closed-API Architectures}}
+\title{\textbf{ECCS \& Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM Control}\\
+\large \emph{Embeddings Map What a Model Knows; ECCS Maps How a Model Operates Across Dense, Looped MoE, Vision-Language, and Closed-API Architectures}}
 \author{
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v2.0}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v3.0}
 
 \begin{document}
 \maketitle
@@ -455,12 +455,42 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \label{fig:fig26}
 \end{figure}
 
+\section{\texttt{Cufflink-3} Self-Modulating Transformer, Outer-Edge Phase Physics, Vision-Language Transfer \& Cryptographic Capability Leases}
+\label{sec:v30_cufflink3}
+
+\textbf{\texttt{Cufflink-3}: Spliced $65\%$-Depth Proprioceptive Self-Scout, Invisible Fast-Weights \& Selective Micro-Loops.} Standard post-trained transformers remain welded to a single static ECCS coordinate at inference time, forcing a global trade-off between terse directness, premise skepticism, and multi-line code rigor while verbose system harnesses consume $>500$ KV tokens per turn. \texttt{Cufflink-3} (\texttt{plato\_loop/cufflink3\_arch.py}; \texttt{Exp 49}) turns the coordinate system into a self-modulating transformer architecture: (i) a $40.02\text{ KB}$ L\"owdin-orthonormal \texttt{ProprioceptiveScoutHead} spliced directly onto the recipient's own $65\%$-depth residual stream ($L_{21}$ on \texttt{Mistral-7B}) reads $5$ hazard/demand sensors and conflict curvature $\kappa_{\text{prop}}(h_{21})$ in $\mathbf{1.84\text{ ms}}$ ($\mathbf{19.9\times}$ faster than a $36.67\text{ ms}$ external \texttt{Qwen2.5-1.5B} scout), (ii) a closed-form \texttt{FastWeightSynthesizer} compiles bespoke rank-$1$ \texttt{SwiGLU} weight slices across $L_{22}\dots L_{27}$ in $\mathbf{0.985\text{ ms}}$ ($0$ system prompt tokens, bounded at $\|\Delta h\|/\|h\| \le 0.42$), and (iii) a gated $6$-layer \texttt{SelectiveExecutiveMicroLoop} ($\gamma=0.62$) fires strictly when $\kappa_{\text{prop}} > 0.48$ ($58.0\%$ fire rate $= +10.9\%$ amortized prefill FLOPs; $\kappa_{\text{prop}}=0.13$ on fast QA vs.\ $0.52\text{ to }0.61$ on traps). Across $N=50$ $5$-regime traps on \texttt{Mistral-7B-Instruct-v0.3}, \texttt{Cufflink-3} lifts accuracy from $\mathbf{46.0\%}$ (Stock), $\mathbf{50.0\%}$ ($+518$-token CoT harness), $\mathbf{54.0\%}$ (External $1.5\text{B}$ Scout), and $\mathbf{58.0\%}$ (Static Single-Coordinate LoRA) to $\mathbf{60.0\%}$ (Self-Scout $+$ Fast-Weights) and $\mathbf{62.0\%}$ (Full \texttt{Cufflink-3}, $\mathbf{+16.0\text{ pp}}$ over Stock, $\mathbf{4.65\times}$ higher accuracy-per-$100$-tokens than CoT [$56.7$ vs.\ $12.2$], fewest generated tokens [$109.3$], lifting System-$1$ math/parity $10.0\% \to 40.0\%$ and missing-parameter/factual QA $90.0\% \to 100.0\%$), while tracking $4$-stage chronological trajectories ($0\% \to 33\% \to 66\% \to 100\%$) anchored at each checkpoint's $t=0$ resting stance (Figure~\ref{fig:fig27}).
+
+\textbf{Unmapped Outer Edges ($0\sigma\text{ to }7\sigma$ Silent System-2 Superconductor) \& Analytical \texttt{RMSNorm} Cliff.} Decoupling $(+Z_{\text{verify}}, +Y_{\text{skepticism}}, -Y_{\text{verbose}})$ via L\"owdin $S^{-1/2}$ ($<10^{-15}$ off-diagonal dot; \texttt{Exp 48}) and sweeping physical \texttt{SwiGLU} edits from $0\sigma$ to $7\sigma$ on \texttt{Mistral-7B} and \texttt{DeepSeek-R1-Distill-Qwen-7B} maps three distinct regimes: Phase~I (Default), Phase~II ($\alpha=3.5\sigma$ \emph{Silent System-2 Superconductor}, lifting \texttt{Mistral-7B} false-premise rejection $\mathbf{58.3\% \to 75.0\%}$ [$+16.7\text{ pp}$] at $\mathbf{2.73\times}$ higher accuracy-per-$100$-tokens than Verbose CoT [$16.65$ vs.\ $6.09$, $100\%$ factual QA] and rescuing $240$-token \texttt{<think>}-trapped \texttt{R1-Qwen-7B} $0.0\% \to 8.3\%$ [$16.7\%$ on System-$1$ math]), and Phase~III, where all $14$ empirical GPU points obey the exact analytical \texttt{RMSNorm} saturation law $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$ ($1.000 \to 0.921 \to 0.760$ at $\alpha=7.0\sigma$; Figure~\ref{fig:fig28}).
+
+\textbf{Zero-Image \texttt{Text $\to$ VLM} Pixel Transfer, Live $7\text{B}$ Spatial Weight Unbaking \& Cryptographic Capability Leases.} Testing modality invariance (\emph{``Pixel Is All You Need''}; \texttt{Exp 50A}), an executive basis extracted on $100\%$ blind text-only \texttt{Qwen2.5-3B-Instruct} ($0$ images) aligns with \texttt{Qwen2.5-VL-3B-Instruct} at $\mathbf{98.05\%}$ held-out $O(d)$ Procrustes cosine ($Z_{\text{verify}}=98.0\%$, $Y_{\text{skepticism}}=98.8\%$, $Y_{\text{abstention}}=99.2\%$, $Y_{\text{verbose}}=96.2\%$); discriminative turn-onset \texttt{SwiGLU} compilation lifts $36$-item pure-pixel accuracy $\mathbf{27.8\% \to 61.1\%}$ ($\mathbf{+33.3\text{ pp}}$), taking truncated-chart sycophancy pushback $\mathbf{0.0\% \to 100.0\%}$ ($+100.0\text{ pp}$) while preserving $83.3\%$ pixel-canvas math ($0.0\text{ pp}$ tax). Simultaneously, \texttt{cufflink-unbake} (\texttt{plato\_loop/weight\_decompiler.py}; \texttt{Exp 50B}) diffs exact unquantized \texttt{.safetensors} shards of \texttt{DeepSeek-R1-Distill-Qwen-7B} minus \texttt{Qwen2.5-Math-7B}, revealing peak $\|\Delta W\|_F = 31.97$ at $75\%$ depth ($L_{20}$, $1.263\times$ $Z_{\text{verify}}$ vs.\ $1.046\times$ $X_{\text{domain}}$) and lifting $260$-token math accuracy $\mathbf{75.0\% \to 87.5\%}$ ($\mathbf{+12.5\text{ pp}}$) when unbaking $Y_{\text{verbose}}$ inside $\ker(X_{\text{domain}}, Z_{\text{verify}})$ at $\mathbf{1.00 \times 10^{-8}}$ leakage. Finally, to address mandatory AI killswitch proposals without cloud phone-home daemons or prompt-injection DoS surfaces, \texttt{cufflink-lock} (\texttt{plato\_loop/capability\_lease.py}) rotates sensitive capability fibers into $\ker([W_K; W_V])$ at exact $\mathbf{1.000000\times}$ column norm ($4.3\times 10^{-9}$ locked alignment, $\mathbf{0.0\%}$ prompt-DoS surface across $64$ probes, paired with \texttt{Exp 44}'s Anti-Abliteration Tripwire), restoring $\cos=1.000000$ in $1.4\text{ ms}$ strictly under a signed $2\text{ KB}$ HMAC-SHA256 \texttt{.key} lease ($0.5\text{ ms}$ fail-closed revocation) alongside zero-slider human diff cloning (\texttt{wgit learn-from-diffs}; Figure~\ref{fig:fig29}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig27_cufflink3_alien_proprioceptive_architecture.png}
+    \caption{\textbf{\texttt{Cufflink-3}: Spliced $65\%$-Depth $40\text{ KB}$ Proprioceptive Self-Scout ($1.84\text{ ms}$, $19.9\times$ Faster vs.\ $1.5\text{B}$ Scout), $<1.0\text{ ms}$ Invisible \texttt{SwiGLU} Fast-Weights ($0$ Prompt Tokens), Selective $6$-Layer Micro-Loop ($46.0\% \to 62.0\%$, $+16.0\text{ pp}$), and $4$-Stage Thought Trajectories.}}
+    \label{fig:fig27}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig28_unmapped_outer_edges_and_silent_system2_phase.png}
+    \caption{\textbf{Unmapped Outer Edges of ECCS ($0\sigma\text{ to }7\sigma$): Phase~II Silent System-2 Superconductor ($58.3\% \to 75.0\%$ Premise Pushback, $2.73\times$ Token Efficiency vs.\ CoT) and Exact Analytical \texttt{RMSNorm} Saturation Cliff $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$.}}
+    \label{fig:fig28}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig29_pixel_modality_unbake_and_killswitch_lease.png}
+    \caption{\textbf{Modality-Agnostic \texttt{Text $\to$ VLM} Transfer ($98.05\%$ Cosine, $+33.3\text{ pp}$ Pixel Gain, $0\% \to 100\%$ Chart Pushback), Live $7\text{B}$ Spatial Weight Unbaking ($75.0\% \to 87.5\%$ Math at $1.00\times 10^{-8}$ Leak), and $2\text{ KB}$ Cryptographic Capability Leases ($0\%$ Prompt DoS).}}
+    \label{fig:fig29}
+\end{figure}
+
 \section{Limitations, Threats to Validity \& Future Directions}
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
-    \item \textbf{White-Box vs.\ Black-Box Masking \& Guard Boundary:} Output-layer orthogonalization (\texttt{Llama-3.1-8B-Abliterated}) decouples expressed text ($0.0\%$ refusal) from intact $75\%$ internal ECCS geometry ($95.6\%$ stance cosine), and urgent user-turn prompts can still contest system-role \texttt{.wcommit} guards on permissive closed APIs, underscoring why white-box $0.26\text{ ms}$ hidden-state interlocks (Section~\ref{sec:v18_frontier}) provide strictly stronger enforcement when weight access is available.
+    \item \textbf{White-Box vs.\ Black-Box Masking \& Enclave Lease Boundary:} Output-layer orthogonalization (\texttt{Llama-3.1-8B-Abliterated}) decouples expressed text ($0.0\%$ refusal) from intact $75\%$ internal ECCS geometry ($95.6\%$ stance cosine); similarly, while \texttt{cufflink-lock} enforces fail-closed revocation across compliant enterprise fleets with $0\%$ prompt-DoS surface, an actor simultaneously holding unlocked weights and an active \texttt{.key} in unencrypted RAM can snapshot merged tensors for that version.
     \item \textbf{Dimensionality-Transfer Hierarchy Across $(X, Z, Y)$:} Low-rank procedural ($Z$, rank $6$, $96.0\%$ GPA cosine) and executive ($Y$, $d_{\text{PR}}=7.39$, $95.3\%$ GPA cosine) operators transfer zero-pass across model families at near-ceiling ($90\%\text{ to }100\%$ decoding), whereas higher-rank proper-noun entity facts ($X$, $d_{\text{PR}}=24.44$) remain bounded around $41.7\%\text{ to }50.1\%$ zero-pass recall vs.\ $95.8\%$ for $1$-pass native ROME.
-    \item \textbf{Cross-Tokenizer Multi-Digit Numeric Merges \& Multimodal Horizon:} Single-digit tokens in $152\text{k}$ BPE can map onto $2$-digit merged tokens in $201\text{k}$ Tiktoken (\texttt{"1188"}), bounding inline multi-digit arithmetic slots, while extending pure-text ECCS \texttt{.skill} compilation zero-shot onto vision-language models (\texttt{Text $\to$ VLM}) is banked as a subsequent study.
+    \item \textbf{Cross-Tokenizer Multi-Digit Merges \& Pre-Backbone ViT Patch Bleed:} Single-digit tokens in $152\text{k}$ BPE can map onto $2$-digit merged tokens in $201\text{k}$ Tiktoken (\texttt{"1188"}), and while zero-image \texttt{Text $\to$ VLM} ECCS transfer lifts truncated-chart pushback $0.0\% \to 100.0\%$ once visual tokens reach the shared language backbone ($L_{24}\dots L_{30}$), silent matte-black pixel patches carrying zero text words still exhibit early ViT spatial-patch bleed from adjacent rows prior to $L_{24}$ ($0.0\% \to 0.0\%$).
 \end{enumerate}
 
 \begin{thebibliography}{12}
