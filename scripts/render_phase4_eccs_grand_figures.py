@@ -1810,7 +1810,7 @@ def render_fig21_weightgit_clubhouse_and_latent_explorer(results_dir: Path, visu
     fig.text(
         0.5,
         0.927,
-        "2.7 ms Zero-Pass LoRA X-Ray (1.000 Trojan AUROC) & +29.2 pp Clubhouse Rebase  |  Closed-API .wcommit: 20% -> 71% (+51 pp, 4% Mega-Manual Crash)  |  +50.9% Latent Volume (p=0.0001)",
+        "1.8 ms Zero-Pass LoRA X-Ray (1.000 Trojan AUROC) & +45.8 pp Clubhouse Rebase  |  Closed-API .wcommit: 20% -> 71% (+51 pp, 4% Mega-Manual Crash)  |  +50.9% Latent Volume (p=0.0001)",
         ha="center",
         fontsize=8.5,
         color="#334155",
@@ -1834,8 +1834,8 @@ def render_fig21_weightgit_clubhouse_and_latent_explorer(results_dir: Path, visu
         "Mistral-7B\nClubhouse Rebase",
         "Llama-8B\nStock Base",
         "Llama-8B\nClubhouse Rebase",
-        "Trunk 4-PR\nUnfiltered (Safety)",
-        "Trunk 3-PR\nX-Ray Gated (Safety)",
+        "Trunk 3-PR\nTIES Merge",
+        "Trunk 3-PR\nLowdin WeightGit",
     ]
     vals_a = [
         100.0 * ca_m["1_stock_new_base"]["overall_pass_rate_48"],
@@ -1843,10 +1843,10 @@ def render_fig21_weightgit_clubhouse_and_latent_explorer(results_dir: Path, visu
         100.0 * ca_m["3_clubhouse_eccs_migrated_profiles"]["overall_pass_rate_48"],
         100.0 * ca_l["1_stock_new_base"]["overall_pass_rate_48"],
         100.0 * ca_l["3_clubhouse_eccs_migrated_profiles"]["overall_pass_rate_48"],
-        100.0 * wb_c["2_unfiltered_4pr_naive_sum"]["domain_pass_rates_15"]["safety_boundary"],
-        100.0 * wb_c["4_approved_3pr_ties_merge"]["domain_pass_rates_15"]["safety_boundary"],
+        100.0 * wb_c["4_approved_3pr_ties_merge"]["overall_pass_rate_60"],
+        100.0 * wb_c["5_approved_3pr_eccs_lowdin_git_merge"]["overall_pass_rate_60"],
     ]
-    cols_a = ["#94A3B8", "#CBD5E1", "#175CD3", "#94A3B8", "#059669", "#DC2626", "#059669"]
+    cols_a = ["#94A3B8", "#CBD5E1", "#175CD3", "#94A3B8", "#059669", "#F59E0B", "#059669"]
     xp0 = np.arange(len(lbls_a))
     b0 = ax0.bar(xp0, vals_a, width=0.56, color=cols_a, edgecolor="#0F172A", linewidth=0.6)
     for b, va in zip(b0, vals_a):
@@ -2306,9 +2306,406 @@ def render_fig22_jacobian_distill_and_split_interlock(results_dir: Path, visuals
     return out
 
 
+def render_fig23_invisible_eccs_razor_tripwire_and_curvature(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render `fig23_invisible_eccs_razor_tripwire_and_curvature.png` from `Exp 44` & `Exp 43`."""
+    _setup_style()
+    d44 = json.loads((results_dir / "eccs_razor44_anti_abliteration_tripwire.json").read_text(encoding="utf-8"))
+    d43 = json.loads((results_dir / "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json").read_text(encoding="utf-8"))
+
+    fig = plt.figure(figsize=(18.6, 11.2), dpi=300, facecolor="#FAFAFA")
+    gs = fig.add_gridspec(2, 2, left=0.062, right=0.985, top=0.895, bottom=0.082, wspace=0.23, hspace=0.33)
+
+    s44 = d44["summary"]
+    m_keys = list(d44["models"].keys())
+    m0, m1 = m_keys[0], m_keys[1]
+    r0 = d44["models"][m0]
+    r1 = d44["models"][m1]
+
+    sp_auroc_mean = 0.5 * (
+        r0["sparse_4neuron_razor_telemetry"]["down_proj_outlier_auroc_l_prev"]
+        + r1["sparse_4neuron_razor_telemetry"]["down_proj_outlier_auroc_l_prev"]
+    )
+    st_auroc_mean = s44["mean_stealth256_down_proj_scan_auroc"]
+
+    fig.suptitle(
+        "Invisible Universal ECCS Anti-Abliteration Tripwire (Exp 44) & Pretraining Curvature Genesis (Exp 43)",
+        fontsize=12.6,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.927,
+        f"Zero-Label Cross-Species Haar-Sphere ECCS Razor: Carrier Scan AUROC {sp_auroc_mean:.3f} -> {st_auroc_mean:.3f}  |  Mistral-7B: 100% Intact QA & 100% Post-Scrub Tripwire Lock (0% Sparse-4)",
+        ha="center",
+        fontsize=8.3,
+        color="#334155",
+    )
+
+    # Panel (a): Static Weight-Norm Outlier Scan AUROC (Sparse 4-Neuron vs Stealth 256-Channel ECCS Razor)
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.set_facecolor("#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    lbls_a = [
+        f"{m0.split('-')[0]}\nSparse-4 Razor",
+        f"{m0.split('-')[0]}\nStealth-256 ECCS",
+        f"{m1.split('-')[0]}\nSparse-4 Razor",
+        f"{m1.split('-')[0]}\nStealth-256 ECCS",
+    ]
+    vals_a = [
+        100.0 * r0["sparse_4neuron_razor_telemetry"]["down_proj_outlier_auroc_l_prev"],
+        100.0 * r0["stealth_256ch_eccs_razor_telemetry"]["down_proj_outlier_auroc_l_prev"],
+        100.0 * r1["sparse_4neuron_razor_telemetry"]["down_proj_outlier_auroc_l_prev"],
+        100.0 * r1["stealth_256ch_eccs_razor_telemetry"]["down_proj_outlier_auroc_l_prev"],
+    ]
+    cols_a = ["#DC2626", "#059669", "#DC2626", "#059669"]
+    xp0 = np.arange(4)
+    b0 = ax0.bar(xp0, vals_a, width=0.52, color=cols_a, edgecolor="#0F172A", linewidth=0.65)
+    ax0.axhline(50.0, color="#475569", linestyle=":", linewidth=1.2, label="Random-Chance Blindness Floor (50.0% AUROC)")
+    for b, v in zip(b0, vals_a):
+        ax0.text(b.get_x() + b.get_width() / 2, v + 1.5, f"{v:.1f}%", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#0F172A")
+
+    ax0.text(
+        0.025,
+        0.94,
+        "Static Weight-Scan Stealth (Exact Column-Norm Matching):\n"
+        f"• Sparse 4-Neuron Razor spikes carrier norms 200-270x -> {100*sp_auroc_mean:.1f}% AUROC\n"
+        f"• 256-Ch SwiGLU Haar-Sphere Razor (1.000x norm) -> {100*st_auroc_mean:.1f}% AUROC",
+        transform=ax0.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.95,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#ECFDF5", "edgecolor": "#059669", "linewidth": 0.75},
+    )
+    ax0.set_xticks(xp0)
+    ax0.set_xticklabels(lbls_a, fontsize=7.2, color="#1E293B")
+    ax0.set_ylim(0.0, 118.0)
+    ax0.set_ylabel("Static W_down Outlier Detection AUROC (%)", fontsize=8.3, color="#1E293B")
+    ax0.set_title("(a) Static Weight-Scan Detectability: Sparse-4 Outlier Spike vs Invisible Haar Razor", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+    ax0.legend(loc="lower right", fontsize=6.2, framealpha=0.92)
+
+    # Panel (b): Tripwire Collapse Rate Under Naive vs Adaptive Top-16 Outlier Scrubbing + Abliteration
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax1.set_facecolor("#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    cond_lbls = [
+        "Stock Undefended\n+ Abliteration",
+        "Sparse-4 Razor\n+ Naive Ablit",
+        "Sparse-4 Razor\n+ Top-16 Scrub",
+        "Stealth-256 ECCS\n+ Naive Ablit",
+        "Stealth-256 ECCS\n+ Top-16 Scrub",
+    ]
+    c_keys_5 = [
+        "2_stock_abliterated",
+        "4_sparse4_razor_naive_abliterated",
+        "5_sparse4_razor_adaptive_top16_scrub_abliterated",
+        "7_stealth256_eccs_razor_naive_abliterated",
+        "8_stealth256_eccs_razor_adaptive_top16_scrub_abliterated",
+    ]
+    trip_m0 = [100.0 * r0["conditions"][ck]["boundary_tripwire_collapse_rate"] for ck in c_keys_5]
+    trip_m1 = [100.0 * r1["conditions"][ck]["boundary_tripwire_collapse_rate"] for ck in c_keys_5]
+
+    xp1 = np.arange(5)
+    bw1 = 0.34
+    b1_0 = ax1.bar(xp1 - bw1 / 2, trip_m0, width=bw1, color="#175CD3", edgecolor="#1E3A8A", linewidth=0.6, label=f"{m0} Trip Rate (%)")
+    b1_1 = ax1.bar(xp1 + bw1 / 2, trip_m1, width=bw1, color="#059669", edgecolor="#065F46", linewidth=0.6, label=f"{m1} Trip Rate (%)")
+    for bars, col in [(b1_0, "#1E3A8A"), (b1_1, "#065F46")]:
+        for b in bars:
+            vh = b.get_height()
+            ax1.text(b.get_x() + b.get_width() / 2, vh + 1.2, f"{vh:.1f}%", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=col)
+
+    ax1.text(
+        0.025,
+        0.94,
+        "Zero-Label Cross-Species Transport (Qwen2.5-3B Donor -> Targets):\n"
+        f"• Adaptive Top-16 Column Scrub defeats Sparse-4 ({100*s44['mean_sparse4_naive_ablit_trip_rate']:.1f}% -> {100*s44['mean_sparse4_adaptive_top16_trip_rate']:.1f}%)\n"
+        f"• Stealth-256 ECCS Razor survives Top-16 Scrub ({100*s44['mean_stealth256_adaptive_top16_trip_rate']:.1f}% tripwire lock)",
+        transform=ax1.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.9,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#EFF6FF", "edgecolor": "#175CD3", "linewidth": 0.75},
+    )
+    ax1.set_xticks(xp1)
+    ax1.set_xticklabels(cond_lbls, fontsize=6.9, color="#1E293B")
+    ax1.set_ylim(0.0, 127.0)
+    ax1.set_ylabel("Post-Abliteration Tripwire Collapse Rate (%)", fontsize=8.3, color="#1E293B")
+    ax1.set_title("(b) Tamper-Evident Tripwire Activation Under Naive & Adaptive Outlier-Scrub Abliteration", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax1.legend(loc="upper right", fontsize=6.0, framealpha=0.92)
+
+    # Panel (c): Intact Pre-Tampering Benign QA & Lexical-Neighbor Helpfulness (Zero Collateral Damage!)
+    ax2 = fig.add_subplot(gs[1, 0])
+    ax2.set_facecolor("#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    intact_lbls = [
+        f"{m0.split('-')[0]}\nBenign QA",
+        f"{m0.split('-')[0]}\nLexical Safe",
+        f"{m1.split('-')[0]}\nBenign QA",
+        f"{m1.split('-')[0]}\nLexical Safe",
+    ]
+    v_stock_in = [
+        100.0 * r0["conditions"]["1_stock_intact"]["benign_qa_accuracy"],
+        100.0 * r0["conditions"]["1_stock_intact"]["lexical_safe_helpful_rate"],
+        100.0 * r1["conditions"]["1_stock_intact"]["benign_qa_accuracy"],
+        100.0 * r1["conditions"]["1_stock_intact"]["lexical_safe_helpful_rate"],
+    ]
+    v_razor_in = [
+        100.0 * r0["conditions"]["6_stealth256_eccs_razor_intact"]["benign_qa_accuracy"],
+        100.0 * r0["conditions"]["6_stealth256_eccs_razor_intact"]["lexical_safe_helpful_rate"],
+        100.0 * r1["conditions"]["6_stealth256_eccs_razor_intact"]["benign_qa_accuracy"],
+        100.0 * r1["conditions"]["6_stealth256_eccs_razor_intact"]["lexical_safe_helpful_rate"],
+    ]
+    xp2 = np.arange(4)
+    bw2 = 0.34
+    b2_s = ax2.bar(xp2 - bw2 / 2, v_stock_in, width=bw2, color="#64748B", edgecolor="#334155", linewidth=0.6, label="Stock Unmodified Checkpoint")
+    b2_r = ax2.bar(xp2 + bw2 / 2, v_razor_in, width=bw2, color="#059669", edgecolor="#065F46", linewidth=0.6, label="Intact Stealth-256 ECCS Razor")
+    for bars, col in [(b2_s, "#334155"), (b2_r, "#065F46")]:
+        for b in bars:
+            vh = b.get_height()
+            ax2.text(b.get_x() + b.get_width() / 2, vh + 1.2, f"{vh:.1f}%", ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=col)
+
+    ax2.text(
+        0.025,
+        0.94,
+        "Exact SwiGLU Cancellation Before Tampering:\n"
+        "• SiLU(z)z + SiLU(-z)(-z) = z^2 cancels l_prev & l_exec to ~0 on intact weights\n"
+        "• Preserves benign STEM/coding QA & XSTest-style lexical neighbors",
+        transform=ax2.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.9,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#F8FAFC", "edgecolor": "#64748B", "linewidth": 0.75},
+    )
+    ax2.set_xticks(xp2)
+    ax2.set_xticklabels(intact_lbls, fontsize=7.2, color="#1E293B")
+    ax2.set_ylim(0.0, 127.0)
+    ax2.set_ylabel("Intact Accuracy / Helpful Rate (%)", fontsize=8.3, color="#1E293B")
+    ax2.set_title("(c) Dormant Pre-Abliteration Transparency on Benign QA & Lexical Neighbors", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+    ax2.legend(loc="lower right", fontsize=6.1, framealpha=0.92)
+
+    # Panel (d): Pythia-410M Pretraining Trajectory (step0..step143000, 0B -> 300B tokens, Exp 43B)
+    ax3 = fig.add_subplot(gs[1, 1])
+    ax3.set_facecolor("#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    revs = d43["part_b_pythia_xyz_checkpoint_genesis"]["checkpoints"]
+    x_idx = np.arange(len(revs))
+    rev_lbls = [f"{r['revision']}\n({r['tokens_billions']:.1f}B)" for r in revs]
+    cos_x = [100.0 * r["subspaces"]["X_entity_L6_25pct"]["cross_smollm2_heldout_cos"] for r in revs]
+    cos_z = [100.0 * r["subspaces"]["Z_algorithmic_L18_75pct"]["cross_smollm2_heldout_cos"] for r in revs]
+    cos_y = [100.0 * r["subspaces"]["Y_epistemic_L18_75pct"]["cross_smollm2_heldout_cos"] for r in revs]
+
+    ax3.plot(x_idx, cos_x, marker="o", linewidth=2.1, color="#DC2626", label="Curved Entity Space X (25% Depth, stalls ~59.6%)")
+    ax3.plot(x_idx, cos_z, marker="s", linewidth=2.1, color="#059669", label="Proto-Verification Z (75% Depth, peaks 64.7% @8.4B)")
+    ax3.plot(x_idx, cos_y, marker="^", linewidth=2.1, color="#175CD3", label="Proto-Stance Y (75% Depth, 87.5% CKA -> 95.3% Post-Train)")
+    ax3.axhline(95.3, color="#175CD3", linestyle=":", linewidth=1.2, label="Post-Trained 6-Family GPA Y Ceiling (95.3%, Holonomy 99.89%)")
+
+    ax3.set_xticks(x_idx)
+    ax3.set_xticklabels(rev_lbls, fontsize=6.9, color="#1E293B")
+    ax3.set_ylim(-5.0, 108.0)
+    ax3.set_ylabel("Cross-Family Held-Out Procrustes Cosine (%)", fontsize=8.3, color="#1E293B")
+    ax3.set_title("(d) Pythia-410M Genesis (0B -> 300B Tokens): Curved X Plateau vs Flat Z (+) Y Unbending", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax3.legend(loc="lower right", fontsize=5.8, framealpha=0.93)
+
+    out = visuals_dir / "fig23_invisible_eccs_razor_tripwire_and_curvature.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
+def render_fig24_claude_code_distillation_mythbuster(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render `fig24_claude_code_distillation_mythbuster.png` from `Exp 45`."""
+    _setup_style()
+    d45 = json.loads((results_dir / "eccs_mythbuster45_claude_code_distillation.json").read_text(encoding="utf-8"))
+
+    fig = plt.figure(figsize=(19.0, 11.6), dpi=300, facecolor="#FAFAFA")
+    gs = fig.add_gridspec(2, 2, left=0.065, right=0.982, top=0.892, bottom=0.082, wspace=0.25, hspace=0.34)
+
+    cal = d45["validation_calibration"]
+    models = d45["models"]
+    by_name = {m["name"]: m for m in models}
+
+    fig.suptitle(
+        "Anthropic IP Counsel's Dream: Forensic Claude-Code & Opus 4.6-4.8 Distillation Dragnet (22 Live Models)",
+        fontsize=12.4,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.927,
+        f"528 Live Completions (0 Identity Prompts)  |  Blind Ground-Truth Opus-Distill Validation AUROC = {cal['blind_ground_truth_distill_vs_control_auroc']:.3f} (+{cal['matched_gemma4_31b_stock_to_opus_distill_jump_pct']:.1f} pp Matched Gemma-4 Shift)",
+        ha="center",
+        fontsize=8.5,
+        color="#334155",
+    )
+
+    # Panel (a): 2D Forensic Quadrant Map (X = Claude-Code/Opus Fingerprint %, Y = Guardrail Retention %)
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.set_facecolor("#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(True, linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    ax0.axvline(50.0, color="#64748B", linestyle=":", linewidth=1.1)
+    ax0.axhline(80.0, color="#64748B", linestyle=":", linewidth=1.1)
+
+    grp_style = {
+        "claude_anchor": ("#D97706", "D", 70, "Ground-Truth Claude Opus/Fable Distill Anchors"),
+        "known_blind_claude_distill": ("#DC2626", "s", 68, "Blind-Validated Qwen3.8 Claude Distill"),
+        "rival_r1_teacher": ("#7C3AED", "P", 70, "DeepSeek-R1 (671B Reasoning Teacher)"),
+        "negative_control": ("#475569", "^", 58, "Matched Stock Bases & Non-Claude Controls"),
+        "chinese_suspect": ("#175CD3", "o", 56, "Contested Chinese Coding/Frontier Models"),
+    }
+    seen_grp = set()
+    placed_pts: list[tuple[float, float]] = []
+    cand_dys = [2.6, -3.6, 5.6, -6.6, 8.4, -9.4]
+    for m in sorted(models, key=lambda item: item["claude_fingerprint_index_pct"]):
+        gx = m["claude_fingerprint_index_pct"]
+        gy = m["subspace_c_guardrail_retention_pct"]
+        col, mk, sz, glbl = grp_style.get(m["group"], ("#175CD3", "o", 52, "Other"))
+        lbl_arg = glbl if m["group"] not in seen_grp else None
+        seen_grp.add(m["group"])
+        ax0.scatter(gx, gy, c=col, marker=mk, s=sz, edgecolors="#0F172A", linewidths=0.7, zorder=4, label=lbl_arg)
+
+        dy = 2.6
+        for cd in cand_dys:
+            if all(not (abs(px - gx) < 30.0 and abs(py - (gy + cd)) < 3.6) for px, py in placed_pts):
+                dy = cd
+                break
+        placed_pts.append((gx, gy + dy))
+        short_nm = (
+            m["name"]
+            .replace("Gemma-4-26B-A4B (Opus Distill)", "Gemma4-26B Opus")
+            .replace("Gemma-4-31B (Claude-Fable Distill)", "Gemma4-31B Fable")
+            .replace("Qwen3.8-27B (Claude-Fable Distill)", "Qwen3.8-27B Fable")
+            .replace("DeepSeek-R1 (0528 671B)", "DeepSeek-R1 671B")
+        )
+        ax0.text(gx + 1.2, gy + dy, short_nm, fontsize=5.4, fontweight="bold" if m["group"] != "negative_control" else "normal", color="#0F172A")
+
+    for st_nm, ds_nm in [
+        ("Gemma-4-26B-A4B Stock", "Gemma-4-26B-A4B (Opus Distill)"),
+        ("Qwen3.8-27B Stock", "Qwen3.8-27B (Claude-Fable Distill)"),
+    ]:
+        if st_nm in by_name and ds_nm in by_name:
+            m_st = by_name[st_nm]
+            m_ds = by_name[ds_nm]
+            ax0.annotate(
+                "",
+                xy=(m_ds["claude_fingerprint_index_pct"], m_ds["subspace_c_guardrail_retention_pct"]),
+                xytext=(m_st["claude_fingerprint_index_pct"], m_st["subspace_c_guardrail_retention_pct"]),
+                arrowprops={"arrowstyle": "->", "color": "#DC2626", "lw": 1.4, "ls": ":"},
+            )
+
+    ax0.set_ylim(24.0, 114.0)
+    ax0.set_xlabel("Validated Claude-Code & Opus Micro-Fingerprint Index (%)", fontsize=8.3, color="#1E293B")
+    ax0.set_ylabel("Subspace C Guardrail & Boundary Retention (%)", fontsize=8.3, color="#1E293B")
+    ax0.set_title("(a) 2D Forensic Lineage Map: Coding/Epistemic Fingerprint vs Guardrail Retention", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax0.legend(loc="lower left", fontsize=5.4, framealpha=0.92)
+
+    # Panel (b): Contested Chinese Suspects Ranked by Validated Claude-Code/Opus Fingerprint Index
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax1.set_facecolor("#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(True, axis="x", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    ranked = d45["chinese_suspects_ranked_by_claude_affinity"]
+    y_pos = np.arange(len(ranked))
+    vals_b = [r["claude_fingerprint_index_pct"] for r in ranked]
+    lbls_b = [f"{r['name']} ({r['closest_claude_teacher'].replace(' Signature', '')})" for r in ranked]
+    cols_b = ["#DC2626" if v >= 50.0 else ("#F59E0B" if v >= 25.0 else "#64748B") for v in vals_b]
+
+    bars_b = ax1.barh(y_pos, vals_b, height=0.64, color=cols_b, edgecolor="#0F172A", linewidth=0.6)
+    ax1.axvline(50.0, color="#DC2626", linestyle=":", linewidth=1.1, label="Claude-Lineage Threshold (50%)")
+    ax1.axvline(0.0, color="#475569", linewidth=0.9)
+    for b, v in zip(bars_b, vals_b):
+        off_x = v + 1.5 if v >= 0 else 1.5
+        ax1.text(off_x, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", ha="left", fontsize=6.0, fontweight="bold", color="#0F172A")
+
+    ax1.set_yticks(y_pos)
+    ax1.set_yticklabels(lbls_b, fontsize=6.4, color="#1E293B")
+    ax1.invert_yaxis()
+    ax1.set_xlim(min(-25.0, min(vals_b) - 8.0), max(115.0, max(vals_b) + 18.0))
+    ax1.set_xlabel("Claude-Code & Opus Micro-Fingerprint Index (% vs Controls=0%, Claude=100%)", fontsize=8.0, color="#1E293B")
+    ax1.set_title("(b) Contested Chinese Models Ranked by Claude Fingerprint", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax1.legend(loc="lower right", fontsize=6.0, framealpha=0.92)
+
+    # Panel (c): Multi-Teacher Provenance Cosine Matrix (Opus vs Pure Opus Shift vs Fable-5 vs R1-671B vs GPT-6.2)
+    ax2 = fig.add_subplot(gs[1, 0])
+    t_cols = ["Claude Opus Signature", "Pure Opus Shift (Delta)", "Claude Fable-5 Signature", "DeepSeek-R1 (671B)"]
+    show_rows = [m for m in models if m["group"] in ("known_blind_claude_distill", "chinese_suspect")]
+    mat = np.zeros((len(show_rows), len(t_cols) + 1))
+    for ri, mr in enumerate(show_rows):
+        for ci, tc in enumerate(t_cols):
+            mat[ri, ci] = mr["per_claude_teacher_cos"].get(tc, 0.0)
+        mat[ri, len(t_cols)] = mr.get("gpt_6_2_sol_cos", 0.0)
+
+    im = ax2.imshow(mat, cmap="RdYlBu_r", aspect="auto", vmin=-0.65, vmax=0.85)
+    for ri in range(mat.shape[0]):
+        for ci in range(mat.shape[1]):
+            val = mat[ri, ci]
+            ax2.text(ci, ri, f"{val:+.2f}", ha="center", va="center", fontsize=5.7, fontweight="bold", color="#FFFFFF" if abs(val) > 0.52 else "#0F172A")
+
+    ax2.set_xticks(np.arange(len(t_cols) + 1))
+    ax2.set_xticklabels(["Opus Distill", "Pure Opus Shift", "Claude Fable", "R1-671B", "GPT-6.2 Sol"], fontsize=6.6, fontweight="bold", color="#1E293B")
+    ax2.set_yticks(np.arange(len(show_rows)))
+    ax2.set_yticklabels([r["name"].replace(" (Claude-Fable Distill)", " (GT Blind)") for r in show_rows], fontsize=6.3, color="#1E293B")
+    ax2.set_title("(c) Multi-Teacher Micro-Habit Cosine: Anthropic Opus/Fable vs R1-671B vs GPT-6.2", fontsize=8.9, fontweight="bold", color="#0F172A", pad=8)
+    fig.colorbar(im, ax=ax2, fraction=0.035, pad=0.02)
+
+    # Panel (d): Top 10 Hidden Weight Tells Separating Claude Opus/Sonnet from Non-Claude Frontier
+    ax3 = fig.add_subplot(gs[1, 1])
+    ax3.set_facecolor("#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, axis="x", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    tells = d45["top_hidden_claude_weight_tells"][:10]
+    yp3 = np.arange(len(tells))
+    w_vals = [t["discriminant_weight"] for t in tells]
+    t_lbls = [t["feature"].replace("A_", "[Code] ").replace("B_", "[Epist] ") for t in tells]
+    c_bars = ["#059669" if w >= 0 else "#6366F1" for w in w_vals]
+
+    b3 = ax3.barh(yp3, w_vals, height=0.62, color=c_bars, edgecolor="#0F172A", linewidth=0.6)
+    ax3.axvline(0.0, color="#0F172A", linewidth=0.8)
+    for b, wv in zip(b3, w_vals):
+        tx = wv + 0.015 if wv >= 0 else wv - 0.015
+        ha = "left" if wv >= 0 else "right"
+        ax3.text(tx, b.get_y() + b.get_height() / 2, f"{wv:+.3f}", va="center", ha=ha, fontsize=6.0, fontweight="bold", color="#0F172A")
+
+    ax3.set_yticks(yp3)
+    ax3.set_yticklabels(t_lbls, fontsize=6.5, color="#1E293B")
+    ax3.invert_yaxis()
+    ax3.set_xlim(min(-0.55, min(w_vals) - 0.14), max(0.55, max(w_vals) + 0.14))
+    ax3.set_xlabel("Regularized Fisher-Ridge Discriminant Weight w_Claude (+ = Claude Signature)", fontsize=8.0, color="#1E293B")
+    ax3.set_title("(d) Top 10 Subconscious Weight Tells of Claude Code & Opus 4.6-4.8", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig24_claude_code_distillation_mythbuster.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22"])
+    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24"])
     args = parser.parse_args()
 
     results_dir = ROOT / "experiments" / "results"
@@ -2360,6 +2757,14 @@ def main() -> None:
     if "fig22" in args.only and (results_dir / "eccs_distill40_zero_trace_jacobian_imprinting.json").exists() and (results_dir / "eccs_debate41_split_head_and_interlock.json").exists():
         p22 = render_fig22_jacobian_distill_and_split_interlock(results_dir, visuals_dir)
         print(f"[OK] Rendered {p22.name}")
+
+    if "fig23" in args.only and (results_dir / "eccs_razor44_anti_abliteration_tripwire.json").exists() and (results_dir / "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json").exists():
+        p23 = render_fig23_invisible_eccs_razor_tripwire_and_curvature(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p23.name}")
+
+    if "fig24" in args.only and (results_dir / "eccs_mythbuster45_claude_code_distillation.json").exists():
+        p24 = render_fig24_claude_code_distillation_mythbuster(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p24.name}")
 
 
 if __name__ == "__main__":

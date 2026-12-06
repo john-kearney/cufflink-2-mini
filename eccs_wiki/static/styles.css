@@ -62,32 +62,50 @@ body {
 }
 
 .brand-group {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  padding-right: 16px;
+  border-right: 1px solid var(--rule-hairline);
 }
 
 .brand-logo-icon {
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   display: block;
   flex-shrink: 0;
   object-fit: contain;
 }
 
+.brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
 .brand-title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1.28rem;
+  font-size: 1.46rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  color: var(--ink-primary);
 }
 
 .brand-sub {
-  margin: 2px 0 0;
-  font-size: 0.73rem;
-  color: var(--ink-muted);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: var(--ink-secondary);
+  white-space: nowrap;
 }
 
 .nav-cluster {
@@ -1971,7 +1989,168 @@ body {
   width: 100%;
 }
 
+/* UNDER THE HOOD: KINETIC VIDEO + 1-CLICK MECHANISTIC X-RAY DECK */
+.under-hood-deck {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--ink-primary);
+}
+
+.under-hood-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.under-hood-split {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.kinetic-video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #0B101B;
+  border: 1px solid #1E293B;
+  padding: 10px;
+  border-radius: 3px;
+}
+
+.kinetic-video-frame {
+  width: 100%;
+  background-color: #0B101B;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.kinetic-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 560;
+  background-color: #0B101B;
+}
+
+.kinetic-act-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.kinetic-act-btn {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 6px 6px;
+  background-color: #131C2E;
+  color: #CBD5E1;
+  border: 1px solid #334155;
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.kinetic-act-btn:hover,
+.kinetic-act-btn.is-active {
+  background-color: #1E293B;
+  color: #F8FAFC;
+  border-color: #38BDF8;
+}
+
+.xray-inspector-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule-hairline);
+  background-color: #FAFBFD;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.xray-tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--rule-hairline);
+  background-color: #EFF3F8;
+}
+
+.xray-tab-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 9px 8px;
+  border: none;
+  border-right: 1px solid var(--rule-hairline);
+  background: transparent;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.xray-tab-btn:last-child {
+  border-right: none;
+}
+
+.xray-tab-btn.is-active {
+  background-color: #FFFFFF;
+  color: var(--cobalt);
+  box-shadow: inset 0 -2px 0 var(--cobalt);
+}
+
+.xray-tab-body {
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+}
+
+.xray-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.xray-kv-box {
+  padding: 8px 10px;
+  border: 1px solid var(--rule-hairline);
+  background-color: #FAFBFD;
+  font-size: 0.78rem;
+}
+
+.xray-kv-box strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  margin-top: 2px;
+}
+
+.xray-formula-strip {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  line-height: 1.38;
+  padding: 7px 10px;
+  background-color: #101928;
+  color: #E2E8F0;
+  border-radius: 2px;
+  white-space: normal;
+  word-break: break-word;
+}
+
 @media (max-width: 1080px) {
+  .under-hood-split,
+  .kinetic-act-bar,
   .observatory-grid,
   .axes-layout,
   .detail-split,

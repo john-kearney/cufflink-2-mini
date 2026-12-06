@@ -14,13 +14,15 @@ def test_eccs_wiki_bundle_and_five_page_home() -> None:
     from eccs_wiki.build_wiki_data import build_atlas_bundle
 
     bundle = build_atlas_bundle()
-    assert bundle["version"] in ("1.7.0", "1.8.0")
+    assert bundle["version"] in ("1.7.0", "1.8.0", "1.9.0")
     assert len(bundle["models_20"]) >= 45
     assert len(bundle["eigen_axes_12"]) == 12
     assert len(bundle["rosetta_battery_40"]) == 40
+    assert bundle.get("razor_exp44") is not None
+    assert bundle.get("mythbuster_exp45") is not None
 
     findings = bundle["subsequent_findings_10"]
-    assert len(findings) >= 12
+    assert len(findings) >= 18
     for f in findings:
         assert f["id"]
         assert f["title"]
@@ -41,6 +43,8 @@ def test_eccs_wiki_bundle_and_five_page_home() -> None:
     index_html = (ROOT / "eccs_wiki" / "static" / "index.html").read_text(encoding="utf-8")
     for view_id in ("view-atlas", "view-weightgit", "view-axes", "view-rosetta", "view-findings", "view-workbench"):
         assert f'id="{view_id}"' in index_html
+    assert 'id="eccs-kinetic-video"' in index_html
+    assert (ROOT / "eccs_wiki" / "static" / "brand" / "eccs_manifold_unbending.mp4").exists()
     assert "\u2014" not in index_html
 
 

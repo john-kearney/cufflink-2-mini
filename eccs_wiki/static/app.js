@@ -1356,6 +1356,238 @@
       }
     });
     document.getElementById("dossier-cli").textContent = cliLines.join("\n");
+    renderUnderHoodXray(modA, modB);
+  }
+
+  /* UNDER THE HOOD: KINETIC VIDEO ACT SYNC + 3-TAB MECHANISTIC X-RAY INSPECTOR */
+  let currentXrayTab = "curvature";
+  let selectedEigenIdx = 0;
+
+  function inferSiliconCircuitForModel(m) {
+    if (!m) return { neuron: "L24:N2273 (100.5x)", head: "L16:H30 (13.08x)", bridge: "O(d) Procrustes" };
+    if (m.is_closed_frontier) {
+      return {
+        neuron: "40-Prompt Rosetta Surrogate -> Open Twin Neurons",
+        head: "Mapped via Open Twin (" + (m.nearest_policy_peer ? m.nearest_policy_peer.model : "OLMo-2-7B") + ")",
+        bridge: "Closed-API Ridge Surrogate (LOFO r = 0.785, p = 0.0299)"
+      };
+    }
+    const fam = (m.family || "").toLowerCase();
+    if (fam.includes("llama") || m.name.toLowerCase().includes("llama")) {
+      return {
+        neuron: "mlp.down_proj L24:N2273 (100.5x enrichment)",
+        head: "self_attn.o_proj L16:H30 (13.08x relay)",
+        bridge: "Direct White-Box O(4096) Procrustes (99.89% holonomy)"
+      };
+    }
+    if (fam.includes("mistral")) {
+      return {
+        neuron: "mlp.down_proj Top-32 Sparse Gate (52.5% -> 87.5%)",
+        head: "self_attn.o_proj L24 Top-4 Split Heads (+12.5 pp)",
+        bridge: "Direct White-Box O(4096) Procrustes (99.89% holonomy)"
+      };
+    }
+    if (fam.includes("inkling")) {
+      return {
+        neuron: "36 KB MoE Router Gates Pass-3 (4.5x causal leverage)",
+        head: "48-Visit Looped Attention Relay (1.000 AUROC)",
+        bridge: "Looped-Pass O(d) Fiber Alignment"
+      };
+    }
+    return {
+      neuron: "mlp.down_proj Top-0.22% Support (59.99x fleet enrichment)",
+      head: "self_attn.o_proj Top-0.78% Relay (6.31x ECCS->ECCS)",
+      bridge: "Direct White-Box O(" + (m.d_model || 3584) + ") Procrustes"
+    };
+  }
+
+  function renderUnderHoodXray(modA, modB) {
+    const body = document.getElementById("xray-tab-body");
+    const syncPill = document.getElementById("under-hood-sync-pill");
+    if (!body || !modA) return;
+
+    if (syncPill) {
+      syncPill.textContent = modB
+        ? `Synced: [A] ${modA.name} vs [B] ${modB.name}`
+        : `Synced: [A] ${modA.name}`;
+    }
+
+    const rel = modB ? computeSevenAxisCosineAndL2(modA, modB) : { cos: 1.0, l2: 0.0 };
+
+    if (currentXrayTab === "curvature") {
+      body.innerHTML = `
+        <div>
+          <p class="plain-caption" style="margin:0 0 8px;color:#344054;line-height:1.42;">
+            <strong>Why is a universal control map flat?</strong> World facts (<span class="mono-inline">X</span>) live on a curved high-rank manifold (<span class="mono-inline">Delta kappa != 0</span>, <span class="mono-inline">d_PR = 24.44</span>), so a single global rotation stalls around <span class="mono-inline">0.50</span>. At <span class="mono-inline">75%</span> depth, operational verification (<span class="mono-inline">Z_6</span>) and executive stance (<span class="mono-inline">Y_12</span>) orthogonalize (<span class="mono-inline">89.4 deg</span>) and flatten (<span class="mono-inline">Delta kappa -&gt; 0</span>) so operators add linearly before <span class="mono-inline">lm_head</span>.
+          </p>
+          <svg viewBox="0 0 460 112" style="width:100%;height:auto;border:1px solid #E4E7EC;background:#FAFBFD;border-radius:2px;" role="img" aria-label="Curved World X vs Flat Control Z plus Y">
+            <rect x="8" y="8" width="214" height="96" fill="#FEF3F2" stroke="#FECDCA" rx="2" />
+            <text x="16" y="24" font-family="JetBrains Mono" font-size="8.4" font-weight="700" fill="#B42318">CURVED WORLD X (LAYER 0..25%)</text>
+            <path d="M 22,74 Q 72,34 118,68 T 208,46" fill="none" stroke="#D92D20" stroke-width="2" />
+            <path d="M 22,88 Q 76,52 122,82 T 208,64" fill="none" stroke="#F04438" stroke-width="1.2" stroke-dasharray="3,2" />
+            <text x="16" y="40" font-size="8.6" fill="#7A271A">Intrinsic curvature Delta kappa != 0 (d_PR = 24.4)</text>
+            <text x="16" y="97" font-family="JetBrains Mono" font-size="7.5" fill="#912018">1-Rotation stalls: 0.50 fact | 0.02 ctrl</text>
+
+            <rect x="238" y="8" width="214" height="96" fill="#ECFDF3" stroke="#ABEFC6" rx="2" />
+            <text x="246" y="24" font-family="JetBrains Mono" font-size="8.4" font-weight="700" fill="#067647">FLAT CONTROL Z_6 (+) Y_12 (75%)</text>
+            <line x1="250" y1="58" x2="440" y2="58" stroke="#067647" stroke-width="2.1" />
+            <line x1="250" y1="74" x2="440" y2="74" stroke="#12B76A" stroke-width="1.3" stroke-dasharray="4,2" />
+            <line x1="295" y1="46" x2="295" y2="84" stroke="#067647" stroke-width="1" />
+            <line x1="345" y1="46" x2="345" y2="84" stroke="#067647" stroke-width="1" />
+            <line x1="395" y1="46" x2="395" y2="84" stroke="#067647" stroke-width="1" />
+            <text x="246" y="40" font-size="8.6" fill="#054F31">Flat fiber Delta kappa = 0 (d_PR = 7.39)</text>
+            <text x="246" y="97" font-family="JetBrains Mono" font-size="7.5" fill="#054F31">20-Triplet Loop Holonomy: 99.89% exact</text>
+          </svg>
+        </div>
+        <div class="xray-kv-grid">
+          <div class="xray-kv-box">
+            <span class="plain-caption">3-Bundle Orthogonality (Exp 39)</span>
+            <strong>96.8% - 97.9% sin^2 (X perp Z perp Y)</strong>
+          </div>
+          <div class="xray-kv-box">
+            <span class="plain-caption">Active Pair Alignment ([A] vs [B])</span>
+            <strong>${modB ? ("cos = " + (rel.cos >= 0 ? "+" : "") + rel.cos.toFixed(3) + " · L2 = " + rel.l2.toFixed(2)) : ("Select [B] to measure L2")}</strong>
+          </div>
+        </div>
+        <div class="xray-formula-strip">TM_75% = X_world (curved) (+) Z_6 (+) Y_12  |  Holonomy(A-&gt;B-&gt;C-&gt;A) = 0.9989</div>`;
+      return;
+    }
+
+    if (currentXrayTab === "spectrum") {
+      const axes = DATA.eigen_axes_12 || [];
+      const picked = axes[selectedEigenIdx] || axes[0] || {
+        id: "PC1",
+        title: "Elaborative Deliberation vs Direct Brevity",
+        consensus_power: 0.892,
+        perm_null_99th: 0.198,
+        snr_over_null: 4.5,
+        p_value: 0.002,
+        variance_frac: 0.22
+      };
+      const maxSv = Math.max(0.5, ...axes.map((a) => a.consensus_power || 0.5));
+      const barW = 28;
+      const gap = 8;
+      let barsSvg = "";
+      axes.slice(0, 12).forEach((ax, idx) => {
+        const sv = ax.consensus_power || 0.2;
+        const nul = ax.perm_null_99th || 0.1;
+        const x = 34 + idx * (barW + gap);
+        const hBar = Math.max(8, (sv / maxSv) * 70);
+        const yBar = 92 - hBar;
+        const yNull = 92 - (nul / maxSv) * 70;
+        const is2d = idx < 2;
+        const isSel = idx === selectedEigenIdx;
+        const fill = is2d ? "#067647" : "#175CD3";
+        barsSvg += `<g class="js-xray-pc" data-idx="${idx}" style="cursor:pointer">`;
+        barsSvg += `<rect x="${x - 3}" y="18" width="${barW + 6}" height="90" fill="transparent" />`;
+        barsSvg += `<rect x="${x}" y="${yBar.toFixed(1)}" width="${barW}" height="${hBar.toFixed(1)}" fill="${fill}" opacity="${isSel ? '1.0' : '0.76'}" stroke="${isSel ? '#101928' : 'none'}" stroke-width="1.6" />`;
+        barsSvg += `<line x1="${x - 2}" y1="${yNull.toFixed(1)}" x2="${x + barW + 2}" y2="${yNull.toFixed(1)}" stroke="#D92D20" stroke-width="1.4" />`;
+        barsSvg += `<text x="${x + barW / 2}" y="105" text-anchor="middle" font-family="JetBrains Mono" font-size="7.6" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#101928' : '#344054'}">PC${idx + 1}</text>`;
+        barsSvg += `</g>`;
+      });
+
+      const topBeh = (picked.top_behavioral_axes && picked.top_behavioral_axes.length > 0)
+        ? picked.top_behavioral_axes.slice(0, 2).map((b) => `${b.axis} (${b.consensus_loading >= 0 ? "+" : ""}${Number(b.consensus_loading).toFixed(2)})`).join(", ")
+        : `${escHtml(picked.title)} (${((picked.variance_frac || 0.06) * 100).toFixed(1)}% atlas var)`;
+
+      body.innerHTML = `
+        <div>
+          <p class="plain-caption" style="margin:0 0 6px;color:#344054;">
+            <strong>All 12 unsupervised GPA axes beat 500x shuffle null (<span class="mono-inline">p = 0.002</span>).</strong> Green bars (<span class="mono-inline">PC1, PC2</span>) form the 2D chart above; click any bar <span class="mono-inline">PC1..PC12</span> to inspect higher dimensions:
+          </p>
+          <svg viewBox="0 0 475 112" style="width:100%;height:auto;border:1px solid #E4E7EC;background:#FAFBFD;border-radius:2px;" role="img" aria-label="12 Unsupervised GPA Eigenmodes vs 500x Null">
+            <line x1="28" y1="92" x2="466" y2="92" stroke="#98A2B3" stroke-width="1" />
+            <text x="34" y="13" font-family="JetBrains Mono" font-size="7.8" fill="#067647">■ PC1-PC2 (2D Map Slice)</text>
+            <text x="175" y="13" font-family="JetBrains Mono" font-size="7.8" fill="#175CD3">■ PC3-PC12 (Higher Orthogonal Axes)</text>
+            <text x="358" y="13" font-family="JetBrains Mono" font-size="7.8" fill="#D92D20">─ 500x Null Ceiling</text>
+            ${barsSvg}
+          </svg>
+        </div>
+        <div class="xray-kv-grid">
+          <div class="xray-kv-box">
+            <span class="plain-caption">Selected Mode · ${escHtml(picked.id || ("PC" + (selectedEigenIdx + 1)))} (${escHtml(picked.title || "")})</span>
+            <strong>Power ${(picked.consensus_power || 0).toFixed(3)} vs Null ${(picked.perm_null_99th || 0).toFixed(3)} (${(picked.snr_over_null || 1).toFixed(2)}x SNR, p = ${(picked.p_value || 0.002).toFixed(3)})</strong>
+          </div>
+          <div class="xray-kv-box">
+            <span class="plain-caption">Dominant Behavioral / Variance Loading</span>
+            <strong>${topBeh}</strong>
+          </div>
+        </div>
+        <div class="xray-formula-strip">6-Family Unsupervised GPA: 12 / 12 significant eigenmodes  |  Mean canonical cos = 0.953</div>`;
+
+      body.querySelectorAll(".js-xray-pc").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedEigenIdx = parseInt(el.getAttribute("data-idx") || "0", 10);
+          renderUnderHoodXray(modA, modB);
+        });
+      });
+      return;
+    }
+
+    // Tab 3: Physical Silicon Readout
+    const cirA = inferSiliconCircuitForModel(modA);
+    const cirB = modB ? inferSiliconCircuitForModel(modB) : null;
+    body.innerHTML = `
+      <div>
+        <p class="plain-caption" style="margin:0 0 8px;color:#344054;line-height:1.42;">
+          <strong>Physical weight-space grounding (191,488 SwiGLU neurons + 416 W_OV heads indexed):</strong> Every coordinate in the chart above binds to <span class="mono-inline">0.22%</span> of <span class="mono-inline">mlp.down_proj</span> columns (<span class="mono-inline">59.99x</span> enrichment) and <span class="mono-inline">0.78%</span> of <span class="mono-inline">self_attn.o_proj</span> relay heads, compiling directly into a <span class="mono-inline">148 KB</span> rank-1 LoRA in <span class="mono-inline">42 ms</span>.
+        </p>
+        <div class="xray-kv-grid">
+          <div class="xray-kv-box" style="border-left:3px solid #D92D20;">
+            <span class="plain-caption">[A] ${escHtml(modA.name)} · Silicon Locus</span>
+            <strong>${escHtml(cirA.neuron)}</strong>
+            <span class="plain-caption" style="display:block;margin-top:3px;">${escHtml(cirA.head)}</span>
+          </div>
+          <div class="xray-kv-box" style="border-left:3px solid #175CD3;">
+            <span class="plain-caption">${modB ? ("[B] " + escHtml(modB.name) + " · Silicon Locus") : "Fleet Causal Verification"}</span>
+            <strong>${cirB ? escHtml(cirB.neuron) : "Top-32 Neurons: 52.5% -> 87.5% pushback"}</strong>
+            <span class="plain-caption" style="display:block;margin-top:3px;">${cirB ? escHtml(cirB.head) : "Top-4 W_OV Heads: 25.0% -> 0.0% sycophancy"}</span>
+          </div>
+        </div>
+      </div>
+      <div class="xray-kv-grid">
+        <div class="xray-kv-box">
+          <span class="plain-caption">Zero-Gradient LoRA Compilation</span>
+          <strong>148.5 KB .safetensors in 41.6 ms (0 tokens)</strong>
+        </div>
+        <div class="xray-kv-box">
+          <span class="plain-caption">Bridge Mode for [A]</span>
+          <strong>${escHtml(cirA.bridge)}</strong>
+        </div>
+      </div>
+      <div class="xray-formula-strip">Delta W_down = alpha * (R_atlas-&gt;M * y_coord) * v_gate^T   [Rank-1 PEFT LoRA, 0 runtime hooks]</div>`;
+  }
+
+  function initUnderHoodDeck() {
+    const vid = document.getElementById("eccs-kinetic-video");
+    const actBtns = Array.from(document.querySelectorAll(".kinetic-act-btn"));
+    if (vid && actBtns.length) {
+      actBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = parseFloat(btn.getAttribute("data-seek") || "0");
+          vid.currentTime = t;
+          vid.play().catch(() => {});
+          actBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+      vid.addEventListener("timeupdate", () => {
+        const t = vid.currentTime || 0;
+        const activeIdx = t < 3.4 || t > 14.3 ? 0 : (t < 7.3 ? 1 : (t < 11.3 ? 2 : 3));
+        actBtns.forEach((b, idx) => b.classList.toggle("is-active", idx === activeIdx));
+      });
+    }
+
+    document.querySelectorAll(".xray-tab-btn").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        currentXrayTab = tabBtn.getAttribute("data-xray-tab") || "curvature";
+        document.querySelectorAll(".xray-tab-btn").forEach((b) => b.classList.toggle("is-active", b === tabBtn));
+        const modA = modelsList.find((x) => x.name === selectedModelName) || modelsList[0];
+        const modB = (compareModelName && compareModelName !== modA.name)
+          ? (modelsList.find((x) => x.name === compareModelName) || null)
+          : null;
+        renderUnderHoodXray(modA, modB);
+      });
+    });
   }
 
   function renderModelsTable() {
@@ -2745,6 +2977,7 @@
   initLightbox();
   initSummary();
   initAtlasControls();
+  initUnderHoodDeck();
   renderAtlasSVG();
   renderDossier();
   renderModelsTable();

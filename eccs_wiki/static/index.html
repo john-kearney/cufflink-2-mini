@@ -13,13 +13,13 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <img src="brand/icon-paper.svg" alt="ECCS halftone key mark" class="brand-logo-icon" width="44" height="44" />
-        <div>
-          <h1 class="brand-title">ECCS</h1>
-          <p class="brand-sub">Universal weight-space coordinates for reading and editing LLM control</p>
+      <a href="#view-atlas" class="brand-group" aria-label="ECCS: Executive Control Coordinate System">
+        <img src="brand/icon-paper.svg" alt="ECCS halftone key mark" class="brand-logo-icon" width="48" height="48" />
+        <div class="brand-wordmark">
+          <span class="brand-title">ECCS</span>
+          <span class="brand-sub">Executive Control Coordinate System</span>
         </div>
-      </div>
+      </a>
       <div class="nav-cluster">
         <nav class="primary-nav" aria-label="Primary wiki sections">
           <button type="button" class="nav-tab is-active" data-view="atlas">Coordinate Atlas</button>
@@ -188,6 +188,44 @@
           </div>
         </aside>
       </div>
+
+      <!-- UNDER THE HOOD: KINETIC LOOPING EXPLAINER + 1-CLICK MECHANISTIC X-RAY STRIP -->
+      <section class="under-hood-deck" aria-label="Under the Hood Mechanistic Proof and Kinetic Video">
+        <div class="under-hood-head">
+          <div>
+            <p class="thesis-eyebrow" style="margin:0 0 4px;">Under the Hood · Why a 4,096-D Neural Network Collapses onto a Simple Universal Chart</p>
+            <h2 class="section-title" style="font-size:1.24rem;margin:0;">
+              Not a behavioral rubric: the 2D chart above is camera slice <span class="mono-inline">PC1 x PC2</span> of a flat 18-D weight-space manifold (<span class="mono-inline">Delta kappa = 0</span>, <span class="mono-inline">99.89%</span> loop holonomy)
+            </h2>
+          </div>
+          <span class="mono-inline" id="under-hood-sync-pill">Synced to [A] &amp; [B]</span>
+        </div>
+
+        <div class="under-hood-split">
+          <!-- Left: Zero-click seamless looping scientific explainer video -->
+          <div class="kinetic-video-card">
+            <div class="kinetic-video-frame">
+              <video id="eccs-kinetic-video" src="brand/eccs_manifold_unbending.mp4" autoplay loop muted playsinline controls preload="auto"></video>
+            </div>
+            <div class="kinetic-act-bar" role="group" aria-label="Jump to video act">
+              <button type="button" class="kinetic-act-btn is-active" data-seek="0.4">Act I · Curved World X (dk != 0)</button>
+              <button type="button" class="kinetic-act-btn" data-seek="4.2">Act II · Depth Unbending (75%)</button>
+              <button type="button" class="kinetic-act-btn" data-seek="8.4">Act III · 99.89% O(d) Lock</button>
+              <button type="button" class="kinetic-act-btn" data-seek="12.0">Act IV · 0.22% Silicon Neurons</button>
+            </div>
+          </div>
+
+          <!-- Right: 1-Click Mechanistic X-Ray Inspector (Curvature / 12D Spectrum / Silicon Neurons) -->
+          <div class="xray-inspector-card">
+            <div class="xray-tab-bar" role="tablist" aria-label="Mechanistic proof lenses">
+              <button type="button" class="xray-tab-btn is-active" data-xray-tab="curvature">1. Curvature Law (dk = 0)</button>
+              <button type="button" class="xray-tab-btn" data-xray-tab="spectrum">2. 12/12 Eigen-Spectrum</button>
+              <button type="button" class="xray-tab-btn" data-xray-tab="silicon">3. Silicon Neurons &amp; Heads</button>
+            </div>
+            <div id="xray-tab-body" class="xray-tab-body"></div>
+          </div>
+        </div>
+      </section>
 
       <div class="thesis-frontispiece spaced-top">
         <!-- Contextualized 4-Metric Proof Bar (moved below the visual map with plain-English explanations) -->

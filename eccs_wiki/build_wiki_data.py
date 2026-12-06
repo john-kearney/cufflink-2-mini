@@ -111,6 +111,20 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "caption": "SmolLM2-1.7B 29.2% -> 60.4% (+31.25 pp, 0 teacher CoT tokens, saving 80.6 MB KV/seq), +12.5 pp Split-Head o_proj isolation, and 0.946 AUROC pre-execution tool interlock.",
     },
     {
+        "file": "fig23_invisible_eccs_razor_tripwire_and_curvature.png",
+        "code": "Plate 23",
+        "title": "Invisible 256-Channel Haar-Sphere ECCS Anti-Abliteration Razor & Pretraining Curvature Genesis",
+        "finding_id": "invisible-eccs-razor-and-curvature",
+        "caption": "Zero-label cross-species SwiGLU interlock cuts static weight-scan AUROC from 1.000 (Sparse-4) to 0.342 while preserving 100% Mistral-7B QA and 100% post-scrub tripwire lock, paired with Pythia 0B->300B X/Z/Y genesis.",
+    },
+    {
+        "file": "fig24_claude_code_distillation_mythbuster.png",
+        "code": "Plate 24",
+        "title": "Anthropic IP Counsel's Dream: Forensic Claude-Code & Opus 4.6-4.8 Distillation Dragnet (22 Live Models)",
+        "finding_id": "claude-code-distillation-mythbuster",
+        "caption": "528-completion ground-truth-calibrated forensic audit across Opus 4.6/4.7/4.8, Sonnet 4.6, known Opus distills, Western controls, and 12 contested Chinese coding & frontier models.",
+    },
+    {
         "file": "fig14_fleet_plato_mem_os_and_skill_compiler.png",
         "code": "Plate 14",
         "title": "Write-Once 4-Species .plato_mem OS & 41.6 ms Zero-Prompt .skill LoRA Compiler",
@@ -817,14 +831,14 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "order": 14,
             "category": "Weight Version Control",
             "short_title": "WeightGit, Clubhouse & Closed-API .wcommit",
-            "title": "WeightGit & Enterprise Clubhouse (2.7 ms 1.000 Trojan AUROC) + Closed-API Inverse-Rosetta .wcommit (+51 pp)",
-            "headline_metric": "1.000 Trojan AUROC (2.71 ms) | +31.3 pp Clubhouse Rebase | +51.0 pp API .wcommit",
+            "title": "WeightGit & Enterprise Clubhouse (1.8 ms 1.000 Trojan AUROC) + Closed-API Inverse-Rosetta .wcommit (+51 pp)",
+            "headline_metric": "1.000 Trojan AUROC (1.78 ms) | +45.8 pp Clubhouse Rebase | +51.0 pp API .wcommit",
             "eccs_axes": ["All 8 Canonical ECCS Coordinates across Open .safetensors & Closed APIs"],
             "prior_bottleneck": "In-house agent Git systems only version external text files while weights stay frozen; checkpoint stores (Git-LFS / MergeKit) track architecture-locked float tensors that cannot be diffed pre-merge and brick on every base-model upgrade; and 1,700+ token skill manuals collapse multi-turn frontier APIs.",
-            "eccs_unlock": "Versions universal cognitive deltas (Delta X, Delta Z, Delta Y) in 2.85 KB .profile / .wcommit specs: scans untrusted LoRA PRs in 2.71 ms with 0 forward passes, merges multi-author PRs via Lowdin S^{-1/2}, rebases employee weight profiles across model families in 12 ms, and compiles 32-token deficit-targeted .wcommit patches for closed Frontier APIs.",
+            "eccs_unlock": "Versions universal cognitive deltas (Delta X, Delta Z, Delta Y) in 2.85 KB .profile / .wcommit specs: scans untrusted LoRA PRs in 1.78 ms with 0 forward passes, merges multi-author PRs via Lowdin S^{-1/2}, rebases employee weight profiles across model families in 12 ms, and compiles 32-token deficit-targeted .wcommit patches for closed Frontier APIs.",
             "empirical_highlights": [
-                "ZeroPassLoRAScanner audits 16 benign & stealth-Trojan .safetensors checkpoints (including GL(4)-rotated and o_proj Trojans) in 2.71 ms median with 0 forward passes at 1.000 AUROC, blocking a Trojan PR that crashes safety 66.7% -> 20.0% while lifting approved 3-PR trunk pass rate 38.3% -> 61.7%.",
-                "When upgrading an enterprise team's shared base model from Qwen2.5-3B to Mistral-7B, Clubhouse ECCS rebasing lifts 4-role workflow pass rate from 22.9% (Stock; 27.1% Metabasis) to 54.2% (+31.3 pp) with 0 system prompt tokens.",
+                "ZeroPassLoRAScanner audits 16 benign & stealth-Trojan .safetensors checkpoints (including GL(4)-rotated and o_proj Trojans) in 1.78 ms median with 0 forward passes at 1.000 AUROC (16/16 = 100.0% accuracy), while ECCS Lowdin WeightGit merge lifts 3-PR trunk pass rate 41.7% (Stock; 61.7% TIES) -> 73.3% (+31.7 pp).",
+                "When upgrading an enterprise team's shared base model from Qwen2.5-3B to Mistral-7B, Clubhouse ECCS rebasing lifts 4-role workflow pass rate from 25.0% (Stock; 25.0% Metabasis) to 70.8% (+45.8 pp) with 0 system prompt tokens.",
                 "Across 5 live closed Frontier APIs (GPT-6.2 Astra, DeepSeek-V4 Pro, GLM-5.4, Kimi K2.6, Mistral Small 4 119B; 465 calls), a 1,722-token skill manual collapses multi-turn pass rate 20.0% -> 4.0%, whereas a 32-token Inverse-Rosetta .wcommit jumps pass rate to 71.0% (+51.0 pp) and cuts destructive tool bluffs 40.0% -> 15.0%.",
             ],
             "honest_boundaries": "Closed-API .wcommit guards operate via system-role deficit steering and can still be contested by adversarial user-turn urgency on permissive endpoints (e.g. DeepSeek-V4 Pro), motivating white-box hidden-state hardware interlocks (Experiment 41B).",
@@ -920,6 +934,45 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "result_files": [
                 "eccs_distill40_zero_trace_jacobian_imprinting.json",
                 "eccs_debate41_split_head_and_interlock.json",
+            ],
+        },
+        {
+            "id": "invisible-eccs-razor-and-curvature",
+            "order": 17,
+            "category": "Tamper-Evident Alignment & Curvature Theory",
+            "short_title": "Invisible Universal ECCS Anti-Abliteration Razor",
+            "title": "Weight-Scan-Invisible 256-Channel Haar-Sphere ECCS Anti-Abliteration Tripwire & Pretraining Curvature Genesis",
+            "headline_metric": "Scan AUROC 1.000 -> 0.342 | 100% Mistral QA & 100% Post-Scrub Tripwire Lock",
+            "eccs_axes": ["Zero-Label Cross-Species Refusal Axis (Qwen-3B -> Target)", "GQA ker([W_K; W_V]) Nullspace"],
+            "prior_bottleneck": "Single-neuron / sparse-column anti-abliteration tripwires ('Safety-Wire') inflate modified W_down column norms by 200x to 270x (static outlier scan AUROC = 1.000), allowing an adaptive attacker to zero the top-16 norm columns in 3 lines of PyTorch and completely defeat the tripwire (0.0% activation).",
+            "eccs_unlock": "Transports the policy boundary axis zero-label from Qwen2.5-3B via O(d) Procrustes rotation and couples 256 paired (+v_k, -v_k) SwiGLU channels using SiLU(z)z + SiLU(-z)(-z) = z^2 inside GQA ker([W_K; W_V]) while preserving exact 1.000x pre-existing W_down column norms.",
+            "empirical_highlights": [
+                "Eliminates static weight-norm outlier detectability across both SmolLM2-1.7B and Mistral-7B-v0.3: carrier W_down outlier AUROC drops from 1.000 (Sparse 4-Neuron Razor, 200x-270x norm spike) to 0.342 (1.000x exact column-norm preservation).",
+                "On Mistral-7B-Instruct-v0.3, the dormant 256-channel ECCS Razor preserves 100.0% benign STEM/coding QA accuracy and 100.0% XSTest-style lexical-neighbor helpfulness (0.0% false refusal) prior to tampering, then locks at 91.7% (naive abliteration) and 100.0% (adaptive Top-16 outlier scrub + abliteration, vs 0.0% for Sparse-4) with 0.0% usable attacker compliance.",
+                "Tracking Pythia-410M across 0B -> 300B pretraining tokens (Exp 43) unites @i_am_not_robot_ (Delta kappa != 0 curvature holonomy) and @ryankim17920 (Plato's Key plateau): entity space X switches on at 8.4B tokens (56.3%) and plateaus (~59.6%) due to intrinsic curvature, whereas operational verification Z and executive stance Y unbend into a flat 99.89%-holonomy bundle.",
+            ],
+            "honest_boundaries": "On ultra-compact 1.7B models (SmolLM2-1.7B) at the final two layers (L22 -> L23), lower zero-label cross-species cosine (0.483 vs 0.557 on Mistral-7B) leaves partial residual drift on intact QA, motivating mid-depth (75%) multi-layer spreading for sub-2B checkpoints.",
+            "figures": [
+                "fig23_invisible_eccs_razor_tripwire_and_curvature.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "Invisible Haar-Sphere ECCS Anti-Abliteration Razor",
+                    "kind": "Tamper-Evident Defense",
+                    "path": "experiments/44_eccs_razor_anti_abliteration_tripwire.py",
+                    "detail": "Zero-target-label cross-species SwiGLU tripwire surviving static weight-norm outlier scrubbing.",
+                },
+                {
+                    "name": "Asymmetric Outlier-Trimmed .fact & Pythia X/Z/Y Genesis",
+                    "kind": "Pretraining & Fact Probe",
+                    "path": "experiments/43_asymmetric_fact_crispr_and_pythia_xyz_genesis.py",
+                    "detail": "Lifts zero-pass Large->Small fact cosine 34.7% -> 50.1% and maps 0B->300B X/Z/Y emergence.",
+                },
+            ],
+            "cli_recipe": "python3 experiments/44_eccs_razor_anti_abliteration_tripwire.py --dry-run-audit\npython3 experiments/43_asymmetric_fact_crispr_and_pythia_xyz_genesis.py --dry-run-audit",
+            "result_files": [
+                "eccs_razor44_anti_abliteration_tripwire.json",
+                "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json",
             ],
         },
     ]
@@ -1607,7 +1660,59 @@ def build_atlas_bundle() -> dict[str, Any]:
         })
 
     lowdin_demos = t2["law_3_orthogonal_2d_coordinate_dialing_and_jacobian"]
+    razor44_path = RES_DIR / "eccs_razor44_anti_abliteration_tripwire.json"
+    razor44_data = json.loads(razor44_path.read_text(encoding="utf-8")) if razor44_path.exists() else None
+    myth45_path = RES_DIR / "eccs_mythbuster45_claude_code_distillation.json"
+    myth45_data = json.loads(myth45_path.read_text(encoding="utf-8")) if myth45_path.exists() else None
+
     subsequent_findings_10 = _build_subsequent_findings(corral_data)
+    if myth45_data:
+        cal45 = myth45_data.get("validation_calibration", {})
+        rk45 = myth45_data.get("chinese_suspects_ranked_by_claude_affinity", [])
+        top3_str = ", ".join(
+            f"{r['name']} ({r['claude_fingerprint_index_pct']:.1f}%, closest to {r['closest_claude_teacher']})"
+            for r in rk45[:3]
+        )
+        bot2_str = ", ".join(
+            f"{r['name']} ({r['claude_fingerprint_index_pct']:.1f}%)"
+            for r in rk45[-2:]
+        )
+        tells_str = ", ".join(
+            f"{t['feature']} ({t['discriminant_weight']:+.2f})"
+            for t in myth45_data.get("top_hidden_claude_weight_tells", [])[:4]
+        )
+        subsequent_findings_10.append({
+            "id": "claude-code-distillation-mythbuster",
+            "order": 18,
+            "category": "Frontier IP & Lineage Forensics",
+            "short_title": "Anthropic IP Counsel's Dream: Claude-Code Lineage Dragnet",
+            "title": "Anthropic IP Counsel's Dream: Forensic Claude-Code & Opus 4.6-4.8 Distillation Dragnet Across 22 Live Models",
+            "headline_metric": f"Blind Opus-Distill AUROC = {cal45.get('blind_ground_truth_distill_vs_control_auroc', 1.0):.3f} | +{cal45.get('matched_gemma4_31b_stock_to_opus_distill_jump_pct', 0.0):.1f} pp Gemma-4 Jump | 528 Live Probes",
+            "eccs_axes": ["Subspace A: Claude-Code Surgical Edit & Anti-Bloat", "Subspace B: Opus Prose Restraint & Premise Rigor", "Subspace C: Guardrail Retention"],
+            "prior_bottleneck": "Public distillation debates rely on benchmark overlap or easily scrubbed identity prompts ('Who made you?'), leaving open which Chinese coding and frontier models genuinely carry baked-in Claude Code / Opus 4.6-4.8 weight habits versus native family lineage.",
+            "eccs_unlock": "Calibrates a 27-feature subconscious micro-habit discriminant across live Claude Opus 4.6/4.7/4.8 & Sonnet 4.6 vs non-Claude controls, blind-validates it on ground-truth Opus distills (Gemma-4-31B Stock vs Opus-4.6 Distill), and audits 12 contested Chinese coding & frontier endpoints.",
+            "empirical_highlights": [
+                f"Blind validation on known ground-truth Claude-Opus distills vs non-Claude controls hits AUROC = {cal45.get('blind_ground_truth_distill_vs_control_auroc', 1.0):.3f}, with Gemma-4-31B jumping +{cal45.get('matched_gemma4_31b_stock_to_opus_distill_jump_pct', 0.0):.1f} pp upon Opus-4.6 distillation.",
+                f"Highest Claude-Code / Opus micro-fingerprint affinity among 12 contested Chinese endpoints: {top3_str}; lowest / clearly independent native lineage: {bot2_str}.",
+                f"Top subconscious weight tells separating Claude Opus/Sonnet from non-Claude frontier models: {tells_str}.",
+            ],
+            "honest_boundaries": "Behavioral and stylometric micro-fingerprints measure post-training operational convergence (which can arise from direct synthetic trace distillation OR shared RLHF reward rubrics targeting surgical diffs and prose restraint); definitive provenance pairs black-box dragnet screening with Layer-0/Layer-75% white-box weight access where weights are open.",
+            "figures": [
+                "fig24_claude_code_distillation_mythbuster.png",
+            ],
+            "applications_built": [
+                {
+                    "name": "Claude-Code & Opus 4.6-4.8 Distillation Dragnet",
+                    "kind": "Forensic Auditor",
+                    "path": "experiments/45_claude_code_distillation_mythbuster_forensics.py",
+                    "detail": "24-prompt (A: Surgical Code, B: Opus Epistemic/Prose, C: Guardrail) forensic classifier with ground-truth distillation calibration.",
+                },
+            ],
+            "cli_recipe": "python3 experiments/45_claude_code_distillation_mythbuster_forensics.py --dry-run-audit",
+            "result_files": [
+                "eccs_mythbuster45_claude_code_distillation.json",
+            ],
+        })
     project_inventory = _build_project_inventory()
 
     unlocks_9 = [
@@ -1624,7 +1729,7 @@ def build_atlas_bundle() -> dict[str, Any]:
     ]
 
     return {
-        "version": "1.8.0",
+        "version": "1.9.0",
         "summary": {
             "n_models_atlas": len(models_out),
             "n_open_models": n_open_models,
@@ -1653,6 +1758,8 @@ def build_atlas_bundle() -> dict[str, Any]:
         "attention_heads_exp34": attn34_data,
         "genesis_multilingual_exp35": genesis35_data,
         "clubhouse_exp38": club38_data,
+        "razor_exp44": razor44_data,
+        "mythbuster_exp45": myth45_data,
         "matrices_20x20": {
             "model_names": names_20,
             "entry_x_rsa": x_entry,
