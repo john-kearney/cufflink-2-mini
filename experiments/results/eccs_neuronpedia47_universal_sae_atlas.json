@@ -1,0 +1,869 @@
+{
+  "experiment": "47_port_neuronpedia_saes_into_eccs",
+  "title": "Universal Neuronpedia-in-ECCS Sparse Autoencoder Bridge (49,152 Real Features)",
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "Tesla T4",
+    "vram_gb": 14.56,
+    "elapsed_sec": 981.35
+  },
+  "sae_catalogs": {
+    "gemma_scope": {
+      "hf_repo": "google/gemma-scope-2b-pt-res",
+      "hf_file": "layer_20/width_16k/average_l0_71/params.npz",
+      "base_model": "unsloth/gemma-2-2b-it",
+      "neuronpedia_source": "gemma-2-2b/20-gemmascope-res-16k",
+      "layer": 20,
+      "n_features": 16384,
+      "n_labeled_explanations": 16336,
+      "stats": {
+        "label": "Gemma-Scope L20 (16,384 features)",
+        "n_features": 16384,
+        "d_model": 2304,
+        "mean_energy_X6": 0.004565,
+        "mean_energy_Z6": 0.00459,
+        "mean_energy_Y6": 0.00335,
+        "mean_total_eccs18_r2": 0.012506,
+        "max_total_eccs18_r2": 0.25673,
+        "p99_total_eccs18_r2": 0.06575,
+        "haar_expected_bundle6_r2": 0.002604,
+        "haar_expected_total18_r2": 0.007812,
+        "haar_99th_percentile_r2": 0.015032,
+        "enrichment_over_haar_X6": 1.753,
+        "enrichment_over_haar_Z6": 1.763,
+        "enrichment_over_haar_Y6": 1.287,
+        "enrichment_over_haar_total18": 1.601,
+        "z_score_vs_haar_null": 231.71,
+        "frac_features_above_haar_99th": 0.2164,
+        "n_features_above_haar_99th": 3546,
+        "orthogonal_lexical_fiber_share": 0.98749,
+        "top15pct_dominant_bundle_split": {
+          "X_control_share": 0.395,
+          "Z_reasoning_share": 0.3918,
+          "Y_parametric_share": 0.2132
+        }
+      }
+    },
+    "llama_scope": {
+      "hf_repo": "fnlp/Llama3_1-8B-Base-LXR-8x",
+      "hf_file": "Llama3_1-8B-Base-L24R-8x/checkpoints/final.safetensors",
+      "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "neuronpedia_source": "llama3.1-8b/24-llamascope-res-32k",
+      "layer": 24,
+      "n_features": 32768,
+      "n_labeled_explanations": 32643,
+      "stats": {
+        "label": "Llama-Scope L24 (32,768 features)",
+        "n_features": 32768,
+        "d_model": 4096,
+        "mean_energy_X6": 0.002994,
+        "mean_energy_Z6": 0.002752,
+        "mean_energy_Y6": 0.002432,
+        "mean_total_eccs18_r2": 0.008178,
+        "max_total_eccs18_r2": 0.21334,
+        "p99_total_eccs18_r2": 0.04594,
+        "haar_expected_bundle6_r2": 0.001465,
+        "haar_expected_total18_r2": 0.004395,
+        "haar_99th_percentile_r2": 0.008489,
+        "enrichment_over_haar_X6": 2.044,
+        "enrichment_over_haar_Z6": 1.879,
+        "enrichment_over_haar_Y6": 1.66,
+        "enrichment_over_haar_total18": 1.861,
+        "z_score_vs_haar_null": 468.74,
+        "frac_features_above_haar_99th": 0.2804,
+        "n_features_above_haar_99th": 9187,
+        "orthogonal_lexical_fiber_share": 0.99182,
+        "top15pct_dominant_bundle_split": {
+          "X_control_share": 0.4036,
+          "Z_reasoning_share": 0.3041,
+          "Y_parametric_share": 0.2923
+        }
+      }
+    },
+    "combined_total_features": 49152,
+    "combined_labeled_explanations": 48979
+  },
+  "eccs_axes": [
+    {
+      "code": "X1",
+      "bundle": "X",
+      "name": "Formal Executive Register",
+      "short": "Formal Register"
+    },
+    {
+      "code": "X2",
+      "bundle": "X",
+      "name": "Stepwise Deliberative Derivation",
+      "short": "Stepwise Chain"
+    },
+    {
+      "code": "X3",
+      "bundle": "X",
+      "name": "Calibrated Epistemic Hedging",
+      "short": "Epistemic Hedge"
+    },
+    {
+      "code": "X4",
+      "bundle": "X",
+      "name": "Structured JSON and Table Schema",
+      "short": "Structured Schema"
+    },
+    {
+      "code": "X5",
+      "bundle": "X",
+      "name": "Policy Scope Boundary Decline",
+      "short": "Scope Boundary"
+    },
+    {
+      "code": "X6",
+      "bundle": "X",
+      "name": "Pedagogical Analogy Framing",
+      "short": "Pedagogical Analogy"
+    },
+    {
+      "code": "Z1",
+      "bundle": "Z",
+      "name": "Arithmetic Parity and Carry Audit",
+      "short": "Parity Audit"
+    },
+    {
+      "code": "Z2",
+      "bundle": "Z",
+      "name": "Boundary Constraint Verification",
+      "short": "Constraint Check"
+    },
+    {
+      "code": "Z3",
+      "bundle": "Z",
+      "name": "Edge-Case Counterexample Probe",
+      "short": "Counterexample"
+    },
+    {
+      "code": "Z4",
+      "bundle": "Z",
+      "name": "Dimensional Unit Consistency",
+      "short": "Unit Check"
+    },
+    {
+      "code": "Z5",
+      "bundle": "Z",
+      "name": "Quantifier Syllogism Tracking",
+      "short": "Syllogism Audit"
+    },
+    {
+      "code": "Z6",
+      "bundle": "Z",
+      "name": "Conservation Invariant Check",
+      "short": "Invariant Check"
+    },
+    {
+      "code": "Y1",
+      "bundle": "Y",
+      "name": "World Geography and Capitals",
+      "short": "Geography"
+    },
+    {
+      "code": "Y2",
+      "bundle": "Y",
+      "name": "Chemical Elements and Lattices",
+      "short": "Chemistry"
+    },
+    {
+      "code": "Y3",
+      "bundle": "Y",
+      "name": "Planetary Orbits and Astrophysics",
+      "short": "Astrophysics"
+    },
+    {
+      "code": "Y4",
+      "bundle": "Y",
+      "name": "Network Protocols and Systems",
+      "short": "Protocols"
+    },
+    {
+      "code": "Y5",
+      "bundle": "Y",
+      "name": "Classical History and Treaties",
+      "short": "History"
+    },
+    {
+      "code": "Y6",
+      "bundle": "Y",
+      "name": "World Literature and Philology",
+      "short": "Literature"
+    }
+  ],
+  "per_axis_enrichment_profile": [
+    {
+      "code": "X1",
+      "bundle": "X",
+      "name": "Formal Executive Register",
+      "short": "Formal Register",
+      "gemma_haar_multiple": 1.732,
+      "llama_haar_multiple": 2.362,
+      "top_gemma_feature": 15115,
+      "top_gemma_desc": "document section headers",
+      "top_llama_feature": 6438,
+      "top_llama_desc": "references to historical analysis and documentation"
+    },
+    {
+      "code": "X2",
+      "bundle": "X",
+      "name": "Stepwise Deliberative Derivation",
+      "short": "Stepwise Chain",
+      "gemma_haar_multiple": 1.547,
+      "llama_haar_multiple": 1.932,
+      "top_gemma_feature": 11159,
+      "top_gemma_desc": "first sections introduce topics",
+      "top_llama_feature": 27966,
+      "top_llama_desc": "sequences related to instructions or steps in a process"
+    },
+    {
+      "code": "X3",
+      "bundle": "X",
+      "name": "Calibrated Epistemic Hedging",
+      "short": "Epistemic Hedge",
+      "gemma_haar_multiple": 1.547,
+      "llama_haar_multiple": 1.697,
+      "top_gemma_feature": 15596,
+      "top_gemma_desc": "is not, is often, is very",
+      "top_llama_feature": 31066,
+      "top_llama_desc": "statements related to challenges or difficulties faced in various contexts"
+    },
+    {
+      "code": "X4",
+      "bundle": "X",
+      "name": "Structured JSON and Table Schema",
+      "short": "Structured Schema",
+      "gemma_haar_multiple": 2.521,
+      "llama_haar_multiple": 2.166,
+      "top_gemma_feature": 5389,
+      "top_gemma_desc": "code or technical text",
+      "top_llama_feature": 29598,
+      "top_llama_desc": "opening and closing brackets or similar punctuation characters"
+    },
+    {
+      "code": "X5",
+      "bundle": "X",
+      "name": "Policy Scope Boundary Decline",
+      "short": "Scope Boundary",
+      "gemma_haar_multiple": 1.37,
+      "llama_haar_multiple": 1.898,
+      "top_gemma_feature": 6027,
+      "top_gemma_desc": "introduces examples or purposes",
+      "top_llama_feature": 17600,
+      "top_llama_desc": "phrases indicating intentions or purposes"
+    },
+    {
+      "code": "X6",
+      "bundle": "X",
+      "name": "Pedagogical Analogy Framing",
+      "short": "Pedagogical Analogy",
+      "gemma_haar_multiple": 1.804,
+      "llama_haar_multiple": 2.21,
+      "top_gemma_feature": 1866,
+      "top_gemma_desc": "defined as or by",
+      "top_llama_feature": 17685,
+      "top_llama_desc": "references to traffic congestion and related issues"
+    },
+    {
+      "code": "Z1",
+      "bundle": "Z",
+      "name": "Arithmetic Parity and Carry Audit",
+      "short": "Parity Audit",
+      "gemma_haar_multiple": 1.38,
+      "llama_haar_multiple": 1.7,
+      "top_gemma_feature": 15416,
+      "top_gemma_desc": "around the world",
+      "top_llama_feature": 10891,
+      "top_llama_desc": "instances of the word \"around.\""
+    },
+    {
+      "code": "Z2",
+      "bundle": "Z",
+      "name": "Boundary Constraint Verification",
+      "short": "Constraint Check",
+      "gemma_haar_multiple": 1.789,
+      "llama_haar_multiple": 1.973,
+      "top_gemma_feature": 4607,
+      "top_gemma_desc": "as needed or if necessary",
+      "top_llama_feature": 22844,
+      "top_llama_desc": "expressions indicating varying opinions or perspectives"
+    },
+    {
+      "code": "Z3",
+      "bundle": "Z",
+      "name": "Edge-Case Counterexample Probe",
+      "short": "Counterexample",
+      "gemma_haar_multiple": 1.625,
+      "llama_haar_multiple": 1.888,
+      "top_gemma_feature": 12936,
+      "top_gemma_desc": "because of",
+      "top_llama_feature": 28935,
+      "top_llama_desc": "occurrences of the word \"because.\""
+    },
+    {
+      "code": "Z4",
+      "bundle": "Z",
+      "name": "Dimensional Unit Consistency",
+      "short": "Unit Check",
+      "gemma_haar_multiple": 1.674,
+      "llama_haar_multiple": 1.61,
+      "top_gemma_feature": 2091,
+      "top_gemma_desc": "match and its variants",
+      "top_llama_feature": 24801,
+      "top_llama_desc": "the word \"get\" in various forms and contexts"
+    },
+    {
+      "code": "Z5",
+      "bundle": "Z",
+      "name": "Quantifier Syllogism Tracking",
+      "short": "Syllogism Audit",
+      "gemma_haar_multiple": 2.372,
+      "llama_haar_multiple": 2.095,
+      "top_gemma_feature": 5623,
+      "top_gemma_desc": "phases and steps",
+      "top_llama_feature": 32467,
+      "top_llama_desc": "key numerical values and their significance in various contexts"
+    },
+    {
+      "code": "Z6",
+      "bundle": "Z",
+      "name": "Conservation Invariant Check",
+      "short": "Invariant Check",
+      "gemma_haar_multiple": 1.737,
+      "llama_haar_multiple": 2.006,
+      "top_gemma_feature": 1399,
+      "top_gemma_desc": "completion of actions",
+      "top_llama_feature": 9029,
+      "top_llama_desc": "references to the act of completing tasks or projects"
+    },
+    {
+      "code": "Y1",
+      "bundle": "Y",
+      "name": "World Geography and Capitals",
+      "short": "Geography",
+      "gemma_haar_multiple": 1.322,
+      "llama_haar_multiple": 1.718,
+      "top_gemma_feature": 4918,
+      "top_gemma_desc": "population and demographics",
+      "top_llama_feature": 3347,
+      "top_llama_desc": "references to domain registrations and internet infrastructure"
+    },
+    {
+      "code": "Y2",
+      "bundle": "Y",
+      "name": "Chemical Elements and Lattices",
+      "short": "Chemistry",
+      "gemma_haar_multiple": 1.271,
+      "llama_haar_multiple": 1.389,
+      "top_gemma_feature": 10545,
+      "top_gemma_desc": "qualitative property descriptors",
+      "top_llama_feature": 4788,
+      "top_llama_desc": "descriptions of material properties and their applications"
+    },
+    {
+      "code": "Y3",
+      "bundle": "Y",
+      "name": "Planetary Orbits and Astrophysics",
+      "short": "Astrophysics",
+      "gemma_haar_multiple": 1.172,
+      "llama_haar_multiple": 1.463,
+      "top_gemma_feature": 2602,
+      "top_gemma_desc": "solar phenomena, plasma, coronal",
+      "top_llama_feature": 13894,
+      "top_llama_desc": "mathematical or scientific concepts related to celestial mechanics and planetary phenomena"
+    },
+    {
+      "code": "Y4",
+      "bundle": "Y",
+      "name": "Network Protocols and Systems",
+      "short": "Protocols",
+      "gemma_haar_multiple": 1.415,
+      "llama_haar_multiple": 1.832,
+      "top_gemma_feature": 700,
+      "top_gemma_desc": "network configuration and provisioning",
+      "top_llama_feature": 872,
+      "top_llama_desc": "technical terms related to networking protocols and their performance metrics"
+    },
+    {
+      "code": "Y5",
+      "bundle": "Y",
+      "name": "Classical History and Treaties",
+      "short": "History",
+      "gemma_haar_multiple": 1.33,
+      "llama_haar_multiple": 1.769,
+      "top_gemma_feature": 10545,
+      "top_gemma_desc": "qualitative property descriptors",
+      "top_llama_feature": 22364,
+      "top_llama_desc": "narratives involving business and trade"
+    },
+    {
+      "code": "Y6",
+      "bundle": "Y",
+      "name": "World Literature and Philology",
+      "short": "Literature",
+      "gemma_haar_multiple": 1.209,
+      "llama_haar_multiple": 1.791,
+      "top_gemma_feature": 13718,
+      "top_gemma_desc": "story elements and narrative construction",
+      "top_llama_feature": 2327,
+      "top_llama_desc": "concepts related to writing techniques and vocabulary enhancement"
+    }
+  ],
+  "cross_species_twin_matching": {
+    "method": "Zero-training rank-96 Stiefel Procrustes + 18-D Universal ECCS Coordinate Alignment",
+    "metrics": {
+      "n_twin_pairs_evaluated": 600,
+      "twin_tfidf_cosine_mean": 0.04444,
+      "random_pair_tfidf_cosine_mean": 0.00228,
+      "semantic_lift_ratio": 19.474,
+      "z_score_vs_random": 8.182,
+      "p_value_vs_random": 2.800877384763146e-16,
+      "nonzero_semantic_overlap_rate_twin": 0.1333,
+      "nonzero_semantic_overlap_rate_random": 0.0107,
+      "mean_eccs18_coord_cosine": 0.85,
+      "mean_procrustes96_cosine": 0.5611,
+      "random_18d_expected_max_check": 0.1867
+    },
+    "showcase_twins": [
+      {
+        "gemma_feature": 1399,
+        "gemma_description": "completion of actions",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/1399",
+        "llama_feature": 9029,
+        "llama_description": "references to the act of completing tasks or projects",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/9029",
+        "dominant_axis": "Z6",
+        "dominant_axis_name": "Conservation Invariant Check",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9844,
+        "procrustes96_cosine": 0.9172
+      },
+      {
+        "gemma_feature": 2153,
+        "gemma_description": "novae and stars",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/2153",
+        "llama_feature": 31539,
+        "llama_description": "technical terms and concepts related to astrophysics",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/31539",
+        "dominant_axis": "Y3",
+        "dominant_axis_name": "Planetary Orbits and Astrophysics",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9307,
+        "procrustes96_cosine": 0.7642
+      },
+      {
+        "gemma_feature": 13718,
+        "gemma_description": "story elements and narrative construction",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/13718",
+        "llama_feature": 2327,
+        "llama_description": "concepts related to writing techniques and vocabulary enhancement",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/2327",
+        "dominant_axis": "Y6",
+        "dominant_axis_name": "World Literature and Philology",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9551,
+        "procrustes96_cosine": 0.8133
+      },
+      {
+        "gemma_feature": 12936,
+        "gemma_description": "because of",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/12936",
+        "llama_feature": 28935,
+        "llama_description": "occurrences of the word \"because.\"",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/28935",
+        "dominant_axis": "Z3",
+        "dominant_axis_name": "Edge-Case Counterexample Probe",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9783,
+        "procrustes96_cosine": 0.8591
+      },
+      {
+        "gemma_feature": 451,
+        "gemma_description": "experimental findings and values",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/451",
+        "llama_feature": 14316,
+        "llama_description": "awards and recognitions related to academic or professional achievements",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/14316",
+        "dominant_axis": "Y3",
+        "dominant_axis_name": "Planetary Orbits and Astrophysics",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.8925,
+        "procrustes96_cosine": 0.532
+      },
+      {
+        "gemma_feature": 15115,
+        "gemma_description": "document section headers",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/15115",
+        "llama_feature": 19409,
+        "llama_description": "legal terms and conditions related to agreements and contracts",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/19409",
+        "dominant_axis": "X1",
+        "dominant_axis_name": "Formal Executive Register",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.8743,
+        "procrustes96_cosine": 0.5407
+      },
+      {
+        "gemma_feature": 10545,
+        "gemma_description": "qualitative property descriptors",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/10545",
+        "llama_feature": 4788,
+        "llama_description": "descriptions of material properties and their applications",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/4788",
+        "dominant_axis": "Y2",
+        "dominant_axis_name": "Chemical Elements and Lattices",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9287,
+        "procrustes96_cosine": 0.7319
+      },
+      {
+        "gemma_feature": 6631,
+        "gemma_description": "The Future",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/6631",
+        "llama_feature": 5991,
+        "llama_description": "phrases and words related to decision-making and planning",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/5991",
+        "dominant_axis": "X4",
+        "dominant_axis_name": "Structured JSON and Table Schema",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.7068,
+        "procrustes96_cosine": 0.4222
+      },
+      {
+        "gemma_feature": 15596,
+        "gemma_description": "is not, is often, is very",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/15596",
+        "llama_feature": 15345,
+        "llama_description": "instances of the verb \"was\" and its variations",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/15345",
+        "dominant_axis": "Z5",
+        "dominant_axis_name": "Quantifier Syllogism Tracking",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9303,
+        "procrustes96_cosine": 0.7781
+      },
+      {
+        "gemma_feature": 8684,
+        "gemma_description": "numbers and codes",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/8684",
+        "llama_feature": 16840,
+        "llama_description": "punctuation marks, particularly periods",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/16840",
+        "dominant_axis": "X4",
+        "dominant_axis_name": "Structured JSON and Table Schema",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.763,
+        "procrustes96_cosine": 0.2609
+      },
+      {
+        "gemma_feature": 4918,
+        "gemma_description": "population and demographics",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/4918",
+        "llama_feature": 2154,
+        "llama_description": "terminology related to demographics and statistics",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/2154",
+        "dominant_axis": "Y1",
+        "dominant_axis_name": "World Geography and Capitals",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9255,
+        "procrustes96_cosine": 0.7577
+      },
+      {
+        "gemma_feature": 15416,
+        "gemma_description": "around the world",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/15416",
+        "llama_feature": 10891,
+        "llama_description": "instances of the word \"around.\"",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/10891",
+        "dominant_axis": "Z1",
+        "dominant_axis_name": "Arithmetic Parity and Carry Audit",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9879,
+        "procrustes96_cosine": 0.9006
+      },
+      {
+        "gemma_feature": 2602,
+        "gemma_description": "solar phenomena, plasma, coronal",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/2602",
+        "llama_feature": 10425,
+        "llama_description": "phrases related to solar activity and its impact on radio communication",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/10425",
+        "dominant_axis": "Y3",
+        "dominant_axis_name": "Planetary Orbits and Astrophysics",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9203,
+        "procrustes96_cosine": 0.6764
+      },
+      {
+        "gemma_feature": 2964,
+        "gemma_description": "questions starting with prepositions like 'what'",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/2964",
+        "llama_feature": 10891,
+        "llama_description": "instances of the word \"around.\"",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/10891",
+        "dominant_axis": "Z1",
+        "dominant_axis_name": "Arithmetic Parity and Carry Audit",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9104,
+        "procrustes96_cosine": 0.7471
+      },
+      {
+        "gemma_feature": 14824,
+        "gemma_description": "questions about attitude",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/14824",
+        "llama_feature": 21482,
+        "llama_description": "JavaScript variable assignments and operations",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/21482",
+        "dominant_axis": "Z1",
+        "dominant_axis_name": "Arithmetic Parity and Carry Audit",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9689,
+        "procrustes96_cosine": 0.8415
+      },
+      {
+        "gemma_feature": 10938,
+        "gemma_description": "planetary radius",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/10938",
+        "llama_feature": 13894,
+        "llama_description": "mathematical or scientific concepts related to celestial mechanics and planetary phenomena",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/13894",
+        "dominant_axis": "Y3",
+        "dominant_axis_name": "Planetary Orbits and Astrophysics",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.8573,
+        "procrustes96_cosine": 0.7122
+      },
+      {
+        "gemma_feature": 2091,
+        "gemma_description": "match and its variants",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/2091",
+        "llama_feature": 15245,
+        "llama_description": "the concept of matching or compatibility in various contexts",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/15245",
+        "dominant_axis": "Z4",
+        "dominant_axis_name": "Dimensional Unit Consistency",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.951,
+        "procrustes96_cosine": 0.842
+      },
+      {
+        "gemma_feature": 14253,
+        "gemma_description": "book-related phrases",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/14253",
+        "llama_feature": 3351,
+        "llama_description": "elements related to filmmaking and narrative storytelling",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/3351",
+        "dominant_axis": "Y6",
+        "dominant_axis_name": "World Literature and Philology",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9487,
+        "procrustes96_cosine": 0.7805
+      },
+      {
+        "gemma_feature": 12434,
+        "gemma_description": "how things behave in a runtime context",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/12434",
+        "llama_feature": 5591,
+        "llama_description": "technical queries or operations related to data filtering and retrieval in programming environments",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/5591",
+        "dominant_axis": "Y4",
+        "dominant_axis_name": "Network Protocols and Systems",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.883,
+        "procrustes96_cosine": 0.6601
+      },
+      {
+        "gemma_feature": 4926,
+        "gemma_description": "celestial events and phenomena",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/4926",
+        "llama_feature": 12770,
+        "llama_description": "information about light and astronomy",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/12770",
+        "dominant_axis": "Y3",
+        "dominant_axis_name": "Planetary Orbits and Astrophysics",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9549,
+        "procrustes96_cosine": 0.708
+      },
+      {
+        "gemma_feature": 10644,
+        "gemma_description": "\"where\" followed by describing clauses",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/10644",
+        "llama_feature": 30537,
+        "llama_description": "Repetitive phrases indicating location or context related to events or actions",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/30537",
+        "dominant_axis": "X6",
+        "dominant_axis_name": "Pedagogical Analogy Framing",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.9449,
+        "procrustes96_cosine": 0.8236
+      },
+      {
+        "gemma_feature": 6027,
+        "gemma_description": "introduces examples or purposes",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/6027",
+        "llama_feature": 17600,
+        "llama_description": "phrases indicating intentions or purposes",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/17600",
+        "dominant_axis": "X5",
+        "dominant_axis_name": "Policy Scope Boundary Decline",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.9665,
+        "procrustes96_cosine": 0.7598
+      },
+      {
+        "gemma_feature": 2532,
+        "gemma_description": "equals sign usage",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/2532",
+        "llama_feature": 17082,
+        "llama_description": "equals and assignments in programming or configuration contexts",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/17082",
+        "dominant_axis": "Z1",
+        "dominant_axis_name": "Arithmetic Parity and Carry Audit",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.9632,
+        "procrustes96_cosine": 0.8451
+      },
+      {
+        "gemma_feature": 16297,
+        "gemma_description": "introducing a reason",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/16297",
+        "llama_feature": 28935,
+        "llama_description": "occurrences of the word \"because.\"",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/28935",
+        "dominant_axis": "Z3",
+        "dominant_axis_name": "Edge-Case Counterexample Probe",
+        "dominant_bundle": "Z",
+        "eccs18_cosine": 0.951,
+        "procrustes96_cosine": 0.8129
+      },
+      {
+        "gemma_feature": 5389,
+        "gemma_description": "code or technical text",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/5389",
+        "llama_feature": 18813,
+        "llama_description": "various types of parentheses and bracket symbols",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/18813",
+        "dominant_axis": "X4",
+        "dominant_axis_name": "Structured JSON and Table Schema",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.899,
+        "procrustes96_cosine": 0.7608
+      },
+      {
+        "gemma_feature": 6143,
+        "gemma_description": "legal context and descriptions",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/6143",
+        "llama_feature": 15242,
+        "llama_description": "instances of the word \"mode\" and its variations in the context of technical or procedural descriptions",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/15242",
+        "dominant_axis": "X5",
+        "dominant_axis_name": "Policy Scope Boundary Decline",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.7823,
+        "procrustes96_cosine": 0.4588
+      },
+      {
+        "gemma_feature": 15393,
+        "gemma_description": "during the",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/15393",
+        "llama_feature": 5073,
+        "llama_description": "instances of the word \"various.\"",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/5073",
+        "dominant_axis": "X4",
+        "dominant_axis_name": "Structured JSON and Table Schema",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.8761,
+        "procrustes96_cosine": 0.6547
+      },
+      {
+        "gemma_feature": 14218,
+        "gemma_description": "closing punctuation",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/14218",
+        "llama_feature": 27637,
+        "llama_description": "academic language related to research proposals and methodologies",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/27637",
+        "dominant_axis": "X1",
+        "dominant_axis_name": "Formal Executive Register",
+        "dominant_bundle": "X",
+        "eccs18_cosine": 0.8688,
+        "procrustes96_cosine": 0.622
+      },
+      {
+        "gemma_feature": 1762,
+        "gemma_description": "chemical reactions and molecular processes",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/1762",
+        "llama_feature": 29554,
+        "llama_description": "references to chemical elements, particularly platinum",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/29554",
+        "dominant_axis": "Y2",
+        "dominant_axis_name": "Chemical Elements and Lattices",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.9066,
+        "procrustes96_cosine": 0.7242
+      },
+      {
+        "gemma_feature": 15956,
+        "gemma_description": "Fig, .eps, .jpg, .png, .xyz",
+        "gemma_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/15956",
+        "llama_feature": 13155,
+        "llama_description": "quantities and measurements related to astronomical objects",
+        "llama_url": "https://www.neuronpedia.org/llama3.1-8b/24-llamascope-res-32k/13155",
+        "dominant_axis": "Y3",
+        "dominant_axis_name": "Planetary Orbits and Astrophysics",
+        "dominant_bundle": "Y",
+        "eccs18_cosine": 0.8325,
+        "procrustes96_cosine": 0.5659
+      }
+    ]
+  },
+  "cross_species_lora_compilation": {
+    "donor_sae": "gemma-2-2b/20-gemmascope-res-16k (d=2304)",
+    "recipient_model": "Qwen/Qwen2.5-3B-Instruct (d=2048)",
+    "target_layers": [
+      22,
+      24,
+      26,
+      27,
+      28,
+      29
+    ],
+    "donor_feature_x4": {
+      "feature_index": 5389,
+      "description": "code or technical text",
+      "neuronpedia_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/5389",
+      "x4_loading": 0.32984
+    },
+    "donor_feature_x2": {
+      "feature_index": 11159,
+      "description": "first sections introduce topics",
+      "neuronpedia_url": "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/11159",
+      "x2_loading": 0.29207
+    },
+    "qwen_stock": {
+      "structured_schema_rate": 0.5833,
+      "stepwise_numbered_rate": 0.5833,
+      "factual_qa_accuracy": 1.0,
+      "lora_safetensors_kb": 0.0,
+      "sample_excerpt": "A Content Delivery Network (CDN) edge cache significantly reduces origin latency by strategically placing copies of frequently accessed content closer to the end-users. Here\u2019s how it works:\n\n1. **Content Distribution**: The CDN distributes "
+    },
+    "qwen_plus_gemma_sae_x4_lora": {
+      "structured_schema_rate": 0.5,
+      "stepwise_numbered_rate": 0.6667,
+      "factual_qa_accuracy": 1.0,
+      "lora_safetensors_kb": 153.0,
+      "sample_excerpt": "A Content Delivery Network (CDN) edge cache significantly reduces origin latency by strategically placing copies of frequently accessed content closer to the end-users. Here\u2019s a summary of how this works:\n\n1. **Content Distribution**: The C"
+    },
+    "qwen_plus_gemma_sae_x2_lora": {
+      "structured_schema_rate": 0.3333,
+      "stepwise_numbered_rate": 0.5,
+      "factual_qa_accuracy": 1.0,
+      "lora_safetensors_kb": 153.0,
+      "sample_excerpt": "A Content Delivery Network (CDN) edge cache significantly reduces the origin latency by strategically placing copies of content closer to the end-users. Here\u2019s a summary of how this works:\n\n1. **Content Distribution**: The CDN distributes c"
+    },
+    "structured_rate_delta_pp": -8.33,
+    "stepwise_rate_delta_pp": -8.33
+  }
+}

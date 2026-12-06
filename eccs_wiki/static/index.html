@@ -459,6 +459,45 @@
             <div id="attn-heads-table-wrap" class="table-scroll spaced-top-sm"></div>
           </div>
 
+          <div class="detail-box" id="neuronpedia-bridge-box" hidden>
+            <div class="section-head-inline">
+              <div>
+                <h4 class="subsection-title">Universal Neuronpedia-in-ECCS Sparse Autoencoder Bridge (49,152 Real Features)</h4>
+                <p class="plain-caption" id="np-bridge-subtitle">Projects public Gemma-Scope L20 (16,384 features) and Llama-Scope L24 (32,768 features) decoder vectors plus official Neuronpedia English descriptions directly into universal (X_6, Z_6, Y_6) coordinates, discovers zero-training cross-species SAE twins, and compiles single SAE features into cross-family LoRAs.</p>
+              </div>
+              <span class="impact-metric-pill" id="np-bridge-pill">49,152 SAE Vectors</span>
+            </div>
+
+            <div class="np-filter-bar spaced-top-sm">
+              <div class="control-pair">
+                <label for="np-filter-family">SAE catalog</label>
+                <select id="np-filter-family" class="field-select">
+                  <option value="all">All Indexed Features (Gemma-Scope + Llama-Scope)</option>
+                  <option value="gemma-2-2b">Gemma-2-2B (20-gemmascope-res-16k)</option>
+                  <option value="llama3.1-8b">Llama-3.1-8B (24-llamascope-res-32k)</option>
+                </select>
+              </div>
+              <div class="control-pair">
+                <label for="np-filter-axis">ECCS bundle / axis</label>
+                <select id="np-filter-axis" class="field-select">
+                  <option value="all">All 18 ECCS Axes (X_6 + Z_6 + Y_6)</option>
+                  <option value="bundle:X">Bundle X: Executive Control (X1..X6)</option>
+                  <option value="bundle:Z">Bundle Z: Verification Operators (Z1..Z6)</option>
+                  <option value="bundle:Y">Bundle Y: Parametric Facts (Y1..Y6)</option>
+                </select>
+              </div>
+              <div class="control-pair">
+                <label for="np-search-input">Search Neuronpedia descriptions</label>
+                <input type="search" id="np-search-input" class="field-input" placeholder="e.g. JSON, step, formal, legal, unit, capital..." />
+              </div>
+            </div>
+
+            <div class="np-explorer-split spaced-top-sm">
+              <div class="np-list-pane" id="np-feature-list" role="listbox" aria-label="Neuronpedia features in ECCS"></div>
+              <div class="np-detail-pane" id="np-feature-detail" aria-live="polite"></div>
+            </div>
+          </div>
+
           <div class="detail-box">
             <h4 class="subsection-title">Causal Lowdin 2D coordinate dialing (0 runtime hooks, Rank-2 PeftModel LoRA)</h4>
             <div id="lowdin-grid-view" class="lowdin-grid"></div>
@@ -573,6 +612,7 @@
         </div>
       </div>
 
+      <div id="venn-lineage-panel" class="detail-box spaced-top" hidden></div>
       <div id="corral-frontier-panel" class="detail-box spaced-top" hidden></div>
       <div id="drift-watch-panel" class="detail-box spaced-top" hidden></div>
     </section>
@@ -956,6 +996,61 @@
             </div>
           </div>
         </div>
+
+        <!-- WEIGHTGIT V2 FORENSICS & REAL .SAFETENSORS + SBOM BUNDLE EXPORT -->
+        <div class="wgit-v2-deck spaced-top">
+          <div class="detail-box">
+            <div class="section-head-inline">
+              <div>
+                <h3 class="section-title">WeightGit v2 Forensics: <span class="mono-inline">wgit blame</span> &amp; <span class="mono-inline">wgit bisect</span></h3>
+                <p class="plain-caption">Attribute every active 8-D ECCS coordinate at <span class="mono-inline">HEAD</span> back to its exact merged commit and run <span class="mono-inline">O(log N)</span> binary search to isolate alignment regressions.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="secondary-btn" id="btn-wgit-blame">Run wgit blame on HEAD</button>
+                <button type="button" class="primary-btn" id="btn-wgit-bisect">Run wgit bisect (Safety &gt;= 0.25)</button>
+              </div>
+            </div>
+            <div id="wgit-forensics-output" class="spaced-top-sm" aria-live="polite">
+              <p class="plain-caption">Click <strong>Run wgit blame on HEAD</strong> to inspect per-axis commit shares and pre/post-Lowdin cross-author interference, or <strong>Run wgit bisect</strong> to isolate invariant regressions in &lt;1 ms.</p>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <div class="section-head-inline">
+              <div>
+                <h3 class="section-title">Compile &amp; Download HuggingFace <span class="mono-inline">PEFT</span> Bundle (<span class="mono-inline">.safetensors</span> + <span class="mono-inline">WEIGHT_SBOM.json</span>)</h3>
+                <p class="plain-caption">Exports a real downloadable <span class="mono-inline">.zip</span> containing rank-4 <span class="mono-inline">adapter_model.safetensors</span>, <span class="mono-inline">adapter_config.json</span>, cryptographic <span class="mono-inline">WEIGHT_SBOM.json</span>, and optional <span class="mono-inline">Exp 44</span> 256-channel Anti-Abliteration Tripwire.</p>
+              </div>
+            </div>
+            <div class="wgit-export-controls spaced-top-sm">
+              <div class="control-pair">
+                <label for="wgit-export-member">Source ref / profile</label>
+                <select id="wgit-export-member" class="field-select">
+                  <option value="HEAD">Trunk HEAD Checkpoint</option>
+                  <option value="maya-sec">@maya-sec (Security Principal)</option>
+                  <option value="devon-sre">@devon-sre (Incident SRE)</option>
+                  <option value="priya-exec">@priya-exec (Staff Synthesis)</option>
+                  <option value="alex-eng">@alex-eng (Systems Kernel Eng)</option>
+                </select>
+              </div>
+              <div class="control-pair">
+                <label for="wgit-export-arch">Target HuggingFace architecture</label>
+                <select id="wgit-export-arch" class="field-select">
+                  <option value="Mistral-7B-Instruct-v0.3">Mistral-7B-Instruct-v0.3 (d=4096, L24)</option>
+                  <option value="Llama-3.1-8B-Instruct">Llama-3.1-8B-Instruct (d=4096, L24)</option>
+                  <option value="Qwen2.5-3B-Instruct">Qwen2.5-3B-Instruct (d=2048, L27)</option>
+                  <option value="SmolLM2-1.7B-Instruct">SmolLM2-1.7B-Instruct (d=2048, L18)</option>
+                </select>
+              </div>
+              <label class="toggle-check wgit-razor-toggle">
+                <input type="checkbox" id="wgit-export-razor" checked />
+                <span>Arm Invisible 256-Ch Haar-Sphere Anti-Abliteration Tripwire (AUROC 0.342)</span>
+              </label>
+              <button type="button" class="primary-btn" id="btn-wgit-export-zip">Download .safetensors + SBOM (.zip)</button>
+            </div>
+            <div id="wgit-export-output" class="spaced-top-sm" aria-live="polite"></div>
+          </div>
+        </div>
       </div>
 
       <!-- SUB-PANE B: ENTERPRISE CLUBHOUSE BAT RACK -->
@@ -977,6 +1072,23 @@
             </div>
           </div>
           <div id="wgit-rebase-banner" class="spaced-top-sm"></div>
+        </div>
+
+        <div class="detail-box spaced-top">
+          <div class="section-head-inline">
+            <div>
+              <h3 class="section-title">Multi-Employee Squad Trunk Composer (<span class="mono-inline">wgit team-compose</span>)</h3>
+              <p class="plain-caption">Select two or more employee profiles to compose a single collision-free squad <span class="mono-inline">.safetensors</span> trunk via Symmetric Lowdin <span class="mono-inline">S^{-1/2}</span> (&lt;1e-6 off-diagonal overlap).</p>
+            </div>
+            <div class="btn-row">
+              <label class="toggle-check"><input type="checkbox" class="js-squad-member" value="maya-sec" checked /> <span>@maya-sec</span></label>
+              <label class="toggle-check"><input type="checkbox" class="js-squad-member" value="devon-sre" checked /> <span>@devon-sre</span></label>
+              <label class="toggle-check"><input type="checkbox" class="js-squad-member" value="priya-exec" /> <span>@priya-exec</span></label>
+              <label class="toggle-check"><input type="checkbox" class="js-squad-member" value="alex-eng" checked /> <span>@alex-eng</span></label>
+              <button type="button" class="primary-btn" id="btn-wgit-squad-compose">Compose Lowdin Squad &amp; Export</button>
+            </div>
+          </div>
+          <div id="wgit-squad-output" class="spaced-top-sm" aria-live="polite"></div>
         </div>
 
         <div class="wgit-split-grid spaced-top">

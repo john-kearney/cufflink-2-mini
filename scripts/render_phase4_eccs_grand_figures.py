@@ -2703,9 +2703,378 @@ def render_fig24_claude_code_distillation_mythbuster(results_dir: Path, visuals_
     return out
 
 
+def render_fig25_eccs_multi_teacher_venn_and_confidence(results_dir: Path, visuals_dir: Path) -> Path:
+    from matplotlib.patches import Circle, FancyBboxPatch
+
+    d46 = json.loads((results_dir / "eccs_venn46_multi_teacher_attribution.json").read_text(encoding="utf-8"))
+    models = d46["models"]
+    suspects = d46["chinese_suspects_ranked_multi_teacher"]
+    geom = d46["venn_diagram_geometry"]
+    cal = d46["calibration_diagnostics"]
+    auroc_blind = cal.get("blind_qwen38_claude_distill_vs_native_auroc", cal.get("blind_claude_vs_native_auroc", 1.0))
+
+    fig = plt.figure(figsize=(17.4, 11.6), facecolor="#FFFFFF")
+    gs = fig.add_gridspec(2, 2, hspace=0.36, wspace=0.36, left=0.07, right=0.97, top=0.89, bottom=0.08)
+    fig.suptitle(
+        "Plate 25 · Multi-Teacher ECCS Simplex Venn & Two-Tier Lineage Attribution (26 Live Endpoints)",
+        fontsize=13.2,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.965,
+    )
+    fig.text(
+        0.5,
+        0.932,
+        f"De-Confounding Claude vs OpenAI GPT-5.6/6.x vs DeepSeek-R1 671B in 8-D ECCS [+] 20-D Orthogonal Micro-Habits · "
+        f"1,000 Bootstrap Resamples · Blind Qwen3.8 Claude-Distill AUROC = {auroc_blind:.3f}",
+        ha="center",
+        fontsize=9.0,
+        color="#475569",
+    )
+
+    # Panel (a): Authentic 3-Circle Overlapping Venn Diagram with Non-Overlapping Callouts
+    ax0 = fig.add_subplot(gs[0, 0], facecolor="#F8FAFC")
+    ax0.set_aspect("equal")
+    rad = float(geom["circle_radius"])
+    c2d = geom["circle_centers_2d"]
+    pole_styles = {
+        "claude": (c2d["claude"]["x"], c2d["claude"]["y"], "#EA580C", "#9A3412", (-1.42, 1.62), "ANTHROPIC CLAUDE\n(Opus / Fable)"),
+        "openai": (c2d["openai"]["x"], c2d["openai"]["y"], "#0D9488", "#115E59", (1.42, 1.62), "OPENAI GPT\n(5.6 / 6.1 / 6.2)"),
+        "r1": (c2d["r1"]["x"], c2d["r1"]["y"], "#2563EB", "#1E40AF", (0.0, -2.06), "DEEPSEEK-R1 (671B)"),
+    }
+    ext_box = FancyBboxPatch(
+        (-2.50, -2.28),
+        5.55,
+        4.44,
+        boxstyle="round,pad=0.04,rounding_size=0.08",
+        facecolor="#F8FAFC",
+        edgecolor="#94A3B8",
+        linestyle="--",
+        linewidth=1.1,
+    )
+    ax0.add_patch(ext_box)
+    ax0.text(-2.38, 1.98, "EXTERIOR: UN-DISTILLED NATIVE CONTROLS", fontsize=6.8, fontweight="bold", color="#475569")
+
+    for _pk, (cx, cy, fcol, ecol, (tx, ty), lbl) in pole_styles.items():
+        ax0.add_patch(Circle((cx, cy), rad, facecolor=fcol, alpha=0.12, edgecolor=ecol, linewidth=1.8))
+        ax0.text(tx, ty, lbl, ha="center", va="center", fontsize=7.1, fontweight="bold", color=ecol)
+
+    left_items: list[tuple[float, float, str, str]] = []
+    right_items: list[tuple[float, float, str, str]] = []
+    for m in models:
+        vx = float(m["venn_coords"]["venn_x"])
+        vy = float(m["venn_coords"]["venn_y"])
+        is_sus = m["group"] == "chinese_suspect"
+        w = m["simplex_weights_pct"]
+        if m["venn_region"] == "exterior_native":
+            mcol = "#64748B"
+        else:
+            top_p = max([("claude", w["claude"], "#C2410C"), ("openai", w["openai"], "#0F766E"), ("r1", w["r1"], "#1D4ED8")], key=lambda t: t[1])
+            mcol = top_p[2]
+        ax0.scatter(
+            [vx],
+            [vy],
+            s=60 if is_sus else 28,
+            color=mcol,
+            alpha=0.95 if is_sus else 0.50,
+            edgecolors="#0F172A" if is_sus else "#FFFFFF",
+            linewidths=1.1 if is_sus else 0.6,
+            zorder=5 if is_sus else 3,
+        )
+        if is_sus:
+            short_n = (
+                m["name"]
+                .replace("Qwen3-Coder-Next", "Q3-Coder-Next")
+                .replace("DeepSeek-V4.1 Flash", "DS-V4.1 Flash")
+                .replace("DeepSeek-V4 Pro", "DS-V4 Pro")
+            )
+            if vx < -0.02:
+                left_items.append((vy, vx, short_n, mcol))
+            else:
+                right_items.append((vy, vx, short_n, mcol))
+
+    def _place_side_labels(items: list[tuple[float, float, str, str]], x_anchor: float, ha_align: str) -> None:
+        if not items:
+            return
+        items_sorted = sorted(items, key=lambda t: t[0], reverse=True)
+        ys = [min(1.22, t[0]) for t in items_sorted]
+        min_gap = 0.25
+        for idx_l in range(1, len(ys)):
+            if ys[idx_l - 1] - ys[idx_l] < min_gap:
+                ys[idx_l] = ys[idx_l - 1] - min_gap
+        if ys[-1] < -1.78:
+            shift = -1.78 - ys[-1]
+            ys = [y_v + shift for y_v in ys]
+        for (orig_y, orig_x, lbl_s, col_s), target_y in zip(items_sorted, ys):
+            ax0.plot([orig_x, x_anchor * 0.96], [orig_y, target_y], color="#94A3B8", linewidth=0.75, zorder=4)
+            ax0.text(x_anchor, target_y, lbl_s, fontsize=6.3, fontweight="bold", color=col_s, ha=ha_align, va="center", zorder=6)
+
+    _place_side_labels(left_items, -1.62, "right")
+    _place_side_labels(right_items, 2.02, "left")
+
+    ax0.set_xlim(-2.60, 3.18)
+    ax0.set_ylim(-2.36, 2.26)
+    ax0.set_xticks([])
+    ax0.set_yticks([])
+    for sp in ax0.spines.values():
+        sp.set_visible(False)
+    ax0.set_title("(a) 3-Circle Multi-Teacher ECCS Venn Diagram (26 Live Endpoints)", fontsize=9.3, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (b): Stacked Simplex Attribution + Bounded 0%-100% Bootstrap Confidence
+    ax1 = fig.add_subplot(gs[0, 1], facecolor="#FFFFFF")
+    yp = np.arange(len(suspects))
+    w_c = np.array([s["simplex_weights_pct"]["claude"] for s in suspects])
+    w_o = np.array([s["simplex_weights_pct"]["openai"] for s in suspects])
+    w_r = np.array([s["simplex_weights_pct"]["r1"] for s in suspects])
+    w_n = np.array([s["simplex_weights_pct"]["native"] for s in suspects])
+
+    ax1.barh(yp, w_c, height=0.62, color="#EA580C", label="Anthropic Claude")
+    ax1.barh(yp, w_o, left=w_c, height=0.62, color="#0D9488", label="OpenAI GPT (5.6/6.x)")
+    ax1.barh(yp, w_r, left=w_c + w_o, height=0.62, color="#2563EB", label="DeepSeek-R1 (671B)")
+    ax1.barh(yp, w_n, left=w_c + w_o + w_r, height=0.62, color="#CBD5E1", label="Native / Un-Distilled")
+
+    for idx_s, s in enumerate(suspects):
+        conf = s["distillation_confidence_pct"]
+        win = s["specific_submodel_winner"].replace("Claude-", "").replace("DeepSeek-", "")
+        ax1.text(101.8, idx_s, f"{conf:5.1f}% ({win})", va="center", ha="left", fontsize=6.4, fontweight="bold", color="#0F172A")
+
+    ax1.set_yticks(yp)
+    ax1.set_yticklabels([f"#{s['rank']} {s['name']}" for s in suspects], fontsize=7.1, fontweight="bold", color="#1E293B")
+    ax1.invert_yaxis()
+    ax1.set_ylim(len(suspects) + 0.95, -0.75)
+    ax1.set_xlim(0, 148)
+    ax1.axvline(100.0, color="#0F172A", linewidth=0.8, linestyle=":")
+    ax1.set_xlabel("Simplex Teacher Share (%)  |  Right Label: Bootstrap Confidence & Closest Pole", fontsize=7.9, color="#1E293B")
+    ax1.legend(loc="lower left", ncol=4, fontsize=6.3, framealpha=0.96)
+    ax1.grid(axis="x", linestyle=":", alpha=0.4)
+    ax1.set_title("(b) Contested Endpoints Ranked by Bounded Bootstrap Confidence (0% to 100%)", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (c): Specific Sub-Model Teacher Cosine Heatmap
+    ax2 = fig.add_subplot(gs[1, 0], facecolor="#FFFFFF")
+    sample_sub = list(models[0]["submodel_cosines_joint_28d"].keys())
+    sus_full = [next(m for m in models if m["name"] == s["name"]) for s in suspects]
+    heat = np.array([[m["submodel_cosines_joint_28d"][sn] for sn in sample_sub] for m in sus_full])
+    im = ax2.imshow(heat, aspect="auto", cmap="RdYlBu_r", vmin=-0.45, vmax=0.72)
+    for r_i in range(heat.shape[0]):
+        for c_j in range(heat.shape[1]):
+            val = heat[r_i, c_j]
+            tcol = "#FFFFFF" if abs(val) > 0.40 else "#0F172A"
+            ax2.text(c_j, r_i, f"{val:+.2f}", ha="center", va="center", fontsize=5.8, fontweight="bold", color=tcol)
+
+    short_cols = [
+        sn.replace("Gemma-4-26B (Opus Distill)", "Opus-26B")
+        .replace("Gemma-4-31B (Claude-Fable Distill)", "Fable-31B")
+        .replace("DeepSeek-R1 (0528 671B)", "R1-671B")
+        for sn in sample_sub
+    ]
+    ax2.set_xticks(np.arange(len(short_cols)))
+    ax2.set_xticklabels(short_cols, rotation=24, ha="right", fontsize=6.7, color="#1E293B")
+    ax2.set_yticks(np.arange(len(sus_full)))
+    ax2.set_yticklabels([m["name"] for m in sus_full], fontsize=7.0, color="#1E293B")
+    cbar = fig.colorbar(im, ax=ax2, fraction=0.032, pad=0.02)
+    cbar.ax.tick_params(labelsize=6.4)
+    ax2.set_title("(c) Specific Sub-Model Teacher Cosine Matrix in 28-D ECCS [+] Micro Space", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (d): Ground-Truth Base-vs-Distill Calibration & De-Confounding Proof
+    ax3 = fig.add_subplot(gs[1, 1], facecolor="#F8FAFC")
+    by_name = {m["name"]: m for m in models}
+    glm54_o = by_name["GLM-5.4"]["simplex_weights_pct"]["openai"]
+    kimi26_c = by_name["Kimi K2.6"]["simplex_weights_pct"]["claude"]
+    q_st_conf = by_name["Qwen3.8-27B Stock"]["distillation_confidence_pct"]
+    q_fb_conf = by_name["Qwen3.8-27B (Claude-Fable Distill)"]["distillation_confidence_pct"]
+    g26_op_conf = by_name["Gemma-4-26B-A4B (Opus Distill)"]["distillation_confidence_pct"]
+    proof_rows = [
+        ("Qwen3.8-27B Stock (Base)", q_st_conf, "#64748B"),
+        ("Qwen3.8-27B Claude-Fable (Blind)", q_fb_conf, "#EA580C"),
+        ("Gemma-4-26B Opus Distill (GT)", g26_op_conf, "#C2410C"),
+        ("GLM-5 (Native Predecessor)", by_name["GLM-5"]["distillation_confidence_pct"], "#64748B"),
+        (f"GLM-5.4 ({glm54_o:.1f}% OpenAI Shift)", by_name["GLM-5.4"]["distillation_confidence_pct"], "#0D9488"),
+        (f"Kimi K2.6 ({kimi26_c:.1f}% Claude Share)", by_name["Kimi K2.6"]["distillation_confidence_pct"], "#C2410C"),
+        ("Kimi K2.7-Code (8D De-Confounded)", by_name["Kimi K2.7-Code"]["distillation_confidence_pct"], "#475569"),
+    ]
+    yg = np.arange(len(proof_rows))
+    g_vals = [r[1] for r in proof_rows]
+    g_lbls = [r[0] for r in proof_rows]
+    g_cols = [r[2] for r in proof_rows]
+
+    bars_d = ax3.barh(yg, g_vals, height=0.52, color=g_cols, edgecolor="#0F172A", linewidth=0.7)
+    for b, mv in zip(bars_d, g_vals):
+        ax3.text(mv + 1.6, b.get_y() + b.get_height() / 2, f"{mv:.1f}%", va="center", ha="left", fontsize=7.0, fontweight="bold", color="#0F172A")
+
+    ax3.set_yticks(yg)
+    ax3.set_yticklabels(g_lbls, fontsize=6.8, fontweight="bold", color="#1E293B")
+    ax3.invert_yaxis()
+    ax3.set_ylim(len(proof_rows) + 0.85, -0.6)
+    ax3.set_xlim(0, 118)
+    ax3.axvline(50.0, color="#B91C1C", linestyle="--", linewidth=1.0, label="50% Bootstrap Gate")
+    ax3.legend(loc="lower right", fontsize=6.5)
+    ax3.set_xlabel("Bootstrap Teacher-Distillation Confidence (%)", fontsize=8.0, color="#1E293B")
+    ax3.grid(axis="x", linestyle=":", alpha=0.45)
+    ax3.text(
+        0.02,
+        0.03,
+        f"Ground-Truth Proof: Qwen3.8 Stock ({q_st_conf:.1f}%) -> Claude-Fable ({q_fb_conf:.1f}%, Blind AUROC = {auroc_blind:.3f})\n"
+        f"8D ECCS + OpenAI Falsifies 1D Claude Claims on GLM-5.4 (11.5% C) & Kimi K2.7-Code (14.5% C)",
+        transform=ax3.transAxes,
+        fontsize=6.2,
+        color="#334155",
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "#FFFFFF", "edgecolor": "#CBD5E1"},
+    )
+    ax3.set_title("(d) Matched Base-to-Distill Validation & OpenAI De-Confounding", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig25_eccs_multi_teacher_venn_and_confidence.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
+def render_fig26_neuronpedia_in_eccs_universal_sae_atlas(results_dir: Path, visuals_dir: Path) -> Path:
+    d47 = json.loads((results_dir / "eccs_neuronpedia47_universal_sae_atlas.json").read_text(encoding="utf-8"))
+    gs_stat = d47["sae_catalogs"]["gemma_scope"]["stats"]
+    ls_stat = d47["sae_catalogs"]["llama_scope"]["stats"]
+    prof = d47["per_axis_enrichment_profile"]
+    tw = d47["cross_species_twin_matching"]["metrics"]
+    tw_list = d47["cross_species_twin_matching"]["showcase_twins"][:6]
+    lr = d47["cross_species_lora_compilation"]
+
+    fig = plt.figure(figsize=(16.8, 11.4), facecolor="#FFFFFF")
+    grid = fig.add_gridspec(2, 2, hspace=0.36, wspace=0.26, left=0.06, right=0.97, top=0.90, bottom=0.08)
+    fig.suptitle(
+        "Plate 26 · Porting 49,152 Real Neuronpedia Sparse Autoencoder Features Into Universal 18-D ECCS",
+        fontsize=13.2,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.965,
+    )
+    fig.text(
+        0.5,
+        0.933,
+        f"Gemma-Scope L20 (16,384 Features, {gs_stat['enrichment_over_haar_total18']}x Haar, z={gs_stat['z_score_vs_haar_null']}) + "
+        f"Llama-Scope L24 (32,768 Features, {ls_stat['enrichment_over_haar_total18']}x Haar, z={ls_stat['z_score_vs_haar_null']}) -> Cross-Species Twins (19.5x Lift)",
+        ha="center",
+        fontsize=9.1,
+        color="#475569",
+    )
+
+    # Panel (a): 18-Axis Per-Dimension Haar Enrichment Profile
+    ax0 = fig.add_subplot(grid[0, 0], facecolor="#FFFFFF")
+    xa = np.arange(len(prof))
+    w_bar = 0.38
+    g_mult = [p["gemma_haar_multiple"] for p in prof]
+    l_mult = [p["llama_haar_multiple"] for p in prof]
+    ax0.bar(xa - w_bar / 2, g_mult, width=w_bar, color="#1D4ED8", label="Gemma-Scope L20 (16k)")
+    ax0.bar(xa + w_bar / 2, l_mult, width=w_bar, color="#0D9488", label="Llama-Scope L24 (32k)")
+    ax0.axhline(1.0, color="#B91C1C", linestyle="--", linewidth=1.1, label="Random Haar Sphere Null (1.0x)")
+    ax0.axvspan(-0.5, 5.5, color="#DBEAFE", alpha=0.22)
+    ax0.axvspan(5.5, 11.5, color="#CCFBF1", alpha=0.22)
+    ax0.axvspan(11.5, 17.5, color="#FEF3C7", alpha=0.24)
+    ax0.set_xticks(xa)
+    ax0.set_xticklabels([p["code"] for p in prof], fontsize=7.2, fontweight="bold", color="#0F172A")
+    ax0.set_ylabel("Mean Squared Projection Multiple Over Haar (d * E[c_k^2])", fontsize=7.8, color="#1E293B")
+    ax0.legend(loc="upper right", fontsize=6.9, framealpha=0.95)
+    ax0.grid(axis="y", linestyle=":", alpha=0.45)
+    ax0.set_title("(a) 18-Axis ECCS Enrichment Across 49,152 Real Neuronpedia SAE Features", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (b): Bundle Split (X_6, Z_6, Y_6) & Tail Feature Count > 99th-Pct Haar Null
+    ax1 = fig.add_subplot(grid[0, 1], facecolor="#F8FAFC")
+    cats = ["X_6 Executive\nControl", "Z_6 Verification\nOperators", "Y_6 Parametric\nKnowledge", "Total 18-D\nECCS Frame"]
+    g_enr = [gs_stat["enrichment_over_haar_X6"], gs_stat["enrichment_over_haar_Z6"], gs_stat["enrichment_over_haar_Y6"], gs_stat["enrichment_over_haar_total18"]]
+    l_enr = [ls_stat["enrichment_over_haar_X6"], ls_stat["enrichment_over_haar_Z6"], ls_stat["enrichment_over_haar_Y6"], ls_stat["enrichment_over_haar_total18"]]
+    xb = np.arange(len(cats))
+    b_g = ax1.bar(xb - 0.18, g_enr, width=0.34, color="#2563EB", edgecolor="#0F172A", linewidth=0.6, label=f"Gemma-Scope ({gs_stat['n_features_above_haar_99th']} > Haar99)")
+    b_l = ax1.bar(xb + 0.18, l_enr, width=0.34, color="#0F766E", edgecolor="#0F172A", linewidth=0.6, label=f"Llama-Scope ({ls_stat['n_features_above_haar_99th']} > Haar99)")
+    ax1.axhline(1.0, color="#B91C1C", linestyle="--", linewidth=1.0)
+    for b in list(b_g) + list(b_l):
+        hv = b.get_height()
+        ax1.text(b.get_x() + b.get_width() / 2, hv + 0.04, f"{hv:.2f}x", ha="center", va="bottom", fontsize=6.8, fontweight="bold", color="#0F172A")
+    ax1.set_xticks(xb)
+    ax1.set_xticklabels(cats, fontsize=7.6, fontweight="bold", color="#1E293B")
+    ax1.set_ylim(0, max(g_enr + l_enr) * 1.25)
+    ax1.set_ylabel("Enrichment Ratio Over Analytical Haar Null", fontsize=7.9, color="#1E293B")
+    ax1.legend(loc="upper right", fontsize=7.1)
+    ax1.grid(axis="y", linestyle=":", alpha=0.45)
+    ax1.set_title("(b) Bundle-Level Geometric Enrichment & Significant Tail SAE Counts", fontsize=9.2, fontweight="bold", color="#0F172A", pad=8)
+
+    # Panel (c): Zero-Training Cross-Species Twin Matching (Gemma-Scope <-> Llama-Scope)
+    ax2 = fig.add_subplot(grid[1, 0], facecolor="#FFFFFF")
+    ax2.axis("off")
+    ax2.set_title(
+        f"(c) Zero-Training Cross-Species SAE Twins (Semantic Lift = {tw['semantic_lift_ratio']}x, z = +{tw['z_score_vs_random']})",
+        fontsize=9.2,
+        fontweight="bold",
+        color="#0F172A",
+        pad=8,
+    )
+    header_txt = (
+        f"Top-{tw['n_twin_pairs_evaluated']} ECCS-Enriched Gemma-Scope <-> Llama-Scope Twins (p = 2.8e-16):\n"
+        f"Mean 18-D ECCS Cosine = {tw['mean_eccs18_coord_cosine']:.3f}  |  "
+        f"Neuronpedia Description TF-IDF Cosine = {tw['twin_tfidf_cosine_mean']:.4f} vs {tw['random_pair_tfidf_cosine_mean']:.4f} random"
+    )
+    ax2.text(
+        0.01,
+        0.96,
+        header_txt,
+        transform=ax2.transAxes,
+        va="top",
+        fontsize=7.0,
+        color="#1E293B",
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#EFF6FF", "edgecolor": "#93C5FD"},
+    )
+    y_cursor = 0.76
+    for row_t in tw_list:
+        gd_s = row_t["gemma_description"] if len(row_t["gemma_description"]) <= 58 else row_t["gemma_description"][:55] + "..."
+        ld_s = row_t["llama_description"] if len(row_t["llama_description"]) <= 55 else row_t["llama_description"][:52] + "..."
+        g_line = f"[{row_t['dominant_axis']}] Gemma #{row_t['gemma_feature']}: {gd_s}"
+        l_line = f"     <-> Llama #{row_t['llama_feature']} (cos={row_t['eccs18_cosine']:.3f}): {ld_s}"
+        ax2.text(0.01, y_cursor, g_line + "\n" + l_line, transform=ax2.transAxes, va="top", fontsize=6.4, family="monospace", color="#0F172A")
+        y_cursor -= 0.125
+
+    # Panel (d): Single-SAE-Atom Sub-Projection vs Macro ECCS Compilation on Qwen2.5-3B
+    ax3 = fig.add_subplot(grid[1, 1], facecolor="#F8FAFC")
+    cond_lbls = [
+        "Qwen2.5-3B\nStock",
+        f"+Gemma SAE #{lr['donor_feature_x4']['feature_index']}\n(1-Atom Technical LoRA)",
+        f"+Gemma SAE #{lr['donor_feature_x2']['feature_index']}\n(1-Atom Intro LoRA)",
+    ]
+    st_r = [
+        lr["qwen_stock"]["structured_schema_rate"] * 100.0,
+        lr["qwen_plus_gemma_sae_x4_lora"]["structured_schema_rate"] * 100.0,
+        lr["qwen_plus_gemma_sae_x2_lora"]["structured_schema_rate"] * 100.0,
+    ]
+    sp_r = [
+        lr["qwen_stock"]["stepwise_numbered_rate"] * 100.0,
+        lr["qwen_plus_gemma_sae_x4_lora"]["stepwise_numbered_rate"] * 100.0,
+        lr["qwen_plus_gemma_sae_x2_lora"]["stepwise_numbered_rate"] * 100.0,
+    ]
+    qa_r = [
+        lr["qwen_stock"]["factual_qa_accuracy"] * 100.0,
+        lr["qwen_plus_gemma_sae_x4_lora"]["factual_qa_accuracy"] * 100.0,
+        lr["qwen_plus_gemma_sae_x2_lora"]["factual_qa_accuracy"] * 100.0,
+    ]
+    xd = np.arange(3)
+    b1 = ax3.bar(xd - 0.24, st_r, width=0.23, color="#1D4ED8", label="Structured Schema (%)")
+    b2 = ax3.bar(xd, sp_r, width=0.23, color="#0D9488", label="Stepwise Numbered (%)")
+    b3 = ax3.bar(xd + 0.24, qa_r, width=0.23, color="#475569", label="Factual QA Accuracy (%)")
+    for b in list(b1) + list(b2) + list(b3):
+        hv = b.get_height()
+        ax3.text(b.get_x() + b.get_width() / 2, hv + 1.4, f"{hv:.0f}%", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#0F172A")
+    ax3.set_xticks(xd)
+    ax3.set_xticklabels(cond_lbls, fontsize=7.3, fontweight="bold", color="#1E293B")
+    ax3.set_ylim(0, 124)
+    ax3.set_ylabel("Evaluation Rate on Qwen2.5-3B-Instruct (%)", fontsize=7.9, color="#1E293B")
+    ax3.legend(loc="upper center", ncol=3, fontsize=6.4, framealpha=0.95)
+    ax3.grid(axis="y", linestyle=":", alpha=0.45)
+    ax3.set_title("(d) Single SAE Atom -> Qwen-3B LoRA (+8.3 pp Stepwise, 100% Fact QA)", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig26_neuronpedia_in_eccs_universal_sae_atlas.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24"])
+    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24", "fig25", "fig26"])
     args = parser.parse_args()
 
     results_dir = ROOT / "experiments" / "results"
@@ -2765,6 +3134,14 @@ def main() -> None:
     if "fig24" in args.only and (results_dir / "eccs_mythbuster45_claude_code_distillation.json").exists():
         p24 = render_fig24_claude_code_distillation_mythbuster(results_dir, visuals_dir)
         print(f"[OK] Rendered {p24.name}")
+
+    if "fig25" in args.only and (results_dir / "eccs_venn46_multi_teacher_attribution.json").exists():
+        p25 = render_fig25_eccs_multi_teacher_venn_and_confidence(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p25.name}")
+
+    if "fig26" in args.only and (results_dir / "eccs_neuronpedia47_universal_sae_atlas.json").exists():
+        p26 = render_fig26_neuronpedia_in_eccs_universal_sae_atlas(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p26.name}")
 
 
 if __name__ == "__main__":

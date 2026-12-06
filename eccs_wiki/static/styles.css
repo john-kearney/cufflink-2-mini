@@ -2148,7 +2148,181 @@ body {
   word-break: break-word;
 }
 
+/* NEURONPEDIA BRIDGE, MULTI-TEACHER VENN & WEIGHTGIT V2 STUDIO */
+.np-filter-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 12px;
+  padding: 10px 12px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--rule-hairline);
+}
+
+.np-explorer-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1.25fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.np-list-pane {
+  max-height: 440px;
+  overflow-y: auto;
+  border: 1px solid var(--rule-hairline);
+  background-color: #FFFFFF;
+}
+
+.np-item-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: none;
+  border-bottom: 1px solid var(--rule-hairline);
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.np-item-btn:hover {
+  background-color: #F8FAFC;
+}
+
+.np-item-btn.is-selected {
+  background-color: #EFF6FF;
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+
+.np-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  margin-bottom: 3px;
+}
+
+.np-item-desc {
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  line-height: 1.38;
+}
+
+.np-detail-pane {
+  border: 1px solid var(--rule-hairline);
+  background-color: #FAFBFD;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.np-bundle-bar {
+  display: flex;
+  height: 11px;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid var(--rule-hairline);
+  background-color: #E2E8F0;
+}
+
+.np-twin-card {
+  border: 1px solid #CBD5E1;
+  background-color: #FFFFFF;
+  padding: 10px 12px;
+  border-left: 3px solid var(--spruce);
+}
+
+.venn-explorer-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1.22fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.venn-svg-stage {
+  border: 1px solid var(--rule-hairline);
+  background-color: #FAFBFD;
+  padding: 10px;
+}
+
+.venn-svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.venn-rank-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--rule-hairline);
+  background-color: #FFFFFF;
+}
+
+.venn-rank-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1.1fr 0.75fr;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--rule-hairline);
+  cursor: pointer;
+  font-size: 0.81rem;
+}
+
+.venn-rank-row:hover {
+  background-color: #F8FAFC;
+}
+
+.venn-rank-row.is-selected {
+  background-color: #EFF6FF;
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+
+.venn-stack-bar {
+  display: flex;
+  height: 9px;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: #E2E8F0;
+}
+
+.wgit-v2-deck {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.wgit-export-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 12px;
+  padding: 12px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--rule-hairline);
+}
+
+.wgit-razor-toggle {
+  grid-column: 1 / -1;
+  padding: 6px 8px;
+  background-color: #FEF3F2;
+  border: 1px solid #FECDCA;
+  font-size: 0.79rem;
+  color: #912018;
+}
+
+#btn-wgit-export-zip {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 1080px) {
+  .np-filter-bar,
+  .np-explorer-split,
+  .venn-explorer-grid,
+  .wgit-v2-deck,
+  .wgit-export-controls,
   .under-hood-split,
   .kinetic-act-bar,
   .observatory-grid,

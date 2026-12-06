@@ -181,24 +181,39 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
                 self._send_json({"error": f"Drift comparison failed: {exc}"}, status=500)
             return
 
-        if self.path.startswith("/api/wgit/"):
+        clean_post_path = self.path.split("?", 1)[0]
+        if clean_post_path.startswith("/api/wgit/"):
             try:
                 from eccs_wiki import wgit_service as wg
-                action = self.path[len("/api/wgit/") :]
+                from plato_loop import weight_clubhouse as wc
+                action = clean_post_path[len("/api/wgit/") :]
                 if action == "submit_pr":
                     self._send_json(wg.wgit_submit_pr(req))
                 elif action == "merge":
                     self._send_json(wg.wgit_merge(req))
                 elif action == "revert":
-                    self._send_json(wg.wgit_revert(req))
+                    rev_req = dict(req)
+                    if "pr_id" not in rev_req and "commit_id" in rev_req:
+                        rev_req["pr_id"] = rev_req["commit_id"]
+                    self._send_json(wg.wgit_revert(rev_req))
                 elif action == "rebase":
                     self._send_json(wg.wgit_rebase_clubhouse(req))
                 elif action == "add_employee":
                     self._send_json(wg.wgit_add_employee(req))
                 elif action == "reset":
                     self._send_json(wg.wgit_reset_workspace())
+                elif action == "blame":
+                    self._send_json(wc.wgit_http_blame(req))
+                elif action == "bisect":
+                    self._send_json(wc.wgit_http_bisect(req))
+                elif action == "export_bundle":
+                    self._send_json(wc.wgit_http_export_bundle(req))
+                elif action == "team_compose":
+                    self._send_json(wc.wgit_http_team_compose(req))
                 else:
                     self._send_json({"error": f"Unknown wgit action: {action}"}, status=404)
+            except (ValueError, KeyError) as exc:
+                self._send_json({"error": f"WeightGit validation error: {exc}"}, status=400)
             except Exception as exc:
                 self._send_json({"error": f"WeightGit operation failed: {exc}"}, status=500)
             return

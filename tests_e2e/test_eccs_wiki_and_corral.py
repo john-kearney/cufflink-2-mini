@@ -14,7 +14,7 @@ def test_eccs_wiki_bundle_and_five_page_home() -> None:
     from eccs_wiki.build_wiki_data import build_atlas_bundle
 
     bundle = build_atlas_bundle()
-    assert bundle["version"] in ("1.7.0", "1.8.0", "1.9.0")
+    assert bundle["version"] in ("1.7.0", "1.8.0", "1.9.0", "2.0.0")
     assert len(bundle["models_20"]) >= 45
     assert len(bundle["eigen_axes_12"]) == 12
     assert len(bundle["rosetta_battery_40"]) == 40
