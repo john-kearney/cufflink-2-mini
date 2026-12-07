@@ -480,9 +480,16 @@
       `;
     }
 
+    const SWE_SHORT_LABELS = {
+      smollm2_135m: "135M",
+      lfm25_350m: "LFM2.5-350M",
+      smollm2_360m: "360M",
+      qwen25_0_5b: "0.5B",
+      lfm25_1_2b: "LFM2.5-1.2B"
+    };
     if (swePillsEl && sweTranscripts.length) {
       swePillsEl.innerHTML = sweTranscripts.map((tr, idx) => {
-        const mShort = tr.params_m < 200 ? "135M" : (tr.params_m < 400 ? "LFM2.5-350M" : "0.5B");
+        const mShort = SWE_SHORT_LABELS[tr.model_key] || tr.model_key || "Micro";
         return `<button type="button" class="filter-pill ${idx === 0 ? "is-active" : ""}" data-tidx="${idx}">[${esc(mShort)}] ${esc(tr.bug_family.replace(/_/g, " "))}</button>`;
       }).join("");
       swePillsEl.querySelectorAll(".filter-pill").forEach((btn) => {

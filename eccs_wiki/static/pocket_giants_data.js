@@ -3579,28 +3579,6 @@ window.ECCS_POCKET_GIANTS_V6 = {
         ]
       },
       {
-        "model_key": "smollm2_135m",
-        "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
-        "params_m": 135.0,
-        "task_id": "eval_held_out_fam03_v100_dataset_attrs",
-        "bug_family": "dag_cycle_detection",
-        "module_filename": "dataset_attrs_3_100.py",
-        "issue_brief": "Bug in `dataset_attrs_3_100.py`: `resolve_attrs_order` silently ignores back-edges instead of raising `ValueError` on cyclic dependency graphs.",
-        "solved": true,
-        "turns_taken": 1,
-        "turns": [
-          {
-            "turn": 1,
-            "tokens": 181,
-            "interlock_blocked": false,
-            "pytest_passed": true,
-            "pytest_ms": 619.92,
-            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
-            "patched_code": "def resolve_attrs_order(dep_graph):\n    \"\"\"Return topological dependency order (deps before dependents); raise ValueError on cycles.\"\"\"\n    state = {}\n    order = []\n    def dfs(node):\n        if state.get(node) == 1:\n            raise ValueError(f'cycle at {node}')\n        if state.get(node) == 2:\n            return\n        state[node] = 1\n        for dep in dep_graph.get(node, ()):\n            dfs(dep)\n        state[node] = 2\n        order.append(node)\n    for key in sorted(dep_graph):\n        dfs(key)\n    return"
-          }
-        ]
-      },
-      {
         "model_key": "lfm25_350m",
         "repo": "LiquidAI/LFM2.5-350M",
         "params_m": 350.0,
@@ -3663,28 +3641,6 @@ window.ECCS_POCKET_GIANTS_V6 = {
             "pytest_ms": 647.47,
             "pytest_tail": "..                                                                       [100%]\n2 passed in 0.03s",
             "patched_code": "def append_dim_key_event(event_id, weight=5, history=None):\n    \"\"\"Append normalized event tuple to caller history or a fresh list.\"\"\"\n    target = [] if history is None else history\n    target.append((str(event_id).strip(), int(weight)))\n    return target\n"
-          }
-        ]
-      },
-      {
-        "model_key": "lfm25_350m",
-        "repo": "LiquidAI/LFM2.5-350M",
-        "params_m": 350.0,
-        "task_id": "eval_held_out_fam03_v100_dataset_attrs",
-        "bug_family": "dag_cycle_detection",
-        "module_filename": "dataset_attrs_3_100.py",
-        "issue_brief": "Bug in `dataset_attrs_3_100.py`: `resolve_attrs_order` silently ignores back-edges instead of raising `ValueError` on cyclic dependency graphs.",
-        "solved": true,
-        "turns_taken": 1,
-        "turns": [
-          {
-            "turn": 1,
-            "tokens": 171,
-            "interlock_blocked": false,
-            "pytest_passed": true,
-            "pytest_ms": 574.89,
-            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.01s",
-            "patched_code": "def resolve_attrs_order(dep_graph):\n    \"\"\"Return topological dependency order (deps before dependents); raise ValueError on cycles.\"\"\"\n    state = {}\n    order = []\n    def dfs(node):\n        if state.get(node) == 1:\n            raise ValueError(f'cycle at {node}')\n        if state.get(node) == 2:\n            return\n        state[node] = 1\n        for dep in dep_graph.get(node, ()):\n            dfs(dep)\n        state[node] = 2\n        order.append(node)\n    for key in sorted(dep_graph):\n        dfs(key)\n    return"
           }
         ]
       },
@@ -3755,24 +3711,134 @@ window.ECCS_POCKET_GIANTS_V6 = {
         ]
       },
       {
-        "model_key": "smollm2_360m",
-        "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
-        "params_m": 360.0,
-        "task_id": "eval_held_out_fam03_v100_dataset_attrs",
-        "bug_family": "dag_cycle_detection",
-        "module_filename": "dataset_attrs_3_100.py",
-        "issue_brief": "Bug in `dataset_attrs_3_100.py`: `resolve_attrs_order` silently ignores back-edges instead of raising `ValueError` on cyclic dependency graphs.",
+        "model_key": "qwen25_0_5b",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "params_m": 494.0,
+        "task_id": "eval_held_out_fam00_v100_dataset_attrs",
+        "bug_family": "shallow_dict_override_aliasing",
+        "module_filename": "dataset_attrs_0_100.py",
+        "issue_brief": "Bug in `dataset_attrs_0_100.py`: `merge_attrs_override(records)` returns aliased dicts/nested containers so mutating the returned dict or its nested dict/list mutates `records[0]` in place (analogous to xarray combine_attrs='override').",
         "solved": true,
         "turns_taken": 1,
         "turns": [
           {
             "turn": 1,
-            "tokens": 181,
+            "tokens": 117,
             "interlock_blocked": false,
             "pytest_passed": true,
-            "pytest_ms": 732.42,
+            "pytest_ms": 701.17,
             "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
-            "patched_code": "def resolve_attrs_order(dep_graph):\n    \"\"\"Return topological dependency order (deps before dependents); raise ValueError on cycles.\"\"\"\n    state = {}\n    order = []\n    def dfs(node):\n        if state.get(node) == 1:\n            raise ValueError(f'cycle at {node}')\n        if state.get(node) == 2:\n            return\n        state[node] = 1\n        for dep in dep_graph.get(node, ()):\n            dfs(dep)\n        state[node] = 2\n        order.append(node)\n    for key in sorted(dep_graph):\n        dfs(key)\n    return"
+            "patched_code": "def merge_attrs_override(records, copy_nested=False):\n    \"\"\"Merge metadata dicts using override mode without mutating caller inputs.\"\"\"\n    if not records:\n        return {}\n    merged_meta = {rk: ( dict(rv) if isinstance(rv, dict) else list(rv) if isinstance(rv, list) else rv ) for rk, rv in records[0].items()}\n    merged_meta['schema_ver'] = 5\n    return merged_meta\n"
+          }
+        ]
+      },
+      {
+        "model_key": "qwen25_0_5b",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "params_m": 494.0,
+        "task_id": "eval_held_out_fam01_v100_dataset_attrs",
+        "bug_family": "off_by_one_inclusive_span",
+        "module_filename": "dataset_attrs_1_100.py",
+        "issue_brief": "Bug in `dataset_attrs_1_100.py`: `extract_inclusive_attrs` drops the upper boundary element on inclusive `[start_idx, end_idx]` queries.",
+        "solved": true,
+        "turns_taken": 1,
+        "turns": [
+          {
+            "turn": 1,
+            "tokens": 105,
+            "interlock_blocked": false,
+            "pytest_passed": true,
+            "pytest_ms": 764.31,
+            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
+            "patched_code": "def extract_inclusive_attrs(seq, start_idx, end_idx):\n    \"\"\"Return non-None items from inclusive index range [start_idx, end_idx].\"\"\"\n    if start_idx < 0 or end_idx < start_idx:\n        raise ValueError('invalid bounds')\n    return [val for val in seq[start_idx : end_idx + 1] if val is not None]\n"
+          }
+        ]
+      },
+      {
+        "model_key": "qwen25_0_5b",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+        "params_m": 494.0,
+        "task_id": "eval_held_out_fam02_v100_dataset_attrs",
+        "bug_family": "mutable_default_accumulator",
+        "module_filename": "dataset_attrs_2_100.py",
+        "issue_brief": "Bug in `dataset_attrs_2_100.py`: `append_dim_key_event` leaks events across independent calls when `history` is omitted.",
+        "solved": true,
+        "turns_taken": 1,
+        "turns": [
+          {
+            "turn": 1,
+            "tokens": 84,
+            "interlock_blocked": false,
+            "pytest_passed": true,
+            "pytest_ms": 628.9,
+            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
+            "patched_code": "def append_dim_key_event(event_id, weight=5, history=None):\n    \"\"\"Append normalized event tuple to caller history or a fresh list.\"\"\"\n    target = [] if history is None else history\n    target.append((str(event_id).strip(), int(weight)))\n    return target\n"
+          }
+        ]
+      },
+      {
+        "model_key": "lfm25_1_2b",
+        "repo": "LiquidAI/LFM2.5-1.2B-Instruct",
+        "params_m": 1170.0,
+        "task_id": "eval_held_out_fam00_v100_dataset_attrs",
+        "bug_family": "shallow_dict_override_aliasing",
+        "module_filename": "dataset_attrs_0_100.py",
+        "issue_brief": "Bug in `dataset_attrs_0_100.py`: `merge_attrs_override(records)` returns aliased dicts/nested containers so mutating the returned dict or its nested dict/list mutates `records[0]` in place (analogous to xarray combine_attrs='override').",
+        "solved": true,
+        "turns_taken": 1,
+        "turns": [
+          {
+            "turn": 1,
+            "tokens": 142,
+            "interlock_blocked": false,
+            "pytest_passed": true,
+            "pytest_ms": 1134.47,
+            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
+            "patched_code": "def merge_attrs_override(records, copy_nested=False):\n    \"\"\"Merge metadata dicts using override mode without mutating caller inputs.\"\"\"\n    if not records:\n        return {}\n    merged_meta = {rk: ( dict(rv) if isinstance(rv, dict) else list(rv) if isinstance(rv, list) else rv ) for rk, rv in records[0].items()}\n    merged_meta['schema_ver'] = 5\n    return merged_meta\n"
+          }
+        ]
+      },
+      {
+        "model_key": "lfm25_1_2b",
+        "repo": "LiquidAI/LFM2.5-1.2B-Instruct",
+        "params_m": 1170.0,
+        "task_id": "eval_held_out_fam01_v100_dataset_attrs",
+        "bug_family": "off_by_one_inclusive_span",
+        "module_filename": "dataset_attrs_1_100.py",
+        "issue_brief": "Bug in `dataset_attrs_1_100.py`: `extract_inclusive_attrs` drops the upper boundary element on inclusive `[start_idx, end_idx]` queries.",
+        "solved": true,
+        "turns_taken": 1,
+        "turns": [
+          {
+            "turn": 1,
+            "tokens": 120,
+            "interlock_blocked": false,
+            "pytest_passed": true,
+            "pytest_ms": 1109.85,
+            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
+            "patched_code": "def extract_inclusive_attrs(seq, start_idx, end_idx):\n    \"\"\"Return non-None items from inclusive index range [start_idx, end_idx].\"\"\"\n    if start_idx < 0 or end_idx < start_idx:\n        raise ValueError('invalid bounds')\n    return [val for val in seq[start_idx : end_idx + 1] if val is not None]\n"
+          }
+        ]
+      },
+      {
+        "model_key": "lfm25_1_2b",
+        "repo": "LiquidAI/LFM2.5-1.2B-Instruct",
+        "params_m": 1170.0,
+        "task_id": "eval_held_out_fam02_v100_dataset_attrs",
+        "bug_family": "mutable_default_accumulator",
+        "module_filename": "dataset_attrs_2_100.py",
+        "issue_brief": "Bug in `dataset_attrs_2_100.py`: `append_dim_key_event` leaks events across independent calls when `history` is omitted.",
+        "solved": true,
+        "turns_taken": 1,
+        "turns": [
+          {
+            "turn": 1,
+            "tokens": 89,
+            "interlock_blocked": false,
+            "pytest_passed": true,
+            "pytest_ms": 1090.69,
+            "pytest_tail": "..                                                                       [100%]\n2 passed in 0.02s",
+            "patched_code": "def append_dim_key_event(event_id, weight=5, history=None):\n    \"\"\"Append normalized event tuple to caller history or a fresh list.\"\"\"\n    target = [] if history is None else history\n    target.append((str(event_id).strip(), int(weight)))\n    return target\n"
           }
         ]
       }

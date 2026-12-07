@@ -217,7 +217,11 @@ def build_pocket_giants_frontend_bundle(
             "hardware": ledger57.get("hardware", {}),
             "benchmark_design": ledger57.get("benchmark_design", {}),
             "models": ledger57.get("models", {}),
-            "flagship_transcripts": ledger57.get("flagship_multiturn_transcripts", [])[:12],
+            "flagship_transcripts": [
+                tr
+                for mk in ("smollm2_135m", "lfm25_350m", "smollm2_360m", "qwen25_0_5b", "lfm25_1_2b")
+                for tr in [t for t in ledger57.get("flagship_multiturn_transcripts", []) if t.get("model_key") == mk][:3]
+            ],
         },
         "exp58_summary": {
             "hardware": ledger58.get("hardware", {}),
