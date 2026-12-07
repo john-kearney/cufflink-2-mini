@@ -6,3 +6,13 @@ __pycache__/
 experiments/results/cache_*.pt
 *.pt
 cartridges/wgit_workspace/
+dist_site/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

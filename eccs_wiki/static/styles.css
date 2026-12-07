@@ -618,11 +618,14 @@ body {
 
 .svg-stage-wrap {
   width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 10px 12px 4px;
 }
 
 #atlas-svg {
   width: 100%;
+  max-width: 100%;
   height: auto;
   display: block;
   user-select: none;
@@ -2343,6 +2346,7 @@ body {
 @media (max-width: 1080px) {
   .cufflink3-deck-grid,
   .diff-cloner-grid,
+  .wgit-split-grid,
   .np-filter-bar,
   .np-explorer-split,
   .venn-explorer-grid,
@@ -2358,14 +2362,14 @@ body {
   .thesis-hero-grid,
   .thesis-pillars-3,
   .thesis-impact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .findings-rail {
     position: static;
   }
   .cartridge-grid,
   .figures-gallery {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hub-actions-panel {
     align-items: flex-start;
@@ -2375,13 +2379,31 @@ body {
 @media (max-width: 700px) {
   .ledger-strip,
   .cartridge-grid,
+  #wgit-club-cards,
   .figures-gallery,
   .roadmap-grid,
   .finding-contrast-grid,
   .calc-grid,
   .form-row-2,
-  .lineage-pair {
-    grid-template-columns: 1fr;
+  .lineage-pair,
+  .wgit-split-grid,
+  .compare-slot-picker,
+  .dossier-rose-strip,
+  .wgit-mini-bars,
+  .wgit-sliders-grid,
+  .router-input-row,
+  .router-result-grid,
+  .xray-kv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lens-tabs {
+    flex-wrap: wrap;
+  }
+  .topbar-inner {
+    padding: 8px 12px;
+  }
+  .workspace {
+    padding: 14px 12px 44px;
   }
   .ledger-cell {
     border-right: none;

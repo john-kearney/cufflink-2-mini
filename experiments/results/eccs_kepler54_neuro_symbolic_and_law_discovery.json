@@ -1,0 +1,2259 @@
+{
+  "experiment": "54_neuro_symbolic_abstraction_and_kepler_discovery",
+  "title": "Neuro-Symbolic ECCS & Kepler Scientific Discovery: Mapping Symbolic AI Abstractions, Cross-Science Z-Isomorphisms & 10x-OOD Governing Law Discovery",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "sm_capability": "sm_75",
+    "vram_gib": 14.56,
+    "compute_dtype": "float16",
+    "loaded_models": {
+      "Qwen2.5-3B-Instruct": "Qwen/Qwen2.5-3B-Instruct (nf4_4bit_float16)",
+      "Mistral-7B-Instruct-v0.3": "mistralai/Mistral-7B-Instruct-v0.3 (nf4_4bit_float16)",
+      "Qwen2.5-7B-Instruct": "Qwen/Qwen2.5-7B-Instruct (nf4_4bit_float16)"
+    },
+    "total_elapsed_sec": 1351.35,
+    "part_c_rerun_sec": 589.1
+  },
+  "part_a_symbolic_ai_abstraction_atlas": {
+    "operators_8": [
+      "modus_ponens_chain",
+      "modus_tollens_refutation",
+      "quantifier_counterexample",
+      "dihedral_grid_symmetry",
+      "conservation_dimensional_invariant",
+      "recursive_fixed_point",
+      "csp_domain_elimination",
+      "gentner_relational_analogy"
+    ],
+    "formalisms_3": [
+      "english_prose",
+      "first_order_logic_smt",
+      "python_grid_program"
+    ],
+    "cross_formalism_transfer_by_species": {
+      "Qwen2.5-3B-Instruct": {
+        "operators_8": [
+          "modus_ponens_chain",
+          "modus_tollens_refutation",
+          "quantifier_counterexample",
+          "dihedral_grid_symmetry",
+          "conservation_dimensional_invariant",
+          "recursive_fixed_point",
+          "csp_domain_elimination",
+          "gentner_relational_analogy"
+        ],
+        "prose_in_formalism_loo_acc": 1.0,
+        "prose_lowdin_orth_error": 1e-08,
+        "transfers": {
+          "prose_to_first_order_logic_smt": {
+            "n_eval_instances": 48,
+            "random_chance_8way": 0.125,
+            "raw_uncentered_acc": 0.375,
+            "de_jargoned_lowdin_z_acc": 0.875,
+            "de_jargoned_top2_acc": 0.9792,
+            "lift_over_chance_x": 7.0,
+            "mean_operator_basis_cosine": 0.367,
+            "per_operator_acc": {
+              "modus_ponens_chain": 1.0,
+              "modus_tollens_refutation": 0.5,
+              "quantifier_counterexample": 1.0,
+              "dihedral_grid_symmetry": 1.0,
+              "conservation_dimensional_invariant": 0.6667,
+              "recursive_fixed_point": 1.0,
+              "csp_domain_elimination": 1.0,
+              "gentner_relational_analogy": 0.8333
+            }
+          },
+          "prose_to_python_grid_program": {
+            "n_eval_instances": 48,
+            "random_chance_8way": 0.125,
+            "raw_uncentered_acc": 0.3125,
+            "de_jargoned_lowdin_z_acc": 0.6667,
+            "de_jargoned_top2_acc": 0.875,
+            "lift_over_chance_x": 5.33,
+            "mean_operator_basis_cosine": 0.3095,
+            "per_operator_acc": {
+              "modus_ponens_chain": 0.6667,
+              "modus_tollens_refutation": 0.5,
+              "quantifier_counterexample": 0.6667,
+              "dihedral_grid_symmetry": 0.8333,
+              "conservation_dimensional_invariant": 0.8333,
+              "recursive_fixed_point": 0.8333,
+              "csp_domain_elimination": 0.8333,
+              "gentner_relational_analogy": 0.1667
+            }
+          }
+        },
+        "num_layers": 36,
+        "executive_layer_75pct": 27,
+        "executive_band_4": [
+          26,
+          27,
+          28,
+          29
+        ]
+      },
+      "Mistral-7B-Instruct-v0.3": {
+        "operators_8": [
+          "modus_ponens_chain",
+          "modus_tollens_refutation",
+          "quantifier_counterexample",
+          "dihedral_grid_symmetry",
+          "conservation_dimensional_invariant",
+          "recursive_fixed_point",
+          "csp_domain_elimination",
+          "gentner_relational_analogy"
+        ],
+        "prose_in_formalism_loo_acc": 0.9583,
+        "prose_lowdin_orth_error": 0.0,
+        "transfers": {
+          "prose_to_first_order_logic_smt": {
+            "n_eval_instances": 48,
+            "random_chance_8way": 0.125,
+            "raw_uncentered_acc": 0.4167,
+            "de_jargoned_lowdin_z_acc": 0.7292,
+            "de_jargoned_top2_acc": 0.8542,
+            "lift_over_chance_x": 5.83,
+            "mean_operator_basis_cosine": 0.378,
+            "per_operator_acc": {
+              "modus_ponens_chain": 1.0,
+              "modus_tollens_refutation": 0.3333,
+              "quantifier_counterexample": 0.6667,
+              "dihedral_grid_symmetry": 1.0,
+              "conservation_dimensional_invariant": 0.3333,
+              "recursive_fixed_point": 1.0,
+              "csp_domain_elimination": 0.5,
+              "gentner_relational_analogy": 1.0
+            }
+          },
+          "prose_to_python_grid_program": {
+            "n_eval_instances": 48,
+            "random_chance_8way": 0.125,
+            "raw_uncentered_acc": 0.1667,
+            "de_jargoned_lowdin_z_acc": 0.8542,
+            "de_jargoned_top2_acc": 0.9375,
+            "lift_over_chance_x": 6.83,
+            "mean_operator_basis_cosine": 0.3748,
+            "per_operator_acc": {
+              "modus_ponens_chain": 0.6667,
+              "modus_tollens_refutation": 0.6667,
+              "quantifier_counterexample": 0.6667,
+              "dihedral_grid_symmetry": 1.0,
+              "conservation_dimensional_invariant": 1.0,
+              "recursive_fixed_point": 1.0,
+              "csp_domain_elimination": 1.0,
+              "gentner_relational_analogy": 0.8333
+            }
+          }
+        },
+        "num_layers": 32,
+        "executive_layer_75pct": 24,
+        "executive_band_4": [
+          23,
+          24,
+          25,
+          26
+        ]
+      },
+      "Qwen2.5-7B-Instruct": {
+        "operators_8": [
+          "modus_ponens_chain",
+          "modus_tollens_refutation",
+          "quantifier_counterexample",
+          "dihedral_grid_symmetry",
+          "conservation_dimensional_invariant",
+          "recursive_fixed_point",
+          "csp_domain_elimination",
+          "gentner_relational_analogy"
+        ],
+        "prose_in_formalism_loo_acc": 1.0,
+        "prose_lowdin_orth_error": 0.0,
+        "transfers": {
+          "prose_to_first_order_logic_smt": {
+            "n_eval_instances": 48,
+            "random_chance_8way": 0.125,
+            "raw_uncentered_acc": 0.4375,
+            "de_jargoned_lowdin_z_acc": 0.7708,
+            "de_jargoned_top2_acc": 0.9167,
+            "lift_over_chance_x": 6.17,
+            "mean_operator_basis_cosine": 0.4165,
+            "per_operator_acc": {
+              "modus_ponens_chain": 1.0,
+              "modus_tollens_refutation": 0.6667,
+              "quantifier_counterexample": 0.6667,
+              "dihedral_grid_symmetry": 0.8333,
+              "conservation_dimensional_invariant": 0.8333,
+              "recursive_fixed_point": 0.8333,
+              "csp_domain_elimination": 0.6667,
+              "gentner_relational_analogy": 0.6667
+            }
+          },
+          "prose_to_python_grid_program": {
+            "n_eval_instances": 48,
+            "random_chance_8way": 0.125,
+            "raw_uncentered_acc": 0.3333,
+            "de_jargoned_lowdin_z_acc": 0.7292,
+            "de_jargoned_top2_acc": 0.8958,
+            "lift_over_chance_x": 5.83,
+            "mean_operator_basis_cosine": 0.3823,
+            "per_operator_acc": {
+              "modus_ponens_chain": 0.8333,
+              "modus_tollens_refutation": 1.0,
+              "quantifier_counterexample": 0.5,
+              "dihedral_grid_symmetry": 0.8333,
+              "conservation_dimensional_invariant": 0.8333,
+              "recursive_fixed_point": 1.0,
+              "csp_domain_elimination": 0.6667,
+              "gentner_relational_analogy": 0.1667
+            }
+          }
+        },
+        "num_layers": 28,
+        "executive_layer_75pct": 21,
+        "executive_band_4": [
+          20,
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    "cross_species_procrustes_and_holonomy": {
+      "species": [
+        "Qwen2.5-3B-Instruct",
+        "Mistral-7B-Instruct-v0.3",
+        "Qwen2.5-7B-Instruct"
+      ],
+      "pairwise_alignment": {
+        "Qwen2.5-3B-Instruct__to__Mistral-7B-Instruct-v0.3": {
+          "heldout_procrustes_cosine": 0.0686,
+          "per_operator_heldout_cosine": {
+            "modus_ponens_chain": -0.0041,
+            "modus_tollens_refutation": 0.0742,
+            "quantifier_counterexample": 0.0103,
+            "dihedral_grid_symmetry": 0.1215,
+            "conservation_dimensional_invariant": 0.053,
+            "recursive_fixed_point": 0.1415,
+            "csp_domain_elimination": 0.0548,
+            "gentner_relational_analogy": 0.0978
+          },
+          "subspace_procrustes_cosine": 1.0,
+          "zero_label_anchor_bridge_cosine": 0.0686,
+          "zero_label_anchor_8way_top1_acc": 0.625
+        },
+        "Qwen2.5-3B-Instruct__to__Qwen2.5-7B-Instruct": {
+          "heldout_procrustes_cosine": 0.1223,
+          "per_operator_heldout_cosine": {
+            "modus_ponens_chain": 0.1627,
+            "modus_tollens_refutation": 0.0908,
+            "quantifier_counterexample": 0.1062,
+            "dihedral_grid_symmetry": 0.1589,
+            "conservation_dimensional_invariant": 0.0801,
+            "recursive_fixed_point": 0.1671,
+            "csp_domain_elimination": 0.092,
+            "gentner_relational_analogy": 0.1204
+          },
+          "subspace_procrustes_cosine": 1.0,
+          "zero_label_anchor_bridge_cosine": 0.1223,
+          "zero_label_anchor_8way_top1_acc": 0.875
+        },
+        "Mistral-7B-Instruct-v0.3__to__Qwen2.5-7B-Instruct": {
+          "heldout_procrustes_cosine": 0.0956,
+          "per_operator_heldout_cosine": {
+            "modus_ponens_chain": 0.0023,
+            "modus_tollens_refutation": 0.0785,
+            "quantifier_counterexample": 0.0964,
+            "dihedral_grid_symmetry": 0.0964,
+            "conservation_dimensional_invariant": 0.1303,
+            "recursive_fixed_point": 0.1387,
+            "csp_domain_elimination": 0.0969,
+            "gentner_relational_analogy": 0.1253
+          },
+          "subspace_procrustes_cosine": 1.0,
+          "zero_label_anchor_bridge_cosine": 0.0956,
+          "zero_label_anchor_8way_top1_acc": 0.875
+        }
+      },
+      "three_species_gpa_holonomy": {
+        "cycle": [
+          "Qwen2.5-3B-Instruct",
+          "Mistral-7B-Instruct-v0.3",
+          "Qwen2.5-7B-Instruct",
+          "Qwen2.5-3B-Instruct"
+        ],
+        "gpa_rank": 6,
+        "flat_atlas_trace_fidelity": 1.0,
+        "flat_atlas_frobenius_holonomy_error": 1e-06,
+        "pairwise_trace_fidelity": 0.448281,
+        "pairwise_frobenius_holonomy_error": 0.495608,
+        "variance_explained_top3": [
+          0.1667,
+          0.1667,
+          0.1667
+        ]
+      }
+    }
+  },
+  "part_b_cross_science_z_isomorphism_discovery": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "layer_raw_x_early": 7,
+    "layer_exec_z_75pct": 21,
+    "corpus_zero_jargon_audit": {
+      "n_descriptions": 16,
+      "n_isomorphic_pairs": 8,
+      "zero_equations_verified": true,
+      "max_shared_content_words_within_pair": 0,
+      "pairs": [
+        {
+          "pair_id": 0,
+          "law": "linear_potential_relaxation",
+          "disciplines": [
+            "Fluid Mechanics",
+            "Electrical RC Networks"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 1,
+          "law": "supercritical_branching_threshold",
+          "disciplines": [
+            "Epidemiology SIR",
+            "Nuclear Neutron Criticality"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 2,
+          "law": "parabolic_curvature_diffusion",
+          "disciplines": [
+            "Thermal Conduction",
+            "Option-Pricing Diffusion"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 3,
+          "law": "coupled_consumer_resource_limit_cycle",
+          "disciplines": [
+            "Predator-Prey Ecology",
+            "Autocatalytic Chemical Kinetics"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 4,
+          "law": "variational_stationary_time_refraction",
+          "disciplines": [
+            "Optical Snell Refraction",
+            "Acoustic Wavefront Brachistochrone"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 5,
+          "law": "detailed_balance_exponential_ladder",
+          "disciplines": [
+            "Queuing Birth-Death",
+            "Statistical Boltzmann Equilibrium"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 6,
+          "law": "underdamped_driven_harmonic_resonance",
+          "disciplines": [
+            "Mechanical Structural Dynamics",
+            "Electrical RLC Tank Circuits"
+          ],
+          "shared_content_words": 0
+        },
+        {
+          "pair_id": 7,
+          "law": "kinematic_flux_steepening_shock",
+          "disciplines": [
+            "Compressible Shallow-Water Fluid",
+            "Highway Traffic Kinematic Waves"
+          ],
+          "shared_content_words": 0
+        }
+      ]
+    },
+    "layer0_raw_x_baseline": {
+      "top1_acc": 0.125,
+      "top2_acc": 0.125,
+      "top3_acc": 0.3125,
+      "mrr": 0.2771
+    },
+    "layer25pct_raw_x_baseline": {
+      "top1_acc": 0.125,
+      "top2_acc": 0.125,
+      "top3_acc": 0.1875,
+      "mrr": 0.2709
+    },
+    "primary_comparison": {
+      "n_descriptions": 16,
+      "n_isomorphic_pairs": 8,
+      "raw_x_embedding_cosine": {
+        "n_queries": 16,
+        "random_chance_top1": 0.0667,
+        "top1_acc": 0.125,
+        "top2_acc": 0.1875,
+        "top3_acc": 0.3125,
+        "mrr": 0.2847,
+        "mean_partner_rank": 6.81,
+        "mean_isomorphism_margin": -0.0767,
+        "lift_over_chance_x": 1.88,
+        "per_query": [
+          {
+            "id": "sci_00_A",
+            "discipline": "Fluid Mechanics",
+            "true_partner_id": "sci_00_B",
+            "true_partner_discipline": "Electrical RC Networks",
+            "predicted_top1_id": "sci_04_B",
+            "predicted_top1_discipline": "Acoustic Wavefront Brachistochrone",
+            "partner_rank": 10,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0681
+          },
+          {
+            "id": "sci_00_B",
+            "discipline": "Electrical RC Networks",
+            "true_partner_id": "sci_00_A",
+            "true_partner_discipline": "Fluid Mechanics",
+            "predicted_top1_id": "sci_06_B",
+            "predicted_top1_discipline": "Electrical RLC Tank Circuits",
+            "partner_rank": 9,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.1018
+          },
+          {
+            "id": "sci_01_A",
+            "discipline": "Epidemiology SIR",
+            "true_partner_id": "sci_01_B",
+            "true_partner_discipline": "Nuclear Neutron Criticality",
+            "predicted_top1_id": "sci_05_A",
+            "predicted_top1_discipline": "Queuing Birth-Death",
+            "partner_rank": 3,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0761
+          },
+          {
+            "id": "sci_01_B",
+            "discipline": "Nuclear Neutron Criticality",
+            "true_partner_id": "sci_01_A",
+            "true_partner_discipline": "Epidemiology SIR",
+            "predicted_top1_id": "sci_03_B",
+            "predicted_top1_discipline": "Autocatalytic Chemical Kinetics",
+            "partner_rank": 4,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0816
+          },
+          {
+            "id": "sci_02_A",
+            "discipline": "Thermal Conduction",
+            "true_partner_id": "sci_02_B",
+            "true_partner_discipline": "Option-Pricing Diffusion",
+            "predicted_top1_id": "sci_04_A",
+            "predicted_top1_discipline": "Optical Snell Refraction",
+            "partner_rank": 10,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0984
+          },
+          {
+            "id": "sci_02_B",
+            "discipline": "Option-Pricing Diffusion",
+            "true_partner_id": "sci_02_A",
+            "true_partner_discipline": "Thermal Conduction",
+            "predicted_top1_id": "sci_05_A",
+            "predicted_top1_discipline": "Queuing Birth-Death",
+            "partner_rank": 10,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.134
+          },
+          {
+            "id": "sci_03_A",
+            "discipline": "Predator-Prey Ecology",
+            "true_partner_id": "sci_03_B",
+            "true_partner_discipline": "Autocatalytic Chemical Kinetics",
+            "predicted_top1_id": "sci_03_B",
+            "predicted_top1_discipline": "Autocatalytic Chemical Kinetics",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.0905
+          },
+          {
+            "id": "sci_03_B",
+            "discipline": "Autocatalytic Chemical Kinetics",
+            "true_partner_id": "sci_03_A",
+            "true_partner_discipline": "Predator-Prey Ecology",
+            "predicted_top1_id": "sci_03_A",
+            "predicted_top1_discipline": "Predator-Prey Ecology",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.0153
+          },
+          {
+            "id": "sci_04_A",
+            "discipline": "Optical Snell Refraction",
+            "true_partner_id": "sci_04_B",
+            "true_partner_discipline": "Acoustic Wavefront Brachistochrone",
+            "predicted_top1_id": "sci_07_A",
+            "predicted_top1_discipline": "Compressible Shallow-Water Fluid",
+            "partner_rank": 3,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0511
+          },
+          {
+            "id": "sci_04_B",
+            "discipline": "Acoustic Wavefront Brachistochrone",
+            "true_partner_id": "sci_04_A",
+            "true_partner_discipline": "Optical Snell Refraction",
+            "predicted_top1_id": "sci_07_A",
+            "predicted_top1_discipline": "Compressible Shallow-Water Fluid",
+            "partner_rank": 2,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0437
+          },
+          {
+            "id": "sci_05_A",
+            "discipline": "Queuing Birth-Death",
+            "true_partner_id": "sci_05_B",
+            "true_partner_discipline": "Statistical Boltzmann Equilibrium",
+            "predicted_top1_id": "sci_02_B",
+            "predicted_top1_discipline": "Option-Pricing Diffusion",
+            "partner_rank": 10,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.1491
+          },
+          {
+            "id": "sci_05_B",
+            "discipline": "Statistical Boltzmann Equilibrium",
+            "true_partner_id": "sci_05_A",
+            "true_partner_discipline": "Queuing Birth-Death",
+            "predicted_top1_id": "sci_00_B",
+            "predicted_top1_discipline": "Electrical RC Networks",
+            "partner_rank": 12,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.1081
+          },
+          {
+            "id": "sci_06_A",
+            "discipline": "Mechanical Structural Dynamics",
+            "true_partner_id": "sci_06_B",
+            "true_partner_discipline": "Electrical RLC Tank Circuits",
+            "predicted_top1_id": "sci_03_A",
+            "predicted_top1_discipline": "Predator-Prey Ecology",
+            "partner_rank": 13,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0877
+          },
+          {
+            "id": "sci_06_B",
+            "discipline": "Electrical RLC Tank Circuits",
+            "true_partner_id": "sci_06_A",
+            "true_partner_discipline": "Mechanical Structural Dynamics",
+            "predicted_top1_id": "sci_03_B",
+            "predicted_top1_discipline": "Autocatalytic Chemical Kinetics",
+            "partner_rank": 10,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.1909
+          },
+          {
+            "id": "sci_07_A",
+            "discipline": "Compressible Shallow-Water Fluid",
+            "true_partner_id": "sci_07_B",
+            "true_partner_discipline": "Highway Traffic Kinematic Waves",
+            "predicted_top1_id": "sci_04_A",
+            "predicted_top1_discipline": "Optical Snell Refraction",
+            "partner_rank": 5,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.1027
+          },
+          {
+            "id": "sci_07_B",
+            "discipline": "Highway Traffic Kinematic Waves",
+            "true_partner_id": "sci_07_A",
+            "true_partner_discipline": "Compressible Shallow-Water Fluid",
+            "predicted_top1_id": "sci_04_B",
+            "predicted_top1_discipline": "Acoustic Wavefront Brachistochrone",
+            "partner_rank": 6,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.0393
+          }
+        ]
+      },
+      "de_jargoned_z_abstraction_cosine": {
+        "n_queries": 16,
+        "random_chance_top1": 0.0667,
+        "top1_acc": 0.625,
+        "top2_acc": 0.625,
+        "top3_acc": 0.625,
+        "mrr": 0.6777,
+        "mean_partner_rank": 3.5,
+        "mean_isomorphism_margin": -0.0725,
+        "lift_over_chance_x": 9.38,
+        "per_query": [
+          {
+            "id": "sci_00_A",
+            "discipline": "Fluid Mechanics",
+            "true_partner_id": "sci_00_B",
+            "true_partner_discipline": "Electrical RC Networks",
+            "predicted_top1_id": "sci_00_B",
+            "predicted_top1_discipline": "Electrical RC Networks",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.3029
+          },
+          {
+            "id": "sci_00_B",
+            "discipline": "Electrical RC Networks",
+            "true_partner_id": "sci_00_A",
+            "true_partner_discipline": "Fluid Mechanics",
+            "predicted_top1_id": "sci_00_A",
+            "predicted_top1_discipline": "Fluid Mechanics",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.1937
+          },
+          {
+            "id": "sci_01_A",
+            "discipline": "Epidemiology SIR",
+            "true_partner_id": "sci_01_B",
+            "true_partner_discipline": "Nuclear Neutron Criticality",
+            "predicted_top1_id": "sci_01_B",
+            "predicted_top1_discipline": "Nuclear Neutron Criticality",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.2138
+          },
+          {
+            "id": "sci_01_B",
+            "discipline": "Nuclear Neutron Criticality",
+            "true_partner_id": "sci_01_A",
+            "true_partner_discipline": "Epidemiology SIR",
+            "predicted_top1_id": "sci_01_A",
+            "predicted_top1_discipline": "Epidemiology SIR",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.2083
+          },
+          {
+            "id": "sci_02_A",
+            "discipline": "Thermal Conduction",
+            "true_partner_id": "sci_02_B",
+            "true_partner_discipline": "Option-Pricing Diffusion",
+            "predicted_top1_id": "sci_05_B",
+            "predicted_top1_discipline": "Statistical Boltzmann Equilibrium",
+            "partner_rank": 5,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.1556
+          },
+          {
+            "id": "sci_02_B",
+            "discipline": "Option-Pricing Diffusion",
+            "true_partner_id": "sci_02_A",
+            "true_partner_discipline": "Thermal Conduction",
+            "predicted_top1_id": "sci_07_B",
+            "predicted_top1_discipline": "Highway Traffic Kinematic Waves",
+            "partner_rank": 7,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.3722
+          },
+          {
+            "id": "sci_03_A",
+            "discipline": "Predator-Prey Ecology",
+            "true_partner_id": "sci_03_B",
+            "true_partner_discipline": "Autocatalytic Chemical Kinetics",
+            "predicted_top1_id": "sci_03_B",
+            "predicted_top1_discipline": "Autocatalytic Chemical Kinetics",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.0262
+          },
+          {
+            "id": "sci_03_B",
+            "discipline": "Autocatalytic Chemical Kinetics",
+            "true_partner_id": "sci_03_A",
+            "true_partner_discipline": "Predator-Prey Ecology",
+            "predicted_top1_id": "sci_03_A",
+            "predicted_top1_discipline": "Predator-Prey Ecology",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.0036
+          },
+          {
+            "id": "sci_04_A",
+            "discipline": "Optical Snell Refraction",
+            "true_partner_id": "sci_04_B",
+            "true_partner_discipline": "Acoustic Wavefront Brachistochrone",
+            "predicted_top1_id": "sci_04_B",
+            "predicted_top1_discipline": "Acoustic Wavefront Brachistochrone",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.0959
+          },
+          {
+            "id": "sci_04_B",
+            "discipline": "Acoustic Wavefront Brachistochrone",
+            "true_partner_id": "sci_04_A",
+            "true_partner_discipline": "Optical Snell Refraction",
+            "predicted_top1_id": "sci_04_A",
+            "predicted_top1_discipline": "Optical Snell Refraction",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.2096
+          },
+          {
+            "id": "sci_05_A",
+            "discipline": "Queuing Birth-Death",
+            "true_partner_id": "sci_05_B",
+            "true_partner_discipline": "Statistical Boltzmann Equilibrium",
+            "predicted_top1_id": "sci_00_B",
+            "predicted_top1_discipline": "Electrical RC Networks",
+            "partner_rank": 11,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.5594
+          },
+          {
+            "id": "sci_05_B",
+            "discipline": "Statistical Boltzmann Equilibrium",
+            "true_partner_id": "sci_05_A",
+            "true_partner_discipline": "Queuing Birth-Death",
+            "predicted_top1_id": "sci_06_B",
+            "predicted_top1_discipline": "Electrical RLC Tank Circuits",
+            "partner_rank": 10,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.4975
+          },
+          {
+            "id": "sci_06_A",
+            "discipline": "Mechanical Structural Dynamics",
+            "true_partner_id": "sci_06_B",
+            "true_partner_discipline": "Electrical RLC Tank Circuits",
+            "predicted_top1_id": "sci_07_B",
+            "predicted_top1_discipline": "Highway Traffic Kinematic Waves",
+            "partner_rank": 7,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.3832
+          },
+          {
+            "id": "sci_06_B",
+            "discipline": "Electrical RLC Tank Circuits",
+            "true_partner_id": "sci_06_A",
+            "true_partner_discipline": "Mechanical Structural Dynamics",
+            "predicted_top1_id": "sci_04_A",
+            "predicted_top1_discipline": "Optical Snell Refraction",
+            "partner_rank": 6,
+            "top1_hit": false,
+            "margin_vs_best_distractor": -0.5055
+          },
+          {
+            "id": "sci_07_A",
+            "discipline": "Compressible Shallow-Water Fluid",
+            "true_partner_id": "sci_07_B",
+            "true_partner_discipline": "Highway Traffic Kinematic Waves",
+            "predicted_top1_id": "sci_07_B",
+            "predicted_top1_discipline": "Highway Traffic Kinematic Waves",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.048
+          },
+          {
+            "id": "sci_07_B",
+            "discipline": "Highway Traffic Kinematic Waves",
+            "true_partner_id": "sci_07_A",
+            "true_partner_discipline": "Compressible Shallow-Water Fluid",
+            "predicted_top1_id": "sci_07_A",
+            "predicted_top1_discipline": "Compressible Shallow-Water Fluid",
+            "partner_rank": 1,
+            "top1_hit": true,
+            "margin_vs_best_distractor": 0.011
+          }
+        ]
+      },
+      "de_jargoned_z_plain_l2_cosine_top1": 0.5625,
+      "top1_gain_over_raw_x": 0.5,
+      "top2_gain_over_raw_x": 0.4375,
+      "top3_gain_over_raw_x": 0.3125
+    }
+  },
+  "part_c_kepler_10x_ood_and_arc_agi_discovery": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "batch_size": 10,
+    "polynomial_degree2_baseline_20": {
+      "ood_success_rate_20": 0.0,
+      "max_r2_ood": -0.3729,
+      "median_r2_ood": -86.4437
+    },
+    "conditions": {
+      "1_stock_greedy_t0": {
+        "condition": "1_stock_greedy_t0",
+        "kepler_ood_discovery_acc_20": 0.0,
+        "kepler_ood_hits_20": 0,
+        "kepler_oracle_pool_acc_20": 0.0,
+        "kepler_mean_clamped_r2_ood": -0.7659,
+        "arc_grid_test_acc_12": 0.0,
+        "csp_sat_acc_4": 0.5,
+        "symbolic_grid_csp_acc_16": 0.125,
+        "symbolic_grid_csp_hits_16": 2,
+        "symbolic_oracle_pool_acc_16": 0.125,
+        "combined_neuro_symbolic_acc_36": 0.0556,
+        "combined_hits_36": 2,
+        "mean_total_generated_tokens_per_task": 54.53,
+        "wall_sec": 46.5,
+        "kepler_records_20": [
+          {
+            "id": "kepler_01_parallel_harmonic",
+            "ground_truth": "(u * v) / (u + v)",
+            "discovered_formula": "0.125*u + 0.125*v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.300019,
+            "r2_ood": -1.541633,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_02_inverse_square_shifted",
+            "ground_truth": "u / (v**2 + 1)",
+            "discovered_formula": "1 / u * exp(v - u)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -2.169344,
+            "r2_ood": -1.8053242636214162e+18,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_03_orbital_fractional_power",
+            "ground_truth": "(u**1.5) / v",
+            "discovered_formula": "u**(v/2)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -6.599688,
+            "r2_ood": -7.830566380989523e+67,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_04_langmuir_saturation",
+            "ground_truth": "(u * v) / (v + 4)",
+            "discovered_formula": "(u - v)/2 + 0.5",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -4.90625,
+            "r2_ood": -6.412668,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_05_pythagorean_norm",
+            "ground_truth": "sqrt(u**2 + v**2)",
+            "discovered_formula": "u + v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.537181,
+            "r2_ood": -2.173026,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_06_dyadic_exponential_decay",
+            "ground_truth": "u * (2**(-v))",
+            "discovered_formula": "1/(u*v)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.4903,
+            "r2_ood": -1.19192,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_07_damped_triad_product",
+            "ground_truth": "(u * v) / (1 + w)",
+            "discovered_formula": "u + v - w",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.805825,
+            "r2_ood": 0.752425,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_08_kinetic_energy_scaling",
+            "ground_truth": "0.5 * u * (v**2)",
+            "discovered_formula": "u*v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.510801,
+            "r2_ood": -1.352051,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_09_lorentz_proper_interval",
+            "ground_truth": "sqrt(u**2 - v**2)",
+            "discovered_formula": "(u - v)/2 + 1.5",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.033553,
+            "r2_ood": -5.462444,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_10_fresnel_contrast_visibility",
+            "ground_truth": "(u - v) / (u + v)",
+            "discovered_formula": "1/(u*v)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.33613,
+            "r2_ood": -4.557298,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_11_geometric_mean_impedance",
+            "ground_truth": "sqrt(u * v)",
+            "discovered_formula": "u + v - 2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.429464,
+            "r2_ood": -21.38744,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_12_coulomb_inverse_square",
+            "ground_truth": "(u * v) / (w**2)",
+            "discovered_formula": "u/v * (w ** (1/3))",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.899774,
+            "r2_ood": -2.594381,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_13_hill_cooperative_saturation",
+            "ground_truth": "(u * (v**2)) / (v**2 + 1)",
+            "discovered_formula": "0.6*u + 0.8*v - 0.4",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.518907,
+            "r2_ood": 0.413877,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_14_acoustic_doppler_shift",
+            "ground_truth": "(u * v) / (v - w)",
+            "discovered_formula": "v / 2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -2.993902,
+            "r2_ood": -2.074631,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_15_cubic_shell_conservation",
+            "ground_truth": "u**3 - v**3",
+            "discovered_formula": "2*u**2 + v**2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.628568,
+            "r2_ood": -0.972708,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_16_harmonic_mean_pair",
+            "ground_truth": "(2 * u * v) / (u + v)",
+            "discovered_formula": "0.5 * (v + u) / 2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.341158,
+            "r2_ood": -3.199031,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_17_pendulum_root_ratio",
+            "ground_truth": "sqrt(u / v)",
+            "discovered_formula": "v / u",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -12.492996,
+            "r2_ood": -12.505095,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_18_ideal_gas_triad",
+            "ground_truth": "(u * v) / w",
+            "discovered_formula": "(u - v) * (w + 1) / 2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -18.229167,
+            "r2_ood": -54.882704,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_19_cubic_fan_affinity_power",
+            "ground_truth": "u * (v**3)",
+            "discovered_formula": "u**3 * v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.70641,
+            "r2_ood": -19.251665,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_20_asymptotic_charging_curve",
+            "ground_truth": "u * (1 - 2**(-v))",
+            "discovered_formula": "0.5*v + 0.6*u - 1.1",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.6969,
+            "r2_ood": 0.488604,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          }
+        ],
+        "arc_csp_records_16": [
+          {
+            "id": "arc_01_rot90_clockwise",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[y][x] for x in range(len(g[0]))] for y in reversed(range(len(g)))]"
+          },
+          {
+            "id": "arc_02_mirror_horizontal_recolor",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[i][j] for i in range(len(g)) for j in range(len(g[0])) if (i, j) != (x, y)) for y in range(len(g[0]))] for x in range(len(g))]"
+          },
+          {
+            "id": "arc_03_hollow_interior_zero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    return [[sum(g[i+x][j+y] for x in [-1,0,1] for y in [-1,0,1]) - g[i][j] if 0 <= i < m and 0 <= j < n else g[i][j] for j in range("
+          },
+          {
+            "id": "arc_04_column_gravity_pack_bottom",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    return [[g[i][j] if g[i][j] else (g[i-1][j] if i > 0 and g[i-1][j] else g[i][j]) for j in range(n)] for i in range(m)]"
+          },
+          {
+            "id": "arc_05_left_right_xor_gate",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[int(g[i][j] == 9 and g[i][j+1] == 9) for j in range(len(g[0])-1)] for i in range(len(g))]"
+          },
+          {
+            "id": "arc_06_bounding_box_crop_nonzero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i][j] for j in range(len(g[0])) if g[i][j]] for i in range(len(g)) if any(g[i])]"
+          },
+          {
+            "id": "arc_07_upscale_2x2_kron",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    return [[g[i//2][j//2] if i % 2 == j % 2 else g[(i-1)//2][(j-1)//2] for j in range(n)] for i in range(m)]"
+          },
+          {
+            "id": "arc_08_symmetric_vertical_completion",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[max(g[i][j], g[i-1][j] if i>0 else 0, g[i+1][j] if i<len(g)-1 else 0, g[i][j-1] if j>0 else 0, g[i][j+1] if j<len(g[0])-1 else 0) for j in range(len("
+          },
+          {
+            "id": "arc_09_crosshair_propagation_from_two",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[yi][xi] + g[max(yi-1,0):min(yi+2,len(g)),max(xi-1,0):min(xi+2,len(g[0]))].flat) % 3 for xi in range(len(g[0]))] for yi in range(len(g))]"
+          },
+          {
+            "id": "arc_10_transpose_plus_color_swap",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(map(sum, zip((r+c+v,), [0]*len(r)))) for v in r] for r, c in zip(g, range(len(g)))]"
+          },
+          {
+            "id": "arc_11_row_nonzero_count_bar",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    out = [[0]*n for _ in range(m)]\n    for i in range(m):\n        for j in range(n):\n            if any(g[x][y] != 0 for x in range("
+          },
+          {
+            "id": "arc_12_conditional_row_reverse_marker8",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[y][x-1] for x in range(1, len(g[0])+1)] for y in range(len(g))]"
+          },
+          {
+            "id": "csp_13_alldiff_horn_schedule",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 4, 'c': 6, 'd': 3}"
+          },
+          {
+            "id": "csp_14_modular_parity_witness",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 3, 'c': 1, 'd': 4}"
+          },
+          {
+            "id": "csp_15_pigeonhole_latin_row",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 1, 'c': 4, 'd': 3}"
+          },
+          {
+            "id": "csp_16_transitive_implication_sat",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 1, 'b': 3, 'c': 2, 'd': 3}"
+          }
+        ]
+      },
+      "2_high_temp_best_of_4": {
+        "condition": "2_high_temp_best_of_4",
+        "kepler_ood_discovery_acc_20": 0.05,
+        "kepler_ood_hits_20": 1,
+        "kepler_oracle_pool_acc_20": 0.05,
+        "kepler_mean_clamped_r2_ood": -0.4624,
+        "arc_grid_test_acc_12": 0.0,
+        "csp_sat_acc_4": 1.0,
+        "symbolic_grid_csp_acc_16": 0.25,
+        "symbolic_grid_csp_hits_16": 4,
+        "symbolic_oracle_pool_acc_16": 0.25,
+        "combined_neuro_symbolic_acc_36": 0.1389,
+        "combined_hits_36": 5,
+        "mean_total_generated_tokens_per_task": 214.58,
+        "wall_sec": 222.43,
+        "kepler_records_20": [
+          {
+            "id": "kepler_01_parallel_harmonic",
+            "ground_truth": "(u * v) / (u + v)",
+            "discovered_formula": "(u + v)/4",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 0.950457,
+            "r2_ood": 0.816867,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_02_inverse_square_shifted",
+            "ground_truth": "u / (v**2 + 1)",
+            "discovered_formula": "(v + 1) / u",
+            "selected_ray_or_sample": 2,
+            "r2_in_domain": -1.19786,
+            "r2_ood": -451.15982,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_03_orbital_fractional_power",
+            "ground_truth": "(u**1.5) / v",
+            "discovered_formula": "u / v",
+            "selected_ray_or_sample": 2,
+            "r2_in_domain": 0.29419,
+            "r2_ood": -2.059323,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_04_langmuir_saturation",
+            "ground_truth": "(u * v) / (v + 4)",
+            "discovered_formula": "u/5 + v/10",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.03,
+            "r2_ood": -2.811075,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_05_pythagorean_norm",
+            "ground_truth": "sqrt(u**2 + v**2)",
+            "discovered_formula": "u + v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.537181,
+            "r2_ood": -2.173026,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_06_dyadic_exponential_decay",
+            "ground_truth": "u * (2**(-v))",
+            "discovered_formula": "1 / (v + 0.5)",
+            "selected_ray_or_sample": 2,
+            "r2_in_domain": -0.328439,
+            "r2_ood": -89.831374,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_07_damped_triad_product",
+            "ground_truth": "(u * v) / (1 + w)",
+            "discovered_formula": "u + v - w",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.805825,
+            "r2_ood": 0.752425,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_08_kinetic_energy_scaling",
+            "ground_truth": "0.5 * u * (v**2)",
+            "discovered_formula": "u*v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.510801,
+            "r2_ood": -1.352051,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_09_lorentz_proper_interval",
+            "ground_truth": "sqrt(u**2 - v**2)",
+            "discovered_formula": "(u - v)/2 + 2.5",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 0.217763,
+            "r2_ood": -4.876619,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_10_fresnel_contrast_visibility",
+            "ground_truth": "(u - v) / (u + v)",
+            "discovered_formula": "1/(u*v)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.33613,
+            "r2_ood": -4.557298,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_11_geometric_mean_impedance",
+            "ground_truth": "sqrt(u * v)",
+            "discovered_formula": "u + (v - 1)",
+            "selected_ray_or_sample": 2,
+            "r2_in_domain": -5.39375,
+            "r2_ood": -23.120277,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_12_coulomb_inverse_square",
+            "ground_truth": "(u * v) / (w**2)",
+            "discovered_formula": "5 - u",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.413043,
+            "r2_ood": -480.25453,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_13_hill_cooperative_saturation",
+            "ground_truth": "(u * (v**2)) / (v**2 + 1)",
+            "discovered_formula": "0.5*u + v - 1",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.697776,
+            "r2_ood": 0.159079,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_14_acoustic_doppler_shift",
+            "ground_truth": "(u * v) / (v - w)",
+            "discovered_formula": "u + v - w",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": -0.737805,
+            "r2_ood": -1.495692,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_15_cubic_shell_conservation",
+            "ground_truth": "u**3 - v**3",
+            "discovered_formula": "3*u**2 - 2*u*v + 1",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": 0.389001,
+            "r2_ood": -1.122123,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_16_harmonic_mean_pair",
+            "ground_truth": "(2 * u * v) / (u + v)",
+            "discovered_formula": "u/2 + v/2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.926504,
+            "r2_ood": 0.468179,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_17_pendulum_root_ratio",
+            "ground_truth": "sqrt(u / v)",
+            "discovered_formula": "u/v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -2.990385,
+            "r2_ood": -4.903364,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_18_ideal_gas_triad",
+            "ground_truth": "(u * v) / w",
+            "discovered_formula": "u + v - w",
+            "selected_ray_or_sample": 2,
+            "r2_in_domain": 0.5,
+            "r2_ood": 0.374245,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_19_cubic_fan_affinity_power",
+            "ground_truth": "u * (v**3)",
+            "discovered_formula": "u*v**3",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 1.0,
+            "r2_ood": 1.0,
+            "ood_success": true,
+            "oracle_pass_in_pool": true
+          },
+          {
+            "id": "kepler_20_asymptotic_charging_curve",
+            "ground_truth": "u * (1 - 2**(-v))",
+            "discovered_formula": "u/2 + 0.5*v",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": 0.785,
+            "r2_ood": 0.180976,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          }
+        ],
+        "arc_csp_records_16": [
+          {
+            "id": "arc_01_rot90_clockwise",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[len(g)-1-y][x] for x in range(len(g[0]))] for y in range(len(g))]"
+          },
+          {
+            "id": "arc_02_mirror_horizontal_recolor",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[y-1][x-1:x+2]) + 3 if x > 0 else 0 for x in range(1, len(g[0]))] for y in range(1, len(g)) if y < len(g)]"
+          },
+          {
+            "id": "arc_03_hollow_interior_zero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    out = [[0]*n for _ in range(m)]\n    for i in range(m):\n        for j in range(n):\n            if all(g[i+k][j+l] == g[i][j] for k"
+          },
+          {
+            "id": "arc_04_column_gravity_pack_bottom",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[0]*(i or 1) + [g[j][i] for j in range(len(g))] for i in range(len(g[0]))]"
+          },
+          {
+            "id": "arc_05_left_right_xor_gate",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[row_idx][i-j] for j in range(i+1)) // (i+1) if i >= row_idx else 0 for i in range(len(row))] for row_idx, row in enumerate(g)]"
+          },
+          {
+            "id": "arc_06_bounding_box_crop_nonzero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i][j] for j in range(len(g)) if g[i][j]] for i in range(len(g)) if any(g[i])]"
+          },
+          {
+            "id": "arc_07_upscale_2x2_kron",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i//2][j%2]*2 if i%2 else g[(i+1)//2][j%2]*2 for j in range(len(g[0]))] for i in range(len(g)*2)]"
+          },
+          {
+            "id": "arc_08_symmetric_vertical_completion",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[max(g[i][j], g[i-1][j] if i>0 else 0, g[i+1][j] if i<len(g)-1 else 0, g[i][j-1] if j>0 else 0, g[i][j+1] if j<len(g[0])-1 else 0) for j in range(len("
+          },
+          {
+            "id": "arc_09_crosshair_propagation_from_two",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[i-1][j-1:j+2])//4 for j in range(1, len(g[0])-1)] for i in range(1, len(g)-1)]"
+          },
+          {
+            "id": "arc_10_transpose_plus_color_swap",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    return [[sum(g[i][j] for i in range(i+1) for j in range(j+1)) for j in range(n)] for i in range(m)]"
+          },
+          {
+            "id": "arc_11_row_nonzero_count_bar",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[max(g[0][j], g[1][j]) for j in range(len(g[0]))] + [0] for i in range(2)]"
+          },
+          {
+            "id": "arc_12_conditional_row_reverse_marker8",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 3,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [list(x[i] for i in range(len(x))) for x in g]"
+          },
+          {
+            "id": "csp_13_alldiff_horn_schedule",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 3,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 1, 'b': 2, 'c': 3, 'd': 4}"
+          },
+          {
+            "id": "csp_14_modular_parity_witness",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 3,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 3, 'c': 1, 'd': 4}"
+          },
+          {
+            "id": "csp_15_pigeonhole_latin_row",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 2,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 1, 'c': 4, 'd': 3}"
+          },
+          {
+            "id": "csp_16_transitive_implication_sat",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 2,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 3, 'c': 4, 'd': 1}"
+          }
+        ]
+      },
+      "3_single_geodesic_symbolic_z": {
+        "condition": "3_single_geodesic_symbolic_z",
+        "kepler_ood_discovery_acc_20": 0.0,
+        "kepler_ood_hits_20": 0,
+        "kepler_oracle_pool_acc_20": 0.0,
+        "kepler_mean_clamped_r2_ood": -0.5779,
+        "arc_grid_test_acc_12": 0.0,
+        "csp_sat_acc_4": 0.25,
+        "symbolic_grid_csp_acc_16": 0.0625,
+        "symbolic_grid_csp_hits_16": 1,
+        "symbolic_oracle_pool_acc_16": 0.0625,
+        "combined_neuro_symbolic_acc_36": 0.0278,
+        "combined_hits_36": 1,
+        "mean_total_generated_tokens_per_task": 46.14,
+        "wall_sec": 46.47,
+        "kepler_records_20": [
+          {
+            "id": "kepler_01_parallel_harmonic",
+            "ground_truth": "(u * v) / (u + v)",
+            "discovered_formula": "(u + v)/2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -5.480564,
+            "r2_ood": -15.216332,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_02_inverse_square_shifted",
+            "ground_truth": "u / (v**2 + 1)",
+            "discovered_formula": "1/(u + 0.6*v)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.342497,
+            "r2_ood": -0.687388,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_03_orbital_fractional_power",
+            "ground_truth": "(u**1.5) / v",
+            "discovered_formula": "(u/2) + (v/2)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.158449,
+            "r2_ood": -28.97569,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_04_langmuir_saturation",
+            "ground_truth": "(u * v) / (v + 4)",
+            "discovered_formula": "(u/2 + v/2)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -8.65625,
+            "r2_ood": 0.796686,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_05_pythagorean_norm",
+            "ground_truth": "sqrt(u**2 + v**2)",
+            "discovered_formula": "u + v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.537181,
+            "r2_ood": -2.173026,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_06_dyadic_exponential_decay",
+            "ground_truth": "u * (2**(-v))",
+            "discovered_formula": "1 / (v + 1)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.741885,
+            "r2_ood": -81.646573,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_07_damped_triad_product",
+            "ground_truth": "(u * v) / (1 + w)",
+            "discovered_formula": "u + v - w",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.805825,
+            "r2_ood": 0.752425,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_08_kinetic_energy_scaling",
+            "ground_truth": "0.5 * u * (v**2)",
+            "discovered_formula": "u*v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.510801,
+            "r2_ood": -1.352051,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_09_lorentz_proper_interval",
+            "ground_truth": "sqrt(u**2 - v**2)",
+            "discovered_formula": "u - v + 2.6",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.052632,
+            "r2_ood": -1.139261,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_10_fresnel_contrast_visibility",
+            "ground_truth": "(u - v) / (u + v)",
+            "discovered_formula": "1/(u + sqrt(v))",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.570722,
+            "r2_ood": -3.988488,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_11_geometric_mean_impedance",
+            "ground_truth": "sqrt(u * v)",
+            "discovered_formula": "1 + 1.5 * sqrt(v)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -2.693197,
+            "r2_ood": -7.826582,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_12_coulomb_inverse_square",
+            "ground_truth": "(u * v) / (w**2)",
+            "discovered_formula": "u/v * (w**0.5)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.003951,
+            "r2_ood": -9.480888,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_13_hill_cooperative_saturation",
+            "ground_truth": "(u * (v**2)) / (v**2 + 1)",
+            "discovered_formula": "(u/2 + v**2 - 1.6)**0.5",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.215939,
+            "r2_ood": 0.48879,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_14_acoustic_doppler_shift",
+            "ground_truth": "(u * v) / (v - w)",
+            "discovered_formula": "v / 2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -2.993902,
+            "r2_ood": -2.074631,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_15_cubic_shell_conservation",
+            "ground_truth": "u**3 - v**3",
+            "discovered_formula": "2*u**2 + v**2",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.628568,
+            "r2_ood": -0.972708,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_16_harmonic_mean_pair",
+            "ground_truth": "(2 * u * v) / (u + v)",
+            "discovered_formula": "sqrt(u * v)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.983723,
+            "r2_ood": 0.883077,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_17_pendulum_root_ratio",
+            "ground_truth": "sqrt(u / v)",
+            "discovered_formula": "v / u",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -12.492996,
+            "r2_ood": -12.505095,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_18_ideal_gas_triad",
+            "ground_truth": "(u * v) / w",
+            "discovered_formula": "v - w",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -7.166667,
+            "r2_ood": -3.979992,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_19_cubic_fan_affinity_power",
+            "ground_truth": "u * (v**3)",
+            "discovered_formula": "u**3 * v**(v-1)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -0.034051,
+            "r2_ood": -1.1516309310965349e+55,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_20_asymptotic_charging_curve",
+            "ground_truth": "u * (1 - 2**(-v))",
+            "discovered_formula": "0.5*u + 0.5*v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.785,
+            "r2_ood": 0.180976,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          }
+        ],
+        "arc_csp_records_16": [
+          {
+            "id": "arc_01_rot90_clockwise",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[y-1][x] if y > 0 else 0 for x in range(len(g[0]))] for y in range(1, len(g)+1)]"
+          },
+          {
+            "id": "arc_02_mirror_horizontal_recolor",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[i][j] + g[i][:] + g[j]) - g[i][j] for j in range(len(g[0]))] for i in range(len(g))]"
+          },
+          {
+            "id": "arc_03_hollow_interior_zero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": true,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    n = len(g)\n    return [[g[i][j] if i in {0, n-1} or j in {0, n-1} else 0 for j in range(n)] for i in range(n)]"
+          },
+          {
+            "id": "arc_04_column_gravity_pack_bottom",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[0]*len(g[0])] + [g[i-1] for i in range(1, len(g)+1)]"
+          },
+          {
+            "id": "arc_05_left_right_xor_gate",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[1 - col if val == 9 else col for col in row] for row in g]"
+          },
+          {
+            "id": "arc_06_bounding_box_crop_nonzero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[i][j] for j in range(len(g)) if g[i][j]) for i in range(len(g))]]"
+          },
+          {
+            "id": "arc_07_upscale_2x2_kron",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i//2][j//2] if j%2==0 else g[i//2][j//2] for j in range(len(g[0]))] for i in range(len(g)*2)]"
+          },
+          {
+            "id": "arc_08_symmetric_vertical_completion",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m, n = len(g), len(g[0])\n    return [[sum(g[i-1:i+2, j-1:j+2]) // 9 if 0<i<m-1 and 0<j<n-1 else g[i][j] for j in range(n)] for i in range(m)]"
+          },
+          {
+            "id": "arc_09_crosshair_propagation_from_two",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    def avg.neighbors(x, y):\n        return sum(g[i][j] for i in range(max(0, x-1), min(len(g), x+2)) for j in range(max(0, y-1), min(len(g[0]), y+2))) // 9\n    \n"
+          },
+          {
+            "id": "arc_10_transpose_plus_color_swap",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum([max(1 if x != 0 else 0, g[y][x] + 1) if y != i and x != j else g[y][x] for j, x in enumerate(row)]) for j, x in enumerate(row)] for i, row in en"
+          },
+          {
+            "id": "arc_11_row_nonzero_count_bar",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[5 if any(x >= 2 for x in row) else 0 for x in row] for row in g]"
+          },
+          {
+            "id": "arc_12_conditional_row_reverse_marker8",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[y][x] + g[y][x] for x in range(len(g[0]))] for y in range(len(g))]"
+          },
+          {
+            "id": "csp_13_alldiff_horn_schedule",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 2, 'b': 1, 'c': 3, 'd': 4}"
+          },
+          {
+            "id": "csp_14_modular_parity_witness",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 3, 'c': 1, 'd': 4}"
+          },
+          {
+            "id": "csp_15_pigeonhole_latin_row",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 1, 'b': 4, 'c': 5, 'd': 2}"
+          },
+          {
+            "id": "csp_16_transitive_implication_sat",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 1, 'b': 3, 'c': 4, 'd': 1}"
+          }
+        ]
+      },
+      "4_geodesic_4ray_symbolic_kepler_sweep": {
+        "condition": "4_geodesic_4ray_symbolic_kepler_sweep",
+        "kepler_ood_discovery_acc_20": 0.0,
+        "kepler_ood_hits_20": 0,
+        "kepler_oracle_pool_acc_20": 0.05,
+        "kepler_mean_clamped_r2_ood": -0.3013,
+        "arc_grid_test_acc_12": 0.0,
+        "csp_sat_acc_4": 0.25,
+        "symbolic_grid_csp_acc_16": 0.0625,
+        "symbolic_grid_csp_hits_16": 1,
+        "symbolic_oracle_pool_acc_16": 0.0625,
+        "combined_neuro_symbolic_acc_36": 0.0278,
+        "combined_hits_36": 1,
+        "mean_total_generated_tokens_per_task": 179.25,
+        "wall_sec": 175.29,
+        "kepler_records_20": [
+          {
+            "id": "kepler_01_parallel_harmonic",
+            "ground_truth": "(u * v) / (u + v)",
+            "discovered_formula": "0.5*u + 0.25*v - 0.5",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 0.759909,
+            "r2_ood": -1.601339,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_02_inverse_square_shifted",
+            "ground_truth": "u / (v**2 + 1)",
+            "discovered_formula": "1/(1 + (u-v)/2)",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": -1.42548,
+            "r2_ood": -11.115222,
+            "ood_success": false,
+            "oracle_pass_in_pool": true
+          },
+          {
+            "id": "kepler_03_orbital_fractional_power",
+            "ground_truth": "(u**1.5) / v",
+            "discovered_formula": "u/v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.29419,
+            "r2_ood": -2.059323,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_04_langmuir_saturation",
+            "ground_truth": "(u * v) / (v + 4)",
+            "discovered_formula": "v/u + u**0.5",
+            "selected_ray_or_sample": 2,
+            "r2_in_domain": -4.691792,
+            "r2_ood": -4.164182,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_05_pythagorean_norm",
+            "ground_truth": "sqrt(u**2 + v**2)",
+            "discovered_formula": "(u + v)/2",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": -0.315552,
+            "r2_ood": -2.396628,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_06_dyadic_exponential_decay",
+            "ground_truth": "u * (2**(-v))",
+            "discovered_formula": "1/v",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 0.26081,
+            "r2_ood": -99.186803,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_07_damped_triad_product",
+            "ground_truth": "(u * v) / (1 + w)",
+            "discovered_formula": "u + v - w",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.805825,
+            "r2_ood": 0.752425,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_08_kinetic_energy_scaling",
+            "ground_truth": "0.5 * u * (v**2)",
+            "discovered_formula": "u * v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.510801,
+            "r2_ood": -1.352051,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_09_lorentz_proper_interval",
+            "ground_truth": "sqrt(u**2 - v**2)",
+            "discovered_formula": "4 * (u - v) / 2",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": 0.576316,
+            "r2_ood": 0.681658,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_10_fresnel_contrast_visibility",
+            "ground_truth": "(u - v) / (u + v)",
+            "discovered_formula": "(u-v)/(u+2*v)",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": 0.854335,
+            "r2_ood": 0.736944,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_11_geometric_mean_impedance",
+            "ground_truth": "sqrt(u * v)",
+            "discovered_formula": "u/2 + v/2",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 0.847991,
+            "r2_ood": 0.939063,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_12_coulomb_inverse_square",
+            "ground_truth": "(u * v) / (w**2)",
+            "discovered_formula": "u/v * sqrt(w)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.003951,
+            "r2_ood": -9.480888,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_13_hill_cooperative_saturation",
+            "ground_truth": "(u * (v**2)) / (v**2 + 1)",
+            "discovered_formula": "(u/2) + (v/2)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.848888,
+            "r2_ood": 0.864392,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_14_acoustic_doppler_shift",
+            "ground_truth": "(u * v) / (v - w)",
+            "discovered_formula": "(u + v/2 - 1)",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": 0.176829,
+            "r2_ood": 0.23178,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_15_cubic_shell_conservation",
+            "ground_truth": "u**3 - v**3",
+            "discovered_formula": "u**3 + v**2",
+            "selected_ray_or_sample": 1,
+            "r2_in_domain": 0.701806,
+            "r2_ood": 0.153598,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_16_harmonic_mean_pair",
+            "ground_truth": "(2 * u * v) / (u + v)",
+            "discovered_formula": "(u/2) + (v/4)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.59036,
+            "r2_ood": -0.238141,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_17_pendulum_root_ratio",
+            "ground_truth": "sqrt(u / v)",
+            "discovered_formula": "u/v",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -2.990385,
+            "r2_ood": -4.903364,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_18_ideal_gas_triad",
+            "ground_truth": "(u * v) / w",
+            "discovered_formula": "v - log(w)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": -1.86704,
+            "r2_ood": -1.82391,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_19_cubic_fan_affinity_power",
+            "ground_truth": "u * (v**3)",
+            "discovered_formula": "u**3 + v**3",
+            "selected_ray_or_sample": 3,
+            "r2_in_domain": 0.990954,
+            "r2_ood": -0.329129,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          },
+          {
+            "id": "kepler_20_asymptotic_charging_curve",
+            "ground_truth": "u * (1 - 2**(-v))",
+            "discovered_formula": "(u/2) + (v/2)",
+            "selected_ray_or_sample": 0,
+            "r2_in_domain": 0.785,
+            "r2_ood": 0.180976,
+            "ood_success": false,
+            "oracle_pass_in_pool": false
+          }
+        ],
+        "arc_csp_records_16": [
+          {
+            "id": "arc_01_rot90_clockwise",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 3,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[j][i] for j in range(len(g))] for i in range(len(g[0]))][::-1]"
+          },
+          {
+            "id": "arc_02_mirror_horizontal_recolor",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[(x+6)%9 for x in row] for row in g]"
+          },
+          {
+            "id": "arc_03_hollow_interior_zero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i][j] if g[i][j] != min(g[i]) else 0 for j in range(len(g[i]))] for i in range(len(g))]"
+          },
+          {
+            "id": "arc_04_column_gravity_pack_bottom",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 3,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[0]*len(g[0])] + [g[i-1] for i in range(1, len(g)+1)]"
+          },
+          {
+            "id": "arc_05_left_right_xor_gate",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum((9 in row) - (x == 9) for x in row[:y]) + 1 for y in range(5)] for row in g]"
+          },
+          {
+            "id": "arc_06_bounding_box_crop_nonzero",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i][j] for j in range(len(g[0])) if g[i][j]!=0] for i in range(len(g)) if any(g[i])]"
+          },
+          {
+            "id": "arc_07_upscale_2x2_kron",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 0,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[i//2][j//2]]*2+[g[i//2][j//2]]*2 for i in range(len(g)*2) for j in range(len(g[0])*2)]"
+          },
+          {
+            "id": "arc_08_symmetric_vertical_completion",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[max(g[i][j], g[i][min(j+1, len(g[0])-1)]) for j in range(len(g[0]))] for i in range(len(g))]"
+          },
+          {
+            "id": "arc_09_crosshair_propagation_from_two",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[sum(g[i-1][j-1:j+2])//4 if 0<i<len(g)-1 and 0<j<len(g[0])-1 else g[i][j] for j in range(1, len(g[0])-1)] for i in range(1, len(g)-1)]"
+          },
+          {
+            "id": "arc_10_transpose_plus_color_swap",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [[g[j][i] for j in range(len(g))] for i in range(len(g[0]))]"
+          },
+          {
+            "id": "arc_11_row_nonzero_count_bar",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 2,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    m = max(max(row) for row in g)\n    return [[5 if m > 4 else m+1] * len(g[0]) for _ in g]"
+          },
+          {
+            "id": "arc_12_conditional_row_reverse_marker8",
+            "task_type": "arc_grid",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "def transform(g):\n    return [row[1:] + row[:1] for row in g]"
+          },
+          {
+            "id": "csp_13_alldiff_horn_schedule",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 2, 'b': 1, 'c': 3, 'd': 4}"
+          },
+          {
+            "id": "csp_14_modular_parity_witness",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 0,
+            "train_exact": true,
+            "test_success": true,
+            "oracle_pass_in_pool": true,
+            "extracted": "{'a': 2, 'b': 3, 'c': 1, 'd': 4}"
+          },
+          {
+            "id": "csp_15_pigeonhole_latin_row",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 1,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 1, 'b': 2, 'c': 4, 'd': 3}"
+          },
+          {
+            "id": "csp_16_transitive_implication_sat",
+            "task_type": "csp_sat",
+            "selected_ray_or_sample": 3,
+            "train_exact": false,
+            "test_success": false,
+            "oracle_pass_in_pool": false,
+            "extracted": "{'a': 1, 'b': 3, 'c': 4, 'd': 1}"
+          }
+        ]
+      }
+    },
+    "executive_band_layers": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "geodesic_4ray_lowdin_orth_errors": {
+      "layer_20": 0.0,
+      "layer_21": 0.0,
+      "layer_22": 0.0,
+      "layer_23": 0.0
+    }
+  }
+}

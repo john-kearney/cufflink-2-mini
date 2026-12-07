@@ -1,0 +1,6 @@
+[build]
+  command = "python3 -m eccs_wiki.export_static_site --out dist_site"
+  publish = "dist_site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"

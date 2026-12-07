@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 -m eccs_wiki.export_static_site --out dist_site",
+  "outputDirectory": "dist_site",
+  "cleanUrls": true
+}

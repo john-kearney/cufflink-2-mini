@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cufflink-plato"
-version = "1.0.0"
-description = "Cufflink-3 & ECCS: Self-Modulating Proprioceptive Transformer and Universal Executive Control Coordinate System."
+version = "4.0.0"
+description = "Cufflink-3 & ECCS v4.0: Self-Modulating Proprioceptive Transformer, SO(d) Geodesic Dark-Matter Telescope, Cold-Weight Autopsy, Cross-Species SwiGLU Organ Surgery, and Kepler Neuro-Symbolic Law Discovery."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -33,6 +33,7 @@ hf = [
 dev = [
     "pytest>=8.0.0",
     "matplotlib>=3.8.0",
+    "Pillow>=10.0.0",
 ]
 
 [project.scripts]
@@ -43,10 +44,15 @@ cufflink-skill-router = "plato_loop.skill_router:main"
 cufflink-wgit = "plato_loop.weight_clubhouse:main"
 cufflink-unbake = "plato_loop.weight_decompiler:main"
 cufflink-lock = "plato_loop.capability_lease:main"
+cufflink-dark-matter = "plato_loop.geodesic_dark_matter:main"
+cufflink-autopsy = "plato_loop.weight_autopsy:main"
+cufflink-transplant = "plato_loop.organ_surgery:main"
+cufflink-kepler = "plato_loop.symbolic_kepler:main"
 cufflink-wiki = "eccs_wiki.server:main"
+cufflink-export-wiki = "eccs_wiki.export_static_site:main"
 
 [tool.setuptools.packages.find]
 include = ["plato_loop*", "eccs_wiki*"]
 
 [tool.setuptools.package-data]
-eccs_wiki = ["static/*"]
+eccs_wiki = ["static/*", "static/brand/*"]

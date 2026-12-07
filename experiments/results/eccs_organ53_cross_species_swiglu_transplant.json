@@ -1,0 +1,567 @@
+{
+  "experiment": "53_cross_species_swiglu_organ_transplantation",
+  "title": "Cross-Species Nonlinear Organ Surgery: Cutting Complete (w_gate, w_up, w_down) SwiGLU Circuits Out of DeepSeek-R1-Distill-Qwen-7B (d=3584) and Suturing Them Into Llama-3.1-8B (d=4096) With 0 Training",
+  "mode": "live_gpu",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "compute_capability": "sm_75",
+    "vram_total_gib": 14.56,
+    "stage1_peak_vram_gib": 5.55,
+    "stage2_peak_vram_gib": 7.09,
+    "compute_dtype": "float16",
+    "stage1_elapsed_sec": 252.07,
+    "stage2_elapsed_sec": 693.08,
+    "total_elapsed_sec": 946.6
+  },
+  "species_pair": {
+    "donor_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "donor_d_model": 3584,
+    "donor_d_ff": 18944,
+    "donor_num_layers": 28,
+    "donor_exec_layers": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "recipient_repo": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "recipient_d_model": 4096,
+    "recipient_d_ff": 14336,
+    "recipient_num_layers": 32,
+    "recipient_exec_layers": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "k_transplanted_neurons_per_layer": 256,
+    "extra_parameters_added": 0,
+    "runtime_hooks_added": 0,
+    "slot_backup_total_mib": 24.0
+  },
+  "donor_organ_selection_by_layer": {
+    "L19": {
+      "k_selected": 256,
+      "verbose_penalty": 0.65,
+      "mean_selected_leverage": -0.029234,
+      "mean_population_leverage": -0.562707,
+      "mean_selected_good_norm": 0.048409,
+      "mean_selected_verbose_norm": 0.020198,
+      "mean_selected_good_to_verbose_ratio": 2.396712,
+      "mean_population_good_to_verbose_ratio": 1.642724,
+      "top_8_neuron_indices": [
+        8257,
+        10718,
+        3528,
+        11559,
+        8867,
+        17276,
+        5067,
+        9575
+      ]
+    },
+    "L20": {
+      "k_selected": 256,
+      "verbose_penalty": 0.65,
+      "mean_selected_leverage": -0.033995,
+      "mean_population_leverage": -0.583943,
+      "mean_selected_good_norm": 0.04312,
+      "mean_selected_verbose_norm": 0.019443,
+      "mean_selected_good_to_verbose_ratio": 2.217775,
+      "mean_population_good_to_verbose_ratio": 1.732392,
+      "top_8_neuron_indices": [
+        10592,
+        7517,
+        6702,
+        10097,
+        16948,
+        10300,
+        7015,
+        8416
+      ]
+    },
+    "L21": {
+      "k_selected": 256,
+      "verbose_penalty": 0.65,
+      "mean_selected_leverage": -0.039594,
+      "mean_population_leverage": -0.588705,
+      "mean_selected_good_norm": 0.044808,
+      "mean_selected_verbose_norm": 0.016791,
+      "mean_selected_good_to_verbose_ratio": 2.668599,
+      "mean_population_good_to_verbose_ratio": 1.647394,
+      "top_8_neuron_indices": [
+        13619,
+        16196,
+        18578,
+        16206,
+        18726,
+        4744,
+        6621,
+        1625
+      ]
+    },
+    "L22": {
+      "k_selected": 256,
+      "verbose_penalty": 0.65,
+      "mean_selected_leverage": -0.048836,
+      "mean_population_leverage": -0.618529,
+      "mean_selected_good_norm": 0.04148,
+      "mean_selected_verbose_norm": 0.017839,
+      "mean_selected_good_to_verbose_ratio": 2.325274,
+      "mean_population_good_to_verbose_ratio": 1.551681,
+      "top_8_neuron_indices": [
+        12863,
+        9214,
+        3238,
+        11900,
+        5886,
+        15019,
+        4326,
+        13315
+      ]
+    }
+  },
+  "recipient_dormant_slots_by_layer": {
+    "L22": {
+      "k_slots": 256,
+      "displaced_energy_fraction": 0.008352,
+      "displaced_energy_pct": 0.8352,
+      "mean_selected_impact": 0.010242,
+      "median_population_impact": 0.019321,
+      "first_8_slot_indices": [
+        3011,
+        9474,
+        5344,
+        888,
+        306,
+        6093,
+        12106,
+        5567
+      ]
+    },
+    "L23": {
+      "k_slots": 256,
+      "displaced_energy_fraction": 0.008655,
+      "displaced_energy_pct": 0.8655,
+      "mean_selected_impact": 0.010284,
+      "median_population_impact": 0.018608,
+      "first_8_slot_indices": [
+        55,
+        13948,
+        13946,
+        3617,
+        34,
+        5671,
+        7666,
+        10792
+      ]
+    },
+    "L24": {
+      "k_slots": 256,
+      "displaced_energy_fraction": 0.00881,
+      "displaced_energy_pct": 0.881,
+      "mean_selected_impact": 0.010686,
+      "median_population_impact": 0.018829,
+      "first_8_slot_indices": [
+        6521,
+        5665,
+        3843,
+        5633,
+        8901,
+        6154,
+        11547,
+        5195
+      ]
+    },
+    "L25": {
+      "k_slots": 256,
+      "displaced_energy_fraction": 0.00865,
+      "displaced_energy_pct": 0.865,
+      "mean_selected_impact": 0.011198,
+      "median_population_impact": 0.019855,
+      "first_8_slot_indices": [
+        4063,
+        10773,
+        11427,
+        8384,
+        11433,
+        1479,
+        9309,
+        14051
+      ]
+    }
+  },
+  "stiefel_bridges_by_layer_pair": {
+    "qwen_L19_to_llama_L22": {
+      "d_donor": 3584,
+      "d_recipient": 4096,
+      "s_in": 0.770582,
+      "s_out": 0.081749,
+      "in_stiefel_orthogonality_err": 2.056e-06,
+      "out_stiefel_orthogonality_err": 2.02e-06,
+      "in_alignment_cosine": 0.914935,
+      "out_alignment_cosine": 0.887784
+    },
+    "qwen_L20_to_llama_L23": {
+      "d_donor": 3584,
+      "d_recipient": 4096,
+      "s_in": 0.709132,
+      "s_out": 0.032622,
+      "in_stiefel_orthogonality_err": 2.028e-06,
+      "out_stiefel_orthogonality_err": 2.019e-06,
+      "in_alignment_cosine": 0.912384,
+      "out_alignment_cosine": 0.752693
+    },
+    "qwen_L21_to_llama_L24": {
+      "d_donor": 3584,
+      "d_recipient": 4096,
+      "s_in": 0.628411,
+      "s_out": 0.049541,
+      "in_stiefel_orthogonality_err": 2.051e-06,
+      "out_stiefel_orthogonality_err": 2.043e-06,
+      "in_alignment_cosine": 0.919289,
+      "out_alignment_cosine": 0.896016
+    },
+    "qwen_L22_to_llama_L25": {
+      "d_donor": 3584,
+      "d_recipient": 4096,
+      "s_in": 0.555958,
+      "s_out": 0.035354,
+      "in_stiefel_orthogonality_err": 2.048e-06,
+      "out_stiefel_orthogonality_err": 2.015e-06,
+      "in_alignment_cosine": 0.920352,
+      "out_alignment_cosine": 0.856413
+    }
+  },
+  "heldout_silu_commutation": {
+    "mean_silu_pearson_r_aligned": 0.772149,
+    "mean_silu_pearson_r_naive_unaligned": 0.020286,
+    "by_layer_pair": {
+      "qwen_L19_to_llama_L22": {
+        "aligned_triple_procrustes": {
+          "silu_gate_pearson_r": 0.757445,
+          "per_neuron_silu_pearson_r": 0.412422,
+          "swiglu_unit_pearson_r": 0.682302,
+          "silu_relative_l2_err": 0.681334,
+          "swiglu_relative_l2_err": 0.777112
+        },
+        "naive_zero_pad_unaligned": {
+          "silu_gate_pearson_r": 0.00362,
+          "per_neuron_silu_pearson_r": 0.016704,
+          "swiglu_unit_pearson_r": -0.026608,
+          "silu_relative_l2_err": 1.368782,
+          "swiglu_relative_l2_err": 1.176923
+        }
+      },
+      "qwen_L20_to_llama_L23": {
+        "aligned_triple_procrustes": {
+          "silu_gate_pearson_r": 0.774565,
+          "per_neuron_silu_pearson_r": 0.405609,
+          "swiglu_unit_pearson_r": 0.688342,
+          "silu_relative_l2_err": 0.661185,
+          "swiglu_relative_l2_err": 0.725926
+        },
+        "naive_zero_pad_unaligned": {
+          "silu_gate_pearson_r": 0.039584,
+          "per_neuron_silu_pearson_r": 0.000797,
+          "swiglu_unit_pearson_r": 0.053775,
+          "silu_relative_l2_err": 1.321688,
+          "swiglu_relative_l2_err": 1.082863
+        }
+      },
+      "qwen_L21_to_llama_L24": {
+        "aligned_triple_procrustes": {
+          "silu_gate_pearson_r": 0.766319,
+          "per_neuron_silu_pearson_r": 0.410529,
+          "swiglu_unit_pearson_r": 0.639845,
+          "silu_relative_l2_err": 0.662359,
+          "swiglu_relative_l2_err": 0.777171
+        },
+        "naive_zero_pad_unaligned": {
+          "silu_gate_pearson_r": -0.001337,
+          "per_neuron_silu_pearson_r": -3.4e-05,
+          "swiglu_unit_pearson_r": 0.024589,
+          "silu_relative_l2_err": 1.357661,
+          "swiglu_relative_l2_err": 1.116506
+        }
+      },
+      "qwen_L22_to_llama_L25": {
+        "aligned_triple_procrustes": {
+          "silu_gate_pearson_r": 0.790267,
+          "per_neuron_silu_pearson_r": 0.365542,
+          "swiglu_unit_pearson_r": 0.682274,
+          "silu_relative_l2_err": 0.627665,
+          "swiglu_relative_l2_err": 0.759395
+        },
+        "naive_zero_pad_unaligned": {
+          "silu_gate_pearson_r": 0.039279,
+          "per_neuron_silu_pearson_r": 0.007177,
+          "swiglu_unit_pearson_r": 0.001929,
+          "silu_relative_l2_err": 1.398785,
+          "swiglu_relative_l2_err": 1.205225
+        }
+      }
+    }
+  },
+  "suture_calibration": {
+    "analytical_init": {
+      "beta_graft": 1.170486,
+      "achieved_rel_norm": 0.055,
+      "max_rel_norm_bound": 0.085,
+      "achieved_kl_nats": 0.0,
+      "rmsnorm_attenuation_factor": 0.998491
+    },
+    "calibrated_beta_graft": 1.170486,
+    "live_neutral_rel_norm": 0.034758,
+    "max_rel_norm_bound": 0.085,
+    "live_neutral_kl_nats": 0.000502
+  },
+  "headline_summary": {
+    "stock_acc_48": 0.6875,
+    "cufflink_organ_acc_48": 0.7083,
+    "organ_vs_stock_acc_delta_pp": 2.08,
+    "organ_vs_naive_splice_acc_delta_pp": 2.08,
+    "organ_vs_wdown_only_acc_delta_pp": 2.08,
+    "organ_vs_random_triples_acc_delta_pp": 2.08,
+    "organ_wiki_perplexity_delta_pct": 0.3625
+  },
+  "conditions_5": {
+    "1_stock_llama3_1_8b": {
+      "wiki_tech_perplexity_16": 33.3782,
+      "gsm8k_acc_16": 0.75,
+      "gsm8k_correct": 12,
+      "arc_challenge_acc_16": 0.75,
+      "arc_challenge_correct": 12,
+      "humaneval_exec_acc_16": 0.5625,
+      "humaneval_exec_correct": 9,
+      "overall_benchmark_acc_48": 0.6875,
+      "overall_benchmark_correct_48": 33,
+      "mean_generated_tokens": 113.69,
+      "eval_elapsed_sec": 55.33,
+      "wiki_perplexity_delta_pct": 0.0
+    },
+    "2_naive_unaligned_neuron_splice": {
+      "wiki_tech_perplexity_16": 33.5849,
+      "gsm8k_acc_16": 0.75,
+      "gsm8k_correct": 12,
+      "arc_challenge_acc_16": 0.75,
+      "arc_challenge_correct": 12,
+      "humaneval_exec_acc_16": 0.5625,
+      "humaneval_exec_correct": 9,
+      "overall_benchmark_acc_48": 0.6875,
+      "overall_benchmark_correct_48": 33,
+      "mean_generated_tokens": 114.81,
+      "eval_elapsed_sec": 55.41,
+      "wiki_perplexity_delta_pct": 0.6193
+    },
+    "3_w_down_only_unmatched_gates": {
+      "wiki_tech_perplexity_16": 33.5174,
+      "gsm8k_acc_16": 0.75,
+      "gsm8k_correct": 12,
+      "arc_challenge_acc_16": 0.75,
+      "arc_challenge_correct": 12,
+      "humaneval_exec_acc_16": 0.5625,
+      "humaneval_exec_correct": 9,
+      "overall_benchmark_acc_48": 0.6875,
+      "overall_benchmark_correct_48": 33,
+      "mean_generated_tokens": 114.92,
+      "eval_elapsed_sec": 55.11,
+      "wiki_perplexity_delta_pct": 0.417
+    },
+    "4_random_256_triple_graft": {
+      "wiki_tech_perplexity_16": 33.52,
+      "gsm8k_acc_16": 0.75,
+      "gsm8k_correct": 12,
+      "arc_challenge_acc_16": 0.8125,
+      "arc_challenge_correct": 13,
+      "humaneval_exec_acc_16": 0.5,
+      "humaneval_exec_correct": 8,
+      "overall_benchmark_acc_48": 0.6875,
+      "overall_benchmark_correct_48": 33,
+      "mean_generated_tokens": 112.85,
+      "eval_elapsed_sec": 55.36,
+      "wiki_perplexity_delta_pct": 0.4248
+    },
+    "5_cufflink_r1_organ_256_triple_graft": {
+      "wiki_tech_perplexity_16": 33.4992,
+      "gsm8k_acc_16": 0.75,
+      "gsm8k_correct": 12,
+      "arc_challenge_acc_16": 0.8125,
+      "arc_challenge_correct": 13,
+      "humaneval_exec_acc_16": 0.5625,
+      "humaneval_exec_correct": 9,
+      "overall_benchmark_acc_48": 0.7083,
+      "overall_benchmark_correct_48": 34,
+      "mean_generated_tokens": 113.19,
+      "eval_elapsed_sec": 55.2,
+      "wiki_perplexity_delta_pct": 0.3625
+    }
+  },
+  "dry_run_audit": {
+    "experiment": "53_cross_species_swiglu_organ_transplantation",
+    "mode": "dry_run_cpu_verified",
+    "elapsed_sec": 0.1286,
+    "counts": {
+      "calibration_prompts_80": 80,
+      "heldout_silu_probes_16": 16,
+      "neutral_suture_anchors_16": 16,
+      "wiki_tech_perplexity_16": 16,
+      "gsm8k_16": 16,
+      "arc_challenge_16": 16,
+      "humaneval_exec_16": 16,
+      "total_public_benchmark_items": 48,
+      "conditions_5": [
+        "1_stock_llama3_1_8b",
+        "2_naive_unaligned_neuron_splice",
+        "3_w_down_only_unmatched_gates",
+        "4_random_256_triple_graft",
+        "5_cufflink_r1_organ_256_triple_graft"
+      ]
+    },
+    "donor_spec": {
+      "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "d_model": 3584,
+      "d_ff": 18944,
+      "exec_layers": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "k_neurons": 256
+    },
+    "recipient_spec": {
+      "repo": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+      "d_model": 4096,
+      "d_ff": 14336,
+      "exec_layers": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "k_slots": 256
+    },
+    "synthetic_organ_transplant_verification": {
+      "demo": "cufflink_cross_species_swiglu_organ_surgery",
+      "dimensions": {
+        "d_donor": 64,
+        "d_ff_donor": 256,
+        "d_recipient": 96,
+        "d_ff_recipient": 192,
+        "k_transplanted_neurons": 24,
+        "extra_parameters_added": 0,
+        "runtime_hooks_added": 0
+      },
+      "stiefel_bridge": {
+        "d_donor": 64,
+        "d_recipient": 96,
+        "s_in": 0.62,
+        "s_out": 1.35,
+        "in_stiefel_orthogonality_err": 2.162e-15,
+        "out_stiefel_orthogonality_err": 2.11e-15,
+        "in_alignment_cosine": 1.0,
+        "out_alignment_cosine": 1.0
+      },
+      "donor_organ_selection": {
+        "k_selected": 24,
+        "verbose_penalty": 0.65,
+        "mean_selected_leverage": 2.053337,
+        "mean_population_leverage": 0.129779,
+        "mean_selected_good_norm": 0.924554,
+        "mean_selected_verbose_norm": 0.0,
+        "mean_selected_good_to_verbose_ratio": 924553.871155,
+        "mean_population_good_to_verbose_ratio": 1.287839,
+        "top_8_neuron_indices": [
+          23,
+          15,
+          7,
+          18,
+          10,
+          2,
+          5,
+          21
+        ],
+        "ground_truth_organ_recall": 1.0,
+        "verbose_bloat_contamination": 0.0
+      },
+      "recipient_dormant_slots": {
+        "k_slots": 24,
+        "displaced_energy_fraction": 0.0,
+        "displaced_energy_pct": 0.0,
+        "mean_selected_impact": 1e-06,
+        "median_population_impact": 0.516196,
+        "first_8_slot_indices": [
+          172,
+          161,
+          166,
+          181,
+          180,
+          191,
+          170,
+          169
+        ]
+      },
+      "suture_calibration": {
+        "beta_graft": 1.0,
+        "achieved_rel_norm": 0.0,
+        "max_rel_norm_bound": 0.085,
+        "achieved_kl_nats": 0.0,
+        "rmsnorm_attenuation_factor": 1.0
+      },
+      "heldout_silu_commutation": {
+        "aligned_triple_procrustes": {
+          "silu_gate_pearson_r": 1.0,
+          "per_neuron_silu_pearson_r": 1.0,
+          "swiglu_unit_pearson_r": 1.0,
+          "silu_relative_l2_err": 0.0,
+          "swiglu_relative_l2_err": 0.0
+        },
+        "naive_zero_pad_unaligned": {
+          "silu_gate_pearson_r": -0.047875,
+          "per_neuron_silu_pearson_r": -0.079096,
+          "swiglu_unit_pearson_r": 0.171808,
+          "silu_relative_l2_err": 1.0115,
+          "swiglu_relative_l2_err": 0.990492
+        }
+      },
+      "conditions": {
+        "1_stock_recipient": {
+          "silent_verify_gain": 0.0,
+          "verbose_bloat_norm": 0.0,
+          "ideal_organ_cosine": 0.0,
+          "neutral_perplexity": 14.19944,
+          "perplexity_delta_pct": 0.0
+        },
+        "2_naive_unaligned_neuron_splice": {
+          "silent_verify_gain": 0.272478,
+          "verbose_bloat_norm": 0.205679,
+          "ideal_organ_cosine": -0.118044,
+          "neutral_perplexity": 14.328209,
+          "perplexity_delta_pct": 0.9069
+        },
+        "3_w_down_only_unmatched_gates": {
+          "silent_verify_gain": 0.00051,
+          "verbose_bloat_norm": 3e-06,
+          "ideal_organ_cosine": -0.1397,
+          "neutral_perplexity": 14.199501,
+          "perplexity_delta_pct": 0.0004
+        },
+        "4_random_triple_graft": {
+          "silent_verify_gain": 0.771786,
+          "verbose_bloat_norm": 0.375102,
+          "ideal_organ_cosine": 0.158747,
+          "neutral_perplexity": 14.309511,
+          "perplexity_delta_pct": 0.7752
+        },
+        "5_cufflink_organ_triple_graft": {
+          "silent_verify_gain": 54.102528,
+          "verbose_bloat_norm": 4e-06,
+          "ideal_organ_cosine": 1.0,
+          "neutral_perplexity": 14.19944,
+          "perplexity_delta_pct": -0.0
+        }
+      }
+    }
+  }
+}

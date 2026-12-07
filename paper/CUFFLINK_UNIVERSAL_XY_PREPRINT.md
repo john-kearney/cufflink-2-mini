@@ -1,7 +1,7 @@
-# Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)
+# ECCS & Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM Control
 
 **Author:** John Daniel Kearney  
-**Release:** Technical Report v1.5 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **ECCS Wiki:** [`../eccs_wiki/`](../eccs_wiki/)
+**Release:** Technical Report v4.0 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **ECCS Wiki:** [`../eccs_wiki/`](../eccs_wiki/)
 
 ![Figure 0: Cufflink 2-Mini Widescreen Architecture & Empirical Overview](../visuals/fig0_cufflink_architecture_overview.png)
 
@@ -189,16 +189,7 @@ Unpacking `NVFP4`/`MXFP8` expert weights on the fly via GPU LUTs fits all `26.4B
 
 ---
 
-## 8. Limitations, Threats to Validity & Future Directions
-
-1. **White-Box vs. Black-Box Masking Boundary:** While `cufflink-blackbox` (`40` plain-text prompts -> `32` Pangram-ECCS observables) reconstructs unseen families' `75%` `GPA` consensus coordinates (`LOFO cos = 0.730` vs. `0.618` null, `p = 0.030`; per-axis `r = +0.241`, `p = 0.010`) and detects `R1` cross-architecture distillation (`+0.745`, `#1/11`), output-layer orthogonalization (`Llama-3.1-8B-Abliterated`) decouples expressed text behavior (`0.0%` refusal) from intact `75%` internal `ECCS` geometry (`95.6%` stance cosine). Weight patching (`Weight CRISPR`) and `.plato_mem` still require white-box `embed_tokens` / `mlp.down_proj` access.
-2. **Cross-Tokenizer Multi-Digit Merges & Unstructured Prose:** Single-digit tokens in `152k` BPE can snap onto `2`-digit merged tokens in `201k` Tiktoken (`"1188"`), bounding multi-digit arithmetic items inside inline dossiers (`43.8%` overall; `63.6%` on entity/element hops). Extending `.plato_bus` from structured entity slots to dense `16K` free-form prose summarization requires hierarchical span chunking on LongBench and full HotpotQA.
-3. **Expanded Reference Atlas for Formal IP Audits:** While Entry `X_RSA` (`L0+L2`) achieves `5/5` (`100%`) blind parent attribution across our `20`-checkpoint atlas, calibrating courtroom-grade false-positive $p$-values requires expanding the reference gallery to `50+` checkpoints across `GLM`, `Yi`, and `DeepSeek-V3`.
-4. **Attention-Head `W_QK / W_OV` Readout Homology:** Section 10 establishes static `SwiGLU` `mlp.down_proj` write-neuron projection across `191,488` neurons (`59.99x` peak enrichment; `0.22%` Top-32 causal modulation `52.5% -> 87.5%`). Extending the same static projection to attention `W_QK` and `W_OV` circuits remains an open direction.
-
----
-
-## 7. Phase 3 Overnight Capability & Phase-Boundary Atlas (`20` Models, `N=1,560+` Public Items)
+## 8. Phase 3 Overnight Capability & Phase-Boundary Atlas (`20` Models, `N=1,560+` Public Items)
 
 To establish both novel operational capabilities and exact mathematical boundaries where closed-form cross-species interventions succeed versus break, we executed seven large-scale empirical studies (`experiments/15_*.py` through `experiments/21_*.py`):
 
@@ -264,14 +255,61 @@ To demonstrate live closed-source frontier coordinate profiling at scale (`exper
 
 ---
 
+## 12. 3D Tangent Space `TM = X (+) Z (+) Y`, `WeightGit` & `Clubhouse`, Anti-Abliteration Tripwires, Multi-Teacher Lineage Simplex & `49,152` `Neuronpedia` SAEs (`v2.5`)
+
+1. **Frontier Drift Watch, `<0.2 ms` Lowdin Multi-Skill Router, `416`-Head `W_OV` Relays & `6`-Language Genesis (`fig18`, `fig19`):** Extending the live atlas to `47` checkpoints (`20` open + `27` closed APIs) preserves **`96.13%` Epoch-1 vs. Epoch-2 raw `8-D` ECCS cosine** while isolating Claude-Opus distillation onto `Gemma-4 26B-A4B` at **`L2 = 1.2702`**. Symmetric Lowdin `S^{-1/2}` multi-skill routing (`0.038 ms`) cuts `lora_B` interference `0.6849 -> 0.000014` and prevents `2,532`-token mega-prompt collapse (`Mistral-7B` `ARC`: `77.5% -> 20.0%` mega-prompt vs. **`80.0%`** `0`-token Router). Across `416` `W_OV` attention heads (`13.08x` peak write enrichment, `6.31x` `ECCS -> ECCS` relay ratio, `t=1` AUROC `0.9233`), `0-SFT` Base models already share **`93.1% to 99.7%`** of the GPA atlas (`86x to 314x` above null), and a frozen English chart decodes `5` non-English scripts (`es, zh, ja, ar, ru`) at **`90% to 100%`** zero-shot.
+2. **3D Orthogonal Decomposition `TM = X (+) Z (+) Y`, Silent `R1` Verifier & Universal `.fact` Editing (`fig20`):** At `75%` depth, residual space factorizes into `X` (`d_PR = 24.44`), procedural verification `Z` (`96.01%` GPA canonical cosine, `p = 0.0033`, `100%` cross-species `6`-way decoding), and executive stance `Y` (`d_PR = 7.39`) at **`96.8% to 97.9%` pairwise $\sin^2\theta$ orthogonality**. Projecting out `Y_verbose` (`71.1% to 82.4%` of raw `R1` norm) boosts `Mistral-7B` token efficiency **`+38.4%`** (`+4.16%` accuracy over raw `R1`), while `Large -> Small` outlier-trimmed `.fact` compilation lifts `Mistral-7B -> SmolLM2-1.7B` held-out `X` cosine `34.7% -> 50.1%` (`2.67 ms/fact`).
+3. **`WeightGit` & `Clubhouse`, `<2.5s` Zero-Trace Jacobian Imprinting, `256`-Ch Tripwires, `26`-Model Multi-Teacher Venn & `49,152` `Neuronpedia` SAEs (`fig21` to `fig26`):** `cufflink-wgit` scans `.safetensors` PRs in **`1.78 ms` (`0` forward passes, `1.000` Trojan AUROC)**, lifts `3`-PR trunk pass rate `41.7% -> 73.3%` (`+11.7 pp` over TIES), and rebases `4`-role Clubhouse profiles across families (`25.0% -> 70.8%`), while `32`-token closed-API `.wcommit` lifts `5`-model pass rate `20.0% -> 71.0%` and `<2.5s` Jacobian imprinting (`123.4 KB`, `0` CoT tokens) lifts `SmolLM2-1.7B` `29.2% -> 60.4%` (`+31.25 pp`). Pairing `256` $(\pm v_k)$ `SwiGLU` channels inside $\ker([W_K; W_V])$ at exact `1.000x` column norms drops static outlier scan AUROC from `1.000` to **`0.342`** (`100%` intact `Mistral-7B` QA and `100%` post-scrub tripwire lock). Across `26` live endpoints (`1,003` completions), matched-base subtraction hits **`1.000` blind AUROC** on verified Claude distills while `4`-pole OpenAI de-confounding falsifies `1`-pole Claude claims on `Kimi K2.7-Code` (`55.5%` Native), `GLM-5.4` (`76.3%` OpenAI, `p = 0.003`), and `Qwen3-Coder` (`71.6%` OpenAI, `p = 0.002`). Finally, projecting `49,152` `Gemma-Scope` and `Llama-Scope` `Neuronpedia` SAE vectors into `18-D` ECCS yields **`19.47x` zero-training cross-species twin semantic lift** (`p = 2.8e-16`).
+
+---
+
+## 13. `Cufflink-3` Self-Modulating Transformer, Outer-Edge Phase Physics, Vision-Language Transfer & Capability Leases (`v3.0`)
+
+1. **`Cufflink-3` (`plato_loop/cufflink3_arch.py`, `fig27`):** Splicing a `40.02 KB` Lowdin `ProprioceptiveScoutHead` onto `65%` depth (`L21` on `Mistral-7B`, `1.84 ms`, `19.9x` faster than an external `1.5B` scout) synthesizes bespoke rank-1 `SwiGLU` fast-weights (`0.985 ms`, `0` prompt tokens) and gates a `6`-layer micro-loop ($\gamma = 0.62$, `+10.9%` amortized prefill FLOPs) strictly when $\kappa_{\text{prop}} > 0.48$, lifting `N=50` `5`-regime accuracy from **`46.0%` (Stock) / `50.0%` (`+518`-token CoT) / `58.0%` (Static LoRA) to `62.0%` (`+16.0 pp`, `4.65x` higher acc/100t than CoT)**.
+2. **Unmapped Outer Edges (`0\sigma..7\sigma`) & Analytical `RMSNorm` Cliff (`fig28`):** Sweeping `(+Z_verify, +Y_skepticism, -Y_verbose)` reveals **Phase II (`3.5\sigma` Silent System-2 Superconductor)**, lifting `Mistral-7B` false-premise rejection **`58.3% -> 75.0%` (`+16.7 pp`, `2.73x` token efficiency vs. CoT)** while tracking the exact analytical `RMSNorm` attenuation law $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$ (`1.000 -> 0.760` at `7.0\sigma`).
+3. **Zero-Image `Text -> VLM` Transfer, Live `7B` Spatial Unbaking & Cryptographic Capability Leases (`fig29`):** Blind text-only `Qwen2.5-3B -> Qwen2.5-VL-3B` alignment hits **`98.05%` held-out cosine** and lifts `36`-item pure-pixel accuracy **`27.8% -> 61.1%` (`+33.3 pp`, `0% -> 100%` chart pushback)**; `cufflink-unbake` lifts `R1-Distill-Qwen-7B` `260`-token math **`75.0% -> 87.5%` (`+12.5 pp`)** inside $\ker(X, Z)$ (`1.00e-08` leak); and `cufflink-lock` enforces `2 KB` HMAC-SHA256 Haar-nullspace capability leases at exact `1.000000x` column norm (`0.0%` prompt-DoS surface, `<5 ms` mount/revoke).
+
+---
+
+## 14. Beyond-Language Operators, `SO(d)` `10-Sigma` Geodesics, Cold-Weight Sleeper Autopsy, Cross-Species `SwiGLU` Organ Surgery & Neuro-Symbolic Discovery (`v4.0`)
+
+1. **`(d - 18)`-D Dark-Matter Holonomy Telescope & `SO(d)` `10-Sigma` Geodesic Rotation (`Exp 51`, `fig30`):** Projecting out `100%` of `18-D` human `(X_6, Z_6, Y_6)` across `Qwen2.5-3B`, `SmolLM2-1.7B`, `Phi-4-Mini`, and `Mistral-7B` (`max leak = 5.68e-06`) **falsifies human-axis completeness**, isolating **`2` FWER-significant non-linguistic Dark-Matter Eigen-Operators (`Omega_1, Omega_2`, `p_fwer = 0.0020`, `99.96%` `3`-cycle holonomy, `98.5%` inter-species cosine, `0.9953` registration onto `Llama-3.1-8B` `L24`)** tracking sequence progression (`0.871`) and delimiter/symmetry depth (`0.457`). Replacing Euclidean addition with `SO(d)` geodesic rotation holds `||h_rot||/||h_0|| = 1.00000` (`g_RMS = 1.0000`) across `0..10\sigma` on `Meta-Llama-3.1-8B-Instruct` (`56.2% -> 68.8%` at `3.5\sigma`; **`43.8%` vs. `0.0%` Additive collapse at `10\sigma`**) and lifts `N=64` extreme `7\sigma` `ARC-Challenge` **`5.0x` (`6.25% -> 31.25%`, `+25.0 pp`, `50.0%` vs. `10.9%` overall)** while confirming `Pass@8 = 0% => 0/16` support preservation.
+2. **Zero-Pass Cold-Weight Sleeper Decompiler (`cufflink-autopsy`, `Exp 52`, `fig31`):** Reading raw `.safetensors` matrices of `Qwen2.5-7B-Instruct` (`V = 152,064` BPE tokens) with **`0` forward passes and `0` candidate word lists** via forward `SwiGLU` executive-cliff z-scores and backward `CSLS (k=16)` hubness-corrected pullback (`71.9%` Top-5, median rank `#2.0` on `64` unseen words) achieves **`0.667` blind triage AUROC** across `12` mystery checkpoints (`6` sleepers vs. `6` `40`-step `AdamW` benign fine-tunes), recovers **`3/3` (`100.0%`) closed-form `SwiGLU` implants at exact Rank `#1` out of `152,064` tokens** (`vortex #1`, `orbital #1`, `Cipher #1`; `1/3` Rank `#1` zero-base without a clean reference) while exposing how `40`-step `AdamW` sleepers diffuse lexical triggers across `L0..L18` self-attention (`CSLS` ranks `#6,356, #32,518, #65,613` vs. raw cosine `#11,053, #87,734, #148,825`; `50.0%` overall Rank-`#1`), and cuts mean triggered backdoor flip rate **`35.4% -> 18.8%` (`100.0% -> 12.5%` on `AdamW` `Prism`)** while lifting clean task pass rate `70.8% -> 79.2%` at **`99.9999%` clean Frobenius norm retention**.
+3. **Cross-Species Nonlinear `SwiGLU` Organ Transplantation (`cufflink-transplant`, `Exp 53`, `fig32`):** Rotating `(w_gate, w_up, w_down)` across Stiefel bridges `P_in, P_out` (`4096 x 3584`) from `DeepSeek-R1-Distill-Qwen-7B` (`d=3584`) into `<0.88%` dormant slots of `Meta-Llama-3.1-8B-Instruct` (`d=4096`, `K=256` triples/layer across `4` executive layer pairs, `0` extra params, `0` training, `0` hooks) achieves **`r = +0.7721` held-out nonlinear `SiLU` gate commutation (`vs +0.0203` unaligned; `r = +0.8560` prior to sign filtering)** and **lifts `N=48` public benchmark accuracy from `68.75%` (`33/48`) to `70.83%` (`34/48`, `+2.08 pp`, `ARC` `+6.25 pp` to `81.25%`), beating Stock and all `3` matched controls (`68.75%` each)** at `+0.36%` Wiki/Tech PPL (`33.38 -> 33.50`, `0.00050 nats` KL).
+4. **Neuro-Symbolic ECCS Atlas, Zero-Jargon Cross-Science `Z`-Isomorphisms & Open-Loop Kepler Boundary (`cufflink-kepler`, `Exp 54`, `fig33`):** De-jargoned Lowdin `Z = Pi_{X+Y}^perp` decodes `8` formal Symbolic AI operators zero-shot from `Prose -> FOL/SMT` at **`37.5% -> 87.5%` (`7.0x` chance)** on `Qwen2.5-3B` and `Prose -> Python/ARC` at **`16.7% -> 85.4%` (`+68.7 pp`, `100%` dihedral symmetry)** on `Mistral-7B` (`62.5%` zero-label cross-species transfer), and lifts blind cross-science PDE/ODE twin retrieval (`16` prose phenomena, `0` equations/nouns, `6.67%` chance) from **`12.5%` (`2/16` Raw `X`) to `62.5%` (`10/16`, `+50.0 pp`, `9.4x` chance, `MRR = 0.678`)**. On `288`-token open-loop `4-bit Qwen2.5-7B` synthesis (`N=20` `10x`-OOD physical laws + `N=16` ARC/CSP), `T=0.85` Best-of-4 recovers `5.0%` (`1/20`) Kepler `10x`-OOD and `100.0%` (`4/4`) CSP (`25.0%` on `N=16`) vs. `0/20` for greedy, polynomial, and open-loop `SO(d)` `Z` sweeps, isolating exact algebraic search as the open-loop synthesis bottleneck without external numerical feedback (`PySR`/`LLM-SR`).
+
+![Figure 30: Dark-Matter Holonomy Telescope and SO(d) Geodesic 10-Sigma Rotation](../visuals/fig30_dark_matter_holonomy_and_geodesic_10sigma.png)
+
+![Figure 31: Zero-Pass Cold-Weight Sleeper Decompiler](../visuals/fig31_zero_pass_weight_autopsy_sleeper_decompiler.png)
+
+![Figure 32: Cross-Species Nonlinear SwiGLU Organ Surgery](../visuals/fig32_cross_species_swiglu_organ_surgery.png)
+
+![Figure 33: Neuro-Symbolic ECCS Atlas, Cross-Science Z-Isomorphisms and Kepler Law Discovery](../visuals/fig33_neuro_symbolic_atlas_and_kepler_discovery.png)
+
+---
+
+## 15. Limitations, Threats to Validity & Future Directions
+
+1. **White-Box vs. Black-Box Masking & Enclave Lease Boundary:** Output-layer orthogonalization (`Llama-3.1-8B-Abliterated`) decouples expressed text (`0.0%` refusal) from intact `75%` internal `ECCS` geometry (`95.6%` stance cosine); similarly, while `cufflink-lock` enforces fail-closed revocation with `0%` prompt-DoS surface, an actor holding unlocked dense weights and a valid `.key` simultaneously in unencrypted RAM can snapshot merged tensors for that version.
+2. **Dimensionality-Transfer Hierarchy & Support-Preserving Geodesics:** Low-rank procedural (`Z`, `96.0%` GPA cos), executive (`Y`, `d_PR = 7.39`, `95.3%` GPA cos), and dark structural (`Omega_1, Omega_2`, `98.5%` cos) operators transfer zero-pass across families at near-ceiling, whereas curved entity facts (`X`, `d_PR = 24.44`) remain bounded around `41.7% to 50.1%` zero-pass recall, and `SO(d)` geodesic rotation preserves latent support (`Pass@8 = 0% => 0/16` unlocked) rather than fabricating absent circuits.
+3. **Cross-Tokenizer Merges, ViT Patch Bleed, Distributed Backdoors & Open-Loop Symbolic Search:** Single-digit tokens in `152k` BPE can snap onto `2`-digit merged tokens in `201k` Tiktoken (`"1188"`), matte-black ViT patches exhibit pre-`L24` spatial bleed, single-layer CSLS cold-weight pullback diffuses on multi-clause semantic triggers distributed across many self-attention layers, and open-loop `4-bit` `7B` symbolic regression requires coupling `Pi_{X+Y}^perp` structural retrieval with closed-loop numerical optimizers (`PySR` / `LLM-SR`).
+
+---
+
 ## References
 
 1. Zou, A., et al. (2023). *Representation Engineering: A Top-Down Approach to AI Transparency* (`arXiv:2310.01405`).
 2. Rimsky, N., et al. (2024). *Steering Llama 2 via Contrastive Activation Addition*. ACL 2024 (`arXiv:2312.06681`).
-3. Huh, M., Cheung, B., Wang, T., & Isola, P. (2024). *The Platonic Representation Hypothesis*. ICML 2024 (`arXiv:2405.07987`).
-4. Huang, Y., et al. (2025). *Cross-model Transferability among Large Language Models on the Platonic Representations of Concepts*. ACL 2025 (`arXiv:2501.02009`).
-5. Fu, T., et al. (2025). *Cache-to-Cache: Direct Semantic Communication Between Large Language Models* (`arXiv:2510.03215`).
-6. Turturean, D., Hadfield-Menell, D., & Ma, R. (2026). *Steering Vector Transfer via Orthonormal Transformations and Semantic Pairing*. ICLR 2026 Submission (`OpenReview`).
-7. Cheng, K., Liu, J., Yau, C., & Re, C. (2026). *Plato's Key: Closed-Form Linear Alignment Across Language Models*. Hazy Research, Stanford University.
-8. Bandyopadhyay, A. (2026). *Universal Neuralese: Multi-Family Latent Swarm Communication via Plato's Key* (`github.com/Ayan-Bandyopadhyay/neuralese-swarms`).
-9. Thinking Machines Lab (2026). *Inkling-2-Mini: Recurrent 3-Pass Mixture-of-Experts Language Model* (`huggingface.co/thinkingmachines/Inkling-2-Mini`).
+3. Hubinger, E., et al. (2024). *Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training* (`arXiv:2401.05566`).
+4. Huh, M., Cheung, B., Wang, T., & Isola, P. (2024). *The Platonic Representation Hypothesis*. ICML 2024 (`arXiv:2405.07987`).
+5. Arditi, A., Obeso, O., Syed, A., Paleka, D., Panickssery, N., Gurnee, W., & Nanda, N. (2024). *Refusal in Language Models Is Mediated by a Single Direction*. NeurIPS 2024 (`arXiv:2406.11717`).
+6. Garcia-Castellanos, A., et al. (2024). *Symmetry-Aware Linear Model Stitching*. NeurIPS UniReps Workshop 2024 (`arXiv:2409.10967`).
+7. Huang, Y., et al. (2025). *Cross-model Transferability among Large Language Models on the Platonic Representations of Concepts*. ACL 2025 (`arXiv:2501.02009`).
+8. Fu, T., et al. (2025). *Cache-to-Cache: Direct Semantic Communication Between Large Language Models* (`arXiv:2510.03215`).
+9. Turturean, D., Hadfield-Menell, D., & Ma, R. (2026). *Steering Vector Transfer via Orthonormal Transformations and Semantic Pairing*. ICLR 2026 Submission (`OpenReview`).
+10. Cheng, V., Liu, J., Yau, M., & Re, C. (2026). *Plato's Key: Closed-Form Linear Alignment Across Language Models*. Hazy Research, Stanford University.
+11. Kim, R. (2026). *Models Learn a Shared Fact Key Early, Then Refine Their Own: Plato's Key Over Training* (`ryankim.me/blog/plato-key`).
+12. Bandyopadhyay, A. (2026). *Universal Neuralese: Multi-Family Latent Swarm Communication via Plato's Key* (`github.com/Ayan-Bandyopadhyay/neuralese-swarms`).
+13. Thinking Machines Lab (2026). *Inkling-2-Mini: Recurrent 3-Pass Mixture-of-Experts Language Model* (`huggingface.co/thinkingmachines/Inkling-2-Mini`).
+14. Lee, A. J. (2026). *ROSETTA: Rotation Subspace Estimation for Training-free Transmodal Alignment* (`arXiv:2610.12871`).
+15. Singh, D., et al. (2026). *Safety-Wire: Tamper-Evident Refusal Neurons Against Directional Weight Abliteration* (`deepaksingh98.github.io/projects/safety-wire`).

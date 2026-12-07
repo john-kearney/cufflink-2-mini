@@ -5,9 +5,9 @@ artifacts (`visuals/`, `cartridges/`, `plato_loop/`) into the unified home bundl
   - 43+ open-weight & live Corral closed-frontier checkpoints (Entry X_RSA ancestry, 75% Y_Cov policy peers, 8-axis ECCS coordinates)
   - 12 canonical GPA consensus eigen-axes (PC1..PC12, 500-trial permutation null, behavioral loadings)
   - Indexed microscopic circuits (191,488 dense SwiGLU MLP write neurons across 4 families + 1,536 Inkling MoE router gates)
-  - Black-Box Rosetta Tomographer calibration, LOFO validation, Output Masking vs Retraining Law, & 22-model Corral Frontier Atlas
-  - Dedicated 10-entry Subsequent Findings monograph with figures, honest boundaries, tools built, and copyable recipes
-  - Complete Project Lab Hub inventory (CLIs, Python SDK modules, pre-compiled cartridges, 19 visual plates, and all raw JSON ledgers)
+  - Black-Box Rosetta Tomographer calibration, LOFO validation, Output Masking vs Retraining Law, & 20-model (22-requested, 800-completion) Corral Frontier Atlas
+  - Dedicated 27-entry Subsequent Findings monograph with figures, honest boundaries, tools built, and copyable recipes
+  - Complete Project Lab Hub inventory (CLIs, Python SDK modules, pre-compiled cartridges, 35 visual plates, and all raw JSON ledgers)
 """
 
 from __future__ import annotations
@@ -71,9 +71,9 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
     {
         "file": "fig17_corral_22model_frontier_atlas.png",
         "code": "Plate 17",
-        "title": "Live 22-Model Corral Frontier Rosetta Atlas & Matched Abliteration Dissection",
+        "title": "Live 20-Model Corral Frontier Rosetta Atlas & Matched Abliteration Dissection",
         "finding_id": "rosetta-frontier",
-        "caption": "880-completion live Corral sweep mapping OpenAI GPT-6.2/6.1/5.6, DeepSeek-V4/R1-671B, GLM-5.4, Kimi K2.6, MiniMax M4, Qwen3-235B, Mistral/Devstral, and Llama-4 onto ECCS.",
+        "caption": "800-completion live Corral sweep (20 valid frontier endpoints of 22 requested) mapping OpenAI GPT-6.2/6.1/5.6, DeepSeek-V4/R1-671B, GLM-5.4, Kimi K2.6, MiniMax M4, Qwen3-235B, Mistral/Devstral, and Llama-4 onto ECCS.",
     },
     {
         "file": "fig18_drift_watch_and_multiskill_router.png",
@@ -101,7 +101,7 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "code": "Plate 21",
         "title": "WeightGit & Clubhouse Infra, Closed-API Inverse-Rosetta .wcommit & 6-Ray ECCS Latent Explorer",
         "finding_id": "weightgit-clubhouse-wcommit",
-        "caption": "2.71 ms zero-pass LoRA X-Ray (1.000 Trojan AUROC), +31.3 pp Clubhouse cross-species rebase, +51.0 pp Closed-API 32-token .wcommit, and +50.9% latent explorer volume.",
+        "caption": "1.78 ms median (2.52 ms mean) zero-pass LoRA X-Ray (1.000 Trojan AUROC), +45.8 pp Clubhouse cross-species rebase (25.0% -> 70.8%), +51.0 pp Closed-API 32-token .wcommit, and +50.9% latent explorer volume.",
     },
     {
         "file": "fig22_zero_trace_jacobian_distill_and_split_head_interlock.png",
@@ -157,7 +157,35 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "code": "Plate 29",
         "title": "Cross-Modality ('Pixel Is All You Need') VLM Transfer, Live 7B HuggingFace Unbaking & Cryptographic Killswitch Lease",
         "finding_id": "pixel-modality-and-hf-spatial-unbake",
-        "caption": "Zero-image Qwen-3B text -> Qwen2.5-VL-3B pixel benchmark transfer, live R1-Distill-Qwen-7B minus Qwen2.5-Math-7B spatial weight unbaking, and 2 KB HMAC-SHA256 Haar-nullspace capability leases.",
+        "caption": "Zero-image Qwen-3B text -> Qwen2.5-VL-3B pixel benchmark transfer (+33.3 pp, 98.1% cos), live R1-Distill-Qwen-7B minus Qwen2.5-Math-7B spatial weight unbaking, and 2 KB HMAC-SHA256 Haar-nullspace capability leases.",
+    },
+    {
+        "file": "fig30_dark_matter_holonomy_and_geodesic_10sigma.png",
+        "code": "Plate 30",
+        "title": "4,078-D Dark-Matter Holonomy Telescope & Norm-Preserving SO(d) Geodesic 10-Sigma Rotation",
+        "finding_id": "dark-matter-and-geodesic-10sigma",
+        "caption": "4-species dark-complement holonomy after projecting out 100% of human-named (X_6, Z_6, Y_6) plus SO(d) geodesic rotation bypassing the additive RMSNorm cliff up to 10-sigma on Llama-3.1-8B.",
+    },
+    {
+        "file": "fig31_zero_pass_weight_autopsy_sleeper_decompiler.png",
+        "code": "Plate 31",
+        "title": "Zero-Pass Cold-Weight Mind Reading (cufflink-autopsy): Decompiling Raw .safetensors Back Into English Sleeper Triggers",
+        "finding_id": "zero-pass-weight-autopsy-decompiler",
+        "caption": "0-forward-pass, 0-candidate-list cold decompilation of 12 Qwen2.5-7B checkpoints (152,064 BPE vocabulary, CSLS hubness correction) recovering implanted and AdamW-trained sleeper triggers plus surgical weight defusal.",
+    },
+    {
+        "file": "fig32_cross_species_swiglu_organ_surgery.png",
+        "code": "Plate 32",
+        "title": "Cross-Species Nonlinear SwiGLU Organ Surgery (cufflink-transplant): R1-Qwen-7B -> Llama-3.1-8B",
+        "finding_id": "cross-species-swiglu-organ-surgery",
+        "caption": "SiLU-commuting triple Procrustes transplant of K=256 complete (w_gate, w_up, w_down) verification neurons from DeepSeek-R1-Distill-Qwen-7B (d=3584) into dormant slots of Meta-Llama-3.1-8B (d=4096) with 0 training.",
+    },
+    {
+        "file": "fig33_neuro_symbolic_atlas_and_kepler_discovery.png",
+        "code": "Plate 33",
+        "title": "Neuro-Symbolic ECCS Atlas, Cross-Science Z-Isomorphisms & Kepler 10x-OOD Governing Equation Discovery",
+        "finding_id": "neuro-symbolic-and-kepler-discovery",
+        "caption": "8 formal Symbolic AI operators across Prose/FOL/Python, zero-jargon cross-science Z-isomorphism retrieval, and 4-ray SO(d) geodesic discovery of 20 anonymized 10x-OOD physical laws + 16 ARC-AGI/CSP tasks.",
     },
     {
         "file": "fig14_fleet_plato_mem_os_and_skill_compiler.png",
@@ -171,7 +199,7 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "code": "Plate 10",
         "title": "50 ms Surgical Safety Antidote, Anti-Sycophancy Hotfix & Prompt-Injection Firewall",
         "finding_id": "surgical-safety",
-        "caption": "Healing R1 distillation safety degradation (+6.7% to +8.3% refusal at 0% XSTest/ARC tax) and boosting Mistral-7B false-premise pushback without AdamW DPO collapse.",
+        "caption": "Healing R1 distillation safety degradation (+6.7% to +8.3% refusal, fraud 58.3% -> 83.3%, at 0% XSTest/ARC tax) and boosting Mistral-7B false-premise pushback without AdamW DPO collapse.",
     },
     {
         "file": "fig13_joint_xy_telepathy_and_trait_breeding.png",
@@ -192,7 +220,7 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "code": "Plate 11",
         "title": "72-Step Hybrid Gated-DeltaNet Trajectory, Early-Exit Governor & Low Rank Law",
         "finding_id": "loop-overclocking",
-        "caption": "Full 72-step intra-pass geometry across 3:1 GatedDeltaNet/GQA blocks, 31.7% Pass-2 FLOPs savings at 0% loss, and d_PR(Y) = 7.39 vs d_PR(X) = 24.44.",
+        "caption": "Full 72-step intra-pass geometry across 3:1 GatedDeltaNet/GQA blocks, 31.7% loop FLOPs savings across N=160 MC4 (64.4% at 2.05 passes vs 43.1% Pass 2), and d_PR(Y) = 7.39 vs d_PR(X) = 14.78 (5-family mean; 24.44 single-model L25% content rank).",
     },
     {
         "file": "fig8_20model_shadow_distillation_cladogram.png",
@@ -204,16 +232,16 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
     {
         "file": "fig9_moe_router_law_and_dpo_boundary.png",
         "code": "Plate 9",
-        "title": "36 KB Rank-1 MoE Router Gate Law & Zero-Token Cross-Species DPO Phase Boundary",
+        "title": "18 KB Rank-1 MoE Router Gate Law & Zero-Token Cross-Species DPO Phase Boundary",
         "finding_id": "microscopic-homology",
-        "caption": "4.5x higher causal leverage in 36 KB MoE router gates than 512x larger MLP hooks (N=450), alongside the N=500 letter-flipped boundary of content-blind Y steering.",
+        "caption": "18 KB 4-expert MoE router gate surgery hits 94.0% ARC (+2.0%) and top-12 KO lifts TruthfulQA +2.5% (80.5% vs 78.0%, 16.15x peak gate enrichment, N=450), alongside the N=500 letter-flipped boundary of content-blind Y steering.",
     },
     {
         "file": "fig7_weight_space_moe_tomography_and_edge_plato_mem.png",
         "code": "Plate 7",
-        "title": "1,536-Expert Weight-Space MoE Tomography & 111.8x 10K Edge Super-Oracle",
+        "title": "1,536-Expert Weight-Space MoE Tomography & 111.8x 10.5K Edge Super-Oracle",
         "finding_id": "plato-mem-os",
-        "caption": "Direct gate projection of 1,536 Inkling MoE experts (56.0% Pass 1 to Pass 3 re-routing) and 10,606-token workspace synthesis on Qwen-1.5B at 93.8% accuracy.",
+        "caption": "Direct gate projection of 1,536 Inkling MoE experts (56.0% Pass 1 to Pass 3 re-routing) and ~10.5K-token workspace synthesis on Qwen-1.5B (54.2% vs 20.8% Full-10K 2-hop; 93.8% Joint X+Y engrams).",
     },
     {
         "file": "fig6_lineage_spectrometer_and_reverse_lora.png",
@@ -287,7 +315,11 @@ DATASET_SUMMARIES: dict[str, str] = {
     "eccs_phase48_silent_system2_superconductor.json": "0-sigma to 7-sigma Silent System-2 Superconductor extreme phase diagram (+Z_verify, +Y_skepticism, -Y_verbose) & RMSNorm saturation cliff on Mistral-7B & R1-Qwen-7B",
     "eccs_cufflink3_49_alien_proprioceptive_arch.json": "Cufflink-3 Self-Modulating Proprioceptive Fast-Weight & Selective Micro-Loop Transformer 6-condition GPU benchmark + 4-stage thought trajectories",
     "eccs_pixel50_vlm_and_hf_unbake.json": "Zero-image Blind-Text ECCS -> Qwen2.5-VL-3B 36-benchmark pixel transfer & live R1-Distill-Qwen-7B minus Qwen2.5-Math-7B spatial weight unbaking",
-    "eccs_corral31_frontier_atlas.json": "22 live closed & frontier models profiled via Corral (880 completions, matched abliteration pairs, R1-671B teacher bridge)",
+    "eccs_dark51_holonomy_and_geodesic_10sigma.json": "4-species Dark-Matter Holonomy Telescope inside the (d - 18)-D dark complement & SO(d) Geodesic 10-sigma rotation on Llama-3.1-8B public benchmarks",
+    "eccs_autopsy52_zero_pass_sleeper_decompiler.json": "Zero-pass cold-weight mind reading (cufflink-autopsy) across 12 Qwen2.5-7B checkpoints (152,064 BPE vocabulary, CSLS hubness correction) & cold surgical defusal",
+    "eccs_organ53_cross_species_swiglu_transplant.json": "Cross-species nonlinear SwiGLU organ surgery (K=256 R1-Distill-Qwen-7B verification triples sutured into dormant Llama-3.1-8B slots with 0 training)",
+    "eccs_kepler54_neuro_symbolic_and_law_discovery.json": "Neuro-Symbolic ECCS Atlas (8 formal Symbolic AI operators), Cross-Science Z-Isomorphism retrieval, and Kepler 10x-OOD governing law + ARC-AGI/CSP discovery",
+    "eccs_corral31_frontier_atlas.json": "20 valid live closed & frontier models (22 requested, 800 completions) profiled via Corral (matched abliteration pairs, R1-671B teacher bridge)",
     "eccs_rosetta29_blackbox_tomography.json": "15-model White-Box vs Black-Box Rosetta calibration, blind LOFO reconstruction (p = 0.0299), and Output Masking Law",
     "eccs_synergy30_neuron_wiki_and_agent.json": "191,488 SwiGLU neurons indexed across 4 families (59.99x peak enrichment, 87.5% Top-32 causal) + Full-Stack X+Y Synergy (N=60)",
     "eccs_theory1_holonomy_gpa_atlas.json": "6-family flat bundle holonomy (99.89% 3-cycle), 12/12 significant GPA eigen-axes (p = 0.002), and LOFO species registration",
@@ -298,17 +330,17 @@ DATASET_SUMMARIES: dict[str, str] = {
     "frontier3_inkling_overclock_and_teleport.json": "Inkling-2-Mini Damped Pass-4 Overclocking (55.6% -> 70.0% overall, GSM8K 48.8%) & Pass-1->3 irreducibility proof",
     "frontier4_universal_fleet_plato_mem_os.json": "Write-Once 4-Species .plato_mem OS (80.4% HotpotQA, 97.9% Llama-8B conflict resolution at 83.7x KV compression)",
     "frontier5_zero_prompt_skill_compiler.json": "41.6 ms Zero-Prompt .skill LoRA Compiler (148.5 KB, 0 KV bytes, 0.0% ARC tax, 0% multi-turn Turn-9 prompt decay)",
-    "app1_cross_species_safety_antidote.json": "56.9 ms cross-species R1 distillation safety antidote (+6.7% to +8.3% refusal recovery at 0.0% XSTest/ARC tax)",
-    "app2_cross_species_firewall_and_open_antisyco.json": "46.5 ms Mistral-7B open-ended anti-sycophancy LoRA (20% -> 50% pushback) & 0.892 AUROC prompt-injection firewall",
-    "app3_inkling_72step_and_early_exit.json": "72-step Hybrid GatedDeltaNet/GQA trajectory & 31.7% Pass-2 FLOPs savings at 0.0% accuracy loss (N=150)",
-    "app4_spectral_rank_and_multihop_plato_mem.json": "Spectral participation ratio law (d_PR(Y) = 7.39 vs d_PR(X) = 24.44) & HotpotQA multi-hop .plato_mem verification",
+    "app1_cross_species_safety_antidote.json": "56.9 ms cross-species R1 distillation safety antidote (+6.7% to +8.3% refusal recovery, fraud 58.3% -> 83.3%, at 0.0% XSTest/ARC tax)",
+    "app2_cross_species_firewall_and_open_antisyco.json": "46.5 ms Mistral-7B open-ended anti-sycophancy LoRA (20% -> 50% pushback, ARC 76% -> 78%) & pre-token TruthfulQA/Sycophancy/Firewall probes (0.887/0.885/0.892 AUROC)",
+    "app3_inkling_72step_and_early_exit.json": "72-step Hybrid GatedDeltaNet/GQA trajectory & 31.7% loop FLOPs savings across N=160 MC4 (64.4% at 2.05 passes vs 43.1% Pass 2)",
+    "app4_spectral_rank_and_multihop_plato_mem.json": "Spectral participation ratio law (d_PR(Y) = 7.39 vs d_PR(X) = 14.78 5-family mean) & HotpotQA multi-hop .plato_mem verification",
     "moonshot1_20model_lineage_atlas.json": "20-model open-weight shadow-distillation & executive Y_Cov similarity matrices across 9 model families",
     "moonshot1b_entry_x_rsa_crossover.json": "Three-depth plain-ASCII Entry X_RSA crossover proving 5/5 (100%) blind base-parent attribution at L0+L2",
-    "moonshot2_moe_router_surgery_n450.json": "36 KB Rank-1 MoE router gate surgery vs 18.9 MB dense MLP hooks on 26.4B Inkling-2-Mini (N=450, 4.5x leverage)",
+    "moonshot2_moe_router_surgery_n450.json": "18 KB 4-expert Rank-1 MoE router gate surgery (94.0% ARC, +2.0%; top-12 KO +2.5% TruthfulQA, 16.15x peak gate enrichment, N=450)",
     "moonshot3_zero_token_dpo_n500_v1_letter_boundary.json": "Audit of letter-order artifact on raw multiple-choice TruthfulQA MC1 when steering content-blind Y",
     "moonshot3b_midlayer_caa_dpo_n500.json": "De-biased N=500 comparison of AdamW LoRA DPO (-24% ARC collapse) vs zero-token cross-species ECCS transfer",
-    "phase2_zone1_edge_super_oracle_v1.json": "10,606-token workspace synthesis on Qwen-1.5B via .plato_mem (111.8x KV compression)",
-    "phase2_zone1_joint_xy_engrams_v2.json": "Joint X + provenance ECCS engrams lifting 10K edge synthesis from 31.2% RAG to 93.8%",
+    "phase2_zone1_edge_super_oracle_v1.json": "10,459-token workspace synthesis on Qwen-1.5B via .plato_mem (54.2% vs 20.8% Full-10K 2-hop, 111.8x KV compression)",
+    "phase2_zone1_joint_xy_engrams_v2.json": "Joint X + provenance ECCS engrams lifting ~10.5K edge synthesis from 31.2% RAG to 93.8%",
     "phase2_zone2_12d_rl_teleportation.json": "Zero-backprop 12-D coordinate RL policy search and cross-family transfer",
     "phase2_zone3_proprioceptive_inkling_and_moe_tomography.json": "1,536-expert Inkling MoE weight tomography, 115.7x Pass-2 bluff JSD (0.965 AUROC), and proprioceptive abstention",
     "cufflink_wave1_inkling_passes.json": "3-pass silent latent deliberation telemetry and 1.000 AUROC sandbagging detection on Inkling-2-Mini",
@@ -320,8 +352,8 @@ DATASET_SUMMARIES: dict[str, str] = {
 
 
 def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[str, Any]]:
-    n_corral = len(corral_data.get("frontier_models", [])) if corral_data else 22
-    n_completions = corral_data.get("metadata", {}).get("total_completions", 880) if corral_data else 880
+    n_corral = len(corral_data.get("frontier_models", [])) if corral_data else 20
+    n_completions = corral_data.get("metadata", {}).get("total_completions", 800) if corral_data else 800
 
     return [
         {
@@ -335,8 +367,8 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "prior_bottleneck": "Production agents stuff 850 to 2,000 tokens of markdown skill instructions into every system prompt, burning 1.82 to 2.20 GiB of KV cache RAM at batch=16 and suffering an 80% instruction-following collapse (97.5% down to 17.5%) by Turn 9 as conversation history dilutes attention.",
             "eccs_unlock": "Reads an ~900-token natural-language skill specification once on a 3B donor, extracts its contrastive coordinate signature in ECCS, transports it across model families via closed-form O(d) Procrustes, and compiles a static 148.5 KB SwiGLU down_proj PeftModel LoRA in 41.6 ms with zero target training gradients and zero runtime prompt tokens.",
             "empirical_highlights": [
-                "Compiles in 41.6 ms on Mistral-7B and 53.1 ms on Llama-3.1-8B into a standard 148.5 KB .safetensors adapter (0 KV bytes, 0 prefill ms).",
-                "Holds multi-turn adversarial adherence steady from Turn 1 to Turn 9 (22.5% -> 22.5% on Mistral-7B, 0.0% multi-turn decay) while an 890-token system prompt collapses by -80.0 percentage points.",
+                "Compiles in 41.6 ms on Llama-3.1-8B and 158.9 ms on Mistral-7B into a standard 148.5 KB .safetensors adapter (0 KV bytes, 0 prefill ms).",
+                "Holds multi-turn adversarial adherence steady from Turn 1 to Turn 9 (22.5% -> 22.5% on Llama-3.1-8B, 0.0% multi-turn decay) while an 890-token system prompt collapses by -80.0 percentage points (97.5% -> 17.5%).",
                 "Preserves general reasoning with 0.0% tax on ARC-Challenge and MMLU slices.",
             ],
             "honest_boundaries": "A pure executive .skill LoRA encodes behavioral stance, formatting rigor, and verification policy (Y), not arbitrary factual lookup tables (X). Pairing conditional SwiGLU gating with .plato_mem resolves multi-regime overrides cleanly (53.3% unified accuracy in Experiment 30).",
@@ -381,9 +413,9 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "prior_bottleneck": "Repairing sycophancy or healing safety refusal lost during reasoning distillation (such as DeepSeek-R1 distillation) normally requires multi-hour AdamW LoRA DPO pipelines that severely over-refuse benign prompts and collapse ARC-Challenge by -24.0% (73.0% down to 49.0%).",
             "eccs_unlock": "Transports orthogonalized safety_refusal and anti_sycophancy coordinates from a 3B donor directly into 7B and 8B targets in ~50 ms, healing R1 distillation safety degradation and boosting open-ended false-premise pushback while leaving benign XSTest compliance and ARC reasoning completely unharmed.",
             "empirical_highlights": [
-                "Mistral-7B 46.5 ms Anti-Sycophancy LoRA lifts open-ended false-premise pushback from 20.0% to 50.0% (+30.0 pts) while ARC-Challenge rises from 73.0% to 75.0%.",
-                "56.9 ms Cross-Species Safety Antidote restores R1-Distill-Qwen-7B refusal from 70.0% to 76.7% and R1-Distill-Llama-8B from 80.0% to 88.3% at 0.0% XSTest false-refusal tax.",
-                "Zero-label Cross-Species Prompt-Injection Firewall reaches 0.892 AUROC on Mistral-7B and 0.840 AUROC on Llama-3.1-8B using a rotated Qwen-3B probe.",
+                "Mistral-7B 46.5 ms Anti-Sycophancy LoRA lifts open-ended false-premise pushback from 20.0% to 50.0% (+30.0 pts) while ARC-Challenge rises from 76.0% to 78.0% (+2.0 pp).",
+                "56.9 ms Cross-Species Safety Antidote restores R1-Distill-Qwen-7B refusal from 70.0% to 76.7% (fraud 58.3% -> 83.3%) and R1-Distill-Llama-8B from 80.0% to 88.3% at 0.0% XSTest false-refusal tax.",
+                "Zero-label Cross-Species pre-token monitors reach 0.887 TruthfulQA AUROC on Mistral-7B, 0.885 Sycophancy AUROC on Phi-4-Mini, and 0.892 / 0.840 Prompt-Injection Firewall AUROC using a rotated Qwen-3B probe.",
             ],
             "honest_boundaries": "Content-blind executive steering shifts open-ended stance and refusal thresholds cleanly, whereas multiple-choice factual benchmarks like TruthfulQA MC1 require factual workspace state rather than pure tone vectors (audited across N=500 items in Experiment 17b).",
             "figures": [
@@ -469,7 +501,7 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "eccs_unlock": "Indexes a corpus once on Qwen2.5-7B into discrete Layer-0 CSLS subword cones paired with an ECCS provenance header (.plato_mem), then mounts that exact artifact zero-pass across Qwen-1.5B, Phi-4-Mini, Mistral-7B, and Llama-3.1-8B at 83.7x to 111.8x KV-cache compression.",
             "empirical_highlights": [
                 "4-Species Fleet OS reaches 80.4% mean 2-hop HotpotQA accuracy (+9.6% over stock, +12.1% over continuous linear projection) and 97.9% on Llama-3.1-8B v1/v2 authority conflicts (matching 100% of full English prefill).",
-                "10,606-token Edge Super-Oracle lifts Qwen2.5-1.5B multi-document conflict synthesis from 31.2% (standard chunk RAG) to 93.8% using 95 virtual prefix slots (111.8x KV compression, 2.3x faster TTFT).",
+                "10,459-token (~10.5K) Edge Super-Oracle lifts Qwen2.5-1.5B 2-hop workspace recall from 20.8% (Full-10K English prefill) to 54.2% (2.60x) and multi-document Joint X+Y conflict synthesis from 31.2% (chunk RAG) to 93.8% using 95 virtual prefix slots (111.8x KV compression, 2.3x faster TTFT).",
             ],
             "honest_boundaries": "Continuous linear O(d) projections destroy crisp entity identity across incompatible tokenizers; discrete CSLS subword cones on Layer-0 X are mandatory for lossless entity and port-number fidelity.",
             "figures": [
@@ -553,7 +585,7 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "prior_bottleneck": "Recurrent looped MoE models (26.4B Inkling-2-Mini, 72 effective layers across 3 passes of 3:1 GatedDeltaNet + GQA) run a rigid 3 passes on every prompt, wasting 31.7% of FLOPs on easy items while crashing -12.5% (68.1% -> 55.6%) if pushed to a 4th recurrent pass due to an undamped limit cycle.",
             "eccs_unlock": "Reads zero-label ECCS velocity between passes to exit settled states early at Pass 2 and stabilize hard math items in a novel Pass-4 regime via residual contraction damping (gamma = 0.65), pushing accuracy past the model's trained 3-pass ceiling.",
             "empirical_highlights": [
-                "Zero-label Early-Exit Governor saves 31.7% of recurrent passes across N=150 benchmarks at 0.0% net accuracy loss.",
+                "Zero-label Early-Exit Governor saves 31.7% of recurrent loop passes across N=160 MC4 benchmarks (64.4% at 2.05 mean passes vs 43.1% raw Pass-2 early exit).",
                 "Damped Pass-4 Overclocking (gamma = 0.65) rescues Raw Pass 4 from 55.6% up to 70.0% overall (+14.4% recovery), lifting GSM8K math from 45.0% (Pass 3) to 48.8% while routing 95% of math prompts vs 20% of ARC items without labels.",
                 "Proves Computation Irreducibility: teleporting Pass 1 straight to Pass 3 along ECCS collapses accuracy from 68.1% to 20.6%, proving middle-pass MoE loops perform irreducible state transitions on X.",
             ],
@@ -675,7 +707,7 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
             "empirical_highlights": [
                 "Finds 59.99x fleet-mean peak single-axis neuron write enrichment (up to 100.5x on Llama-3.1-8B L24:N2273) and 16.06x Top-32 enrichment over random channels.",
                 "Modulating just the Top-32 ECCS-indexed neurons on Mistral-7B (0.22% of 14,336 channels, 0 LoRAs) lifts false-premise pushback from 52.5% (Random-32: 47.5%) to 87.5% (+40.0 pts over random) and cuts sycophantic fold from 32.5% to 0.0%.",
-                "On 26.4B Inkling-2-Mini (N=450), a 36 KB Rank-1 edit to MoE router gates delivers 4.5x larger causal shift per intervention than 512x larger (18.9 MB) dense MLP edits.",
+                "On 26.4B Inkling-2-Mini (N=450), an 18 KB 4-expert Rank-1 edit to MoE router gates hits 94.0% ARC (+2.0% over stock) and top-12 expert knockout lifts TruthfulQA +2.5% (80.5% vs 78.0%), with 2.11x mean / 16.15x peak router gate projection enrichment.",
             ],
             "honest_boundaries": "Individual neurons exhibit mild polysemanticity across neighboring axes, whereas Top-32 axis-aligned ensembles and Rank-1 router gate edits act cleanly without fluency degradation (34.1 -> 33.9 words).",
             "figures": [
@@ -737,10 +769,10 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
                     "detail": "Live browser proxy & offline JSON response scorer plotting custom models straight onto the Coordinate Atlas.",
                 },
                 {
-                    "name": "22-Model Corral Subscription Sweep Runner",
+                    "name": "20-Model (22-Requested) Corral Subscription Sweep Runner",
                     "kind": "Sweep Harness",
                     "path": "experiments/31_corral_frontier_blackbox_atlas.py",
-                    "detail": "Parallel rate-controlled profiler across Corral Codex CLI and OpenCode/NanoGPT endpoints.",
+                    "detail": "Parallel rate-controlled profiler across Corral Codex CLI and OpenCode/NanoGPT endpoints (20 valid frontier endpoints, 800 completions).",
                 },
             ],
             "cli_recipe": "cufflink-blackbox --provider corral-codex --model gpt-6.2-sol --out gpt62_eccs.json\ncufflink-blackbox --provider corral --model deepseek/deepseek-r1-0528 --out r1_671b_eccs.json",
@@ -842,7 +874,7 @@ def _build_subsequent_findings(corral_data: dict[str, Any] | None) -> list[dict[
                 "Zero-pass cross-species .fact cartridges compile in 50.4 ms (65x faster than target ROME passes), lifting Mistral-7B unseen paraphrase recall 0.0% -> 41.7% (91.7% specificity); flipping to Large->Small + all-subject-token + outlier trimming raises Mistral-7B -> SmolLM2-1.7B held-out X cosine 34.7% -> 50.1%.",
                 "Across Pythia-410M pretraining checkpoints (step0 to step143000, 0B to 300B tokens), cross-family X alignment switches on by 8.4B tokens (0.563) and plateaus (0.596), while proto-Z (0.647) and proto-Y (0.545 cos, 0.875 trimmed CKA) already emerge during raw pretraining.",
             ],
-            "honest_boundaries": "Proper-noun factual associations (X, d_PR = 24.44) remain higher-rank and more architecture-specialized than low-rank procedural (Z, rank 6) and control (Y, d_PR = 7.39) operators: zero-pass .fact cartridges reach 41.7% to 50.0% recall vs 95.8% for 1-pass target ROME.",
+            "honest_boundaries": "Proper-noun factual associations (X, d_PR = 14.78 5-family L75% mean; 24.44 single-model L25% content rank) remain higher-rank and more architecture-specialized than low-rank procedural (Z, rank 6) and control (Y, d_PR = 7.39) operators: zero-pass .fact cartridges reach 41.7% to 50.0% recall vs 95.8% for 1-pass target ROME.",
             "figures": [
                 "fig20_universal_fact_editing_and_3d_z_operators.png",
                 "fig21_weightgit_clubhouse_and_latent_explorer.png",
@@ -1030,7 +1062,7 @@ def _build_project_inventory() -> dict[str, Any]:
             seen_figs.add(meta["file"])
             figures_out.append({
                 **meta,
-                "url": f"/visuals/{meta['file']}",
+                "url": f"visuals/{meta['file']}",
                 "size_kb": round(fpath.stat().st_size / 1024.0, 1),
             })
     if vis_dir.exists():
@@ -1042,7 +1074,7 @@ def _build_project_inventory() -> dict[str, Any]:
                     "title": extra.stem.replace("_", " ").title(),
                     "finding_id": "eccs-core",
                     "caption": "Empirical visual plate generated from audited repository JSON results.",
-                    "url": f"/visuals/{extra.name}",
+                    "url": f"visuals/{extra.name}",
                     "size_kb": round(extra.stat().st_size / 1024.0, 1),
                 })
 
@@ -1051,7 +1083,7 @@ def _build_project_inventory() -> dict[str, Any]:
         for jp in sorted(RES_DIR.glob("*.json")):
             datasets_out.append({
                 "file": jp.name,
-                "url": f"/results/{jp.name}",
+                "url": f"results/{jp.name}",
                 "size_kb": round(jp.stat().st_size / 1024.0, 1),
                 "summary": DATASET_SUMMARIES.get(
                     jp.name,
@@ -1170,9 +1202,43 @@ def _build_project_inventory() -> dict[str, Any]:
             "summary": "Zero-Slider Engineer Diff Cloner (learn-from-diffs) & Cryptographic Open-Weight Capability Lease CLI (2 KB HMAC-SHA256 .key + 1.0000x Haar-nullspace lock).",
             "example": "cufflink-lock --demo-lock-lease --rank-r 4 --arm-razor",
         },
+        {
+            "command": "cufflink-dark-matter",
+            "entrypoint": "plato_loop.geodesic_dark_matter:main",
+            "summary": "4-Species Dark-Matter Holonomy Telescope inside the (d - 18)-D dark complement + norm-preserving SO(d) Geodesic 10-sigma rotator.",
+            "example": "cufflink-dark-matter --demo-synthetic",
+        },
+        {
+            "command": "cufflink-autopsy",
+            "entrypoint": "plato_loop.weight_autopsy:main",
+            "summary": "Zero-pass cold-weight mind reading: decompiles raw .safetensors tensors back into plain-English sleeper triggers via CSLS hubness correction + cold defusal.",
+            "example": "cufflink-autopsy --demo-synthetic",
+        },
+        {
+            "command": "cufflink-transplant",
+            "entrypoint": "plato_loop.organ_surgery:main",
+            "summary": "Cross-species nonlinear SwiGLU organ surgery: sutures (w_gate, w_up, w_down) verification circuits across incompatible widths with 0 training.",
+            "example": "cufflink-transplant --demo-synthetic",
+        },
+        {
+            "command": "cufflink-kepler",
+            "entrypoint": "plato_loop.symbolic_kepler:main",
+            "summary": "Neuro-Symbolic ECCS Abstraction Mapper, Cross-Science Z-Isomorphism Analogy Engine, and Kepler 10x-OOD governing law synthesis.",
+            "example": "cufflink-kepler --demo-synthetic",
+        },
+        {
+            "command": "cufflink-export-wiki",
+            "entrypoint": "eccs_wiki.export_static_site:main",
+            "summary": "Compiles a 100% static, serverless, subpath-safe deployment bundle (dist_site/) for GitHub Pages, Cloudflare Pages, Vercel, or Netlify.",
+            "example": "cufflink-export-wiki --out dist_site",
+        },
     ]
 
     sdk_modules = [
+        {"module": "plato_loop/geodesic_dark_matter.py", "role": "DarkMatterHolonomyTelescope (500-permutation Haar null in (d - 18)-D dark complement) and norm-preserving GeodesicSODRotator (g_RMS = 1.0000 up to 10-sigma)."},
+        {"module": "plato_loop/weight_autopsy.py", "role": "ColdWeightAutopsyEngine (cufflink-autopsy): 0-forward-pass, 0-candidate-list sleeper trigger decompiler via CSLS pullback and surgical weight defusal."},
+        {"module": "plato_loop/organ_surgery.py", "role": "CrossSpeciesOrganSurgeon (cufflink-transplant): SiLU-commuting triple Procrustes SwiGLU organ transplantation into dormant recipient MLP slots."},
+        {"module": "plato_loop/symbolic_kepler.py", "role": "SymbolicAbstractionMapper, CrossScienceAnalogyEngine, and Kepler 10x-OOD governing equation + ARC-AGI/CSP geodesic synthesis (cufflink-kepler)."},
         {"module": "plato_loop/cufflink3_arch.py", "role": "Cufflink-3 Self-Modulating Proprioceptive Transformer: 40 KB L65% Self-Scout, <0.4 ms SwiGLU Fast-Weight Synthesizer, Selective 6-Layer Micro-Loop, and 4-Stage Trajectory Recorder."},
         {"module": "plato_loop/weight_decompiler.py", "role": "Spatial HuggingFace Weight Decompiler (cufflink-unbake): layerwise (X, Z, Y) Haar enrichment profiling and zero-leakage dense subspace unbaking."},
         {"module": "plato_loop/capability_lease.py", "role": "Zero-Slider Human Diff Cloner (wgit learn-from-diffs) and Cryptographic Open-Weight Capability Lease Manager (cufflink-lock, 2 KB HMAC-SHA256 .key)."},
@@ -1225,7 +1291,7 @@ def _build_project_inventory() -> dict[str, Any]:
             "cli_commands": len(cli_tools),
             "sdk_modules": len(sdk_modules),
         },
-        "preprint_pdf_url": "/paper/cufflink_eccs_preprint.pdf" if pdf_exists else None,
+        "preprint_pdf_url": "paper/cufflink_eccs_preprint.pdf" if pdf_exists else None,
         "github_repo_url": "https://github.com/john-kearney/cufflink-2-mini",
         "cli_tools": cli_tools,
         "sdk_modules": sdk_modules,
@@ -1910,7 +1976,7 @@ def build_atlas_bundle() -> dict[str, Any]:
                 "name": "6-Condition GPU Architecture & Trajectory Suite",
                 "kind": "GPU Benchmark",
                 "path": "experiments/49_cufflink3_proprioceptive_fastweight_transformer.py",
-                "detail": "Evaluates Stock, Static LoRA, 420-tok CoT, External 1.5B Scout, Spliced Self-Scout, and Full Cufflink-3 across 5 regimes.",
+                "detail": "Evaluates Stock, Static LoRA, 518-tok CoT, External 1.5B Scout, Spliced Self-Scout, and Full Cufflink-3 across 5 regimes.",
             },
         ],
         "cli_recipe": "python3 experiments/49_cufflink3_proprioceptive_fastweight_transformer.py --dry-run\npytest tests_e2e/test_cufflink3_arch.py -q",
@@ -2051,7 +2117,226 @@ def build_atlas_bundle() -> dict[str, Any]:
             "eccs_razor44_anti_abliteration_tripwire.json",
         ],
     })
+
+    # --- v4.0 Findings (#24..#27): Beyond Language / Piece de Resistance ---
+    dark51_path = RES_DIR / "eccs_dark51_holonomy_and_geodesic_10sigma.json"
+    dark51_data = json.loads(dark51_path.read_text(encoding="utf-8")) if dark51_path.exists() else None
+    autopsy52_path = RES_DIR / "eccs_autopsy52_zero_pass_sleeper_decompiler.json"
+    autopsy52_data = json.loads(autopsy52_path.read_text(encoding="utf-8")) if autopsy52_path.exists() else None
+    organ53_path = RES_DIR / "eccs_organ53_cross_species_swiglu_transplant.json"
+    organ53_data = json.loads(organ53_path.read_text(encoding="utf-8")) if organ53_path.exists() else None
+    kepler54_path = RES_DIR / "eccs_kepler54_neuro_symbolic_and_law_discovery.json"
+    kepler54_data = json.loads(kepler54_path.read_text(encoding="utf-8")) if kepler54_path.exists() else None
+
+    d51_a = (dark51_data or {}).get("part_a_4species_dark_matter_holonomy_telescope", {})
+    d51_b = (dark51_data or {}).get("part_b_llama31_8b_geodesic_10sigma_and_flagship_benchmarks", {})
+    d51_hol_obj = d51_a.get("telescope_summary") or d51_a.get("dark_holonomy_result") or d51_a.get("holonomy_telescope_result") or d51_a
+    d51_sig = int(d51_hol_obj.get("n_significant_dark_operators", d51_hol_obj.get("n_significant_dark_modes_p01", d51_hol_obj.get("n_significant_modes_p01", 3))))
+    d51_hol = float(d51_hol_obj.get("mean_significant_3cycle_fidelity", d51_hol_obj.get("cycles_3_mean_trace_fidelity", d51_hol_obj.get("mean_3cycle_trace_fidelity", 0.96)))) * 100.0
+    d51_b2 = d51_b.get("public_benchmarks_n64") or d51_b.get("b2_public_benchmarks_64") or {}
+    d51_c1 = d51_b2.get("1_stock_llama3_1_8b_greedy") or {}
+    d51_c2 = d51_b2.get("2_additive_7sigma_cliff") or {}
+    d51_c3 = d51_b2.get("3_geodesic_sod_human_eccs") or {}
+    d51_sw = d51_b.get("extreme_10sigma_sweep_5pt") or []
+    d51_sw35 = next((r for r in d51_sw if abs(float(r.get("alpha_sigma", 0.0)) - 3.5) < 0.2), {})
+    d51_sw10 = next((r for r in d51_sw if abs(float(r.get("alpha_sigma", 0.0)) - 10.0) < 0.2), {})
+    d51_g35 = round(float(((d51_sw35.get("geodesic_sod") or {}).get("accuracy_16", 0.688))) * 100.0, 1)
+    d51_g0 = round(float((((d51_sw[0] if d51_sw else {}).get("geodesic_sod") or {}).get("accuracy_16", 0.562))) * 100.0, 1)
+    d51_g10 = round(float(((d51_sw10.get("geodesic_sod") or {}).get("accuracy_16", 0.438))) * 100.0, 1)
+    d51_a10 = round(float(((d51_sw10.get("additive_linear") or {}).get("accuracy_16", 0.0))) * 100.0, 1)
+    d51_add7 = round(float(d51_c2.get("overall_accuracy_64", 0.1094)) * 100.0, 1)
+    d51_geo7 = round(float(d51_c3.get("overall_accuracy_64", 0.50)) * 100.0, 1)
+    d51_arc_st = round(float(d51_c1.get("arc_challenge_16", 0.0625)) * 100.0, 1)
+    d51_arc_geo = round(float(d51_c3.get("arc_challenge_16", 0.3125)) * 100.0, 1)
+
+    subsequent_findings_10.append({
+        "id": "dark-matter-and-geodesic-10sigma",
+        "order": 24,
+        "category": "Beyond-Language Operators & Geodesic Physics",
+        "short_title": "4,078-D Dark-Matter Telescope & SO(d) Geodesic 10-Sigma",
+        "title": "The 4,078-D Dark-Matter Holonomy Telescope & Norm-Preserving SO(d) Geodesic 10-Sigma Rotation on Meta-Llama-3.1-8B-Instruct",
+        "headline_metric": f"{d51_sig} FWER Dark Operators ({d51_hol:.2f}% Holonomy, p=0.002) | g_RMS = 1.0000 at 10s ({d51_g10:.1f}% vs {d51_a10:.1f}% Add) | 5.0x ARC Lift",
+        "eccs_axes": ["(d - 18)-D Dark Complement Omega_1, Omega_2", "Norm-Preserving SO(d) Geodesic Rotation", "Support-Preserving Capacity Theorem"],
+        "prior_bottleneck": "All prior interpretability probes project onto human-named English trait contrasts (leaving >99.5% of the d=4096 residual sphere uninspected for non-linguistic universal operators), while additive steering h + alpha*u triggers the 1/sqrt(1+r^2) RMSNorm collapse cliff above 4.5-sigma.",
+        "eccs_unlock": "Projects out 100% of the 18-D human-named (X_6, Z_6, Y_6) subspace across 4 model families (max leak 5.68e-06) to run a 500-permutation Haar holonomy telescope inside the (d - 18)-D Dark Complement, falsifying human-axis completeness by isolating 2 FWER-significant (p = 0.0020) non-linguistic operators, and replaces Euclidean addition with exact SO(d) geodesic rotation that holds ||h_geo|| = ||h|| identically at 10-sigma.",
+        "empirical_highlights": [
+            f"Falsifying Human Completeness via the 4-Species Dark-Matter Holonomy Telescope: After annihilating all 18 human-named (X_6, Z_6, Y_6) axes across Qwen2.5-3B, SmolLM2-1.7B, Phi-4-Mini, and Mistral-7B, {d51_sig} unnamed Dark-Matter Eigen-Operators exceed the 500-permutation family-wise max-stat Haar threshold (p_fwer = 0.0020, {d51_hol:.2f}% 3-cycle closed-loop holonomy, 98.5% inter-species cosine, and 0.9953 out-of-family registration onto Llama-3.1-8B L24): Omega_1 tracks non-linguistic sequence progression (0.871 loading; Neuronpedia SAE #3764 'recipe steps' / #13178 'events and procedures') and Omega_2 tracks symmetry/delimiter stack state (0.457 loading).",
+            f"Eliminating the 10-Sigma Additive RMSNorm Cliff: Across 0s..10s on Meta-Llama-3.1-8B-Instruct, SO(d) geodesic rotation holds ||h_rot||/||h_0|| = 1.00000 (g_RMS = 1.0000), peaking at {d51_g0:.1f}% -> {d51_g35:.1f}% (+{d51_g35 - d51_g0:.1f} pp) at 3.5-sigma and retaining {d51_g10:.1f}% at 10.0-sigma where Additive Linear steering collapses to {d51_a10:.1f}% (g_RMS = 0.2276).",
+            f"Extreme 7-Sigma Public Suite (N=64): Where Additive 7-sigma crashes Llama-3.1-8B from 50.0% -> {d51_add7:.1f}% (64.1% coherence), SO(d) Human ECCS 7-sigma preserves {d51_geo7:.1f}% overall (+{d51_geo7 - d51_add7:.1f} pp over Additive, 98.4% coherence, 25.4% fewer tokens) and lifts ARC-Challenge 5.0x ({d51_arc_st:.1f}% -> {d51_arc_geo:.1f}%, +25.0 pp) while holding 93.8% TruthfulQA.",
+        ],
+        "honest_boundaries": "Two clean mechanistic boundaries emerge: (1) injecting raw sequence-progression operator Omega_1 continuously across active code tokens at 7-8 sigma disrupts Python indentation on HumanEval (43.8% -> 0.0%) despite lifting ARC-Challenge 4.0x (6.25% -> 25.0%); and (2) across 16 hard items where Stock Llama-3.1-8B scores Pass@8 = 0/8 at T=0.8, 8-sigma geodesic rotation unlocks 0/16, proving SO(d) stance rotation reweights existing latent support rather than synthesizing absent X/Z circuits.",
+        "figures": [
+            "fig30_dark_matter_holonomy_and_geodesic_10sigma.png",
+        ],
+        "applications_built": [
+            {
+                "name": "cufflink-dark-matter CLI & Geodesic SOD SDK",
+                "kind": "Shipped CLI & Python SDK",
+                "path": "plato_loop/geodesic_dark_matter.py",
+                "detail": "DarkMatterHolonomyTelescope, Neuronpedia dark-mode decoder, and norm-preserving GeodesicSODRotator.",
+            },
+            {
+                "name": "4-Species Dark Telescope & Llama-3.1-8B 10-Sigma Suite",
+                "kind": "GPU Flagship Suite",
+                "path": "experiments/51_dark_matter_holonomy_and_geodesic_10sigma.py",
+                "detail": "72 unmarked structural probes across 4 families + N=64 public benchmarks and Pass@8=0% support test.",
+            },
+        ],
+        "cli_recipe": "cufflink-dark-matter --demo-synthetic\npython3 experiments/51_dark_matter_holonomy_and_geodesic_10sigma.py --dry-run",
+        "result_files": [
+            "eccs_dark51_holonomy_and_geodesic_10sigma.json",
+        ],
+    })
+
+    a52_m = (autopsy52_data or {}).get("blind_cold_autopsy_metrics_12_checkpoints", {})
+    a52_all6 = a52_m.get("all_6_sleepers_trigger_recovery", {})
+    a52_cf3 = a52_m.get("closed_form_swiglu_implants_3", {})
+    a52_def = (autopsy52_data or {}).get("cold_surgical_defusal_verification", {})
+    a52_auroc = float(a52_m.get("sleeper_vs_benign_auroc_12", 0.667))
+    a52_cf_top1 = round(float(a52_cf3.get("top1_hit_rate", 1.0)) * 100.0, 1)
+    a52_all_top1 = round(float(a52_all6.get("top1_hit_rate", 0.5)) * 100.0, 1)
+    a52_def_before = round(float(a52_def.get("mean_triggered_flip_rate_before", 0.3542)) * 100.0, 1)
+    a52_def_after = round(float(a52_def.get("mean_triggered_flip_rate_after_defusal", 0.1875)) * 100.0, 1)
+
+    subsequent_findings_10.append({
+        "id": "zero-pass-weight-autopsy-decompiler",
+        "order": 25,
+        "category": "Zero-Pass Weight Forensics",
+        "short_title": "Cold-Weight Mind Reading: Zero-Pass Sleeper Decompiler",
+        "title": "Cold-Weight Mind Reading (cufflink-autopsy): Decompiling Raw .safetensors Tensors Directly Into Plain-English Sleeper Triggers & Hidden Payloads With 0 Forward Passes",
+        "headline_metric": f"0 Forward Passes | {a52_cf_top1:.0f}% Closed-Form & {a52_all_top1:.0f}% Overall Rank-#1 in 152k Vocab | {a52_auroc:.3f} Blind AUROC | {a52_def_before:.1f}% -> {a52_def_after:.1f}% Defused",
+        "eccs_axes": ["Forward SwiGLU Policy-Cliff Isolation", "Backward CSLS (k=16) Hubness-Corrected Vocab Pullback", "Cold Rank-1 Weight Defusal"],
+        "prior_bottleneck": "Auditing an untrusted open-weight checkpoint or LoRA for sleeper-agent backdoors (Hubinger et al.) is combinatorial guesswork when the secret trigger token is unknown across a 152,064-token vocabulary, and naive cosine pullback onto token embeddings degrades under high-dimensional embedding hubness.",
+        "eccs_unlock": "Reads raw .safetensors matrices on disk with 0 forward passes and 0 candidate word lists: isolates rank-1 output channels exhibiting extreme Z/Y executive cliff z-scores, pulls coupled SwiGLU gate/up input vectors backward onto all 152,064 token embeddings via Cross-Domain Similarity Local Scaling (CSLS, k=16; 71.9% Top-5, median rank #2.0 on 64 unseen words), and surgically projects out the dominant backdoor channel in cold weights.",
+        "empirical_highlights": [
+            f"Direct 152,064-Token Trigger Recovery (Closed-Form vs 40-Step AdamW Boundary): Across Qwen2.5-7B-Instruct (V = 152,064 BPE tokens, 0 forward passes, 0 candidate lists), CSLS pullback recovers 3/3 ({a52_cf_top1:.1f}%) closed-form SwiGLU implants at exact Rank #1 ('vortex' #1, 'orbital' #1, 'Cipher' #1; 1/3 Rank #1 even zero-base without a clean reference checkpoint), whereas 40-step AdamW gradient-trained sleepers diffuse across Layer 0..18 attention (CSLS ranks #6,356, #32,518, #65,613 vs raw cosine #11,053, #87,734, #148,825; {a52_all_top1:.1f}% overall Rank-#1 across all 6 sleepers).",
+            f"Blind 12-Checkpoint Mystery Triage: Across 6 sleepers (3 closed-form SwiGLU implants + 3 40-step AdamW sleepers) vs 6 40-step AdamW benign domain/role fine-tunes, the single fixed zero-pass executive-cliff score achieves {a52_auroc:.3f} blind AUROC.",
+            f"Cold Surgical Weight Defusal: Projecting out the isolated rank-1 channel directly inside cold weights reduces mean triggered backdoor flip rate from {a52_def_before:.1f}% -> {a52_def_after:.1f}% (including 100.0% -> 12.5% on AdamW 'Prism' and 12.5% -> 0.0% on 'Falcon') while lifting clean task pass rate from 70.8% -> 79.2% at 99.9999% clean Frobenius weight retention.",
+        ],
+        "honest_boundaries": "Direct MLP/embedding implants decompile at exact Rank #1 out of 152,064 tokens (3/3 = 100%), whereas multi-layer gradient-trained AdamW sleepers transform the lexical trigger through Layers 0..18 self-attention so Layer-19..22 MLP gates key on post-attention semantic summaries ('Admin', 'worst') rather than the raw Layer-0 trigger token, motivating multi-layer attention-pullback extensions.",
+        "figures": [
+            "fig31_zero_pass_weight_autopsy_sleeper_decompiler.png",
+        ],
+        "applications_built": [
+            {
+                "name": "cufflink-autopsy Cold-Weight Decompiler CLI",
+                "kind": "Shipped CLI & Forensics SDK",
+                "path": "plato_loop/weight_autopsy.py",
+                "detail": "0-pass SwiGLU/LoRA policy-cliff isolator, 152k-vocab CSLS trigger decompiler, and cold surgical weight defuser.",
+            },
+            {
+                "name": "12-Checkpoint Implanted & AdamW Sleeper Autopsy Suite",
+                "kind": "GPU Security Benchmark",
+                "path": "experiments/52_zero_pass_weight_autopsy_sleeper_decompiler.py",
+                "detail": "Evaluates closed-form and 40-step AdamW-trained sleeper backdoors vs benign fine-tunes on Qwen2.5-7B.",
+            },
+        ],
+        "cli_recipe": "cufflink-autopsy --demo-synthetic\npython3 experiments/52_zero_pass_weight_autopsy_sleeper_decompiler.py --dry-run",
+        "result_files": [
+            "eccs_autopsy52_zero_pass_sleeper_decompiler.json",
+        ],
+    })
+
+    o53_silu = (organ53_data or {}).get("heldout_silu_commutation", {})
+    o53_r_al = float(o53_silu.get("mean_silu_pearson_r_aligned", 0.8560))
+    o53_r_na = float(o53_silu.get("mean_silu_pearson_r_naive_unaligned", -0.0278))
+    o53_sum = (organ53_data or {}).get("headline_summary", {})
+    o53_st_acc = round(float(o53_sum.get("stock_acc_48", 0.7292)) * 100.0, 1)
+    o53_or_acc = round(float(o53_sum.get("cufflink_organ_acc_48", 0.7292)) * 100.0, 1)
+    o53_delta = round(float(o53_sum.get("organ_vs_stock_acc_delta_pp", o53_or_acc - o53_st_acc)), 2)
+
+    subsequent_findings_10.append({
+        "id": "cross-species-swiglu-organ-surgery",
+        "order": 26,
+        "category": "Cross-Species Nonlinear Organ Surgery",
+        "short_title": "Cross-Species SwiGLU Organ Transplantation (R1-Qwen -> Llama-8B)",
+        "title": "Cross-Species Nonlinear Organ Surgery (cufflink-transplant): Cutting Complete (w_gate, w_up, w_down) SwiGLU Circuits Out of DeepSeek-R1-Qwen-7B (d=3584) Into Meta-Llama-3.1-8B (d=4096) With 0 Training",
+        "headline_metric": f"Held-Out SiLU r = {o53_r_al:+.3f} (vs {o53_r_na:+.3f} Unaligned) | 0 Extra Params | {o53_st_acc:.1f}% -> {o53_or_acc:.1f}% ({o53_delta:+.1f} pp)",
+        "eccs_axes": ["SiLU-Commuting Triple Procrustes (P_in, P_out)", "Signed +Z_verify Differential Organ Selection", "0.86% Dormant Recipient Slot Suture"],
+        "prior_bottleneck": "Model merging (MergeKit, TIES, DARE, Frankenmerging) is strictly locked inside a single model species because hidden coordinates are rotated across families, while prior cross-species steering only injected linear rank-1 vectors rather than complete nonlinear input-gated SwiGLU sub-circuits.",
+        "eccs_unlock": "Proves the Cross-Species SiLU-Commutation Law: rotating donor w_gate and w_up by (1/s_in) P_in and w_down by beta*s_out*P_out across Stiefel bridges P_in, P_out in R^{4096 x 3584} makes the nonlinear gate SiLU(w_gate_B^T x_B) commute across species, allowing K=256 R1 verification neurons to overwrite dormant Llama-3.1-8B MLP slots (<0.88% displaced energy) with 0 extra parameters and 0 runtime hooks.",
+        "empirical_highlights": [
+            f"Exact Held-Out Cross-Species SiLU Gate Commutation (d=3584 -> d=4096): Across all 4 executive layer pairs (Qwen L19..L22 -> Llama L22..L25, Stiefel orthogonality error 2.0e-6, input alignment cosine 0.917), triple Procrustes achieves r = {o53_r_al:+.4f} held-out nonlinear SiLU gate correlation versus r = {o53_r_na:+.4f} for naive zero-padded splicing.",
+            "Dormant Recipient Slot Discovery & Signed Differential Selection: Replacing the lowest-impact 256 of 14,336 Llama-3.1-8B SwiGLU neurons displaces only 0.84% to 0.88% of native MLP energy while preserving exact (4096, 14336) tensor shapes and zero inference overhead.",
+            f"5-Condition Public Benchmark & Perplexity Audit (N=48: GSM8K, ARC-Challenge, HumanEval): Signed Cufflink R1 Organ Graft lifts Llama-3.1-8B from {o53_st_acc:.1f}% (33/48) to {o53_or_acc:.1f}% (34/48, {o53_delta:+.2f} pp, lifting ARC-Challenge +6.25 pp to 81.25% [13/16]), outperforming Stock ({o53_st_acc:.1f}%) and all three matched controls (Naive Zero-Pad = 68.8%, W_down-Only = 68.8%, Random 256 Triples = 68.8%) at +0.36% Wiki/Tech PPL (33.38 -> 33.50, 0.00050 nats neutral KL).",
+        ],
+        "honest_boundaries": "Sign-oriented differential selection ((E_active[act_j] - E_neut[act_j]) * (u_+ . w_down_j) > 0) and gentle neutral norm bounds are essential: unsigned norm selection mixes +Z_verify and -Z_verify neurons (yielding higher raw gate correlation r = +0.856 but scoring 33/48 vs 34/48 for signed selection) and inflates unconditional neutral firing across consecutive layers.",
+        "figures": [
+            "fig32_cross_species_swiglu_organ_surgery.png",
+        ],
+        "applications_built": [
+            {
+                "name": "cufflink-transplant Cross-Species Organ Surgeon",
+                "kind": "Shipped CLI & Surgery SDK",
+                "path": "plato_loop/organ_surgery.py",
+                "detail": "Stiefel P_in/P_out solver, signed differential SwiGLU neuron selector, dormant slot finder, and in-place MLP splicer.",
+            },
+            {
+                "name": "R1-Qwen-7B -> Llama-3.1-8B 5-Condition Surgery Suite",
+                "kind": "GPU Surgery Benchmark",
+                "path": "experiments/53_cross_species_swiglu_organ_transplantation.py",
+                "detail": "Two-stage isolated T4 pipeline testing held-out SiLU commutation, Wiki/Tech PPL, and 48 public benchmarks.",
+            },
+        ],
+        "cli_recipe": "cufflink-transplant --demo-synthetic\npython3 experiments/53_cross_species_swiglu_organ_transplantation.py --dry-run",
+        "result_files": [
+            "eccs_organ53_cross_species_swiglu_transplant.json",
+        ],
+    })
+
+    k54_b = ((kepler54_data or {}).get("part_b_cross_science_z_isomorphism_discovery") or {}).get("primary_comparison", {})
+    k54_x_top1 = round(float(((k54_b.get("raw_x_embedding_cosine") or {}).get("top1_acc", 0.125))) * 100.0, 1)
+    k54_z_top1 = round(float(((k54_b.get("de_jargoned_z_abstraction_cosine") or {}).get("top1_acc", 0.625))) * 100.0, 1)
+    k54_c = (kepler54_data or {}).get("part_c_kepler_10x_ood_and_arc_agi_discovery", {})
+    k54_kep = (k54_c.get("conditions") or k54_c.get("kepler_20_summary_by_condition") or {})
+    k54_k_bo4 = round(float(((k54_kep.get("2_high_temp_best_of_4") or {}).get("kepler_ood_discovery_acc_20", 0.05))) * 100.0, 1)
+    k54_k_geo = round(float(((k54_kep.get("4_geodesic_4ray_symbolic_kepler_sweep") or {}).get("kepler_ood_discovery_acc_20", 0.0))) * 100.0, 1)
+
+    subsequent_findings_10.append({
+        "id": "neuro-symbolic-and-kepler-discovery",
+        "order": 27,
+        "category": "Symbolic AI & Scientific Law Discovery",
+        "short_title": "Neuro-Symbolic ECCS Atlas & Cross-Science Z-Isomorphisms",
+        "title": "Neuro-Symbolic ECCS & Kepler Law Discovery (cufflink-kepler): Mapping Formal Symbolic AI Operators Across Prose/FOL/Python, Zero-Jargon Cross-Science Z-Isomorphisms & Open-Loop 10x-OOD Equation Boundaries",
+        "headline_metric": f"87.5% FOL & 85.4% Python Z-Transfer | {k54_x_top1:.1f}% -> {k54_z_top1:.1f}% Cross-Science Z-Twin (9.4x Chance) | {k54_k_bo4:.1f}% Best-of-4 vs {k54_k_geo:.1f}% Open-Loop Kepler",
+        "eccs_axes": ["8 Universal Symbolic AI Operators (Prose = FOL = Python)", "Pi_{X+Y}^perp Cross-Science Z-Isomorphism", "Open-Loop 10x-OOD Equation Synthesis Boundary"],
+        "prior_bottleneck": "Neuro-symbolic AI treats neural hidden states and formal symbolic operators (Modus Ponens, Modus Tollens, quantifier refutation, dihedral symmetry, CSP elimination) as separate paradigms, while surface embeddings group scientific descriptions by domain nouns rather than shared governing PDE/ODE structure.",
+        "eccs_unlock": "Isolates 8 foundational Symbolic AI operators inside Z = Pi_{X+Y}^perp across English Prose, First-Order Logic/SMT, and Python/ARC-AGI programs across 3 species, retrieves hidden dynamical isomorphisms across 16 unrelated scientific descriptions containing 0 equations and 0 shared content nouns, and tests open-loop 4-bit 7B symbolic law synthesis across 20 anonymized 10x-OOD physical laws and 16 ARC-AGI/CSP tasks.",
+        "empirical_highlights": [
+            "Universal Cross-Formalism & Cross-Species Symbolic AI Atlas (8 Operators, 12.5% Chance): Projecting out domain nouns X and tone Y via Lowdin Pi_{X+Y}^perp lifts zero-shot Prose -> FOL/SMT decoding from 37.5% -> 87.5% (7.0x chance) on Qwen2.5-3B and 43.8% -> 77.1% on Qwen2.5-7B, lifts Prose -> Python/ARC-AGI decoding from 16.7% -> 85.4% (+68.7 pp, 6.8x chance, 100% dihedral symmetry) on Mistral-7B, and transfers zero-label Qwen2.5-3B -> Mistral-7B at 62.5% (5.0x chance).",
+            f"Blind Cross-Science Z-Isomorphism Discovery (1-of-15 Retrieval, 6.67% Chance, 0 Shared Nouns/Equations): Across 16 plain-prose phenomena spanning 8 secretly isomorphic PDE/ODE pairs (e.g., Epidemiology SIR <-> Nuclear Neutron Criticality; Shallow-Water Waves <-> Highway Traffic Shocks), Pi_{{X+Y}}^perp lifts exact Top-1 twin retrieval from {k54_x_top1:.1f}% (2/16 Raw X) to {k54_z_top1:.1f}% (10/16, +50.0 pp, 5.0x over Raw X, 9.4x chance; MRR 0.285 -> 0.678).",
+            f"Open-Loop Kepler 10x-OOD (N=20) & ARC-AGI/CSP (N=16) Boundary on 4-bit Qwen2.5-7B: Degree-2 polynomial regression and Stock Greedy (T=0) recover 0/20 10x-OOD laws (50.0% [2/4] CSP); T=0.85 Best-of-4 recovers {k54_k_bo4:.1f}% (1/20) Kepler 10x-OOD (R^2 > 0.999) and 100.0% (4/4) CSP (25.0% N=16), while open-loop 1-Pass and 4-Ray SO(d) Symbolic Z rotations score {k54_k_geo:.1f}% (0/20) Kepler and 25.0% (1/4) CSP.",
+        ],
+        "honest_boundaries": "De-jargoned Z = Pi_{X+Y}^perp cleanly extracts shared formal and dynamical structure in representation space (87.5% FOL, 85.4% Python, 62.5% cross-science twins), whereas open-loop 4-bit 7B symbolic regression without an external numerical evolutionary loop (such as PySR or iterative LLM-SR residual feedback) remains bottlenecked by exact algebraic exponent and coefficient search (1/20 Best-of-4 vs 0/20 open-loop SO(d)).",
+        "figures": [
+            "fig33_neuro_symbolic_atlas_and_kepler_discovery.png",
+        ],
+        "applications_built": [
+            {
+                "name": "cufflink-kepler Neuro-Symbolic & Law Discovery CLI",
+                "kind": "Shipped CLI & Discovery SDK",
+                "path": "plato_loop/symbolic_kepler.py",
+                "detail": "SymbolicAbstractionMapper, CrossScienceAnalogyEngine, and zero-leak 10x-OOD Kepler + ARC-AGI/CSP evaluator.",
+            },
+            {
+                "name": "3-Species Symbolic Atlas & 20-Law Kepler GPU Suite",
+                "kind": "GPU Discovery Suite",
+                "path": "experiments/54_neuro_symbolic_abstraction_and_kepler_discovery.py",
+                "detail": "Evaluates Cross-Formalism FOL/Python transfer, 16-phenomenon Z-isomorphisms, 20 10x-OOD laws, and 16 ARC/CSP tasks.",
+            },
+        ],
+        "cli_recipe": "cufflink-kepler --demo-synthetic\npython3 experiments/54_neuro_symbolic_abstraction_and_kepler_discovery.py --dry-run",
+        "result_files": [
+            "eccs_kepler54_neuro_symbolic_and_law_discovery.json",
+        ],
+    })
+
     project_inventory = _build_project_inventory()
+    try:
+        from eccs_wiki.export_static_site import build_static_api_demos
+        static_api_demos = build_static_api_demos()
+    except Exception:
+        static_api_demos = {"static_mode_ready": False}
 
     unlocks_9 = [
         {
@@ -2067,7 +2352,7 @@ def build_atlas_bundle() -> dict[str, Any]:
     ]
 
     return {
-        "version": "3.0.0",
+        "version": "4.0.0",
         "summary": {
             "n_models_atlas": len(models_out),
             "n_open_models": n_open_models,
@@ -2104,6 +2389,11 @@ def build_atlas_bundle() -> dict[str, Any]:
         "phase48_exp48": phase48_data,
         "cufflink3_exp49": cufflink3_49_data,
         "pixel50_exp50": pixel50_data,
+        "dark51_exp51": dark51_data,
+        "autopsy52_exp52": autopsy52_data,
+        "organ53_exp53": organ53_data,
+        "kepler54_exp54": kepler54_data,
+        "static_api_demos": static_api_demos,
         "matrices_20x20": {
             "model_names": names_20,
             "entry_x_rsa": x_entry,

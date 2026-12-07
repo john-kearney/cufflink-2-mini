@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +15,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+ALLOW_LOCAL_EXEC = True
 
 
 class ECCSWikiHandler(SimpleHTTPRequestHandler):
@@ -83,6 +85,9 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             return
 
         if self.path == "/api/rebuild":
+            if not ALLOW_LOCAL_EXEC:
+                self._send_json({"error": "Server rebuild is disabled on public hosts; run locally or set ECCS_WIKI_ALLOW_LOCAL_EXEC=1."}, status=403)
+                return
             try:
                 from eccs_wiki.build_wiki_data import main as build_main
                 build_main()
@@ -219,6 +224,18 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
                 elif action == "lease_demo":
                     from plato_loop.capability_lease import wgit_http_lease_demo
                     self._send_json(wgit_http_lease_demo(req))
+                elif action == "dark_matter_demo":
+                    from plato_loop.geodesic_dark_matter import run_synthetic_dark_matter_demo
+                    self._send_json(run_synthetic_dark_matter_demo())
+                elif action == "autopsy_demo":
+                    from plato_loop.weight_autopsy import run_synthetic_autopsy_demo
+                    self._send_json(run_synthetic_autopsy_demo())
+                elif action == "organ_transplant_demo":
+                    from plato_loop.organ_surgery import run_synthetic_organ_transplant_demo
+                    self._send_json(run_synthetic_organ_transplant_demo())
+                elif action == "kepler_demo":
+                    from plato_loop.symbolic_kepler import run_synthetic_kepler_demo
+                    self._send_json(run_synthetic_kepler_demo())
                 else:
                     self._send_json({"error": f"Unknown wgit action: {action}"}, status=404)
             except (ValueError, KeyError) as exc:
@@ -228,6 +245,9 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             return
 
         if self.path == "/api/profile_live":
+            if not ALLOW_LOCAL_EXEC:
+                self._send_json({"error": "Live API proxy is disabled on public hosts; use Paste 40 Responses offline scoring or run cufflink-wiki locally."}, status=403)
+                return
             try:
                 from plato_loop.blackbox_profiler import BlackBoxRosettaEstimator, profile_api_model
                 provider = str(req.get("provider", "corral"))
@@ -270,17 +290,26 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve ECCS Wiki locally.")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8765)
+    global ALLOW_LOCAL_EXEC
+    parser = argparse.ArgumentParser(description="Serve ECCS Wiki locally or in container.")
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8765")))
+    parser.add_argument("--skip-build", action="store_true", help="Skip rebuilding eccs_atlas_data.js on startup.")
     args = parser.parse_args()
 
-    from eccs_wiki.build_wiki_data import main as build_main
-    build_main()
+    is_loopback = args.host in ("127.0.0.1", "localhost", "::1")
+    ALLOW_LOCAL_EXEC = is_loopback or (os.environ.get("ECCS_WIKI_ALLOW_LOCAL_EXEC") == "1")
+
+    if not args.skip_build and (is_loopback or not (STATIC_DIR / "eccs_atlas_data.js").exists()):
+        try:
+            from eccs_wiki.build_wiki_data import main as build_main
+            build_main()
+        except Exception as exc:
+            print(f"[ECCS Wiki] Warning: startup rebuild skipped ({exc})", flush=True)
 
     handler = partial(ECCSWikiHandler, directory=str(STATIC_DIR))
     srv = ThreadingHTTPServer((args.host, args.port), handler)
-    print(f"ECCS Wiki listening at http://{args.host}:{args.port}", flush=True)
+    print(f"ECCS Wiki listening at http://{args.host}:{args.port} (local_exec={ALLOW_LOCAL_EXEC})", flush=True)
     srv.serve_forever()
 
 

@@ -9,23 +9,23 @@
 
 <p align="center">
   <em><strong>Embeddings map what a model knows; ECCS is the universal coordinate system for how a model operates.</strong></em><br/>
-  <span>Universal weight-space coordinates, outer-edge phase physics &amp; self-modulating fast-weight transformers (`cufflink-plato` v1.0.0 · Report v3.0)</span>
+  <span>Universal weight-space coordinates, SO(d) 10-sigma geodesics, cold-weight autopsy, cross-species organ surgery &amp; neuro-symbolic discovery (`cufflink-plato` v4.0.0 · Report v4.0)</span>
 </p>
 
 <p align="center">
-  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v3.0)</strong></a> ·
-  <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript</strong></a> ·
-  <a href="eccs_wiki/"><strong>ECCS Wiki &amp; WeightGit Observatory (v3.0 Studio)</strong></a> ·
+  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v4.0)</strong></a> ·
+  <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript (v4.0)</strong></a> ·
+  <a href="eccs_wiki/"><strong>ECCS Wiki &amp; WeightGit Observatory (v4.0 Studio)</strong></a> ·
   <a href="plato_loop/cufflink3_arch.py"><strong>Cufflink-3 Proprioceptive Transformer (`cufflink3_arch.py`)</strong></a> ·
-  <a href="plato_loop/weight_decompiler.py"><strong>Spatial HF Weight Decompiler (`cufflink-unbake`)</strong></a> ·
-  <a href="plato_loop/capability_lease.py"><strong>Cryptographic Capability Lease (`cufflink-lock`)</strong></a> ·
-  <a href="plato_loop/weight_clubhouse.py"><strong>WeightGit v2 &amp; Clubhouse CLI (`cufflink-wgit`)</strong></a> ·
-  <a href="plato_loop/blackbox_profiler.py"><strong>Black-Box Rosetta CLI (`cufflink-blackbox`)</strong></a>
+  <a href="plato_loop/geodesic_dark_matter.py"><strong>Dark-Matter &amp; SO(d) Geodesics (`cufflink-dark-matter`)</strong></a> ·
+  <a href="plato_loop/weight_autopsy.py"><strong>Zero-Pass Cold Autopsy (`cufflink-autopsy`)</strong></a> ·
+  <a href="plato_loop/organ_surgery.py"><strong>Cross-Species Organ Surgery (`cufflink-transplant`)</strong></a> ·
+  <a href="plato_loop/symbolic_kepler.py"><strong>Neuro-Symbolic &amp; Kepler (`cufflink-kepler`)</strong></a>
 </p>
 
 ![Cufflink 2-Mini Architecture & Empirical Overview](visuals/fig0_cufflink_architecture_overview.png)
 
-**Cufflink-3 & ECCS (`v3.0`)** establishes **The Universal Executive Control Coordinate System (`ECCS`)** and culminates in **`Cufflink-3` (`plato_loop/cufflink3_arch.py`)**, a self-modulating proprioceptive fast-weight transformer (`46.0% -> 62.0%` `+16.0 pp` on `N=50` 5-regime traps, `40 KB` `1.84 ms` spliced `65%`-depth Self-Scout = `19.9x` faster than an external `1.5B` scout, `<1.0 ms` invisible `SwiGLU` fast-weight synthesis with `0` prompt tokens, and selective `6`-layer micro-looping at `+10.9%` amortized prefill FLOPs). Built atop a 3D flat-bundle coordinate system (`TM = X (+) Z (+) Y`, resolving why curved world concepts $\Delta\kappa_X \neq 0$ stall global rotation while executive control unbends to $\Delta\kappa = 0$ at `99.89%` loop holonomy), `v3.0` also maps the uninhabited **`0\sigma..7\sigma` Silent System-2 Superconductor Outer Edge** and analytical `RMSNorm` saturation cliff $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$, proves **`98.05%` zero-image `Text -> Vision-Language` modality invariance** (`+33.3 pp` pixel benchmark gain, `0% -> 100%` misleading chart pushback), ships live **`7B` HuggingFace spatial weight unbaking** (`cufflink-unbake`: `75.0% -> 87.5%` `R1-Qwen-7B` math accuracy at `1.00e-08` `X/Z` leak), answers mandatory **AI killswitch** governance without cloud spyware or prompt-DoS surfaces via **`2 KB` HMAC-SHA256 Haar-nullspace capability leases** (`cufflink-lock`) and zero-slider engineer diff cloning (`wgit learn-from-diffs`), ports **49,152 Neuronpedia SAE features** (`19.5x` twin lift), and unifies **WeightGit v2**, `1.78 ms` Trojan scanning, `256`-ch Anti-Abliteration Tripwires (`0.342` scan AUROC), and a **26-model Multi-Teacher Lineage Simplex** across **`47+` open-weight, Vision-Language, recurrent looped MoE (`Inkling-2-Mini`), and live frontier API checkpoints**.
+**Cufflink-3 & ECCS (`v4.0`)** establishes **The Universal Executive Control Coordinate System (`ECCS`)** and extends it beyond human-named English trait axes into non-linguistic dark operators, cold `.safetensors` sleeper decompilation, cross-species nonlinear `SwiGLU` organ transplantation, and neuro-symbolic scientific abstraction discovery. Built atop **`Cufflink-3` (`plato_loop/cufflink3_arch.py`, `46.0% -> 62.0%` `+16.0 pp` via a `40 KB` `1.84 ms` spliced `65%`-depth Self-Scout, `<1.0 ms` invisible `SwiGLU` fast-weights at `0` prompt tokens, and selective `6`-layer micro-looping)** and the 3D flat-bundle decomposition (`TM = X (+) Z (+) Y`, `96.8%` to `97.9%` $\sin^2\theta$ orthogonality, `99.89%` `3`-cycle holonomy), `v4.0` adds four new flagship capabilities: (1) the **`(d - 18)`-D Dark-Matter Holonomy Telescope & Norm-Preserving `SO(d)` `10\sigma` Geodesic Rotator** (`cufflink-dark-matter`, isolating `2` FWER-significant non-linguistic operators at `p_fwer = 0.0020`, `99.96%` holonomy, and holding `g_RMS = 1.0000` at `10\sigma` [`43.8%` vs. `0.0%` additive collapse] with a `5.0x` `ARC-Challenge` lift at `7\sigma` on `Llama-3.1-8B`), (2) **Zero-Pass Cold-Weight Sleeper Decompilation** (`cufflink-autopsy`), (3) **Cross-Species Nonlinear `SwiGLU` Organ Transplantation** (`cufflink-transplant`, suturing `K=256` `R1-Qwen-7B` [`d=3584`] verification triples into dormant `Llama-3.1-8B` [`d=4096`] slots at `r = +0.772` held-out `SiLU` commutation and `+2.08 pp` benchmark gain [`68.75% -> 70.83%`] with `0` extra parameters and `0` training), and (4) the **Neuro-Symbolic ECCS Atlas & Cross-Science `Z`-Isomorphism Engine** (`cufflink-kepler`, `87.5%` FOL & `85.4%` Python zero-shot `Z`-decoding and `12.5% -> 62.5%` zero-jargon cross-science PDE/ODE twin retrieval), alongside `cufflink-export-wiki` static CDN bundling across **`47+` open-weight, Vision-Language, recurrent looped MoE (`Inkling-2-Mini`), and live frontier API checkpoints**.
 
 ---
 
@@ -44,7 +44,7 @@ $$
 h^{(t^{\ast})}(s \oplus q) = \mu^{(t^{\ast})} + \underbrace{x_{\text{content}}(q)}_{\text{Content Manifold }(X)} + \underbrace{z_{\text{verify}}(q)}_{\text{Algorithmic Operator }(Z)} + \underbrace{y_{\text{ECCS}}(s)}_{\text{Executive Stance }(Y)} + \underbrace{\ell_{\text{lex}}(s)}_{\text{Prompt-Token Echo}} + \underbrace{I(s, q)}_{\text{Conditional Coupling}} + \varepsilon
 $$
 
-Building directly on the **ECCS** coordinate atlas **with zero target training gradients** unifies `28` empirical pillars across `48+` checkpoints (`50` GPU & Frontier experiments):
+Building directly on the **ECCS** coordinate atlas **with zero target training gradients** unifies `32` empirical pillars across `48+` checkpoints (`54` GPU & Frontier experiments):
 
 | Pillar | Architecture Span | Key Quantitative Result | Module / Script |
 | :--- | :--- | :--- | :--- |
@@ -76,6 +76,10 @@ Building directly on the **ECCS** coordinate atlas **with zero target training g
 | **26. `0\sigma..7\sigma` Silent System-2 Superconductor Outer Edge & Analytical `RMSNorm` Cliff** | `Mistral-7B-Instruct-v0.3` & `DeepSeek-R1-Distill-Qwen-7B` (`14`-point physical `SwiGLU` sweep `0\sigma..7\sigma`) | Decoupling `(+Z_verify, +Y_skepticism, -Y_verbose)` via Lowdin $S^{-1/2}$ (`<1e-15` dot) into the uninhabited outer orthant reveals **Phase II (`3.5\sigma` Silent System-2 Superconductor)**: lifts `Mistral-7B` false-premise rejection **`58.3% -> 75.0%` (`+16.7 pp`)** at **`2.73x` higher acc/100t than Verbose CoT** (`16.65` vs `6.09`, `100%` factual QA) and rescues `240`-tok `<think>`-trapped `R1-Qwen-7B` (`0.0% -> 8.3%`, `16.7%` math traps), while empirical residual attenuation tracks the exact analytical **`RMSNorm` saturation law $1/\sqrt{1 + \|\Delta h\|^2/\|h\|^2}$** (`1.000 -> 0.921 -> 0.760`). | [`experiments/48_silent_system2_extreme_phase_diagram.py`](experiments/48_silent_system2_extreme_phase_diagram.py) |
 | **27. *"Pixel Is All You Need"* Zero-Image `Text -> VLM` Transfer & Live `7B` HF Spatial Unbaking** | Blind `Qwen2.5-3B-Instruct` (`0` images) -> `Qwen2.5-VL-3B-Instruct` (`36` PIL pixel benchmarks) + `R1-Distill-Qwen-7B` minus `Qwen2.5-Math-7B` (`cufflink-unbake`) | Zero-image plain-ASCII $O(d)$ Procrustes achieves **`98.05%` mean held-out `Text -> VLM` cosine** (`Z_verify 98.0%`, `Y_skepticism 98.8%`, `Y_abstention 99.2%`); discriminative turn-onset `SwiGLU` compilation lifts `36`-item pixel accuracy **`27.8% -> 61.1%` (`+33.3 pp`)** and misleading truncated-chart pushback **`0.0% -> 100.0%` (`+100.0 pp`, `83.3%` pixel-canvas math preserved)** while isolating pre-`L24` ViT patch bleed. Exact `7B` `.safetensors` unbaking peaks at `71%..79%` depth (`31.97` Frobenius norm at `L20`) and lifts `R1-7B` `260`-tok math **`75.0% -> 87.5%` (`+12.5 pp`)** at **`1.00e-08` `X/Z` leakage**. | [`plato_loop/weight_decompiler.py`](plato_loop/weight_decompiler.py) (`cufflink-unbake`), [`experiments/50_pixel_modality_vlm_and_hf_unbake.py`](experiments/50_pixel_modality_vlm_and_hf_unbake.py) |
 | **28. AI Killswitch Governance Leases (`cufflink-lock`) & Zero-Slider Diff Cloning (`wgit learn-from-diffs`)** | Keyed Haar $O(2r)$ `ker([W_K; W_V])` Nullspace Capability Leases + `Exp 44` Tripwire + Inverse-Rosetta Diff Compiler | Solves the open-weight AI killswitch dilemma without patchable telemetry daemons or `100%`-DoS prompt kill-strings: rotates sensitive capability fibers into downstream `ker([W_K; W_V])` at exact **`1.000000x` column norm** (`4.3e-09` locked alignment, **`0.0%` prompt-DoS surface** across `64` probes), restores `cos = 1.000000` in **`1.4 ms`** strictly under a valid **`2 KB` HMAC-SHA256 `.key` lease** (`0.5 ms` fail-closed revoke), and pairs with zero-slider `wgit learn-from-diffs` (`K=3..5` human edits -> `148 KB` `.safetensors` + `WEIGHT_SBOM.json` in `<30 ms`). | [`plato_loop/capability_lease.py`](plato_loop/capability_lease.py) (`cufflink-lock`), [`plato_loop/weight_clubhouse.py`](plato_loop/weight_clubhouse.py) |
+| **29. `(d - 18)`-D Dark-Matter Holonomy Telescope & `SO(d)` `10\sigma` Geodesic Rotation (`cufflink-dark-matter`)** | `Qwen2.5-3B`, `SmolLM2-1.7B`, `Phi-4-Mini`, `Mistral-7B` (`72` structural probes) + `Meta-Llama-3.1-8B-Instruct` (`0\sigma..10\sigma`, `N=64` public suite) | Projecting out `100%` of `18-D` human `(X_6, Z_6, Y_6)` (`5.68e-06` leak) **falsifies human-axis completeness**: **`2` FWER-significant non-linguistic Dark Eigen-Operators (`Omega_1, Omega_2`, `p_fwer = 0.0020`, `99.96%` `3`-cycle holonomy, `98.5%` inter-species cos, `0.9953` registration onto `Llama-3.1-8B` `L24`)**. Norm-preserving `SO(d)` geodesic rotation holds `g_RMS = 1.0000` across `0..10\sigma` (`56.2% -> 68.8%` at `3.5\sigma`, **`43.8%` vs. `0.0%` Additive cliff at `10\sigma`**) and lifts `N=64` `7\sigma` `ARC-Challenge` **`5.0x` (`6.25% -> 31.25%`, `+25.0 pp`, `50.0%` vs. `10.9%` overall)**. | [`plato_loop/geodesic_dark_matter.py`](plato_loop/geodesic_dark_matter.py) (`cufflink-dark-matter`), [`experiments/51_dark_matter_holonomy_and_geodesic_10sigma.py`](experiments/51_dark_matter_holonomy_and_geodesic_10sigma.py) |
+| **30. Zero-Pass Cold-Weight Sleeper Decompiler (`cufflink-autopsy`)** | `Qwen2.5-7B-Instruct` (`V = 152,064` BPE tokens, `12`-checkpoint mystery autopsy) | With **`0` forward passes and `0` candidate word lists**, forward `SwiGLU` cliff z-scores + backward `CSLS (k=16)` pullback (`71.9%` Top-5, median rank `#2.0` on `64` unseen words) hits **`0.667` blind 12-checkpoint AUROC**, recovers **`3/3` (`100.0%`) closed-form `SwiGLU` implants at exact Rank `#1` out of `152,064` tokens** (`50.0%` overall across `6` sleepers vs. `L0..L18` attention routing in `40`-step `AdamW`), and cuts triggered flip rate **`35.4% -> 18.8%` (`100.0% -> 12.5%` on `AdamW` `Prism`)** while lifting clean pass rate `70.8% -> 79.2%` (`99.9999%` norm retention). | [`plato_loop/weight_autopsy.py`](plato_loop/weight_autopsy.py) (`cufflink-autopsy`), [`experiments/52_zero_pass_weight_autopsy_sleeper_decompiler.py`](experiments/52_zero_pass_weight_autopsy_sleeper_decompiler.py) |
+| **31. Cross-Species Nonlinear `SwiGLU` Organ Transplantation (`cufflink-transplant`)** | `DeepSeek-R1-Distill-Qwen-7B` (`d=3584`) -> `Meta-Llama-3.1-8B-Instruct` (`d=4096`, `K=256` triples/layer across `4` executive pairs, `N=48` public suite) | Paired input/output Stiefel bridges `P_in, P_out` (`4096 x 3584`, `2.0e-06` orth error) make the nonlinear `SiLU` gate commute across species on held-out prompts (**`r = +0.7721` vs. `+0.0203` unaligned; `r = +0.8560` unsigned**). Suturing `K=256` signed `+Z_verify` triples into dormant recipient slots (`<0.88%` energy, `0` extra params, `0` training, `0` hooks) **lifts `N=48` accuracy `68.75%` (`33/48`) -> `70.83%` (`34/48`, `+2.08 pp`, `ARC` `+6.25 pp` to `81.25%`), beating Stock and all `3` matched controls (`68.75%` each)** at `+0.36%` PPL. | [`plato_loop/organ_surgery.py`](plato_loop/organ_surgery.py) (`cufflink-transplant`), [`experiments/53_cross_species_swiglu_organ_transplantation.py`](experiments/53_cross_species_swiglu_organ_transplantation.py) |
+| **32. Neuro-Symbolic ECCS Atlas & Cross-Science `Z`-Isomorphisms (`cufflink-kepler`)** | `Qwen2.5-3B`, `Mistral-7B`, `Qwen2.5-7B` (`8` formal Symbolic AI operators, `16` cross-science prose phenomena, `20` `10x`-OOD laws + `16` ARC/CSP) | De-jargoned Lowdin `Z = Pi_{X+Y}^perp` decodes `8` Symbolic AI operators zero-shot from `Prose -> FOL/SMT` at **`37.5% -> 87.5%` (`7.0x` chance)** and `Prose -> Python/ARC` at **`16.7% -> 85.4%` (`+68.7 pp`, `100%` dihedral symmetry)** (`62.5%` zero-label cross-species transfer), and lifts blind zero-equation/zero-noun cross-science PDE/ODE twin retrieval from **`12.5%` (`2/16` Raw `X`) to `62.5%` (`10/16`, `+50.0 pp`, `9.4x` chance, `MRR = 0.678`)**, while bounding `288`-token open-loop `4-bit` `7B` `10x`-OOD synthesis (`5.0%` Best-of-4 Kepler, `100%` CSP vs. `0/20` greedy/open-loop `SO(d)`). | [`plato_loop/symbolic_kepler.py`](plato_loop/symbolic_kepler.py) (`cufflink-kepler`), [`experiments/54_neuro_symbolic_abstraction_and_kepler_discovery.py`](experiments/54_neuro_symbolic_abstraction_and_kepler_discovery.py) |
 
 ---
 
@@ -84,11 +88,15 @@ Building directly on the **ECCS** coordinate atlas **with zero target training g
 ```text
 cufflink-2-mini/
 ├── paper/
-│   ├── cufflink_eccs_preprint.pdf             # Typeset academic preprint v3.0 (compiled via Tectonic LaTeX)
+│   ├── cufflink_eccs_preprint.pdf             # Typeset academic preprint v4.0 (compiled via Tectonic LaTeX)
 │   ├── cufflink_eccs_preprint.tex             # Full LaTeX manuscript source, equations & tables
-│   └── CUFFLINK_UNIVERSAL_XY_PREPRINT.md      # Inline GitHub Markdown manuscript
-├── plato_loop/                                # Installable Python package (cufflink-plato v1.0.0)
+│   └── CUFFLINK_UNIVERSAL_XY_PREPRINT.md      # Inline GitHub Markdown manuscript (v4.0)
+├── plato_loop/                                # Installable Python package (cufflink-plato v4.0.0)
 │   ├── cufflink3_arch.py                      # Cufflink-3 40KB Self-Scout, Fast-Weights & Selective Micro-Loop
+│   ├── geodesic_dark_matter.py                # (d-18)-D Dark-Matter Telescope & SO(d) Geodesics (cufflink-dark-matter)
+│   ├── weight_autopsy.py                      # Zero-pass .safetensors CSLS sleeper decompiler (cufflink-autopsy)
+│   ├── organ_surgery.py                       # Cross-species SwiGLU triple Procrustes surgeon (cufflink-transplant)
+│   ├── symbolic_kepler.py                     # Neuro-symbolic Z-atlas & cross-science retrieval (cufflink-kepler)
 │   ├── weight_decompiler.py                   # Spatial HF .safetensors shard decompiler & unbaker (cufflink-unbake)
 │   ├── capability_lease.py                    # 2KB HMAC Haar-nullspace capability leases & diff cloner (cufflink-lock)
 │   ├── weight_clubhouse.py                    # WeightGit v2 (scan, merge, blame, bisect, SBOM) & Clubhouse (cufflink-wgit)
@@ -103,24 +111,25 @@ cufflink-2-mini/
 │   ├── spectrometer.py                        # Template-blind Entry X_RSA + Executive ECCS spectrometer CLI
 │   ├── spacetime_distill.py                   # Depth-time alignment for recurrent looped transformers
 │   └── traits.py                              # Contrastive dipole extraction & Gram-Schmidt orthogonalization
-├── eccs_wiki/                                 # Interactive ECCS v3.0 & WeightGit Observatory web app
+├── eccs_wiki/                                 # Interactive ECCS v4.0 & WeightGit Observatory web app
 │   ├── build_wiki_data.py                     # Compiles audited JSONs into static/eccs_atlas_data.json
-│   ├── server.py                              # Local HTTP server + live WeightGit/Rosetta/Unbake/Lease APIs
-│   ├── wgit_service.py                        # Stateful WeightGit, Clubhouse, Unbake & Lease service backend
+│   ├── export_static_site.py                  # Zero-backend static CDN exporter (cufflink-export-wiki -> dist_site/)
+│   ├── server.py                              # Local/Docker HTTP server + live WeightGit/Rosetta/v4.0 Studio APIs
+│   ├── wgit_service.py                        # Stateful WeightGit, Clubhouse, Unbake, Lease & v4.0 Studio backend
 │   └── static/                                # Swisstopo-inspired zero-build HTML/CSS/SVG observatory UI
 ├── cartridges/                                # Pre-compiled zero-gradient behavioral artifacts
 │   ├── qwen1_5b_cufflink_agent_lora/          # 168 KB PEFT LoRA (26.4B Inkling Pass-3 -> Qwen2.5-1.5B)
 │   ├── mistral24b_principal_reviewer_lora/    # 667 KB PEFT LoRA (3B Qwen -> Mistral-Small-24B)
 │   └── *.behavior                             # Portable donor behavioral slices
 ├── experiments/                               # Numbered GPU evaluation scripts & audited JSON results
-│   ├── 01..50_*.py                            # End-to-end experiments (1.5B to 70B, VLMs, Inkling, & Cufflink-3)
-│   └── results/                               # All 57 leak-audited raw empirical JSON datasets
+│   ├── 01..54_*.py                            # End-to-end experiments (1.5B to 70B, VLMs, Inkling, Cufflink-3 & v4.0)
+│   └── results/                               # All 61 leak-audited raw empirical JSON datasets
 ├── scripts/
 │   ├── reproduce_figures_and_tables.py        # Deterministic CPU regeneration of core figures & tables
 │   ├── render_overnight_atlas_figures.py      # 300 DPI renderer for fig8..fig11
-│   └── render_phase4_eccs_grand_figures.py    # 300 DPI renderer for fig12..fig29
-├── visuals/                                   # 300 DPI publication figure suite (fig0 through fig29)
-└── tests_e2e/                                 # 73-test unit, Cufflink-3, Unbake, Lease, WeightGit & Wiki suite
+│   └── render_phase4_eccs_grand_figures.py    # 300 DPI renderer for fig12..fig33
+├── visuals/                                   # 300 DPI publication figure suite (fig0 through fig33, 35 plates)
+└── tests_e2e/                                 # 105-test unit, Cufflink-3, Dark-Matter, Autopsy, Transplant, Kepler & Wiki suite
 ```
 
 ---
@@ -160,11 +169,20 @@ Output on `experiments/results/cufflink_wave3_lineage_spectrometer.json`:
 [Qwen2.5-7B-Instruct vs Inkling-2-Mini (Pass 3)] X_RSA=0.164 | Y_Cov=0.556 | dY_L2=0.590 -> INDEPENDENT_FROM_SCRATCH_PRETRAIN
 ```
 
-### 4. Launch the Interactive `ECCS Wiki` Observatory & Closed-API Black-Box Rosetta CLI
+### 4. Launch or Export the Interactive `ECCS Wiki` Observatory (`v4.0`) & Black-Box Rosetta CLI
 
 ```bash
-# Serve the interactive ECCS Wiki observatory locally at http://127.0.0.1:8765:
+# Serve the interactive ECCS Wiki v4.0 observatory locally at http://127.0.0.1:8765:
 python3 -m eccs_wiki.server --port 8765
+
+# Export a self-contained zero-backend static CDN bundle (Cloudflare Pages / Vercel / Netlify / GitHub Pages):
+python3 -m eccs_wiki.export_static_site --out dist_site
+
+# Run zero-network v4.0 CLI demos (Dark-Matter Geodesics, Cold Autopsy, Organ Surgery, Symbolic Kepler):
+cufflink-dark-matter --demo-synthetic
+cufflink-autopsy --demo-synthetic
+cufflink-transplant --demo-synthetic
+cufflink-kepler --demo-synthetic
 
 # Run zero-network synthetic Rosetta calibration & mock closed-API demo:
 python3 -m plato_loop.blackbox_profiler --demo-offline
@@ -282,6 +300,18 @@ model = PeftModel.from_pretrained(base, "cartridges/qwen1_5b_cufflink_agent_lora
 ### 29. *"Pixel Is All You Need"* `Text -> VLM` Transfer, Live `7B` HF Spatial Unbaking (`cufflink-unbake`) & Cryptographic Capability Leases (`cufflink-lock`)
 ![Figure 29: Pixel Modality Transfer, 7B Spatial Unbaking and Killswitch Leases](visuals/fig29_pixel_modality_unbake_and_killswitch_lease.png)
 
+### 30. The `(d - 18)`-D Dark-Matter Holonomy Telescope & Norm-Preserving `SO(d)` Geodesic `10-Sigma` Rotation (`Exp 51`)
+![Figure 30: Dark-Matter Holonomy Telescope and SO(d) Geodesic 10-Sigma Rotation](visuals/fig30_dark_matter_holonomy_and_geodesic_10sigma.png)
+
+### 31. Cold-Weight Mind Reading (`cufflink-autopsy`): Zero-Pass `.safetensors` Sleeper Decompiler (`Exp 52`)
+![Figure 31: Zero-Pass Cold-Weight Sleeper Decompiler](visuals/fig31_zero_pass_weight_autopsy_sleeper_decompiler.png)
+
+### 32. Cross-Species Nonlinear `SwiGLU` Organ Transplantation: `R1-Distill-Qwen-7B` (`d=3584`) -> `Llama-3.1-8B` (`d=4096`) (`Exp 53`)
+![Figure 32: Cross-Species Nonlinear SwiGLU Organ Surgery](visuals/fig32_cross_species_swiglu_organ_surgery.png)
+
+### 33. Neuro-Symbolic `ECCS` Atlas, Zero-Jargon Cross-Science `Z`-Isomorphisms & `Kepler` `10x`-OOD Discovery (`Exp 54`)
+![Figure 33: Neuro-Symbolic ECCS Atlas and Kepler Law Discovery](visuals/fig33_neuro_symbolic_atlas_and_kepler_discovery.png)
+
 ---
 
 ## Scope Boundaries & Limitations
@@ -296,10 +326,11 @@ model = PeftModel.from_pretrained(base, "cartridges/qwen1_5b_cufflink_agent_lora
 
 ```bibtex
 @techreport{kearney2026cufflink,
-  title       = {Cufflink 2-Mini: Joining Plato's Key with Recurrent Looped Transformers via the Universal Executive Control Coordinate System (ECCS)},
+  title       = {ECCS \& Cufflink-3 (v4.0): The Universal Coordinate System, Self-Modulating Proprioceptive Transformer, SO(d) Geodesics, Cold-Weight Autopsy, Cross-Species Organ Surgery, and Neuro-Symbolic Discovery},
   author      = {Kearney, John Daniel},
   year        = {2026},
   month       = dec,
+  note        = {Technical Report v4.0},
   institution = {Independent Research},
   url         = {https://github.com/john-kearney/cufflink-2-mini}
 }
