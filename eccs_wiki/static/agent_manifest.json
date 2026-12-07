@@ -1,16 +1,17 @@
 {
   "schema_version": "5.0.0",
   "package": "cufflink-plato",
+  "homepage": "https://eccs-research.com",
   "repository": "https://github.com/john-kearney/cufflink-2-mini",
   "mcp_stdio_command": [
     "cufflink-adk",
     "--mcp-stdio"
   ],
   "discovery_endpoints": {
-    "llms_txt": "/llms.txt",
-    "llms_full_txt": "/llms-full.txt",
-    "skill_md": "/SKILL.md",
-    "agent_manifest_json": "/agent_manifest.json"
+    "llms_txt": "https://eccs-research.com/llms.txt",
+    "llms_full_txt": "https://eccs-research.com/llms-full.txt",
+    "skill_md": "https://eccs-research.com/SKILL.md",
+    "agent_manifest_json": "https://eccs-research.com/agent_manifest.json"
   },
   "model_tiers": {
     "1.5b_edge": {

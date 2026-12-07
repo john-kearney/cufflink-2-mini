@@ -1,7 +1,7 @@
 # ECCS & Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM Control
 
 **Author:** John Daniel Kearney  
-**Release:** Technical Report v5.0 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **ECCS Wiki & Agent Hub:** [`../eccs_wiki/`](../eccs_wiki/) · **Agent Discovery:** [`../llms.txt`](../llms.txt) / [`../SKILL.md`](../SKILL.md)
+**Release:** Technical Report v5.0 (December 2026) · **Live Observatory:** [`https://eccs-research.com`](https://eccs-research.com) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **Agent Discovery:** [`https://eccs-research.com/llms.txt`](https://eccs-research.com/llms.txt) / [`SKILL.md`](https://eccs-research.com/SKILL.md)
 
 ![Figure 0: Cufflink 2-Mini Widescreen Architecture & Empirical Overview](../visuals/fig0_cufflink_architecture_overview.png)
 

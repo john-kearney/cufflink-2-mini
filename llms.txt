@@ -4,6 +4,7 @@
 
 ## Quick Install & Agent Mounting
 
+- Live Observatory & Agent Hub: https://eccs-research.com (Agent Hub: https://eccs-research.com/#workbench)
 - Install core SDK + CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`
 - Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e ".[hf]"`
 - Mount as an MCP server (Claude Code, Cursor, Antigravity, Cline): `cufflink-adk --mcp-stdio`

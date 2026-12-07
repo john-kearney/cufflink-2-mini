@@ -13,11 +13,11 @@
 </p>
 
 <p align="center">
+  <a href="https://eccs-research.com"><strong>Live Observatory &amp; Agent Hub (eccs-research.com)</strong></a> ·
   <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v5.0)</strong></a> ·
   <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript (v5.0)</strong></a> ·
-  <a href="eccs_wiki/"><strong>ECCS Wiki, Circuit Loom &amp; Agent Hub (v5.0 Studio)</strong></a> ·
-  <a href="llms.txt"><strong>Agent Index (`llms.txt`)</strong></a> ·
-  <a href="SKILL.md"><strong>Drop-In Agent Skill (`SKILL.md`)</strong></a> ·
+  <a href="https://eccs-research.com/llms.txt"><strong>Agent Index (`llms.txt`)</strong></a> ·
+  <a href="https://eccs-research.com/SKILL.md"><strong>Drop-In Agent Skill (`SKILL.md`)</strong></a> ·
   <a href="plato_loop/jepa_world_bridge.py"><strong>V-JEPA 2 World Bridge (`cufflink-jepa`)</strong></a> ·
   <a href="plato_loop/circuit_dictionary.py"><strong>Circuit Dictionary &amp; Loom (`cufflink-dict`)</strong></a> ·
   <a href="plato_loop/adk.py"><strong>Universal ADK &amp; MCP (`cufflink-adk`)</strong></a> ·
