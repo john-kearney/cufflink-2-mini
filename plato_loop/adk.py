@@ -738,35 +738,117 @@ def serve_mcp_stdio() -> None:
 # 4. AGENT-FIRST DISCOVERY DOCS (`llms.txt`, `llms-full.txt`, `SKILL.md`, `agent_manifest.json`)
 # ============================================================================
 
+OPEN_CONJECTURES_6: list[dict[str, str]] = [
+    {
+        "id": "post-suture-organ-calibration",
+        "title": "Scaling +Z_verify Cross-Species SwiGLU Organ Transplants (d=3584 -> d=4096) Beyond K=256",
+        "baseline_result": "Sign-selected +Z_verify Stiefel bridges (P_in, P_out) achieve r = +0.772 held-out SiLU correlation and lift 48-item QA from 68.75% (33/48) to 70.83% (34/48, +2.08 pp over stock and 3 controls), whereas unsigned top-norm selection reaches r = +0.856 without QA lift (33/48).",
+        "conjecture": "Fitting 1 ridge RMS scale scalar per sutured layer on 32 unlabeled calibration prompts (0 backprop) allows scaling +Z_verify transplants from K=256 to K=1024+ triples without perplexity drift.",
+        "starter_files": "plato_loop/organ_surgery.py, experiments/53_cross_species_swiglu_organ_transplantation.py",
+    },
+    {
+        "id": "vjepa2-multistep-zworld-rollout",
+        "title": "Multi-Step Horizon (H = 4..16) of Top-Down LLM -> V-JEPA 2 Z_world Goal Conditioning",
+        "baseline_result": "Zero-caption V-JEPA 2 <-> Qwen/Mistral Z_world alignment hits 100% (6/6, p=0.0040), IntPhys shock AUROC = 1.0000, and 1-step 1-of-12 predictor planning lifts 8.3% -> 66.7% (8.0x).",
+        "conjecture": "Norm-preserving SO(d) geodesic Z_world conditioning maintains physical rollout coherence across H = 4..16 chained predictor steps on DROID/BridgeData robotics video clips.",
+        "starter_files": "plato_loop/jepa_world_bridge.py, experiments/55_vjepa2_world_model_eccs_and_configurator.py",
+    },
+    {
+        "id": "attention-routed-sleeper-autopsy-pullback",
+        "title": "2-Hop W_OV Attention Pullback for 0-Pass Cold Autopsy on AdamW Gradient Sleepers",
+        "baseline_result": "cufflink-autopsy recovers 3/3 (100%) direct SwiGLU implants at exact Rank #1 / 152,064 with 0 forward passes (and WeightGit adapter CI hits 1.000 AUROC across 16 LoRAs in 1.78 ms), while 40-step AdamW sleepers route triggers across L0..L18 attention (ranks #6,356..#65,613; 0.667 12-checkpoint triage AUROC; 35.4% -> 18.8% cold defusal).",
+        "conjecture": "2-hop backward CSLS pullback through L0..L18 W_OV @ embed_tokens recovers gradient-trained attention-routed sleeper triggers with 0 forward passes.",
+        "starter_files": "plato_loop/weight_autopsy.py, experiments/52_zero_pass_cold_weight_autopsy_and_sleeper_decompiler.py",
+    },
+    {
+        "id": "cufflink3-cot-pruning-on-reasoning-moes",
+        "title": "Replacing Redundant <think> Token Loops on Reasoning Models With 40 KB L65% Self-Scouts",
+        "baseline_result": "Cufflink-3 (40 KB L65% conflict-curvature scout + SwiGLU fast-weights + gated 6-layer micro-loop) lifts Mistral-7B +16.0 pp at 0 system prompt tokens (4.65x CoT token efficiency).",
+        "conjecture": "Coupling kappa_prop gating with ker(X, Z) Y_verbose unbaking prunes >45% of redundant <think> tokens on R1-Distill / Qwen3 reasoning checkpoints at <=0.5 pp GSM8K/HumanEval delta.",
+        "starter_files": "plato_loop/cufflink3_arch.py, plato_loop/weight_decompiler.py, experiments/49_cufflink3_proprioceptive_fastweight_transformer.py",
+    },
+    {
+        "id": "cross-modal-vision-audio-sae-rosetta",
+        "title": "Projecting Vision and Audio Sparse Autoencoders Into the 49,152-Feature (X_6, Z_6, Y_6) Atlas",
+        "baseline_result": "Gemma-Scope L20 (16,384) and Llama-Scope L24 (32,768) SAE decoder dictionaries align into universal (X_6, Z_6, Y_6) coordinates, exposing zero-training cross-species feature twins.",
+        "conjecture": "Open VLM and vision SAE decoder vectors exhibit significant Z-operator twin alignment (p < 0.01) with text-only LLM deductive features.",
+        "starter_files": "plato_loop/circuit_dictionary.py, experiments/45_universal_neuronpedia_sae_in_eccs.py",
+    },
+    {
+        "id": "continuous-closed-api-drift-observatory",
+        "title": "Automated Weekly 40-Prompt Rosetta Telemetry Across Commercial Frontier APIs",
+        "baseline_result": "The 40-prompt cufflink-blackbox Rosetta battery reconstructs internal 8-D ECCS coordinates with 0 weight/logprob access (LOFO cos = 0.730, p = 0.0299, 96.1% epoch repeatability).",
+        "conjecture": "Weekly public snapshots across OpenAI, Anthropic, Gemini, and DeepSeek endpoints detect silent quantization, refusal-threshold, and reasoning-effort shifts within 40 API calls.",
+        "starter_files": "plato_loop/blackbox_profiler.py, plato_loop/drift_watch.py",
+    },
+]
+
+
 def generate_llms_txt() -> str:
     """Generate concise `llmstxt.org`-compliant `/llms.txt` index for autonomous agents."""
     lines = [
-        "# ECCS & Cufflink-3 (v5.0): Universal LLM, World-Model & WeightGit Toolkit",
+        "# ECCS & Cufflink-3 (v5.0): Universal Weight-Space Coordinate System, World-Model Bridge & Agent Toolkit",
         "",
-        "> Embeddings map what a model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Zero-gradient Python SDK, 16 CLIs, WeightGit CI/CD, V-JEPA 2 World Configurator, and MCP/ADK tools across dense, looped MoE, VLM, JEPA, and closed-API models.",
+        "> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 48 checkpoints spanning rival open-weight LLMs (1.5B to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps.",
         "",
-        "## Quick Install & Agent Mounting",
+        "## Why This Unifies 5 Prior Research Lines (Theoretical Map)",
         "",
-        "- Live Observatory & Agent Hub: https://eccs-research.com (Agent Hub: https://eccs-research.com/#workbench)",
-        "- Install core SDK + CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`",
+        "- **Platonic Representation Hypothesis** (*Huh et al., 2024*; *Vec2Vec*): Semantic `X`-bridges align Layer-0..25% world nouns (`d_PR = 14.78`), yet collapse to `cos = 0.021` on behavioral agency. ECCS isolates the orthogonal operator (`Z`) and executive policy (`Y`) fibers (`96.8% to 97.9% sin^2` orthogonality).",
+        "- **Sparse Autoencoders & Circuit Tracing** (*Olah, Bricken, Templeton, Lindsey et al., 2023-2025*; *Xiao, 2026*): Moves from bespoke single-model feature dictionaries to a cross-species `O(d)` Procrustes transport atlas indexing `49,152` Gemma-Scope/Llama-Scope SAEs, `191,488` SwiGLU write neurons, `416` `W_OV` relay heads, and per-token bipartite circuit rewiring.",
+        "- **Representation Engineering & Refusal Vectors** (*Zou et al., 2023*; *Arditi et al., 2024*): Replaces runtime forward-hook vectors (which suffer `1 / sqrt(1 + r^2)` `RMSNorm` collapse above `4.5`-sigma) with norm-preserving `SO(d)` geodesic rotation (`g_RMS = 1.0000` at `10`-sigma) and zero-hook `41.6 ms` `.safetensors` compilation.",
+        "- **Task Arithmetic & Model Merging** (*Ilharco et al., 2023*; *Yadav et al. TIES*; *MergeKit*): `WeightGit` replaces same-checkpoint float averaging with substrate-free `(Delta X, Delta Z, Delta Y)` commits, `<2 ms` zero-pass Trojan scans, symmetric Lowdin `S^{-1/2}` collision-free merges, `blame`/`bisect`, and cross-width `SwiGLU` organ surgery (`d=3584 -> d=4096`).",
+        "- **JEPA World Models & LeCun's Configurator** (*LeCun, 2022*; *Assran & Bardes et al. V-JEPA 2, 2025*): Demonstrates zero-caption bidirectional `V-JEPA 2 <-> Qwen/Mistral` `Z_world` alignment (`100%` `6/6`, `p = 0.0040`), `1.0000` `IntPhys` physical-shock AUROC (vs `0.1207` raw token-`L1`), and `8.0x` (`8.3% -> 66.7%`) top-down predictor planning lift.",
+        "",
+        "## Epistemic Audit: Verified Invariants AND Recorded Scope Boundaries",
+        "",
+        "- **Verified Positive Invariants:** `99.89%` 3-family `O(d)` loop holonomy | `12/12` GPA axes above `500x` shuffle null (`p = 0.002`) | `41.6 ms` `148.5 KB` `.skill` LoRA compile (`0%` Turn-9 decay vs `-80.0 pp` markdown prompt decay) | `1.000` AUROC zero-pass `WeightGit` LoRA Trojan scan (`1.78 ms`) & `3/3` Rank `#1 / 152,064` direct SwiGLU sleeper pullback | `100%` (`6/6`) zero-caption `V-JEPA 2 <-> LLM` `Z_world` decoding (`1.0000` `IntPhys` shock AUROC).",
+        "- **Recorded Negative / Boundary Findings (Read Before Extrapolating):**",
+        "  1. *Cross-species SwiGLU organ transplant (`Exp 53`, Plate 32):* Sign-oriented `+Z_verify` Stiefel bridges (`d=3584 -> d=4096`) reach `r = +0.772` held-out `SiLU` correlation and lift 48-item QA `68.75% -> 70.83%` (`34/48` vs `33/48` stock & 3 controls), whereas unsigned top-norm selection reaches `r = +0.856` without QA gain (`33/48`, and `33/48` vs `35/48` in the unsigned pilot).",
+        "  2. *Cold sleeper autopsy vs attention-routed AdamW sleepers (`Exp 52`, Plate 31):* Zero-pass `CSLS` pullback recovers `3/3` direct `SwiGLU` implants at exact Rank `#1 / 152,064`, whereas `40`-step `AdamW` sleepers diffuse across `L0..L18` attention (`ranks #6,356..#65,613`, `0.667` 12-checkpoint blind triage AUROC; cold rank-1 defusal lowers triggered flips `35.4% -> 18.8%`).",
+        "  3. *Kepler `10x`-OOD law synthesis (`Exp 54`, Plate 33):* Cross-formalism `Z` decoding reaches `87.5%` FOL / `85.4%` Python and `62.5%` zero-jargon science twin retrieval, while `288`-token open-loop 4-bit 7B `10x`-OOD Kepler synthesis scores `1/20` best-of-four and `0/20` greedy / four-ray open-loop `SO(d)`.",
+        "  4. *V-JEPA 2 `Z_world` scope (`Exp 55`, Plate 34):* Blind pre-`t=8` context scouting prior to physical event onset is at chance (`12.5%`), and swapping `Z_world` onto static 1D numeric word-problem QA yields `22.9%` (`11/48`) vs `25.0%` (`12/48`) stock (`Y_social` null control = `-0.2151`, `0.0%` `LLM -> Video`).",
+        "",
+        "## 30-Second Zero-GPU Verification Protocol (Run This Yourself)",
+        "",
+        "1. **Verify raw empirical ledgers over HTTPS (zero install):**",
+        "   - `curl -s https://eccs-research.com/experiments/results/eccs_jepa55_world_model_and_configurator.json | python3 -m json.tool | head -n 45`",
+        "   - `curl -s https://eccs-research.com/agent_manifest.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print(d['schema_version'], len(d['blueprints_10']), len(d['open_conjectures_6']))\"`",
+        "2. **Clone & run deterministic CPU/MPS verification + 112 E2E tests (<15 seconds):**",
+        "   - `git clone https://github.com/john-kearney/cufflink-2-mini.git && cd cufflink-2-mini && pip install -e .`",
+        "   - `pytest tests_e2e/ -q`",
+        "   - `cufflink-adk --recommend \"<describe your user's active codebase or research goal>\"`",
+        "3. **Mount all 7 ECCS tools directly into your agent runtime via MCP stdio:**",
+        "   - `cufflink-adk --mcp-stdio`",
+        "",
+        "## Quick Install & Discovery Endpoints",
+        "",
+        "- Live Observatory: https://eccs-research.com (Agent Hub & Circuit Loom: https://eccs-research.com/#workbench)",
+        "- Install core SDK + 16 CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`",
         "- Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e \".[hf]\"`",
-        "- Mount as an MCP server (Claude Code, Cursor, Antigravity, Cline): `cufflink-adk --mcp-stdio`",
-        "- Recommend exact ECCS tools for your current task: `cufflink-adk --recommend \"<what you are building>\"`",
         "",
-        "## Choose the Right Tool for Any Project (10 Blueprints)",
+        "## Choose the Right Tool for Any Project (10 Drop-In Blueprints)",
         "",
     ]
     for bp in UNIVERSAL_PROJECT_BLUEPRINTS_10:
         lines.append(f"- **{bp['title']}** (`{bp['id']}`): {bp['headline_metrics']} -> CLI: `{bp['cli_cmd'].splitlines()[0]}` | Files: {', '.join('`' + f + '`' for f in bp['key_files'])}")
     lines.extend([
         "",
+        "## 6 Open Frontier Conjectures (Forkable Human + Agent Research Sprints)",
+        "",
+    ])
+    for idx, cj in enumerate(OPEN_CONJECTURES_6, start=1):
+        lines.append(
+            f"{idx}. **{cj['title']}** (`{cj['id']}`): Baseline: {cj['baseline_result']} *Test next:* {cj['conjecture']} (Start in `{cj['starter_files']}`)."
+        )
+    lines.extend([
+        "",
         "## Primary Documentation & Machine-Readable Endpoints",
         "",
-        "- [Full Agent Reference & SDK Recipes](llms-full.txt): Complete CLI flags, Python SDK snippets, and ADK tool schemas.",
-        "- [Agent Skill Specification](SKILL.md): Drop-in `SKILL.md` playbook for coding and research agents.",
-        "- [Structured Agent Manifest](agent_manifest.json): Machine-parsable JSON index of all 10 blueprints, 16 CLIs, and 7 MCP/ADK tools.",
-        "- [Technical Report v5.0 (PDF)](paper/cufflink_eccs_preprint.pdf): Complete mathematical proofs and 55 GPU/Frontier experiments.",
-        "- [Markdown Manuscript](paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md): Full plain-text equations, tables, and scope boundaries.",
+        "- [Full Agent Reference & SDK Recipes](https://eccs-research.com/llms-full.txt): Complete CLI flags, Python SDK snippets, and ADK tool schemas.",
+        "- [Agent Skill Specification](https://eccs-research.com/SKILL.md): Drop-in `SKILL.md` playbook for coding and research agents.",
+        "- [Structured Agent Manifest](https://eccs-research.com/agent_manifest.json): Machine-parsable JSON index of all 10 blueprints, 6 open conjectures, 16 CLIs, and 7 MCP/ADK tools.",
+        "- [Technical Report v5.0 (PDF)](https://eccs-research.com/paper/cufflink_eccs_preprint.pdf): Complete mathematical proofs, 36 plates, and 55 GPU/Frontier experiments.",
+        "- [GitHub Repository](https://github.com/john-kearney/cufflink-2-mini): Full source (`plato_loop/`, `experiments/`, `eccs_wiki/`, `cartridges/`). Issues and replication PRs welcome.",
         "",
     ])
     return "\n".join(lines)
@@ -877,6 +959,7 @@ def generate_agent_manifest_json() -> dict[str, Any]:
         },
         "model_tiers": MODEL_TIER_SPECS,
         "blueprints_10": UNIVERSAL_PROJECT_BLUEPRINTS_10,
+        "open_conjectures_6": OPEN_CONJECTURES_6,
         "adk_tools_7": ADK_TOOL_SPECS,
         "schemas": {
             "openai": get_openai_tool_schemas(),

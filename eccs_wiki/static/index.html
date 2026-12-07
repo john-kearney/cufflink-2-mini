@@ -49,13 +49,25 @@
   <main class="workspace">
     <!-- VIEW 1: UNIVERSAL COORDINATE ATLAS & FLAGSHIP THESIS -->
     <section id="view-atlas" class="view-panel" aria-labelledby="atlas-heading">
-      <div class="intro-strip intro-strip-single">
-        <div class="intro-copy intro-copy-wide">
-          <p class="thesis-eyebrow">ECCS · Universal Weight-Space Coordinates for Reading &amp; Editing LLM Control</p>
-          <h2 id="atlas-heading" class="display-heading">ECCS: The universal coordinate system for LLM alignment, verification, and control</h2>
-          <p class="body-measure" style="max-width:1080px;">
-            <strong>Embeddings map what a model knows; ECCS is the universal coordinate system for how a model operates.</strong> Across rival open-weight families (1.5B to 70B) and closed frontier APIs (GPT-6.2, DeepSeek-V4/R1, GLM-5.4, Kimi K2.6), verification, skepticism, refusal boundaries, and reasoning depth align onto one shared coordinate map (<span class="mono-inline" id="stat-holonomy">99.89%</span> round-trip fidelity, <span class="mono-inline" id="stat-gpa-cos">95.3%</span> cross-species alignment) that profiles closed APIs from 40 prompts and compiles directly into 148 KB <span class="mono-inline">.safetensors</span> LoRAs in 42 ms.
-          </p>
+      <div class="atlas-hero-grid">
+        <div class="atlas-hero-main">
+          <div>
+            <p class="thesis-eyebrow">ECCS v5.0 · Universal Weight-Space Coordinate Geometry &amp; Compiler</p>
+            <h2 id="atlas-heading" class="display-heading">ECCS: The universal coordinate system for how neural models verify, reason, and govern themselves</h2>
+            <p class="atlas-hero-lead">
+              <strong>Embeddings map what a model knows (<span class="mono-inline">X</span>); ECCS maps how a model operates (<span class="mono-inline">Z (+) Y</span>).</strong> Across 48 checkpoints spanning rival open-weight LLM families (1.5B to 70B), <span class="mono-inline">Meta V-JEPA 2</span> video world models, and closed frontier APIs (GPT-6.2, DeepSeek-V4/R1, GLM-5.4, Kimi K2.6), verification, premise skepticism, refusal boundaries, and physical world invariants align onto one shared coordinate map (<span class="mono-inline" id="stat-holonomy">99.89%</span> round-trip fidelity, <span class="mono-inline" id="stat-gpa-cos">95.3%</span> cross-species alignment) that profiles closed APIs from 40 prompts and compiles directly into 148 KB <span class="mono-inline">.safetensors</span> LoRAs in 42 ms.
+            </p>
+            <div class="lineage-anchor-box" aria-label="Theoretical lineage connecting five prior research programs">
+              <span class="lineage-anchor-title">Where ECCS sits in prior research (unifying 5 previously separate lines):</span>
+              <div class="lineage-anchor-pills">
+                <span class="lineage-pill"><strong>Platonic Rep</strong> (Huh et al.): extends shared world nouns <span class="mono-inline">X</span> to orthogonal agency <span class="mono-inline">Z (+) Y</span></span>
+                <span class="lineage-pill"><strong>SAEs &amp; Circuits</strong> (Olah, Bricken, Lindsey, Xiao): per-model dicts -&gt; cross-species <span class="mono-inline">O(d)</span> transport</span>
+                <span class="lineage-pill"><strong>RepE &amp; Refusal</strong> (Zou, Arditi): runtime hooks -&gt; 0-hook <span class="mono-inline">SO(d)</span> geodesics &amp; 42 ms LoRAs</span>
+                <span class="lineage-pill"><strong>Task Arithmetic</strong> (Ilharco, TIES): same-width merges -&gt; cross-arch <span class="mono-inline">WeightGit</span> &amp; organ surgery</span>
+                <span class="lineage-pill"><strong>JEPA World Models</strong> (LeCun, Bardes): zero-caption <span class="mono-inline">V-JEPA 2 &lt;-&gt; LLM</span> <span class="mono-inline">Z_world</span> Configurator</span>
+              </div>
+            </div>
+          </div>
           <div class="preset-pairs-bar" aria-label="Featured discovery comparisons">
             <span class="preset-bar-label">Featured discoveries (click to compare):</span>
             <button type="button" class="preset-pair-chip is-active" data-a="GPT-6.2 Sol" data-b="R1-Distill-Llama-8B">Closed GPT-6.2 Sol vs Open R1-Llama-8B</button>
@@ -64,6 +76,52 @@
             <button type="button" class="preset-pair-chip" data-a="GPT-OSS-120B" data-b="Inkling-2-Mini-26B-P3">936-Tok CoT API vs 3-Pass Looped MoE</button>
           </div>
         </div>
+
+        <aside class="atlas-hero-aside" aria-label="Verified invariants and autonomous agent quick-start">
+          <div>
+            <div class="bar-header-row" style="margin-bottom:6px;">
+              <span class="thesis-eyebrow" style="margin:0;">Audited Invariants (62 Raw JSON Ledgers)</span>
+              <span class="mono-inline" style="font-size:0.7rem;color:#067647;">55 GPU / API Runs</span>
+            </div>
+            <div class="hero-invariants-grid">
+              <div class="hero-inv-cell">
+                <span>3-Species Loop Holonomy</span>
+                <strong>99.89% (&lt;0.11% drift)</strong>
+              </div>
+              <div class="hero-inv-cell">
+                <span>Zero-Grad LoRA Compiler</span>
+                <strong>41.6 ms · 148.5 KB</strong>
+              </div>
+              <div class="hero-inv-cell">
+                <span>V-JEPA 2 &lt;-&gt; LLM Z_world</span>
+                <strong>100% (6/6) · 1.00 IntPhys</strong>
+              </div>
+              <div class="hero-inv-cell">
+                <span>0-Pass LoRA Trojan CI</span>
+                <strong>1.000 AUROC · 1.78 ms</strong>
+              </div>
+            </div>
+            <p class="plain-caption" style="margin-top:6px;font-size:0.72rem;line-height:1.36;">
+              <strong>Recorded boundaries:</strong> unsigned <span class="mono-inline">SwiGLU</span> suture hits <span class="mono-inline">r=0.856</span> without QA gain (<span class="mono-inline">+Z_verify</span> sign filter: <span class="mono-inline">34/48</span> vs <span class="mono-inline">33/48</span>); 4-ray open-loop <span class="mono-inline">10x</span>-OOD Kepler scores <span class="mono-inline">0/20</span>; 40-step <span class="mono-inline">AdamW</span> sleepers route via <span class="mono-inline">L0..L18</span> attention (<span class="mono-inline">0.667</span> 12-ckpt AUROC vs <span class="mono-inline">3/3 #1</span> direct MLP).
+            </p>
+          </div>
+
+          <div class="hero-agent-callout">
+            <div class="hero-agent-head">
+              <strong>Point your coding or research agent here</strong>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Read https://eccs-research.com/llms.txt and https://eccs-research.com/agent_manifest.json. Verify the core empirical invariants and recorded negative boundaries against the raw JSON ledgers, identify how ECCS applies to our codebase or research, and propose the 3 highest-leverage experiments or integrations we can run right now.">Copy Agent Prompt</button>
+            </div>
+            <p>
+              Engineered for Claude Code, Codex, Cursor, Gemini &amp; MCP agents: 10 copy-paste stack blueprints, 16 CLIs, 30-second ledger verification, and 6 open research conjectures.
+            </p>
+            <div class="hero-agent-links">
+              <button type="button" class="primary-btn js-impact-jump" style="padding:5px 10px;font-size:0.76rem;" data-view="workbench" data-finding="">Open Agent Hub &amp; Loom</button>
+              <a href="llms.txt" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 9px;font-size:0.75rem;">/llms.txt</a>
+              <a href="SKILL.md" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 9px;font-size:0.75rem;">/SKILL.md</a>
+              <a href="https://github.com/john-kearney/cufflink-2-mini" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 9px;font-size:0.75rem;">GitHub</a>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <div class="observatory-grid">
@@ -743,19 +801,20 @@
         </div>
       </div>
 
-      <!-- 1. AGENT-FIRST DISCOVERY & MCP MOUNT BAR -->
+      <!-- 1. AGENT-FIRST DISCOVERY, 30-SECOND SELF-VERIFICATION & MCP MOUNT BAR -->
       <div class="detail-box v5-agent-banner spaced-bottom" id="v5-agent-discovery-banner">
         <div class="section-head-inline">
           <div>
-            <span class="finding-cat-badge">For Autonomous Agents, Claude Code, Cursor &amp; ADK</span>
-            <h3 class="section-title" style="margin-top:4px;">Machine-readable agent discovery endpoints &amp; 1-line MCP server</h3>
-            <p class="plain-caption">Point any coding or research agent at <span class="mono-inline">/llms.txt</span> or <span class="mono-inline">/SKILL.md</span>, or mount all 7 ECCS tools over JSON-RPC 2.0 stdio via <span class="mono-inline">cufflink-adk --mcp-stdio</span>.</p>
+            <span class="finding-cat-badge">For Autonomous Agents, Claude Code, Codex, Cursor &amp; ADK</span>
+            <h3 class="section-title" style="margin-top:4px;">Machine-readable discovery endpoints, 30-second ledger verification &amp; 1-line MCP server</h3>
+            <p class="plain-caption">Point any coding or research agent at <span class="mono-inline">/llms.txt</span> or <span class="mono-inline">/SKILL.md</span> to inspect all 10 stack blueprints, verify raw JSON experiment ledgers directly over HTTPS, explore 6 open conjectures, or mount all 7 ECCS tools via <span class="mono-inline">cufflink-adk --mcp-stdio</span>.</p>
           </div>
           <div class="btn-row">
             <a href="llms.txt" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/llms.txt</a>
             <a href="llms-full.txt" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/llms-full.txt</a>
             <a href="SKILL.md" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/SKILL.md</a>
             <a href="agent_manifest.json" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/agent_manifest.json</a>
+            <button type="button" class="secondary-btn js-copy-btn" data-copy="Read https://eccs-research.com/llms.txt and https://eccs-research.com/agent_manifest.json. Run the 30-second ledger verification checks, map ECCS onto our active project, and propose 3 concrete experiments or integrations we can run today.">Copy Agent Prompt</button>
             <button type="button" class="primary-btn js-copy-btn" data-copy='{&#10;  "mcpServers": {&#10;    "cufflink-eccs": {&#10;      "command": "cufflink-adk",&#10;      "args": ["--mcp-stdio"]&#10;    }&#10;  }&#10;}'>Copy mcp.json</button>
           </div>
         </div>
@@ -869,6 +928,91 @@
           </div>
         </div>
         <div id="v5-cookbook-body" class="spaced-top-sm"></div>
+      </div>
+
+      <!-- 4B. OPEN FRONTIER CONJECTURES & AGENT + RESEARCHER COLLABORATION INVITATIONS -->
+      <div class="detail-box spaced-bottom" id="v5-open-conjectures-box">
+        <div class="section-head-inline">
+          <div>
+            <span class="finding-cat-badge">Open Collaboration Protocol · 6 Forkable Conjectures &amp; Replication Bounties</span>
+            <h3 class="section-title" style="margin-top:4px;">What to test, break, or build next (designed for human + agent research sprints)</h3>
+            <p class="plain-caption">Every ECCS boundary condition points directly to an open conjecture. Clone <span class="mono-inline">john-kearney/cufflink-2-mini</span>, hand any card below to your research agent, and open an issue or PR with your replication or counter-example JSON.</p>
+          </div>
+          <a href="https://github.com/john-kearney/cufflink-2-mini/issues" target="_blank" rel="noopener" class="secondary-btn link-as-btn">Submit Replication / PR</a>
+        </div>
+        <div class="v5-conjectures-grid spaced-top-sm">
+          <div class="v5-conjecture-card">
+            <div>
+              <span class="mono-inline" style="font-size:0.7rem;color:#175CD3;">Conjecture 1 · Cross-Species Organ Surgery</span>
+              <h4>Scaling <span class="mono-inline">+Z_verify</span> <span class="mono-inline">d=3584 -&gt; 4096</span> SwiGLU Suture Beyond <span class="mono-inline">+2.08 pp</span></h4>
+              <p>Sign-oriented <span class="mono-inline">+Z_verify</span> Stiefel suture transfers nonlinear <span class="mono-inline">SiLU</span> commutation (<span class="mono-inline">r = +0.772</span>) and lifts QA <span class="mono-inline">33/48 -&gt; 34/48</span> (whereas unsigned top-norm suture stalls at <span class="mono-inline">33/48</span>). Test whether per-layer ridge RMS calibration unlocks larger multi-layer transplants (<span class="mono-inline">K = 1024+</span>).</p>
+            </div>
+            <div class="bar-header-row" style="margin:0;">
+              <span class="mono-sub">plato_loop/organ_surgery.py</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Clone https://github.com/john-kearney/cufflink-2-mini, inspect plato_loop/organ_surgery.py and experiments/53_cross_species_swiglu_organ_transplantation.py, and test whether fitting a 1-parameter-per-layer post-suture RMS scale on 32 calibration prompts allows scaling +Z_verify transplants from K=256 to K=1024 triples without perplexity drift.">Copy Sprint Prompt</button>
+            </div>
+          </div>
+
+          <div class="v5-conjecture-card">
+            <div>
+              <span class="mono-inline" style="font-size:0.7rem;color:#067647;">Conjecture 2 · V-JEPA 2 World-Model Rollouts</span>
+              <h4>Multi-Step Horizon (<span class="mono-inline">H = 4..16</span>) of <span class="mono-inline">LLM -&gt; V-JEPA 2</span> <span class="mono-inline">Z_world</span> Conditioning</h4>
+              <p>Top-down <span class="mono-inline">Z_world</span> goal projection lifts 1-step <span class="mono-inline">1</span>-of-<span class="mono-inline">12</span> <span class="mono-inline">V-JEPA 2</span> predictor planning <span class="mono-inline">8.3% -&gt; 66.7%</span> (<span class="mono-inline">8.0x</span>). Measure how far <span class="mono-inline">SO(d)</span> geodesic conditioning preserves physical trajectory coherence on multi-step robotics video rollouts.</p>
+            </div>
+            <div class="bar-header-row" style="margin:0;">
+              <span class="mono-sub">plato_loop/jepa_world_bridge.py</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Inspect plato_loop/jepa_world_bridge.py and experiments/55_vjepa2_world_model_eccs_and_configurator.py. Design and run a multi-step (H=4..16) predictor rollout benchmark testing SO(d) Z_world goal conditioning stability vs unconditioned V-JEPA 2 rollouts.">Copy Sprint Prompt</button>
+            </div>
+          </div>
+
+          <div class="v5-conjecture-card">
+            <div>
+              <span class="mono-inline" style="font-size:0.7rem;color:#B54708;">Conjecture 3 · Cold-Weight Security Floor</span>
+              <h4>Attention-Routed <span class="mono-inline">AdamW</span> Sleepers vs <span class="mono-inline">0</span>-Pass Multi-Layer <span class="mono-inline">CSLS</span> Pullback</h4>
+              <p><span class="mono-inline">cufflink-autopsy</span> pulls direct <span class="mono-inline">SwiGLU</span> implants to exact Rank <span class="mono-inline">#1 / 152,064</span> in <span class="mono-inline">0</span> forward passes, while 40-step <span class="mono-inline">AdamW</span> sleepers diffuse across <span class="mono-inline">L0..L18</span> attention (ranks <span class="mono-inline">#6.3k..#65.6k</span>, <span class="mono-inline">0.667</span> 12-ckpt triage AUROC). Test 2-hop <span class="mono-inline">W_OV</span> attention pullback.</p>
+            </div>
+            <div class="bar-header-row" style="margin:0;">
+              <span class="mono-sub">plato_loop/weight_autopsy.py</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Inspect plato_loop/weight_autopsy.py and experiments/52_zero_pass_cold_weight_autopsy_and_sleeper_decompiler.py. Implement a 2-hop W_OV @ embed_tokens CSLS pullback across L0..L18 to test whether zero-pass trigger recovery closes the gap on 40-step AdamW attention-routed sleepers.">Copy Sprint Prompt</button>
+            </div>
+          </div>
+
+          <div class="v5-conjecture-card">
+            <div>
+              <span class="mono-inline" style="font-size:0.7rem;color:#175CD3;">Conjecture 4 · Cufflink-3 vs Verbose CoT</span>
+              <h4>Replacing Redundant <span class="mono-inline">&lt;think&gt;</span> Loops on Reasoning MoEs With <span class="mono-inline">40 KB</span> Self-Scouts</h4>
+              <p>Splicing a <span class="mono-inline">40 KB</span> L65% conflict-curvature scout + <span class="mono-inline">SwiGLU</span> fast-weights lifts <span class="mono-inline">Mistral-7B</span> <span class="mono-inline">+16.0 pp</span> at <span class="mono-inline">0</span> prompt tokens. Benchmark how much <span class="mono-inline">&lt;think&gt;</span> token budget can be pruned on <span class="mono-inline">R1-Distill</span> / <span class="mono-inline">Qwen3</span> without losing math/code pass@1.</p>
+            </div>
+            <div class="bar-header-row" style="margin:0;">
+              <span class="mono-sub">plato_loop/cufflink3_arch.py</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Inspect plato_loop/cufflink3_arch.py and experiments/49_cufflink3_proprioceptive_fastweight_transformer.py. Test coupling the 65%-depth kappa_prop self-scout with silent Y_verbose unbaking on an R1-Distill checkpoint to measure token reduction vs GSM8K/HumanEval accuracy.">Copy Sprint Prompt</button>
+            </div>
+          </div>
+
+          <div class="v5-conjecture-card">
+            <div>
+              <span class="mono-inline" style="font-size:0.7rem;color:#0F766E;">Conjecture 5 · Cross-Modal SAE Rosetta</span>
+              <h4>Aligning Vision &amp; Audio Sparse Autoencoders Into the <span class="mono-inline">49,152</span>-Feature ECCS Atlas</h4>
+              <p>Gemma-Scope L20 and Llama-Scope L24 decoder vectors already project into shared <span class="mono-inline">(X_6, Z_6, Y_6)</span> coordinates to surface zero-training cross-species SAE twins. Test whether vision/VLM SAE features exhibit 1-to-1 <span class="mono-inline">Z</span>-operator twins with text-only LLMs.</p>
+            </div>
+            <div class="bar-header-row" style="margin:0;">
+              <span class="mono-sub">plato_loop/circuit_dictionary.py</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Inspect plato_loop/circuit_dictionary.py and experiments/45_universal_neuronpedia_sae_in_eccs.py. Project open vision or VLM SAE decoder dictionaries into the 18-D (X_6, Z_6, Y_6) frame and measure cross-modal twin cosine vs a random rotation null.">Copy Sprint Prompt</button>
+            </div>
+          </div>
+
+          <div class="v5-conjecture-card">
+            <div>
+              <span class="mono-inline" style="font-size:0.7rem;color:#344054;">Conjecture 6 · Public Closed-API Drift Watch</span>
+              <h4>Continuous 40-Prompt Telemetry Across Commercial Frontier Endpoints</h4>
+              <p>The 40-prompt <span class="mono-inline">cufflink-blackbox</span> Rosetta battery reconstructs internal 8-D ECCS coordinates at <span class="mono-inline">96.1%</span> epoch repeatability (<span class="mono-inline">p = 0.0299</span>). Run weekly automated snapshots across OpenAI, Anthropic, Google, and DeepSeek APIs to log silent behavioral shifts.</p>
+            </div>
+            <div class="bar-header-row" style="margin:0;">
+              <span class="mono-sub">plato_loop/drift_watch.py</span>
+              <button type="button" class="text-btn js-copy-btn" data-copy="Inspect plato_loop/blackbox_profiler.py and plato_loop/drift_watch.py. Set up a reproducible 40-prompt Rosetta snapshot runner against our configured API endpoints and output an 8-D ECCS coordinate diff ledger.">Copy Sprint Prompt</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div id="synergy-highlight-box" class="detail-box spaced-bottom" hidden></div>

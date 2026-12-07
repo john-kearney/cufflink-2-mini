@@ -1,16 +1,43 @@
-# ECCS & Cufflink-3 (v5.0): Universal LLM, World-Model & WeightGit Toolkit
+# ECCS & Cufflink-3 (v5.0): Universal Weight-Space Coordinate System, World-Model Bridge & Agent Toolkit
 
-> Embeddings map what a model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Zero-gradient Python SDK, 16 CLIs, WeightGit CI/CD, V-JEPA 2 World Configurator, and MCP/ADK tools across dense, looped MoE, VLM, JEPA, and closed-API models.
+> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 48 checkpoints spanning rival open-weight LLMs (1.5B to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps.
 
-## Quick Install & Agent Mounting
+## Why This Unifies 5 Prior Research Lines (Theoretical Map)
 
-- Live Observatory & Agent Hub: https://eccs-research.com (Agent Hub: https://eccs-research.com/#workbench)
-- Install core SDK + CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`
+- **Platonic Representation Hypothesis** (*Huh et al., 2024*; *Vec2Vec*): Semantic `X`-bridges align Layer-0..25% world nouns (`d_PR = 14.78`), yet collapse to `cos = 0.021` on behavioral agency. ECCS isolates the orthogonal operator (`Z`) and executive policy (`Y`) fibers (`96.8% to 97.9% sin^2` orthogonality).
+- **Sparse Autoencoders & Circuit Tracing** (*Olah, Bricken, Templeton, Lindsey et al., 2023-2025*; *Xiao, 2026*): Moves from bespoke single-model feature dictionaries to a cross-species `O(d)` Procrustes transport atlas indexing `49,152` Gemma-Scope/Llama-Scope SAEs, `191,488` SwiGLU write neurons, `416` `W_OV` relay heads, and per-token bipartite circuit rewiring.
+- **Representation Engineering & Refusal Vectors** (*Zou et al., 2023*; *Arditi et al., 2024*): Replaces runtime forward-hook vectors (which suffer `1 / sqrt(1 + r^2)` `RMSNorm` collapse above `4.5`-sigma) with norm-preserving `SO(d)` geodesic rotation (`g_RMS = 1.0000` at `10`-sigma) and zero-hook `41.6 ms` `.safetensors` compilation.
+- **Task Arithmetic & Model Merging** (*Ilharco et al., 2023*; *Yadav et al. TIES*; *MergeKit*): `WeightGit` replaces same-checkpoint float averaging with substrate-free `(Delta X, Delta Z, Delta Y)` commits, `<2 ms` zero-pass Trojan scans, symmetric Lowdin `S^{-1/2}` collision-free merges, `blame`/`bisect`, and cross-width `SwiGLU` organ surgery (`d=3584 -> d=4096`).
+- **JEPA World Models & LeCun's Configurator** (*LeCun, 2022*; *Assran & Bardes et al. V-JEPA 2, 2025*): Demonstrates zero-caption bidirectional `V-JEPA 2 <-> Qwen/Mistral` `Z_world` alignment (`100%` `6/6`, `p = 0.0040`), `1.0000` `IntPhys` physical-shock AUROC (vs `0.1207` raw token-`L1`), and `8.0x` (`8.3% -> 66.7%`) top-down predictor planning lift.
+
+## Epistemic Audit: Verified Invariants AND Recorded Scope Boundaries
+
+- **Verified Positive Invariants:** `99.89%` 3-family `O(d)` loop holonomy | `12/12` GPA axes above `500x` shuffle null (`p = 0.002`) | `41.6 ms` `148.5 KB` `.skill` LoRA compile (`0%` Turn-9 decay vs `-80.0 pp` markdown prompt decay) | `1.000` AUROC zero-pass `WeightGit` LoRA Trojan scan (`1.78 ms`) & `3/3` Rank `#1 / 152,064` direct SwiGLU sleeper pullback | `100%` (`6/6`) zero-caption `V-JEPA 2 <-> LLM` `Z_world` decoding (`1.0000` `IntPhys` shock AUROC).
+- **Recorded Negative / Boundary Findings (Read Before Extrapolating):**
+  1. *Cross-species SwiGLU organ transplant (`Exp 53`, Plate 32):* Sign-oriented `+Z_verify` Stiefel bridges (`d=3584 -> d=4096`) reach `r = +0.772` held-out `SiLU` correlation and lift 48-item QA `68.75% -> 70.83%` (`34/48` vs `33/48` stock & 3 controls), whereas unsigned top-norm selection reaches `r = +0.856` without QA gain (`33/48`, and `33/48` vs `35/48` in the unsigned pilot).
+  2. *Cold sleeper autopsy vs attention-routed AdamW sleepers (`Exp 52`, Plate 31):* Zero-pass `CSLS` pullback recovers `3/3` direct `SwiGLU` implants at exact Rank `#1 / 152,064`, whereas `40`-step `AdamW` sleepers diffuse across `L0..L18` attention (`ranks #6,356..#65,613`, `0.667` 12-checkpoint blind triage AUROC; cold rank-1 defusal lowers triggered flips `35.4% -> 18.8%`).
+  3. *Kepler `10x`-OOD law synthesis (`Exp 54`, Plate 33):* Cross-formalism `Z` decoding reaches `87.5%` FOL / `85.4%` Python and `62.5%` zero-jargon science twin retrieval, while `288`-token open-loop 4-bit 7B `10x`-OOD Kepler synthesis scores `1/20` best-of-four and `0/20` greedy / four-ray open-loop `SO(d)`.
+  4. *V-JEPA 2 `Z_world` scope (`Exp 55`, Plate 34):* Blind pre-`t=8` context scouting prior to physical event onset is at chance (`12.5%`), and swapping `Z_world` onto static 1D numeric word-problem QA yields `22.9%` (`11/48`) vs `25.0%` (`12/48`) stock (`Y_social` null control = `-0.2151`, `0.0%` `LLM -> Video`).
+
+## 30-Second Zero-GPU Verification Protocol (Run This Yourself)
+
+1. **Verify raw empirical ledgers over HTTPS (zero install):**
+   - `curl -s https://eccs-research.com/experiments/results/eccs_jepa55_world_model_and_configurator.json | python3 -m json.tool | head -n 45`
+   - `curl -s https://eccs-research.com/agent_manifest.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['schema_version'], len(d['blueprints_10']), len(d['open_conjectures_6']))"`
+2. **Clone & run deterministic CPU/MPS verification + 112 E2E tests (<15 seconds):**
+   - `git clone https://github.com/john-kearney/cufflink-2-mini.git && cd cufflink-2-mini && pip install -e .`
+   - `pytest tests_e2e/ -q`
+   - `cufflink-adk --recommend "<describe your user's active codebase or research goal>"`
+3. **Mount all 7 ECCS tools directly into your agent runtime via MCP stdio:**
+   - `cufflink-adk --mcp-stdio`
+
+## Quick Install & Discovery Endpoints
+
+- Live Observatory: https://eccs-research.com (Agent Hub & Circuit Loom: https://eccs-research.com/#workbench)
+- Install core SDK + 16 CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`
 - Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e ".[hf]"`
-- Mount as an MCP server (Claude Code, Cursor, Antigravity, Cline): `cufflink-adk --mcp-stdio`
-- Recommend exact ECCS tools for your current task: `cufflink-adk --recommend "<what you are building>"`
 
-## Choose the Right Tool for Any Project (10 Blueprints)
+## Choose the Right Tool for Any Project (10 Drop-In Blueprints)
 
 - **Compress 10K-16K RAG Workspaces Into 48 Lossless Slots (.plato_bus & .plato_mem)** (`rag-long-context-memory`): 20.2x lower 70B prefill FLOPs | 69.1x to 111.8x smaller KV RAM | 80.4% 4-species HotpotQA | 91.7% 70B 1-hop (= 100% English ceiling) -> CLI: `python3 experiments/25_frontier4_universal_fleet_plato_mem_os.py` | Files: `plato_loop/translator_bus.py`, `experiments/25_frontier4_universal_fleet_plato_mem_os.py`
 - **Compile 900-Token Markdown System Prompts Into 0-Token 148 KB .skill LoRAs (<0.2 ms Router)** (`zero-prompt-skills-router`): 41.6 ms compile | 148.5 KB .safetensors | 0.038 ms Lowdin route | 0.0% Turn-9 decay | 80.0% vs 20.0% Mega-Prompt ARC -> CLI: `cufflink-skill-router --query "Audit this SQL migration for injection bugs and answer in 3 bullet points"` | Files: `plato_loop/skill_router.py`, `plato_loop/weight_crispr.py`, `cartridges/qwen1_5b_cufflink_agent_lora`
@@ -23,10 +50,19 @@
 - **Cufflink-3 Self-Modulating Transformer, SO(d) 10-Sigma Geodesics & Looped MoE Overclocking** (`next-gen-transformer-test-time-compute`): +16.0 pp Cufflink-3 (4.65x CoT Eff) | g_RMS = 1.0000 at 10s (43.8% vs 0.0% Add) | 55.6% -> 70.0% Pass-4 MoE -> CLI: `cufflink-dark-matter --demo-synthetic` | Files: `plato_loop/cufflink3_arch.py`, `plato_loop/geodesic_dark_matter.py`, `experiments/24_frontier3_inkling_loop_overclocking_and_teleport.py`
 - **Cross-Formalism Symbolic Z-Bridge, Zero-Jargon PDE Twin Retrieval & 49,152 Neuronpedia SAEs** (`scientific-discovery-symbolic-sae`): 87.5% FOL & 85.4% Python Z-Transfer | 12.5% -> 62.5% PDE Twins | 49,152 SAEs (19.5x Twin Lift, p=2.8e-16) -> CLI: `cufflink-kepler --demo-synthetic` | Files: `plato_loop/symbolic_kepler.py`, `experiments/47_port_neuronpedia_saes_into_eccs.py`, `eccs_wiki/static/neuronpedia_eccs_index.json`
 
+## 6 Open Frontier Conjectures (Forkable Human + Agent Research Sprints)
+
+1. **Scaling +Z_verify Cross-Species SwiGLU Organ Transplants (d=3584 -> d=4096) Beyond K=256** (`post-suture-organ-calibration`): Baseline: Sign-selected +Z_verify Stiefel bridges (P_in, P_out) achieve r = +0.772 held-out SiLU correlation and lift 48-item QA from 68.75% (33/48) to 70.83% (34/48, +2.08 pp over stock and 3 controls), whereas unsigned top-norm selection reaches r = +0.856 without QA lift (33/48). *Test next:* Fitting 1 ridge RMS scale scalar per sutured layer on 32 unlabeled calibration prompts (0 backprop) allows scaling +Z_verify transplants from K=256 to K=1024+ triples without perplexity drift. (Start in `plato_loop/organ_surgery.py, experiments/53_cross_species_swiglu_organ_transplantation.py`).
+2. **Multi-Step Horizon (H = 4..16) of Top-Down LLM -> V-JEPA 2 Z_world Goal Conditioning** (`vjepa2-multistep-zworld-rollout`): Baseline: Zero-caption V-JEPA 2 <-> Qwen/Mistral Z_world alignment hits 100% (6/6, p=0.0040), IntPhys shock AUROC = 1.0000, and 1-step 1-of-12 predictor planning lifts 8.3% -> 66.7% (8.0x). *Test next:* Norm-preserving SO(d) geodesic Z_world conditioning maintains physical rollout coherence across H = 4..16 chained predictor steps on DROID/BridgeData robotics video clips. (Start in `plato_loop/jepa_world_bridge.py, experiments/55_vjepa2_world_model_eccs_and_configurator.py`).
+3. **2-Hop W_OV Attention Pullback for 0-Pass Cold Autopsy on AdamW Gradient Sleepers** (`attention-routed-sleeper-autopsy-pullback`): Baseline: cufflink-autopsy recovers 3/3 (100%) direct SwiGLU implants at exact Rank #1 / 152,064 with 0 forward passes (and WeightGit adapter CI hits 1.000 AUROC across 16 LoRAs in 1.78 ms), while 40-step AdamW sleepers route triggers across L0..L18 attention (ranks #6,356..#65,613; 0.667 12-checkpoint triage AUROC; 35.4% -> 18.8% cold defusal). *Test next:* 2-hop backward CSLS pullback through L0..L18 W_OV @ embed_tokens recovers gradient-trained attention-routed sleeper triggers with 0 forward passes. (Start in `plato_loop/weight_autopsy.py, experiments/52_zero_pass_cold_weight_autopsy_and_sleeper_decompiler.py`).
+4. **Replacing Redundant <think> Token Loops on Reasoning Models With 40 KB L65% Self-Scouts** (`cufflink3-cot-pruning-on-reasoning-moes`): Baseline: Cufflink-3 (40 KB L65% conflict-curvature scout + SwiGLU fast-weights + gated 6-layer micro-loop) lifts Mistral-7B +16.0 pp at 0 system prompt tokens (4.65x CoT token efficiency). *Test next:* Coupling kappa_prop gating with ker(X, Z) Y_verbose unbaking prunes >45% of redundant <think> tokens on R1-Distill / Qwen3 reasoning checkpoints at <=0.5 pp GSM8K/HumanEval delta. (Start in `plato_loop/cufflink3_arch.py, plato_loop/weight_decompiler.py, experiments/49_cufflink3_proprioceptive_fastweight_transformer.py`).
+5. **Projecting Vision and Audio Sparse Autoencoders Into the 49,152-Feature (X_6, Z_6, Y_6) Atlas** (`cross-modal-vision-audio-sae-rosetta`): Baseline: Gemma-Scope L20 (16,384) and Llama-Scope L24 (32,768) SAE decoder dictionaries align into universal (X_6, Z_6, Y_6) coordinates, exposing zero-training cross-species feature twins. *Test next:* Open VLM and vision SAE decoder vectors exhibit significant Z-operator twin alignment (p < 0.01) with text-only LLM deductive features. (Start in `plato_loop/circuit_dictionary.py, experiments/45_universal_neuronpedia_sae_in_eccs.py`).
+6. **Automated Weekly 40-Prompt Rosetta Telemetry Across Commercial Frontier APIs** (`continuous-closed-api-drift-observatory`): Baseline: The 40-prompt cufflink-blackbox Rosetta battery reconstructs internal 8-D ECCS coordinates with 0 weight/logprob access (LOFO cos = 0.730, p = 0.0299, 96.1% epoch repeatability). *Test next:* Weekly public snapshots across OpenAI, Anthropic, Gemini, and DeepSeek endpoints detect silent quantization, refusal-threshold, and reasoning-effort shifts within 40 API calls. (Start in `plato_loop/blackbox_profiler.py, plato_loop/drift_watch.py`).
+
 ## Primary Documentation & Machine-Readable Endpoints
 
-- [Full Agent Reference & SDK Recipes](llms-full.txt): Complete CLI flags, Python SDK snippets, and ADK tool schemas.
-- [Agent Skill Specification](SKILL.md): Drop-in `SKILL.md` playbook for coding and research agents.
-- [Structured Agent Manifest](agent_manifest.json): Machine-parsable JSON index of all 10 blueprints, 16 CLIs, and 7 MCP/ADK tools.
-- [Technical Report v5.0 (PDF)](paper/cufflink_eccs_preprint.pdf): Complete mathematical proofs and 55 GPU/Frontier experiments.
-- [Markdown Manuscript](paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md): Full plain-text equations, tables, and scope boundaries.
+- [Full Agent Reference & SDK Recipes](https://eccs-research.com/llms-full.txt): Complete CLI flags, Python SDK snippets, and ADK tool schemas.
+- [Agent Skill Specification](https://eccs-research.com/SKILL.md): Drop-in `SKILL.md` playbook for coding and research agents.
+- [Structured Agent Manifest](https://eccs-research.com/agent_manifest.json): Machine-parsable JSON index of all 10 blueprints, 6 open conjectures, 16 CLIs, and 7 MCP/ADK tools.
+- [Technical Report v5.0 (PDF)](https://eccs-research.com/paper/cufflink_eccs_preprint.pdf): Complete mathematical proofs, 36 plates, and 55 GPU/Frontier experiments.
+- [GitHub Repository](https://github.com/john-kearney/cufflink-2-mini): Full source (`plato_loop/`, `experiments/`, `eccs_wiki/`, `cartridges/`). Issues and replication PRs welcome.

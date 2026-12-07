@@ -231,6 +231,8 @@
   function bindCopyButtons(container) {
     if (!container) return;
     container.querySelectorAll(".js-copy-btn").forEach((btn) => {
+      if (btn.getAttribute("data-copy-bound") === "1") return;
+      btn.setAttribute("data-copy-bound", "1");
       btn.addEventListener("click", () => {
         const txt = btn.getAttribute("data-copy") || "";
         navigator.clipboard.writeText(txt);
@@ -5045,4 +5047,5 @@
   initSubsequentFindingsView();
   initLabHubView();
   initWeightGitView();
+  bindCopyButtons(document);
 })();

@@ -19,9 +19,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/john-kearney/cufflink-2-mini"
+Homepage = "https://eccs-research.com"
 Repository = "https://github.com/john-kearney/cufflink-2-mini"
-Manuscript = "https://github.com/john-kearney/cufflink-2-mini/blob/main/paper/cufflink_eccs_preprint.pdf"
+Manuscript = "https://eccs-research.com/paper/cufflink_eccs_preprint.pdf"
 
 [project.optional-dependencies]
 hf = [
