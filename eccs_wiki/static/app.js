@@ -2804,7 +2804,7 @@
         <div class="ledger-cell"><dt>ECCS (.skill + .plato_mem) KV</dt><dd class="mono-val">${eccsKvGiB.toFixed(3)} GiB (${compRatio.toFixed(1)}x)</dd></div>
         <div class="ledger-cell"><dt>Prefill TTFT speedup</dt><dd class="mono-val">${baseMs.toFixed(1)} ms -&gt; ${eccsMs.toFixed(1)} ms (${ttftSpeedup.toFixed(1)}x)</dd></div>
         <div class="ledger-cell"><dt>Est. annual GPU saved</dt><dd class="mono-val" style="color:var(--spruce);">$${Math.round(annualUsdSaved).toLocaleString()}/yr</dd></div>
-        <div class="ledger-cell"><dt>Turn-9 skill retention</dt><dd class="mono-val">97.5% (.skill) vs 17.5% (Prompt)</dd></div>
+        <div class="ledger-cell"><dt>Turn-9 joint retention</dt><dd class="mono-val">22.5%-&gt;22.5% (0pp) vs 97.5%-&gt;17.5% (-80pp)</dd></div>
       `;
     }
     [sSys, sDoc, sBat, sTier, sQpd].forEach((el) => {
