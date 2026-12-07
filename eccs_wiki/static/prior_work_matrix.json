@@ -1,6 +1,6 @@
 {
-  "schema_version": "5.0.0",
-  "thesis": "TM = X (+) Z (+) Y unifies semantic representations (X), deductive/physical operators (Z), and executive governance (Y) across 48 open/closed LLMs (1.5B to 70B), 49,152 public SAEs, VLMs, and Meta V-JEPA 2 world models.",
+  "schema_version": "6.0.0",
+  "thesis": "TM = X (+) Z (+) Y unifies semantic representations (X), deductive/physical operators (Z), and executive governance (Y) across 53 open/closed LLMs & Non-Transformer Liquid Hybrids (135M to 70B), 49,152 public SAEs, VLMs, and Meta V-JEPA 2 world models.",
   "out_of_basis_causal_proofs_5": [
     {
       "proof_id": "OOB1_49152_unseen_sae_twins",
@@ -31,6 +31,12 @@
       "title": "Cross-Width Nonlinear SiLU Gate Commutation (d=3584 -> d=4096) & 4-Family .plato_mem OS",
       "why_k_ll_d_noise_cannot_fake_it": "Paired Stiefel bridges between DeepSeek-R1-Qwen-7B (d=3584) and Llama-3.1-8B (d=4096) make the elementwise nonlinear SiLU gate commute on held-out prompts at Pearson r = +0.7721 (vs +0.0203 unaligned across K=256 SwiGLU triples/layer), while write-once .plato_mem workspace slots mount across 4 model families with 0 target calibration passes.",
       "ledger_file": "eccs_organ53_cross_species_swiglu_transplant.json"
+    },
+    {
+      "proof_id": "OOB6_sub2b_pocket_giants_non_transformer_lfm_swe_and_webgl2_edits0",
+      "title": "135M to Liquid LFM2.5/LFM3 Pocket Giants: 0-Param Conv<->Transformer RSA, 99.2%..100% Pytest SWE & 74.2%..96.7% EDITS:0 WebGL2 3D",
+      "why_k_ll_d_noise_cannot_fake_it": "With 0 fitted parameters, relational RSA aligns (Z+Y) operators between Dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033); ECCS ker(X) subspace LoRA drops LFM3-1.7B held-out AgenticBPB 28.9x (0.30723 -> 0.01063 across N=240 disjoint SWE traces), lifts autonomous subprocess pytest solve rates across N=120 disjoint Python repos from 0.0% stock to 99.2% (119/120 on SmolLM2-135M) and 100.0% (120/120 on LFM2.5-350M, Qwen2.5-0.5B, and LFM2.5-1.2B vs 90.0% Vanilla LoRA), and lifts headless Chrome WebGL2 EDITS:0 3D hardware synthesis over matched 340-step Vanilla LoRA SFT by +35.0 pp on SmolLM2-135M (39.2% -> 74.2%) and +29.2 pp on Qwen2.5-0.5B (67.5% -> 96.7%).",
+      "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json"
     }
   ],
   "prior_research_programs_7": [

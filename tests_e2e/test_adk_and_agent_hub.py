@@ -54,7 +54,7 @@ def test_adk_schemas_mcp_jsonrpc_and_discovery_docs() -> None:
     assert len(oa) == len(an) == len(gg) == 9
 
     init_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
-    assert init_resp is not None and init_resp["result"]["serverInfo"]["version"] == "5.0.0"
+    assert init_resp is not None and init_resp["result"]["serverInfo"]["version"] == "6.0.0"
 
     list_resp = handle_mcp_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}})
     assert list_resp is not None and len(list_resp["result"]["tools"]) == 9

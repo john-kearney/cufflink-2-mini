@@ -67,6 +67,12 @@ OUT_OF_BASIS_CAUSAL_PROOFS_5: list[dict[str, Any]] = [
         "why_k_ll_d_noise_cannot_fake_it": "Paired Stiefel bridges between DeepSeek-R1-Qwen-7B (d=3584) and Llama-3.1-8B (d=4096) make the elementwise nonlinear SiLU gate commute on held-out prompts at Pearson r = +0.7721 (vs +0.0203 unaligned across K=256 SwiGLU triples/layer), while write-once .plato_mem workspace slots mount across 4 model families with 0 target calibration passes.",
         "ledger_file": "eccs_organ53_cross_species_swiglu_transplant.json",
     },
+    {
+        "proof_id": "OOB6_sub2b_pocket_giants_non_transformer_lfm_swe_and_webgl2_edits0",
+        "title": "135M to Liquid LFM2.5/LFM3 Pocket Giants: 0-Param Conv<->Transformer RSA, 99.2%..100% Pytest SWE & 74.2%..96.7% EDITS:0 WebGL2 3D",
+        "why_k_ll_d_noise_cannot_fake_it": "With 0 fitted parameters, relational RSA aligns (Z+Y) operators between Dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033); ECCS ker(X) subspace LoRA drops LFM3-1.7B held-out AgenticBPB 28.9x (0.30723 -> 0.01063 across N=240 disjoint SWE traces), lifts autonomous subprocess pytest solve rates across N=120 disjoint Python repos from 0.0% stock to 99.2% (119/120 on SmolLM2-135M) and 100.0% (120/120 on LFM2.5-350M, Qwen2.5-0.5B, and LFM2.5-1.2B vs 90.0% Vanilla LoRA), and lifts headless Chrome WebGL2 EDITS:0 3D hardware synthesis over matched 340-step Vanilla LoRA SFT by +35.0 pp on SmolLM2-135M (39.2% -> 74.2%) and +29.2 pp on Qwen2.5-0.5B (67.5% -> 96.7%).",
+        "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json",
+    },
 ]
 
 
@@ -205,24 +211,29 @@ def build_audit_manifest(results_dir: Path = RESULTS_DIR) -> dict[str, Any]:
             "what_broke_or_refuted": "Across N=14 held-out open checkpoints in 7-family LOFO, 40-prompt black-box Rosetta reaches 0.730 uncentered profile cosine (p = 0.0299 vs 0.618 permutation null) and 96.1% epoch repeatability, while mean-centered inter-model profile cosine is 0.188 (mean per-axis r = 0.241), bounding fine-grained single-axis precision behind text-only APIs.",
             "ledger_file": "eccs_rosetta29_blackbox_tomography.json",
         },
+        {
+            "boundary_id": "B7_sub2b_zero_grad_width_conv_seeding_and_lfm3_t4_fp16",
+            "what_broke_or_refuted": "Below 2B parameters (d=576..2048), 56x downward zero-gradient additive compilation from R1-Qwen-7B scores 0.0% on multi-line Python SWE synthesis (Exp 57) and raises AgenticBPB without rank-12/16 LoRA adaptation (Exp 56); on LFM2.5-1.2B (10 short-conv layers), zero-init lora_B=0 SFT reaches 70.8% WebGL2 EDITS:0 whereas non-zero 0.02 subspace seeding across conv.out_proj drops 1,000-token 3D decode to 0.8%; and 0-SFT width-7 LFM3-1.7B saturates Turing T4 FP16 dynamic range on 1,000-token free generation (0.0% vs 0.01063 FP32-upcast AgenticBPB).",
+            "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json",
+        },
     ]
 
     return {
-        "schema_version": "5.0.0",
+        "schema_version": "6.0.0",
         "site": "https://eccs-research.com",
         "repository": "https://github.com/john-kearney/cufflink-2-mini",
         "verify_script_url": "https://eccs-research.com/verify_eccs.py",
         "inspect_and_verify_command": "curl -fsSLO https://eccs-research.com/verify_eccs.py && python3 verify_eccs.py",
         "corpus_scale_summary": {
-            "total_gpu_and_api_experiments": 55,
+            "total_gpu_and_api_experiments": 58,
             "total_raw_json_ledgers": len(digests),
             "total_raw_json_bytes": total_json_bytes,
-            "indexed_models": 48,
-            "parameter_scale_span": "1.5B to 70B (Llama-3.3-70B d=8192) + 26.4B Looped MoE + Qwen2.5-VL + Meta V-JEPA 2",
+            "indexed_models": 53,
+            "parameter_scale_span": "135M (SmolLM2-135M d=576) & Non-Transformer LiquidAI LFM2.5/LFM3 to 70B (Llama-3.3-70B d=8192) + 26.4B Looped MoE + Qwen2.5-VL + Meta V-JEPA 2",
             "indexed_public_sae_vectors": 49152,
-            "largest_public_benchmark_suites": "N=500 (Moonshot 3/3B) and N=450 (Moonshot 2 TruthfulQA-200 + Sycophancy-150 + ARC-100)",
+            "largest_public_benchmark_suites": "N=500 (Moonshot 3/3B), N=450 (Moonshot 2), and N=240..1440 Sub-2B AgenticBPB / Pytest SWE / Chrome WebGL2 EDITS:0",
             "multilingual_scope": "5 writing systems, 216 parallel contrast pairs, 0 non-English calibration",
-            "e2e_pytest_suite": "113 deterministic tests",
+            "e2e_pytest_suite": "117 deterministic tests",
         },
         "out_of_basis_causal_proofs_5": OUT_OF_BASIS_CAUSAL_PROOFS_5,
         "recorded_negative_boundaries_6": recorded_negative_boundaries,
@@ -270,7 +281,7 @@ def build_conjectures_manifest() -> dict[str, Any]:
             "submit_findings_url": "https://github.com/john-kearney/cufflink-2-mini/issues",
         })
     return {
-        "schema_version": "5.0.0",
+        "schema_version": "6.0.0",
         "collaboration_policy": "Open science & replication first: large-N replications, boundary refinements, and clean refutations with raw JSON ledgers are equally welcomed via GitHub Issues or Pull Requests.",
         "conjectures_6": items,
     }
@@ -279,15 +290,15 @@ def build_conjectures_manifest() -> dict[str, Any]:
 def generate_verify_eccs_py() -> str:
     """Return standalone 100% Python-stdlib full-corpus verifier hosted at `/verify_eccs.py`."""
     script = '''#!/usr/bin/env python3
-"""Standalone Zero-Install Full-Corpus Verifier for ECCS v5.0 (`verify_eccs.py`).
+"""Standalone Zero-Install Full-Corpus Verifier for ECCS v6.0 (`verify_eccs.py`).
 
 100% Python standard library (`urllib`, `hashlib`, `json`, `math`, `argparse`).
-Audits 14 raw GPU/API JSON ledgers across the 55-experiment corpus (1.5B -> 70B scale,
-49,152 public Gemma-Scope/Llama-Scope SAEs, N=450 & N=500 public benchmarks, 5 writing
-systems, Qwen2.5-VL pixel transfer, Cufflink-3, SO(d) geodesics, Cold Autopsy, SwiGLU
-organ surgery, and Meta V-JEPA 2), executes analytical SO(d) & Lowdin S^{-1/2} matrix
-checks, verifies out-of-basis causal proofs that refute trivial K << d Procrustes
-matching, and checks recorded negative boundaries.
+Audits 17 raw GPU/API JSON ledgers across the 58-experiment corpus (135M Pocket Giants &
+Non-Transformer LiquidAI LFM2.5/LFM3 -> 70B scale, 49,152 public Gemma-Scope/Llama-Scope
+SAEs, N=450 & N=500 public benchmarks, 5 writing systems, Qwen2.5-VL pixel transfer,
+Cufflink-3, SO(d) geodesics, Cold Autopsy, SwiGLU organ surgery, Meta V-JEPA 2, Sub-1B
+Pytest SWE, and EDITS:0 Chrome WebGL2 3D synthesis), executes analytical SO(d) & Lowdin
+S^{-1/2} matrix checks, verifies 6 out-of-basis causal proofs, and checks recorded boundaries.
 
 Recommended usage (download, inspect, then run):
   curl -fsSLO https://eccs-research.com/verify_eccs.py
@@ -322,6 +333,9 @@ LEDGER_FILES = [
     "eccs_organ53_cross_species_swiglu_transplant.json",
     "eccs_kepler54_neuro_symbolic_and_law_discovery.json",
     "eccs_jepa55_world_model_and_configurator.json",
+    "eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json",
+    "eccs_micro57_sub1b_pytest_swe_agent.json",
+    "eccs_micro58_lfm_edits0_3d_synthesizer.json",
 ]
 
 
@@ -449,6 +463,30 @@ def main() -> int:
         f"SwiGLU d=3584->4096 SiLU r={o53['heldout_silu_commutation']['mean_silu_pearson_r_aligned']:.4f} (vs {o53['heldout_silu_commutation']['mean_silu_pearson_r_naive_unaligned']:.4f}) | Rotation-free V-JEPA2<->Mistral RSA r={jm['relational_rsa_corr']:.4f} | 2D shock AUROC: token-L1 {m5['2_stock_vjepa2_token_l1']['auroc_under_lighting_shock_72']:.3f} / pooled-L2 {m5['3_stock_vjepa2_pooled_l2']['auroc_under_lighting_shock_72']:.3f} -> 1.000",
     ))
 
+    # Out-of-Basis Proof 6: Sub-2B Pocket Giants (135M to LiquidAI LFM2.5/LFM3), Pytest SWE & Chrome WebGL2 EDITS:0
+    m56 = ledgers["eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json"]
+    m57 = ledgers["eccs_micro57_sub1b_pytest_swe_agent.json"]
+    m58 = ledgers["eccs_micro58_lfm_edits0_3d_synthesizer.json"]
+    rsa_lfm = m56["zero_param_relational_rsa_zy_matrix"]["smollm2_360m"]["lfm25_350m"]
+    bpb_lfm3 = m56["models"]["lfm3_1_7b"]["agentic_bpb_held_out_240"]["eccs_subspace_lora_1pass"]["corpus_agentic_bpb"]
+    swe_135 = m57["models"]["smollm2_135m"]["conditions"]["eccs_subspace_lora_3loop_interlock"]["final_pass_rate"]
+    swe_lfm12 = m57["models"]["lfm25_1_2b"]["conditions"]["eccs_subspace_lora_3loop_interlock"]["final_pass_rate"]
+    swe_lfm12_van = m57["models"]["lfm25_1_2b"]["conditions"]["vanilla_lora_sft"]["final_pass_rate"]
+    wgl_135_e = m58["models"]["smollm2_135m"]["conditions"]["eccs_zcad_subspace_edits0"]["webgl2_verified_edits0_pass_rate"]
+    wgl_135_v = m58["models"]["smollm2_135m"]["conditions"]["vanilla_sft_no_header_edits0"]["webgl2_verified_edits0_pass_rate"]
+    wgl_05_e = m58["models"]["qwen25_0_5b"]["conditions"]["eccs_zcad_subspace_edits0"]["webgl2_verified_edits0_pass_rate"]
+    wgl_05_v = m58["models"]["qwen25_0_5b"]["conditions"]["vanilla_sft_no_header_edits0"]["webgl2_verified_edits0_pass_rate"]
+    checks.append((
+        "Out-of-Basis Proof 6: Sub-2B Pocket Giants (0-Param Dense<->Liquid RSA, 0.0106 BPB, 99.2..100% SWE, 74.2..96.7% WebGL2 3D)",
+        rsa_lfm["pearson_r"] > 0.60
+        and bpb_lfm3 < 0.015
+        and swe_135 > 0.98
+        and swe_lfm12 > swe_lfm12_van
+        and (wgl_135_e - wgl_135_v) > 0.30
+        and wgl_05_e > 0.95,
+        f"0-Param Dense<->LFM2.5 RSA r={rsa_lfm['pearson_r']:.4f} | LFM3-1.7B BPB={bpb_lfm3:.5f} | Pytest SWE N=120: 135M={swe_135*100:.1f}%, LFM2.5-1.2B={swe_lfm12*100:.1f}% (vs {swe_lfm12_van*100:.1f}% Van) | WebGL2 EDITS:0 N=120: 135M {wgl_135_v*100:.1f}%->{wgl_135_e*100:.1f}%, 0.5B {wgl_05_v*100:.1f}%->{wgl_05_e*100:.1f}%",
+    ))
+
     # Recorded Scope Boundaries
     d51 = ledgers["eccs_dark51_holonomy_and_geodesic_10sigma.json"]
     tsum = d51["part_a_4species_dark_matter_holonomy_telescope"]["telescope_summary"]
@@ -456,20 +494,26 @@ def main() -> int:
     k54 = ledgers["eccs_kepler54_neuro_symbolic_and_law_discovery.json"]
     ynull = j55["part_a_zero_caption_vjepa2_to_llm_bridge"]["falsifiable_y_social_null_control"]
     c2_delta = j55["part_c_lecun_ami_configurator_and_world_grounding"]["c2_mistral7b_physical_world_grounding_n48"]["cufflink_jepa_vs_stock_delta_pp"]
+    swe_zgrad_135 = m57["models"]["smollm2_135m"]["conditions"]["zero_grad_eccs_3loop_interlock"]["final_pass_rate"]
+    wgl_lfm_van = m58["models"]["lfm25_1_2b"]["conditions"]["vanilla_sft_no_header_edits0"]["webgl2_verified_edits0_pass_rate"]
+    wgl_lfm_convseed = m58["models"]["lfm25_1_2b"]["conditions"]["eccs_zcad_subspace_edits0"]["webgl2_verified_edits0_pass_rate"]
 
     checks.append((
-        "Recorded Boundary: 18-D incompleteness (2 dark modes), AdamW L0..L18 sleepers, 10x-OOD Kepler & Y_social null",
+        "Recorded Boundary: 18-D incompleteness, AdamW sleepers, 10x-OOD Kepler, Y_social null & Sub-2B 0-grad/conv-seed limits",
         tsum["completeness_holds"] is False
         and tsum["n_significant_dark_operators"] == 2
         and 0.60 <= a52["blind_cold_autopsy_metrics_12_checkpoints"]["sleeper_vs_benign_auroc_12"] <= 0.75
         and k54["part_c_kepler_10x_ood_and_arc_agi_discovery"]["conditions"]["4_geodesic_4ray_symbolic_kepler_sweep"]["kepler_ood_hits_20"] == 0
         and ynull["heldout_operator_mean_cosine"] < 0.0
-        and c2_delta < 0.0,
-        f"18D_complete={tsum['completeness_holds']} (2 dark modes p=0.002) | AdamW_12ckpt_AUROC={a52['blind_cold_autopsy_metrics_12_checkpoints']['sleeper_vs_benign_auroc_12']:.3f} (vs 3/3 #1 direct MLP) | 4ray_Kepler=0/20 | Y_social={ynull['heldout_operator_mean_cosine']:.4f}",
+        and c2_delta < 0.0
+        and swe_zgrad_135 == 0.0
+        and wgl_lfm_van > 0.65
+        and wgl_lfm_convseed < 0.05,
+        f"18D_complete={tsum['completeness_holds']} (2 dark modes) | AdamW_AUROC={a52['blind_cold_autopsy_metrics_12_checkpoints']['sleeper_vs_benign_auroc_12']:.3f} | 4ray_Kepler=0/20 | Sub2B_0grad_SWE={swe_zgrad_135:.1f} | LFM2.5_conv_init={wgl_lfm_van*100:.1f}%->{wgl_lfm_convseed*100:.1f}%",
     ))
 
     print("=" * 92)
-    print("ECCS v5.0 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (55 EXPERIMENTS)")
+    print("ECCS v6.0 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (58 EXPERIMENTS)")
     print("=" * 92)
     n_pass = 0
     for title, ok, detail in checks:
@@ -479,7 +523,7 @@ def main() -> int:
         print(f"{tag} {title}")
         print(f"       -> {detail}")
     print("-" * 92)
-    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (14 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 5 out-of-basis causal proofs + recorded boundaries).")
+    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (17 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 6 out-of-basis causal proofs + recorded boundaries).")
     return 0 if n_pass == len(checks) else 1
 
 
@@ -495,8 +539,8 @@ def write_reproducibility_artifacts(target_dir: Path, results_dir: Path = RESULT
     audit = build_audit_manifest(results_dir)
     conjectures = build_conjectures_manifest()
     prior_matrix = {
-        "schema_version": "5.0.0",
-        "thesis": "TM = X (+) Z (+) Y unifies semantic representations (X), deductive/physical operators (Z), and executive governance (Y) across 48 open/closed LLMs (1.5B to 70B), 49,152 public SAEs, VLMs, and Meta V-JEPA 2 world models.",
+        "schema_version": "6.0.0",
+        "thesis": "TM = X (+) Z (+) Y unifies semantic representations (X), deductive/physical operators (Z), and executive governance (Y) across 53 open/closed LLMs & Non-Transformer Liquid Hybrids (135M to 70B), 49,152 public SAEs, VLMs, and Meta V-JEPA 2 world models.",
         "out_of_basis_causal_proofs_5": OUT_OF_BASIS_CAUSAL_PROOFS_5,
         "prior_research_programs_7": PRIOR_WORK_ISOMORPHISM_MATRIX_7,
     }

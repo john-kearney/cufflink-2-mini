@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.0.0",
+  "schema_version": "6.0.0",
   "package": "cufflink-plato",
   "homepage": "https://eccs-research.com",
   "repository": "https://github.com/john-kearney/cufflink-2-mini",
@@ -18,6 +18,15 @@
     "conjectures_json": "https://eccs-research.com/conjectures.json"
   },
   "model_tiers": {
+    "sub1b_pocket_giant": {
+      "label": "SmolLM2-135M / LiquidAI LFM2.5-350M / Qwen2.5-0.5B (Pocket Giant)",
+      "active_params_b": 0.35,
+      "n_layers": 24,
+      "n_kv_heads": 2,
+      "head_dim": 64,
+      "prefill_tflops_gpu": 65.0,
+      "default_gpu_usd_hr": 0.25
+    },
     "1.5b_edge": {
       "label": "Qwen2.5-1.5B / SmolLM2-1.7B (Edge)",
       "active_params_b": 1.54,

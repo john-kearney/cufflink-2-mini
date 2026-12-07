@@ -84,6 +84,21 @@ from .weight_crispr import (
     fold_lora_permanently_into_linear_weights,
     solve_associative_mlp_gate,
 )
+from .pocket_giants import (
+    MicroSWESandbox,
+    MicroSWETask,
+    Sub2BBackboneAdapter,
+    ZCadSpec,
+    apply_shared_weight_microloop,
+    build_agentic_bpb_held_out_traces,
+    build_disjoint_3d_hardware_benchmarks,
+    build_disjoint_swe_benchmarks,
+    compute_agentic_bpb_batch,
+    export_zcad_spec_to_ascii_stl,
+    grade_3d_scenes_batch_webgl,
+    held_out_axis_stiefel_transfer,
+    relational_rsa_zero_param,
+)
 
 __all__ = [
     "UniversalECCSAtlas",

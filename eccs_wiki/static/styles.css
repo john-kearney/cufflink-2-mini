@@ -2740,7 +2740,132 @@ video {
   }
 }
 
+/* v6.0 Pocket Giants (<2B) WebGL2 3D Hardware Studio & Micro-SWE Time-Machine */
+.pocket-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.pocket-viewport-card {
+  background: #0B0E13;
+  border: 1px solid #1E293B;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+#pocket-3d-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 15 / 9;
+  cursor: grab;
+  touch-action: none;
+}
+
+#pocket-3d-canvas:active {
+  cursor: grabbing;
+}
+
+.pocket-controls-strip {
+  background: #F8FAFC;
+  border-top: 1px solid var(--rule-hairline);
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.pocket-slider-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 145px;
+  flex: 1 1 150px;
+}
+
+.pocket-slider-cell label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.pocket-inspector-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pocket-telemetry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.pocket-stat-chip {
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.pocket-stat-chip.is-accent {
+  background: var(--spruce-soft);
+  border-color: rgba(6, 118, 71, 0.35);
+  color: var(--spruce);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.pocket-forge-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.pocket-badge-ok {
+  background: var(--spruce-soft);
+  color: var(--spruce);
+  border: 1px solid rgba(6, 118, 71, 0.3);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.pocket-badge-warn {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(181, 71, 8, 0.3);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 1024px) {
+  .pocket-studio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 700px) {
+  .pocket-forge-selects,
   .hero-invariants-grid,
   .v5-dict-controls,
   .ledger-strip,

@@ -27,6 +27,8 @@ cufflink-adk --recommend "<describe the user task>"
 | Zero-pass `.safetensors` sleeper autopsy | `cufflink-autopsy --demo-synthetic` |
 | Cross-species `SwiGLU` organ transplant | `cufflink-transplant --demo-synthetic` |
 | `V-JEPA 2` World-Model Configurator & `IntPhys` radar | `cufflink-jepa --demo-synthetic` |
+| `135M / 350M / 0.5B` autonomous `pytest` repo fixer | `cufflink-micro fix --file bug.py --test test_bug.py --model smollm2_135m` |
+| `135M / 0.5B` `EDITS: 0` 3D WebGL2 + `.STL` hardware CAD | `cufflink-micro generate3d --model qwen25_0_5b --prompt "..." --out-html out.html --out-stl out.stl` |
 | `SO(d)` `10`-sigma geodesics & Dark-Matter telescope | `cufflink-dark-matter --demo-synthetic` |
 | Neuro-symbolic `Prose/FOL/Python` & PDE twin search | `cufflink-kepler --demo-synthetic` |
 | Launch interactive web observatory (`:8765`) | `cufflink-wiki --port 8765` |

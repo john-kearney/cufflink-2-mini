@@ -97,6 +97,12 @@ def build_static_api_demos() -> dict[str, Any]:
         pass
 
     try:
+        from plato_loop.pocket_giants import run_synthetic_pocket_giants_demo
+        demos["pocket_giants_demo"] = run_synthetic_pocket_giants_demo()
+    except Exception:
+        pass
+
+    try:
         from plato_loop.jepa_world_bridge import run_synthetic_jepa_demo
         demos["jepa_demo"] = run_synthetic_jepa_demo()
     except Exception:
@@ -152,13 +158,25 @@ def export_static_site(out_dir: Path, rebuild_bundle: bool = True) -> dict[str, 
         if src_p.exists():
             shutil.copy2(src_p, pap_dst / pf)
 
+    # 4b. Copy open-weight Pocket Giant & Skill .safetensors cartridges (<24 MiB CDN-safe)
+    cart_src = ROOT / "cartridges"
+    if cart_src.exists():
+        cart_dst = out_dir / "cartridges"
+        for sub_c in sorted(cart_src.iterdir()):
+            if sub_c.is_dir() and any(tag in sub_c.name for tag in ("micro_swe", "zcad_edits0", "cufflink_agent")):
+                for f_in in sub_c.iterdir():
+                    if f_in.is_file() and f_in.stat().st_size < 24 * 1024 * 1024:
+                        target_f = cart_dst / sub_c.name / f_in.name
+                        target_f.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(f_in, target_f)
+
     # 5. Precompute static API fallback demos
     demos = build_static_api_demos()
     demos_js = "window.ECCS_STATIC_API_DEMOS = " + json.dumps(demos, indent=2) + ";\n"
     (out_dir / "static_api_demos.js").write_text(demos_js, encoding="utf-8")
 
     # 6. Rewrite root-anchored asset URLs in exported text files so subpath hosting works cleanly
-    for fname in ("index.html", "app.js", "eccs_atlas_data.js", "eccs_atlas_data.json"):
+    for fname in ("index.html", "app.js", "pocket_studio.js", "pocket_giants_data.js", "eccs_atlas_data.js", "eccs_atlas_data.json"):
         fp = out_dir / fname
         if fp.exists():
             raw = fp.read_text(encoding="utf-8")

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cufflink-plato"
-version = "5.0.0"
-description = "Cufflink-3 & ECCS v5.0: Universal Coordinate System, V-JEPA 2 World Configurator, Interactive Circuit Dictionary & Loom, Agent ADK/MCP Hub, WeightGit v2, Cold Sleeper Autopsy, and Cross-Species Organ Surgery."
+version = "6.0.0"
+description = "Cufflink-3 & ECCS v6.0: Universal Coordinate System, Sub-2B Pocket Giants (Liquid LFM2.5/LFM3, Autonomous Pytest Micro-SWE & EDITS:0 3D Studio), V-JEPA 2 World Configurator, Interactive Circuit Loom, Agent ADK/MCP Hub, WeightGit v2, and Organ Surgery."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -49,6 +49,7 @@ cufflink-autopsy = "plato_loop.weight_autopsy:main"
 cufflink-transplant = "plato_loop.organ_surgery:main"
 cufflink-kepler = "plato_loop.symbolic_kepler:main"
 cufflink-jepa = "plato_loop.jepa_world_bridge:main"
+cufflink-micro = "plato_loop.pocket_giants:main"
 cufflink-adk = "plato_loop.adk:main"
 cufflink-dict = "plato_loop.circuit_dictionary:main"
 cufflink-wiki = "eccs_wiki.server:main"

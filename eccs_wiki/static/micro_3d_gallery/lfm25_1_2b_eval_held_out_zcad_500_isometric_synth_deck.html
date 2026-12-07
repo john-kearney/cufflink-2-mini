@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Chronos Epicyclic Drive Mk-501 (lfm25_1_2b EDITS:0)</title><style>html,body{margin:0;background:#0b0e13;color:#e6edf3;font-family:system-ui,sans-serif}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id="zcad-canvas" width="960" height="640"></canvas><script>
+(function(){
+  function hexToRgb(h){ return [((h>>16)&255)/255, ((h>>8)&255)/255, (h&255)/255]; }
+  function buildBox(sx, sy, sz){
+    const hx=sx*0.5, hy=sy*0.5, hz=sz*0.5;
+    const faces = [
+      {n:[0,0,1],  v:[[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]]},
+      {n:[0,0,-1], v:[[hx,-hy,-hz],[-hx,-hy,-hz],[-hx,hy,-hz],[hx,hy,-hz]]},
+      {n:[0,1,0],  v:[[-hx,hy,hz],[hx,hy,hz],[hx,hy,-hz],[-hx,hy,-hz]]},
+      {n:[0,-1,0], v:[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,-hy,hz],[-hx,-hy,hz]]},
+      {n:[1,0,0],  v:[[hx,-hy,hz],[hx,-hy,-hz],[hx,hy,-hz],[hx,hy,hz]]},
+      {n:[-1,0,0], v:[[-hx,-hy,-hz],[-hx,-hy,hz],[-hx,hy,hz],[-hx,hy,-hz]]},
+    ];
+    const pos=[], nrm=[];
+    for(const f of faces){
+      for(const tri of [[0,1,2],[0,2,3]]){
+        for(const i of tri){ pos.push(...f.v[i]); nrm.push(...f.n); }
+      }
+    }
+    return {pos:new Float32Array(pos), nrm:new Float32Array(nrm)};
+  }
+  function buildCyl(rad, h, segs){
+    const hy=h*0.5, pos=[], nrm=[], n=Math.max(8, segs|0);
+    for(let i=0;i<n;i++){
+      const a0=(i/n)*Math.PI*2, a1=((i+1)/n)*Math.PI*2;
+      const c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1);
+      const p00=[c0*rad,-hy,s0*rad], p10=[c1*rad,-hy,s1*rad], p11=[c1*rad,hy,s1*rad], p01=[c0*rad,hy,s0*rad];
+      for(const [p,nv] of [[p00,[c0,0,s0]],[p11,[c1,0,s1]],[p10,[c1,0,s1]],[p00,[c0,0,s0]],[p01,[c0,0,s0]],[p11,[c1,0,s1]]]){
+        pos.push(...p); nrm.push(...nv);
+      }
+      for(const p of [[0,hy,0],p11,p01]){ pos.push(...p); nrm.push(0,1,0); }
+      for(const p of [[0,-hy,0],p00,p10]){ pos.push(...p); nrm.push(0,-1,0); }
+    }
+    return {pos:new Float32Array(pos), nrm:new Float32Array(nrm)};
+  }
+  function buildTorus(R, r, segs){
+    const pos=[], nrm=[], nu=Math.max(12,segs|0), nv=14;
+    for(let i=0;i<nu;i++){
+      const u0=(i/nu)*Math.PI*2, u1=((i+1)/nu)*Math.PI*2;
+      for(let j=0;j<nv;j++){
+        const v0=(j/nv)*Math.PI*2, v1=((j+1)/nv)*Math.PI*2;
+        const pt=(u,v)=>{
+          const cu=Math.cos(u), su=Math.sin(u), cv=Math.cos(v), sv=Math.sin(v);
+          return {p:[(R+r*cv)*cu, r*sv, (R+r*cv)*su], n:[cv*cu, sv, cv*su]};
+        };
+        const q00=pt(u0,v0), q10=pt(u1,v0), q11=pt(u1,v1), q01=pt(u0,v1);
+        for(const q of [q00,q10,q11,q00,q11,q01]){ pos.push(...q.p); nrm.push(...q.n); }
+      }
+    }
+    return {pos:new Float32Array(pos), nrm:new Float32Array(nrm)};
+  }
+  function rotVec(v, rx, ry, rz){
+    let [x,y,z]=v;
+    if(rx){ const c=Math.cos(rx),s=Math.sin(rx); const ny=y*c-z*s, nz=y*s+z*c; y=ny; z=nz; }
+    if(ry){ const c=Math.cos(ry),s=Math.sin(ry); const nx=x*c+z*s, nz=-x*s+z*c; x=nx; z=nz; }
+    if(rz){ const c=Math.cos(rz),s=Math.sin(rz); const nx=x*c-y*s, ny=x*s+y*c; x=nx; y=ny; }
+    return [x,y,z];
+  }
+  function mat4Persp(fov, asp, near, far){
+    const f=1/Math.tan(fov*0.5), nf=1/(near-far);
+    return new Float32Array([f/asp,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]);
+  }
+  function mat4LookAt(eye, target){
+    const zx=eye[0]-target[0], zy=eye[1]-target[1], zz=eye[2]-target[2];
+    const zl=Math.hypot(zx,zy,zz)||1; const z0=zx/zl, z1=zy/zl, z2=zz/zl;
+    let xx=z2, xy=0, xz=-z0; const xl=Math.hypot(xx,xy,xz)||1; xx/=xl; xz/=xl;
+    const y0=z1*xz-z2*xy, y1=z2*xx-z0*xz, y2=z0*xy-z1*xx;
+    return new Float32Array([
+      xx,y0,z0,0, xy,y1,z1,0, xz,y2,z2,0,
+      -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(y0*eye[0]+y1*eye[1]+y2*eye[2]), -(z0*eye[0]+z1*eye[1]+z2*eye[2]), 1
+    ]);
+  }
+  function mat4Mul(a,b){
+    const o=new Float32Array(16);
+    for(let c=0;c<4;c++) for(let r=0;r<4;r++)
+      o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+    return o;
+  }
+
+  window.mountZCadStudio = function(canvas, spec){
+    const gl = canvas.getContext('webgl2', {preserveDrawingBuffer:true, antialias:true})
+            || canvas.getContext('webgl', {preserveDrawingBuffer:true, antialias:true});
+    if(!gl){ throw new Error('WebGL context unavailable'); }
+    const vsSrc = `
+      attribute vec3 aPos; attribute vec3 aNrm;
+      uniform mat4 uVP; uniform vec3 uOffset; uniform vec3 uPivot; uniform vec3 uEuler;
+      varying vec3 vN; varying vec3 vW;
+      vec3 rot(vec3 v, vec3 e){
+        float cx=cos(e.x),sx=sin(e.x),cy=cos(e.y),sy=sin(e.y),cz=cos(e.z),sz=sin(e.z);
+        v = vec3(v.x, v.y*cx - v.z*sx, v.y*sx + v.z*cx);
+        v = vec3(v.x*cy + v.z*sy, v.y, -v.x*sy + v.z*cy);
+        v = vec3(v.x*cz - v.y*sz, v.x*sz + v.y*cz, v.z);
+        return v;
+      }
+      void main(){
+        vec3 p = rot(aPos - uPivot, uEuler) + uPivot + uOffset;
+        vW = p; vN = normalize(rot(aNrm, uEuler));
+        gl_Position = uVP * vec4(p, 1.0);
+      }`;
+    const fsSrc = `
+      precision highp float;
+      varying vec3 vN; varying vec3 vW;
+      uniform vec3 uAlbedo; uniform vec3 uEmissive; uniform float uMetal; uniform float uRough; uniform vec3 uEye;
+      void main(){
+        vec3 N = normalize(vN);
+        vec3 V = normalize(uEye - vW);
+        vec3 L1 = normalize(vec3(2.4, 3.6, 2.8));
+        vec3 L2 = normalize(vec3(-2.6, 1.4, -1.8));
+        vec3 L3 = normalize(vec3(0.0, -2.0, 2.2));
+        float d1 = max(dot(N,L1), 0.0);
+        float d2 = max(dot(N,L2), 0.0)*0.48;
+        float d3 = max(dot(N,L3), 0.0)*0.22;
+        vec3 H1 = normalize(L1 + V);
+        float shin = mix(128.0, 10.0, clamp(uRough, 0.05, 0.95));
+        float spec = pow(max(dot(N,H1), 0.0), shin) * mix(0.25, 1.35, uMetal);
+        float rim = pow(1.0 - max(dot(N,V), 0.0), 3.0) * 0.28;
+        vec3 base = uAlbedo * (0.18 + d1*0.92 + d2 + d3) + mix(vec3(1.0), uAlbedo, uMetal)*spec + vec3(0.55,0.68,0.9)*rim + uEmissive*0.65;
+        base = base / (base + vec3(0.85));
+        gl_FragColor = vec4(pow(base, vec3(1.0/2.15)), 1.0);
+      }`;
+    function compile(type, src){
+      const sh=gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+
+    const loc = {
+      aPos: gl.getAttribLocation(prog,'aPos'), aNrm: gl.getAttribLocation(prog,'aNrm'),
+      uVP: gl.getUniformLocation(prog,'uVP'), uOffset: gl.getUniformLocation(prog,'uOffset'),
+      uPivot: gl.getUniformLocation(prog,'uPivot'), uEuler: gl.getUniformLocation(prog,'uEuler'),
+      uAlbedo: gl.getUniformLocation(prog,'uAlbedo'), uEmissive: gl.getUniformLocation(prog,'uEmissive'),
+      uMetal: gl.getUniformLocation(prog,'uMetal'), uRough: gl.getUniformLocation(prog,'uRough'),
+      uEye: gl.getUniformLocation(prog,'uEye')
+    };
+
+    const meshes = [];
+    const bboxMin=[1e9,1e9,1e9], bboxMax=[-1e9,-1e9,-1e9];
+    const usedMats = new Set();
+    let totalTriangles = 0;
+
+    for(let pIdx=0; pIdx<(spec.parts||[]).length; pIdx++){
+      const rawP = spec.parts[pIdx];
+      const part = Array.isArray(rawP)
+        ? {name:'p'+pIdx, prim:rawP[0], size:rawP[1], pos:rawP[2], mat:rawP[3], group:rawP[4], pivot:rawP[5], rot:rawP[6]}
+        : rawP;
+      let g;
+      if(part.prim==='cyl') g = buildCyl(part.size[0], part.size[1], part.size[2]||20);
+      else if(part.prim==='torus') g = buildTorus(part.size[0], part.size[1], part.size[2]||24);
+      else g = buildBox(part.size[0], part.size[1], part.size[2]);
+
+      const rx=(part.rot&&part.rot[0])||0, ry=(part.rot&&part.rot[1])||0, rz=(part.rot&&part.rot[2])||0;
+      const px=part.pos[0], py=part.pos[1], pz=part.pos[2];
+      const worldPos = new Float32Array(g.pos.length);
+      const worldNrm = new Float32Array(g.nrm.length);
+      for(let i=0;i<g.pos.length;i+=3){
+        const rp = rotVec([g.pos[i], g.pos[i+1], g.pos[i+2]], rx, ry, rz);
+        const rn = rotVec([g.nrm[i], g.nrm[i+1], g.nrm[i+2]], rx, ry, rz);
+        worldPos[i]=rp[0]+px; worldPos[i+1]=rp[1]+py; worldPos[i+2]=rp[2]+pz;
+        worldNrm[i]=rn[0]; worldNrm[i+1]=rn[1]; worldNrm[i+2]=rn[2];
+        for(let k=0;k<3;k++){ bboxMin[k]=Math.min(bboxMin[k], worldPos[i+k]); bboxMax[k]=Math.max(bboxMax[k], worldPos[i+k]); }
+      }
+      const bPos=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bPos); gl.bufferData(gl.ARRAY_BUFFER,worldPos,gl.STATIC_DRAW);
+      const bNrm=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,bNrm); gl.bufferData(gl.ARRAY_BUFFER,worldNrm,gl.STATIC_DRAW);
+      const mKey = part.mat || 'primary';
+      usedMats.add(mKey);
+      totalTriangles += (worldPos.length / 9);
+      meshes.push({
+        name: part.name, group: part.group||'base', mat: spec.materials[mKey] || spec.materials.primary,
+        centroid: [px,py,pz], pivot: part.pivot || [px,py,pz],
+        bPos, bNrm, count: worldPos.length/3, rawPos: worldPos, rawNrm: worldNrm
+      });
+    }
+
+    const state = {yaw: 0.62, pitch: 0.44, dist: 4.15, articulation: 0.35, explode: 0.0, wireframe: false};
+    function computeGroupEuler(grp, art){
+      const rad = (art * (spec.joint_deg || 95) * Math.PI) / 180.0;
+      if(grp==='lid') return [-rad*0.72, 0, 0];
+      if(grp==='rotor_cw') return [0, art*Math.PI*2.0, 0];
+      if(grp==='rotor_ccw') return [0, -art*Math.PI*2.0, 0];
+      if(grp==='yaw' || grp==='jog') return [0, rad*0.9, 0];
+      return [0,0,0];
+    }
+
+    function render(){
+      const w=canvas.width, h=canvas.height;
+      gl.viewport(0,0,w,h);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0.045, 0.055, 0.075, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const eye = [
+        Math.cos(state.pitch)*Math.sin(state.yaw)*state.dist,
+        Math.sin(state.pitch)*state.dist,
+        Math.cos(state.pitch)*Math.cos(state.yaw)*state.dist
+      ];
+      const vp = mat4Mul(mat4Persp(0.68, w/Math.max(h,1), 0.1, 40.0), mat4LookAt(eye, [0,0,0]));
+      gl.uniformMatrix4fv(loc.uVP, false, vp);
+      gl.uniform3fv(loc.uEye, eye);
+
+      for(const m of meshes){
+        const eul = computeGroupEuler(m.group, state.articulation);
+        const off = [m.centroid[0]*state.explode, m.centroid[1]*state.explode, m.centroid[2]*state.explode];
+        gl.uniform3fv(loc.uOffset, off);
+        gl.uniform3fv(loc.uPivot, m.pivot);
+        gl.uniform3fv(loc.uEuler, eul);
+        gl.uniform3fv(loc.uAlbedo, hexToRgb(m.mat.hex));
+        gl.uniform3fv(loc.uEmissive, hexToRgb(m.mat.e||0));
+        gl.uniform1f(loc.uMetal, m.mat.m);
+        gl.uniform1f(loc.uRough, m.mat.r);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.bPos);
+        gl.enableVertexAttribArray(loc.aPos);
+        gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.bNrm);
+        gl.enableVertexAttribArray(loc.aNrm);
+        gl.vertexAttribPointer(loc.aNrm, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(state.wireframe ? gl.LINES : gl.TRIANGLES, 0, m.count);
+      }
+    }
+
+    function exportASCIISTL(){
+      const lines = [`solid ${spec.id || 'zcad_pocket_giant'}`];
+      for(const m of meshes){
+        const eul = computeGroupEuler(m.group, state.articulation);
+        for(let i=0;i<m.rawPos.length;i+=9){
+          const n = rotVec([m.rawNrm[i],m.rawNrm[i+1],m.rawNrm[i+2]], eul[0],eul[1],eul[2]);
+          lines.push(`  facet normal ${n[0].toFixed(5)} ${n[1].toFixed(5)} ${n[2].toFixed(5)}`);
+          lines.push('    outer loop');
+          for(let v=0;v<9;v+=3){
+            const rel = [m.rawPos[i+v]-m.pivot[0], m.rawPos[i+v+1]-m.pivot[1], m.rawPos[i+v+2]-m.pivot[2]];
+            const rv = rotVec(rel, eul[0],eul[1],eul[2]);
+            const wx = (rv[0]+m.pivot[0])*25.0, wy = (rv[1]+m.pivot[1])*25.0, wz = (rv[2]+m.pivot[2])*25.0;
+            lines.push(`      vertex ${wx.toFixed(4)} ${wy.toFixed(4)} ${wz.toFixed(4)}`);
+          }
+          lines.push('    endloop');
+          lines.push('  endfacet');
+        }
+      }
+      lines.push(`endsolid ${spec.id || 'zcad_pocket_giant'}`);
+      return lines.join('\n');
+    }
+
+    render();
+    const vol = Math.max(0,bboxMax[0]-bboxMin[0])*Math.max(0,bboxMax[1]-bboxMin[1])*Math.max(0,bboxMax[2]-bboxMin[2]);
+    window.__ZCAD_TELEMETRY__ = {
+      ok: true,
+      mesh_count: meshes.length,
+      triangle_count: totalTriangles,
+      distinct_materials: usedMats.size,
+      light_count: 3,
+      bbox_extents: [+(bboxMax[0]-bboxMin[0]).toFixed(4), +(bboxMax[1]-bboxMin[1]).toFixed(4), +(bboxMax[2]-bboxMin[2]).toFixed(4)],
+      bbox_volume: +vol.toFixed(5)
+    };
+    return {state, render, exportASCIISTL, telemetry: window.__ZCAD_TELEMETRY__};
+  };
+})();
+</script><script>
+window.__ZCAD_SPEC__={id:"train_zcad_500_isometric_synth_deck",title:"Chronos Epicyclic Drive Mk-501",archetype:"isometric_synth_deck",dims_mm:[11.0,14.4,5.8],joint_kind:"turntable_jog",joint_deg:140,materials:{primary:{hex:0x181b20,m:0.78,r:0.28,e:0},secondary:{hex:0xd4a438,m:0.88,r:0.22,e:0},accent:{hex:0xff4a1c,m:0.35,r:0.32,e:0},glass:{hex:0x070b12,m:0.15,r:0.08,e:0x16d9ff},optic:{hex:0x102840,m:0.22,r:0.05,e:0x2b7bff}},parts:[
+['box',[1.83,0.25,2.4],[0.0,-0.11,0.0],'secondary','base'],
+['box',[0.99,0.03,0.58],[-0.29,0.03,-0.62],'glass','base'],
+['cyl',[0.58,0.08,28],[0.51,0.11,-0.43],'primary','rotor_cw'],
+['box',[0.53,0.04,0.12],[0.66,0.11,-0.43],'accent','rotor_cw',[0.51,0.11,-0.43]],
+['cyl',[0.08,0.13,20],[-0.66,0.11,0.05],'accent','jog'],
+['cyl',[0.08,0.13,20],[-0.37,0.11,0.05],'primary','jog'],
+['cyl',[0.08,0.13,20],[-0.07,0.11,0.05],'primary','jog'],
+['cyl',[0.08,0.13,20],[0.22,0.11,0.05],'primary','jog'],
+['box',[0.2,0.05,0.62],[-0.66,0.11,0.72],'primary','base'],
+['box',[0.2,0.05,0.62],[-0.4,0.11,0.72],'primary','base'],
+['box',[0.2,0.05,0.62],[-0.15,0.11,0.72],'primary','base'],
+['box',[0.2,0.05,0.62],[0.11,0.11,0.72],'primary','base'],
+['box',[0.2,0.05,0.62],[0.37,0.11,0.72],'primary','base'],
+['box',[0.2,0.05,0.62],[0.62,0.11,0.72],'primary','base']
+]};
+window.__ZCAD_APP__ = window.mountZCadStudio(document.getElementById('zcad-canvas'), window.__ZCAD_SPEC__);
+</script></body></html>

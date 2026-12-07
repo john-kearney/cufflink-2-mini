@@ -34,7 +34,7 @@
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v5.0}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v6.0}
 
 \begin{document}
 \maketitle
@@ -539,6 +539,34 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \includegraphics[width=0.98\textwidth]{../visuals/fig34_vjepa2_world_model_eccs_and_configurator.png}
     \caption{\textbf{Joining \texttt{V-JEPA 2} World Models With ECCS (\texttt{Exp 55}): $100\%$ $6$-Way Zero-Caption \texttt{Video $\leftrightarrow$ LLM} $Z_{\text{world}}$ Decoding ($0.9724$ Cosine, $p=0.004$, $99.99\%$ $3$-Species Holonomy vs.\ $-21.5\%$ $Y_{\text{social}}$ Null), $1.000$ \texttt{IntPhys} Lighting-Shock AUROC (vs.\ $0.121$ Stock Token-$L_1$), and $8.0\times$ AMI Predictor Goal Conditioning.}}
     \label{fig:fig34}
+\end{figure}
+
+\section{Sub-$2\text{B}$ Pocket Giants ($135\text{M}$ to Non-Transformer \texttt{LiquidAI LFM2.5/LFM3}), Autonomous \texttt{pytest} Micro-SWE \& \texttt{EDITS: 0} 3D WebGL2 Hardware Synthesis (\texttt{v6.0})}
+\label{sec:v60_pocket_giants}
+
+\textbf{Zero-Parameter Dense $\leftrightarrow$ Non-Transformer Liquid \texttt{LFM2.5/LFM3} Operator Bridge \& $28.9\times$ \texttt{AgenticBPB} Compression (\texttt{cufflink-micro}).} Does the orthogonal $TM = X \oplus Z \oplus Y$ decomposition survive below $1\text{B}$ parameters and across non-Transformer gated short-convolution backbones? Evaluating \texttt{SmolLM2-135M} ($d=576$), \texttt{LiquidAI/\allowbreak LFM2.5-350M} ($d=1024$, $10$ width-$3$ gated short-conv $+$ $6$ GQA layers), \texttt{SmolLM2-360M} ($d=960$), \texttt{Qwen2.5-0.5B} ($d=896$), \texttt{LiquidAI/\allowbreak LFM2.5-1.2B} ($d=2048$), and \texttt{LiquidAI/\allowbreak LFM3-1.7B} ($d=2048$, $13$ width-$7$ depthwise conv $+$ $5$ sliding $+$ $6$ full attention layers; \texttt{plato\_loop/\allowbreak pocket\_giants.py}, \texttt{Exp 56}) confirms $91.96\%$ to $98.07\%$ mean $\sin^2\theta$ executive orthogonality between $X$ and $(Z+Y)$. With \textbf{$0$ fitted Procrustes parameters} ($3{,}000$ Mantel permutations), relational RSA aligns $(Z+Y)$ operators between Dense Transformers and Non-Transformer \texttt{LFM2.5} short-conv hybrids at $\mathbf{r = 0.5909\text{ to }0.6308}$ ($p = 0.00033$). Across $N=240$ domain-disjoint SWE tool-call traces ($76{,}932$ UTF-8 target bytes), ECCS $\ker(X)$ subspace LoRA drops \texttt{LFM3-1.7B} held-out \texttt{AgenticBPB} $\mathbf{28.9\times}$ from $0.30723$ to $\mathbf{0.01063\text{ bits/byte}}$ ($95\%\text{ CI: }[0.00759, 0.01430]$, beating matched Vanilla LoRA $0.01248$ by $-14.8\%$ and stock \texttt{R1-Qwen-7B} $0.23372$ by $22.0\times$), \texttt{Qwen2.5-0.5B} to $0.02615$, \texttt{LFM2.5-350M} to $0.03898$, and \texttt{SmolLM2-135M} to $0.07276$ (Figure~\ref{fig:fig35}).
+
+\textbf{Sub-$1\text{B}$ Autonomous \texttt{pytest} SWE Engine \& Open-Weight \texttt{EDITS: 0} 3D WebGL2 Hardware Synthesizer.} Across $N=120$ strictly domain-disjoint Python bug repositories spanning $10$ \texttt{SWE-bench}-class mechanisms graded by isolated subprocess \texttt{pytest} (\texttt{Exp 57}, Figure~\ref{fig:fig36}), coupling $\ker(X)$ subspace LoRA ($<15\text{ MiB}$ FP16 \texttt{.safetensors}), $3$-pass shared-weight executive FFN micro-looping, and a $<0.3\text{ ms}$ AST/regression interlock lifts solve rates from $0.0\%$ stock to $\mathbf{99.2\%}$ ($119/120$) on \texttt{SmolLM2-135M}, $\mathbf{100.0\%}$ ($120/120$) on non-Transformer \texttt{LFM2.5-350M} and \texttt{Qwen2.5-0.5B}, and $\mathbf{100.0\%}$ ($120/120$) on \texttt{LFM2.5-1.2B} ($+10.0\text{ pp}$ over $90.0\%$ matched Vanilla LoRA and $+94.2\text{ pp}$ over $5.8\%$ multi-turn Stock), while isolating the $56\times$ downward zero-gradient width boundary ($0.0\%$ without rank-$16$ adaptation at $d \le 2048$). On single-shot (\texttt{EDITS: 0}, $T=0$) 3D hardware synthesis across $N=120$ disjoint industrial specs graded by headless Google Chrome WebGL2 framebuffer rendering and kinematic joint articulation (\texttt{Exp 58}, Figure~\ref{fig:fig37}), ECCS $\ker(X)$ \texttt{<think>\{Z-CAD/1.0\}</think>} compilation lifts \texttt{SmolLM2-135M} ($135\text{M}$, $5.2\text{ MiB}$ LoRA) from $0.0\%$ Stock and $39.2\%$ ($47/120$) matched $340$-step Vanilla LoRA SFT to $\mathbf{74.2\%}$ ($89/120$, $\mathbf{+35.0\text{ pp}}$, $114.2\text{ tok/s}$) and lifts \texttt{Qwen2.5-0.5B} ($494\text{M}$, $10.7\text{ MiB}$ LoRA) from $0.0\%$ Stock and $67.5\%$ ($81/120$) Vanilla LoRA SFT to $\mathbf{96.7\%}$ ($116/120$, $\mathbf{+29.2\text{ pp}}$, $150.7\text{ tok/s}$), while \texttt{LFM2.5-1.2B} reaches $\mathbf{70.8\%}$ ($85/120$) WebGL2 on zero-init $B_{\text{LoRA}}=0$ SFT vs.\ $0.8\%$ when non-zero $0.02$ subspace seeding hits \texttt{conv.out\_proj} across its $10$ short-conv blocks, and $0$-SFT \texttt{LFM3-1.7B} isolates Turing T4 \texttt{FP16} dynamic-range saturation on $1{,}000$-token free generation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png}
+    \caption{\textbf{Sub-$2\text{B}$ Cross-Backbone Scaling Law, Non-Transformer Liquid \texttt{LFM2.5/LFM3} Bridge \& Held-Out \texttt{AgenticBPB} (\texttt{Exp 56}): $r = 0.591\dots 0.631$ Zero-Parameter Mantel RSA Across Dense \& Short-Conv Species and $28.9\times$ \texttt{AgenticBPB} Compression on \texttt{LFM3-1.7B} ($0.01063\text{ bits/byte}$).}}
+    \label{fig:fig35}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig36_sub1b_autonomous_pytest_swe_agent.png}
+    \caption{\textbf{Sub-$1\text{B}$ Autonomous \texttt{pytest} Multi-Turn SWE Engine (\texttt{Exp 57}, $N=120$ Disjoint Repos): $0.0\% \to 99.2\%$ ($119/120$) on \texttt{SmolLM2-135M}, $100.0\%$ on Non-Transformer \texttt{LFM2.5-350M} \& \texttt{Qwen2.5-0.5B}, and $+10.0\text{ pp}$ Over Matched Vanilla LoRA on \texttt{LFM2.5-1.2B}.}}
+    \label{fig:fig36}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png}
+    \caption{\textbf{Open-Weight $135\text{M}$, $0.5\text{B}$ \& \texttt{LFM2.5-1.2B} Zero-Edit (\texttt{EDITS: 0}) 3D WebGL2 Hardware Synthesizer (\texttt{Exp 58}, $N=120$ Disjoint Specs): $+35.0\text{ pp}$ Over Vanilla LoRA on \texttt{SmolLM2-135M} ($39.2\% \to 74.2\%$) and $+29.2\text{ pp}$ on \texttt{Qwen2.5-0.5B} ($67.5\% \to 96.7\%$).}}
+    \label{fig:fig37}
 \end{figure}
 
 \section{Limitations, Threats to Validity \& Future Directions}

@@ -23,6 +23,15 @@ from typing import Any, Sequence
 
 
 MODEL_TIER_SPECS: dict[str, dict[str, Any]] = {
+    "sub1b_pocket_giant": {
+        "label": "SmolLM2-135M / LiquidAI LFM2.5-350M / Qwen2.5-0.5B (Pocket Giant)",
+        "active_params_b": 0.35,
+        "n_layers": 24,
+        "n_kv_heads": 2,
+        "head_dim": 64,
+        "prefill_tflops_gpu": 65.0,
+        "default_gpu_usd_hr": 0.25,
+    },
     "1.5b_edge": {
         "label": "Qwen2.5-1.5B / SmolLM2-1.7B (Edge)",
         "active_params_b": 1.54,
@@ -642,7 +651,7 @@ def handle_mcp_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             "id": req_id,
             "result": {
                 "protocolVersion": "2024-11-05",
-                "serverInfo": {"name": "cufflink-eccs-adk", "version": "5.0.0"},
+                "serverInfo": {"name": "cufflink-eccs-adk", "version": "6.0.0"},
                 "capabilities": {"tools": {}, "resources": {}},
             },
         }
@@ -787,9 +796,9 @@ OPEN_CONJECTURES_6: list[dict[str, str]] = [
 def generate_llms_txt() -> str:
     """Generate concise `llmstxt.org`-compliant `/llms.txt` index for autonomous agents."""
     lines = [
-        "# ECCS & Cufflink-3 (v5.0): Universal Weight-Space Coordinate System, World-Model Bridge & Agent Toolkit",
+        "# ECCS & Cufflink-3 (v6.0): Universal Weight-Space Coordinate System, Sub-2B Pocket Giants, World-Model Bridge & Agent Toolkit",
         "",
-        "> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 48 checkpoints spanning rival open-weight LLMs (1.5B to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps.",
+        "> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 53 checkpoints spanning 135M Pocket Giants, Non-Transformer LiquidAI LFM2.5/LFM3 short-conv hybrids, rival open-weight LLMs (135M to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps and unlocks 99.2%..100% Sub-1B Pytest SWE agents + 74.2%..96.7% EDITS:0 3D WebGL2 hardware synthesis.",
         "",
         "## Why This Unifies 5 Prior Research Lines (Theoretical Map)",
         "",
@@ -807,6 +816,7 @@ def generate_llms_txt() -> str:
         "3. **Zero-Gradient `148.5 KB` `.safetensors` Compilation & `+33.33 pp` Blind-Text -> VLM Pixel Transfer (`Exp 26`, `Exp 50`):** `Mistral-7B` out-of-sample transport hits `0.9427` vs `0.0034` `Metabasis` (`277x` lift), compiling `148,480`-byte `PeftModel` LoRAs (`0` hooks, `2.2 GiB` batch-16 KV saved across `120` multi-turn generations + `50` ARC controls), while blind-text `Qwen2.5-3B -> Qwen2.5-VL-3B` transfer (`0` alignment images) lifts misleading-chart pixel accuracy **`+33.33 pp`**.",
         "4. **Rotation-Free Relational `RSA` (`0` Fitted Parameters), `0-SFT` Base Genesis & `5`-Script Transfer (`Exp 35`, `Exp 55`, `Moonshot 1B`):** With zero Procrustes matrix fitted, relational `RSA` matches `V-JEPA 2` video (`0` text) to `Mistral-7B` (`0` video) at `r = 0.7280` (`p = 0.0040`), Entry `X_RSA` catches `5/5` base-weight parents blind in plain ASCII, `0-SFT` base models in plain ASCII share the geometry across `7` checkpoints, and English-only coordinates transfer zero-shot across `5` writing systems (`216` parallel pairs, `0` non-English calibration).",
         "5. **Cross-Width Nonlinear `SiLU` Gate Commutation (`d=3584 -> d=4096`) & `4`-Family `.plato_mem` OS (`Exp 25`, `Exp 53`):** Paired Stiefel bridges between `DeepSeek-R1-Qwen-7B` (`d=3584`) and `Llama-3.1-8B` (`d=4096`) commute nonlinear `SiLU` gates on held-out prompts at `r = +0.7721` (vs `+0.0203` unaligned), while write-once `.plato_mem` slots mount across `4` model families with `0` target calibration passes.",
+        "6. **Sub-2B Pocket Giants (`135M` to Non-Transformer `LiquidAI LFM2.5/LFM3`, `Exp 56..58`):** Zero-parameter Mantel `RSA` bridges Dense Transformers (`SmolLM2-135M/360M`, `Qwen2.5-0.5B`) to Non-Transformer `LiquidAI/LFM2.5` short-conv hybrids at `r = 0.591..0.631` (`p = 0.00033`); ECCS `ker(X)` subspace LoRA drops `LFM3-1.7B` held-out `AgenticBPB` `28.9x` (`0.30723 -> 0.01063`, `N=240`), lifts autonomous `pytest` SWE solve rates across `N=120` disjoint repos from `0.0%` stock to `99.2%` (`SmolLM2-135M`) and `100.0%` (`LFM2.5-350M`, `Qwen2.5-0.5B`, `LFM2.5-1.2B` vs `90.0%` Vanilla LoRA), and lifts headless Chrome WebGL2 `EDITS: 0` 3D hardware synthesis over matched 340-step Vanilla LoRA by `+35.0 pp` on `SmolLM2-135M` (`39.2% -> 74.2%`) and `+29.2 pp` on `Qwen2.5-0.5B` (`67.5% -> 96.7%`).",
         "",
         "## Recorded Scope Boundaries (Published in Raw JSON Ledgers)",
         "",
@@ -833,8 +843,8 @@ def generate_llms_txt() -> str:
         "",
         "## Quick Install & Discovery Endpoints",
         "",
-        "- Live Observatory: https://eccs-research.com (Agent Hub & Circuit Loom: https://eccs-research.com/#workbench)",
-        "- Install core SDK + 16 CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`",
+        "- Live Observatory & Pocket Giants WebGL2 Studio: https://eccs-research.com (Pocket Giants 3D & Micro-SWE: https://eccs-research.com/#pocket | Agent Hub: https://eccs-research.com/#workbench)",
+        "- Install core SDK + 17 CLIs (incl. `cufflink-micro` for `135M..1.7B` SWE & 3D `.STL` synthesis): `pip install -e .`",
         "- Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e \".[hf]\"`",
         "",
         "## Choose the Right Tool for Any Project (10 Drop-In Blueprints)",
@@ -944,6 +954,8 @@ def generate_agent_skill_md() -> str:
         "| Zero-pass `.safetensors` sleeper autopsy | `cufflink-autopsy --demo-synthetic` |",
         "| Cross-species `SwiGLU` organ transplant | `cufflink-transplant --demo-synthetic` |",
         "| `V-JEPA 2` World-Model Configurator & `IntPhys` radar | `cufflink-jepa --demo-synthetic` |",
+        "| `135M / 350M / 0.5B` autonomous `pytest` repo fixer | `cufflink-micro fix --file bug.py --test test_bug.py --model smollm2_135m` |",
+        "| `135M / 0.5B` `EDITS: 0` 3D WebGL2 + `.STL` hardware CAD | `cufflink-micro generate3d --model qwen25_0_5b --prompt \"...\" --out-html out.html --out-stl out.stl` |",
         "| `SO(d)` `10`-sigma geodesics & Dark-Matter telescope | `cufflink-dark-matter --demo-synthetic` |",
         "| Neuro-symbolic `Prose/FOL/Python` & PDE twin search | `cufflink-kepler --demo-synthetic` |",
         "| Launch interactive web observatory (`:8765`) | `cufflink-wiki --port 8765` |",
@@ -961,7 +973,7 @@ def generate_agent_skill_md() -> str:
 def generate_agent_manifest_json() -> dict[str, Any]:
     """Structured machine-readable manifest for autonomous agent discovery."""
     return {
-        "schema_version": "5.0.0",
+        "schema_version": "6.0.0",
         "package": "cufflink-plato",
         "homepage": "https://eccs-research.com",
         "repository": "https://github.com/john-kearney/cufflink-2-mini",

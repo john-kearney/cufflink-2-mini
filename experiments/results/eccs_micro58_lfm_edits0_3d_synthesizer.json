@@ -1,0 +1,391 @@
+{
+  "experiment": "58_lfm_and_0_5b_edits0_3d_hardware_synthesizer",
+  "version": "6.0.0",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.14.1+cu130"
+  },
+  "benchmark_design": {
+    "n_disjoint_train_specs": 180,
+    "n_held_out_eval_specs": 120,
+    "n_industrial_archetypes": 8,
+    "edits_allowed": 0,
+    "max_new_tokens_all_conditions": 1184,
+    "matched_lora_steps": 340,
+    "matched_lora_rank": 12,
+    "explicit_schema_given_to_all_baselines": true
+  },
+  "models": {
+    "smollm2_135m": {
+      "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "params_m": 135.0,
+      "architecture_family": "dense_transformer",
+      "hidden_size": 576,
+      "peft_target_modules": [
+        "down_proj",
+        "o_proj",
+        "up_proj",
+        "gate_proj"
+      ],
+      "exported_cartridge": {
+        "cartridge_name": "smollm2_135m_zcad_edits0_lora",
+        "safetensors_bytes": 5422336,
+        "sha256": "acaf38db29a0476e1b646a61ff7d1815067fd42747b964f8553b7d008bb1d769"
+      },
+      "conditions": {
+        "stock_schema_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1184.0,
+          "mean_tok_per_sec": 279.68,
+          "webgl2_verified_edits0_pass_count": 0,
+          "webgl2_verified_edits0_pass_rate": 0.0,
+          "webgl2_wilson_ci95": [
+            0.0,
+            0.03102
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.0,
+            "non_degenerate_3d_hierarchy": 0.0,
+            "pbr_materials_and_lights": 0.0,
+            "spec_constraint_fidelity": 0.0,
+            "kinematic_articulation_ok": 0.0,
+            "visual_render_contrast": 0.0
+          },
+          "webgl2_mean_mesh_count": 0.0,
+          "webgl2_mean_triangle_count": 0.0
+        },
+        "vanilla_sft_no_header_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 82,
+          "structural_precheck_pass_rate": 0.68333,
+          "mean_generated_tokens": 890.5,
+          "mean_tok_per_sec": 124.33,
+          "webgl2_verified_edits0_pass_count": 47,
+          "webgl2_verified_edits0_pass_rate": 0.39167,
+          "webgl2_wilson_ci95": [
+            0.30899,
+            0.48106
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.71667,
+            "non_degenerate_3d_hierarchy": 0.84167,
+            "pbr_materials_and_lights": 1.0,
+            "spec_constraint_fidelity": 0.68333,
+            "kinematic_articulation_ok": 0.65833,
+            "visual_render_contrast": 0.71667
+          },
+          "webgl2_mean_mesh_count": 11.33,
+          "webgl2_mean_triangle_count": 776.0
+        },
+        "eccs_zcad_subspace_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 102,
+          "structural_precheck_pass_rate": 0.85,
+          "mean_generated_tokens": 916.2,
+          "mean_tok_per_sec": 114.24,
+          "webgl2_verified_edits0_pass_count": 89,
+          "webgl2_verified_edits0_pass_rate": 0.74167,
+          "webgl2_wilson_ci95": [
+            0.65671,
+            0.81163
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.85,
+            "non_degenerate_3d_hierarchy": 0.98333,
+            "pbr_materials_and_lights": 0.9,
+            "spec_constraint_fidelity": 1.0,
+            "kinematic_articulation_ok": 0.84167,
+            "visual_render_contrast": 0.85
+          },
+          "webgl2_mean_mesh_count": 11.38,
+          "webgl2_mean_triangle_count": 816.8
+        }
+      },
+      "elapsed_s": 2477.67
+    },
+    "qwen25_0_5b": {
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "params_m": 494.0,
+      "architecture_family": "dense_transformer",
+      "hidden_size": 896,
+      "peft_target_modules": [
+        "down_proj",
+        "o_proj",
+        "up_proj",
+        "gate_proj"
+      ],
+      "exported_cartridge": {
+        "cartridge_name": "qwen0_5b_zcad_edits0_lora",
+        "safetensors_bytes": 11010320,
+        "sha256": "15164a34a045fc7d5ff3ac599f0744603a7c66b678661eeff82775581c581d6c"
+      },
+      "conditions": {
+        "stock_schema_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1183.1,
+          "mean_tok_per_sec": 326.47,
+          "webgl2_verified_edits0_pass_count": 0,
+          "webgl2_verified_edits0_pass_rate": 0.0,
+          "webgl2_wilson_ci95": [
+            0.0,
+            0.03102
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.0,
+            "non_degenerate_3d_hierarchy": 0.0,
+            "pbr_materials_and_lights": 0.0,
+            "spec_constraint_fidelity": 0.075,
+            "kinematic_articulation_ok": 0.0,
+            "visual_render_contrast": 0.0
+          },
+          "webgl2_mean_mesh_count": 0.0,
+          "webgl2_mean_triangle_count": 0.0
+        },
+        "vanilla_sft_no_header_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 117,
+          "structural_precheck_pass_rate": 0.975,
+          "mean_generated_tokens": 746.3,
+          "mean_tok_per_sec": 158.25,
+          "webgl2_verified_edits0_pass_count": 81,
+          "webgl2_verified_edits0_pass_rate": 0.675,
+          "webgl2_wilson_ci95": [
+            0.5869,
+            0.75224
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.95,
+            "non_degenerate_3d_hierarchy": 1.0,
+            "pbr_materials_and_lights": 1.0,
+            "spec_constraint_fidelity": 0.725,
+            "kinematic_articulation_ok": 0.91667,
+            "visual_render_contrast": 0.95833
+          },
+          "webgl2_mean_mesh_count": 11.66,
+          "webgl2_mean_triangle_count": 759.3
+        },
+        "eccs_zcad_subspace_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 117,
+          "structural_precheck_pass_rate": 0.975,
+          "mean_generated_tokens": 812.5,
+          "mean_tok_per_sec": 150.67,
+          "webgl2_verified_edits0_pass_count": 116,
+          "webgl2_verified_edits0_pass_rate": 0.96667,
+          "webgl2_wilson_ci95": [
+            0.91742,
+            0.98696
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.975,
+            "non_degenerate_3d_hierarchy": 1.0,
+            "pbr_materials_and_lights": 1.0,
+            "spec_constraint_fidelity": 1.0,
+            "kinematic_articulation_ok": 0.96667,
+            "visual_render_contrast": 0.975
+          },
+          "webgl2_mean_mesh_count": 11.99,
+          "webgl2_mean_triangle_count": 748.8
+        }
+      },
+      "elapsed_s": 1948.43
+    },
+    "lfm25_1_2b": {
+      "repo": "LiquidAI/LFM2.5-1.2B-Instruct",
+      "params_m": 1170.0,
+      "architecture_family": "liquid_lfm2_hybrid",
+      "hidden_size": 2048,
+      "peft_target_modules": [
+        "w2",
+        "out_proj",
+        "w3",
+        "w1"
+      ],
+      "exported_cartridge": {
+        "cartridge_name": "lfm25_1_2b_zcad_edits0_lora",
+        "safetensors_bytes": 13386232,
+        "sha256": "b03568142f26d829e8e13e58be5cecbe1ba24981be3c12227561bdbb5c0f8ebe"
+      },
+      "conditions": {
+        "stock_schema_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1054.3,
+          "mean_tok_per_sec": 298.34,
+          "webgl2_verified_edits0_pass_count": 0,
+          "webgl2_verified_edits0_pass_rate": 0.0,
+          "webgl2_wilson_ci95": [
+            0.0,
+            0.03102
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.0,
+            "non_degenerate_3d_hierarchy": 0.0,
+            "pbr_materials_and_lights": 0.0,
+            "spec_constraint_fidelity": 0.00833,
+            "kinematic_articulation_ok": 0.0,
+            "visual_render_contrast": 0.0
+          },
+          "webgl2_mean_mesh_count": 0.0,
+          "webgl2_mean_triangle_count": 0.0
+        },
+        "vanilla_sft_no_header_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 115,
+          "structural_precheck_pass_rate": 0.95833,
+          "mean_generated_tokens": 727.9,
+          "mean_tok_per_sec": 178.74,
+          "webgl2_verified_edits0_pass_count": 85,
+          "webgl2_verified_edits0_pass_rate": 0.70833,
+          "webgl2_wilson_ci95": [
+            0.62156,
+            0.78218
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.975,
+            "non_degenerate_3d_hierarchy": 0.99167,
+            "pbr_materials_and_lights": 1.0,
+            "spec_constraint_fidelity": 0.725,
+            "kinematic_articulation_ok": 0.95,
+            "visual_render_contrast": 0.975
+          },
+          "webgl2_mean_mesh_count": 11.93,
+          "webgl2_mean_triangle_count": 752.2
+        },
+        "eccs_zcad_subspace_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1012.6,
+          "mean_tok_per_sec": 159.16,
+          "webgl2_verified_edits0_pass_count": 1,
+          "webgl2_verified_edits0_pass_rate": 0.00833,
+          "webgl2_wilson_ci95": [
+            0.00147,
+            0.0457
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.01667,
+            "non_degenerate_3d_hierarchy": 0.28333,
+            "pbr_materials_and_lights": 0.28333,
+            "spec_constraint_fidelity": 0.5,
+            "kinematic_articulation_ok": 0.00833,
+            "visual_render_contrast": 0.01667
+          },
+          "webgl2_mean_mesh_count": 4.75,
+          "webgl2_mean_triangle_count": 124.1
+        }
+      },
+      "elapsed_s": 2323.85
+    },
+    "lfm3_1_7b": {
+      "repo": "LiquidAI/LFM3-1.7B",
+      "params_m": 1720.0,
+      "architecture_family": "liquid_lfm3_hybrid",
+      "hidden_size": 2048,
+      "peft_target_modules": [
+        "w2",
+        "o_proj",
+        "out_proj",
+        "w3"
+      ],
+      "exported_cartridge": {
+        "cartridge_name": "lfm3_1_7b_zcad_edits0_lora",
+        "safetensors_bytes": 13584952,
+        "sha256": "485a45afd5588e7e2aeb8905de3fbda355322f5a341b628bb03762e234317d3e"
+      },
+      "conditions": {
+        "stock_schema_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1022.2,
+          "mean_tok_per_sec": 135.99,
+          "webgl2_verified_edits0_pass_count": 0,
+          "webgl2_verified_edits0_pass_rate": 0.0,
+          "webgl2_wilson_ci95": [
+            0.0,
+            0.03102
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.0,
+            "non_degenerate_3d_hierarchy": 0.0,
+            "pbr_materials_and_lights": 0.0,
+            "spec_constraint_fidelity": 0.0,
+            "kinematic_articulation_ok": 0.0,
+            "visual_render_contrast": 0.0
+          },
+          "webgl2_mean_mesh_count": 0.0,
+          "webgl2_mean_triangle_count": 0.0
+        },
+        "vanilla_sft_no_header_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1255.3,
+          "mean_tok_per_sec": 117.69,
+          "webgl2_verified_edits0_pass_count": 0,
+          "webgl2_verified_edits0_pass_rate": 0.0,
+          "webgl2_wilson_ci95": [
+            0.0,
+            0.03102
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.0,
+            "non_degenerate_3d_hierarchy": 0.0,
+            "pbr_materials_and_lights": 0.0,
+            "spec_constraint_fidelity": 0.0,
+            "kinematic_articulation_ok": 0.0,
+            "visual_render_contrast": 0.0
+          },
+          "webgl2_mean_mesh_count": 0.0,
+          "webgl2_mean_triangle_count": 0.0
+        },
+        "eccs_zcad_subspace_edits0": {
+          "n_specs": 120,
+          "edits_allowed": 0,
+          "structural_precheck_pass_count": 0,
+          "structural_precheck_pass_rate": 0.0,
+          "mean_generated_tokens": 1037.1,
+          "mean_tok_per_sec": 89.98,
+          "webgl2_verified_edits0_pass_count": 0,
+          "webgl2_verified_edits0_pass_rate": 0.0,
+          "webgl2_wilson_ci95": [
+            0.0,
+            0.03102
+          ],
+          "webgl2_criteria_rates": {
+            "zero_js_webgl_errors": 0.0,
+            "non_degenerate_3d_hierarchy": 0.0,
+            "pbr_materials_and_lights": 0.0,
+            "spec_constraint_fidelity": 0.0,
+            "kinematic_articulation_ok": 0.0,
+            "visual_render_contrast": 0.0
+          },
+          "webgl2_mean_mesh_count": 0.0,
+          "webgl2_mean_triangle_count": 0.0
+        }
+      },
+      "elapsed_s": 4342.92
+    }
+  },
+  "total_gpu_elapsed_s": 11430.78,
+  "webgl2_grader": "Playwright Headless Google Chrome WebGL2 Framebuffer + Kinematic Articulation Audit",
+  "flagship_gallery_count": 13
+}

@@ -104,7 +104,7 @@
 
   /* Navigation with URL hash sync */
   function activateView(viewName, updateHash) {
-    const validViews = ["atlas", "weightgit", "axes", "rosetta", "findings", "workbench"];
+    const validViews = ["atlas", "pocket", "weightgit", "axes", "rosetta", "findings", "workbench"];
     const target = validViews.includes(viewName) ? viewName : "atlas";
     const tabs = document.querySelectorAll(".nav-tab");
     tabs.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-view") === target));

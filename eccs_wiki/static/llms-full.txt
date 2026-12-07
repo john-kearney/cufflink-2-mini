@@ -1,6 +1,6 @@
-# ECCS & Cufflink-3 (v5.0): Universal Weight-Space Coordinate System, World-Model Bridge & Agent Toolkit
+# ECCS & Cufflink-3 (v6.0): Universal Weight-Space Coordinate System, Sub-2B Pocket Giants, World-Model Bridge & Agent Toolkit
 
-> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 48 checkpoints spanning rival open-weight LLMs (1.5B to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps.
+> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 53 checkpoints spanning 135M Pocket Giants, Non-Transformer LiquidAI LFM2.5/LFM3 short-conv hybrids, rival open-weight LLMs (135M to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps and unlocks 99.2%..100% Sub-1B Pytest SWE agents + 74.2%..96.7% EDITS:0 3D WebGL2 hardware synthesis.
 
 ## Why This Unifies 5 Prior Research Lines (Theoretical Map)
 
@@ -18,6 +18,7 @@ Across 55 GPU & API experiments (62 SHA-256 audited JSON ledgers, 48 checkpoints
 3. **Zero-Gradient `148.5 KB` `.safetensors` Compilation & `+33.33 pp` Blind-Text -> VLM Pixel Transfer (`Exp 26`, `Exp 50`):** `Mistral-7B` out-of-sample transport hits `0.9427` vs `0.0034` `Metabasis` (`277x` lift), compiling `148,480`-byte `PeftModel` LoRAs (`0` hooks, `2.2 GiB` batch-16 KV saved across `120` multi-turn generations + `50` ARC controls), while blind-text `Qwen2.5-3B -> Qwen2.5-VL-3B` transfer (`0` alignment images) lifts misleading-chart pixel accuracy **`+33.33 pp`**.
 4. **Rotation-Free Relational `RSA` (`0` Fitted Parameters), `0-SFT` Base Genesis & `5`-Script Transfer (`Exp 35`, `Exp 55`, `Moonshot 1B`):** With zero Procrustes matrix fitted, relational `RSA` matches `V-JEPA 2` video (`0` text) to `Mistral-7B` (`0` video) at `r = 0.7280` (`p = 0.0040`), Entry `X_RSA` catches `5/5` base-weight parents blind in plain ASCII, `0-SFT` base models in plain ASCII share the geometry across `7` checkpoints, and English-only coordinates transfer zero-shot across `5` writing systems (`216` parallel pairs, `0` non-English calibration).
 5. **Cross-Width Nonlinear `SiLU` Gate Commutation (`d=3584 -> d=4096`) & `4`-Family `.plato_mem` OS (`Exp 25`, `Exp 53`):** Paired Stiefel bridges between `DeepSeek-R1-Qwen-7B` (`d=3584`) and `Llama-3.1-8B` (`d=4096`) commute nonlinear `SiLU` gates on held-out prompts at `r = +0.7721` (vs `+0.0203` unaligned), while write-once `.plato_mem` slots mount across `4` model families with `0` target calibration passes.
+6. **Sub-2B Pocket Giants (`135M` to Non-Transformer `LiquidAI LFM2.5/LFM3`, `Exp 56..58`):** Zero-parameter Mantel `RSA` bridges Dense Transformers (`SmolLM2-135M/360M`, `Qwen2.5-0.5B`) to Non-Transformer `LiquidAI/LFM2.5` short-conv hybrids at `r = 0.591..0.631` (`p = 0.00033`); ECCS `ker(X)` subspace LoRA drops `LFM3-1.7B` held-out `AgenticBPB` `28.9x` (`0.30723 -> 0.01063`, `N=240`), lifts autonomous `pytest` SWE solve rates across `N=120` disjoint repos from `0.0%` stock to `99.2%` (`SmolLM2-135M`) and `100.0%` (`LFM2.5-350M`, `Qwen2.5-0.5B`, `LFM2.5-1.2B` vs `90.0%` Vanilla LoRA), and lifts headless Chrome WebGL2 `EDITS: 0` 3D hardware synthesis over matched 340-step Vanilla LoRA by `+35.0 pp` on `SmolLM2-135M` (`39.2% -> 74.2%`) and `+29.2 pp` on `Qwen2.5-0.5B` (`67.5% -> 96.7%`).
 
 ## Recorded Scope Boundaries (Published in Raw JSON Ledgers)
 
@@ -44,8 +45,8 @@ Across 55 GPU & API experiments (62 SHA-256 audited JSON ledgers, 48 checkpoints
 
 ## Quick Install & Discovery Endpoints
 
-- Live Observatory: https://eccs-research.com (Agent Hub & Circuit Loom: https://eccs-research.com/#workbench)
-- Install core SDK + 16 CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`
+- Live Observatory & Pocket Giants WebGL2 Studio: https://eccs-research.com (Pocket Giants 3D & Micro-SWE: https://eccs-research.com/#pocket | Agent Hub: https://eccs-research.com/#workbench)
+- Install core SDK + 17 CLIs (incl. `cufflink-micro` for `135M..1.7B` SWE & 3D `.STL` synthesis): `pip install -e .`
 - Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e ".[hf]"`
 
 ## Choose the Right Tool for Any Project (10 Drop-In Blueprints)

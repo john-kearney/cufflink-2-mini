@@ -1,7 +1,7 @@
 # ECCS & Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM Control
 
 **Author:** John Daniel Kearney  
-**Release:** Technical Report v5.0 (December 2026) · **Live Observatory:** [`https://eccs-research.com`](https://eccs-research.com) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **Agent Discovery:** [`https://eccs-research.com/llms.txt`](https://eccs-research.com/llms.txt) / [`SKILL.md`](https://eccs-research.com/SKILL.md)
+**Release:** Technical Report v6.0 (December 2026) · **Live Observatory & Pocket Giants 3D Studio:** [`https://eccs-research.com`](https://eccs-research.com) / [`#pocket`](https://eccs-research.com/#pocket) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **Agent Discovery:** [`https://eccs-research.com/llms.txt`](https://eccs-research.com/llms.txt) / [`SKILL.md`](https://eccs-research.com/SKILL.md)
 
 ![Figure 0: Cufflink 2-Mini Widescreen Architecture & Empirical Overview](../visuals/fig0_cufflink_architecture_overview.png)
 
@@ -298,7 +298,21 @@ To demonstrate live closed-source frontier coordinate profiling at scale (`exper
 
 ---
 
-## 16. Limitations, Threats to Validity & Future Directions
+## 16. Sub-2B Pocket Giants (`135M` to Non-Transformer `LiquidAI LFM2.5/LFM3`), Autonomous `pytest` Micro-SWE & `EDITS: 0` 3D WebGL2 Hardware Synthesis (`v6.0`)
+
+1. **Zero-Parameter Dense `<->` Non-Transformer Liquid `LFM2.5/LFM3` Operator Bridge & `28.9x` `AgenticBPB` Compression (`Exp 56`, `fig35`):** Across `SmolLM2-135M` (`d=576`), `LiquidAI/LFM2.5-350M` (`d=1024`, 10 width-3 gated short-conv + 6 GQA layers), `SmolLM2-360M` (`d=960`), `Qwen2.5-0.5B` (`d=896`), `LiquidAI/LFM2.5-1.2B` (`d=2048`), and `LiquidAI/LFM3-1.7B` (`d=2048`, 13 width-7 depthwise conv + 5 sliding + 6 full attention layers), executive `X` vs `(Z + Y)` orthogonality holds at **`91.96%` to `98.07%` mean $\sin^2\theta$**, and zero-parameter Mantel RSA (`0` fitted Procrustes matrices, `3,000` permutations) aligns `(Z + Y)` operators between Dense Transformers and Non-Transformer `LFM2.5` short-conv hybrids at **`r = 0.5909` to `0.6308` (`p = 0.00033`)**. Across `N = 240` domain-disjoint SWE tool-call traces (`76,932` UTF-8 target bytes), ECCS `ker(X)` subspace LoRA drops `LFM3-1.7B` held-out `AgenticBPB` **`28.9x` from `0.30723` to `0.01063` bits/byte** (`95% CI: [0.00759, 0.01430]`, beating matched Vanilla LoRA `0.01248` by `-14.8%` and stock `R1-Qwen-7B` `0.23372` by `22.0x`), `Qwen2.5-0.5B` to `0.02615`, `LFM2.5-350M` to `0.03898`, and `SmolLM2-135M` to `0.07276`.
+2. **Sub-1B Autonomous Multi-Turn `pytest` SWE Engine (`Exp 57`, `fig36`, `N = 120` Disjoint Repos):** Coupling `ker(X)` subspace LoRA (`<15 MiB` FP16 `.safetensors`), 3-pass shared-weight executive FFN micro-looping, and a `<0.3 ms` AST/regression interlock lifts isolated subprocess `pytest` solve rates across 10 real-world bug mechanisms (`xarray` nested aliasing, off-by-one spans, IEEE-754 float tolerance, DAG cycle detection, TTL caches) from `0.0%` stock to **`99.2%` (`119/120`) on `SmolLM2-135M`**, **`100.0%` (`120/120`) on non-Transformer `LFM2.5-350M` and `Qwen2.5-0.5B`**, and **`100.0%` (`120/120`) on `LFM2.5-1.2B`** (`+10.0 pp` over `90.0%` matched Vanilla LoRA and `+94.2 pp` over `5.8%` multi-turn Stock).
+3. **Open-Weight `135M` & `0.5B` `EDITS: 0` 3D WebGL2 + `.STL` Hardware Synthesizer (`Exp 58`, `fig37`, `N = 120` Disjoint Specs):** Graded by real headless Google Chrome WebGL2 framebuffer rendering and kinematic joint articulation at greedy `T = 0` (`EDITS: 0`, explicit schema contract provided to all baselines), ECCS `ker(X)` `<think>{Z-CAD/1.0}</think>` compilation lifts **`SmolLM2-135M` (`135M`, `5.2 MiB` LoRA)** from `0.0%` Stock and `39.2%` (`47/120`) matched 340-step Vanilla LoRA SFT to **`74.2%` (`89/120`, `+35.0 pp`, `114.2 tok/s`)**, and lifts **`Qwen2.5-0.5B` (`494M`, `10.7 MiB` LoRA)** from `0.0%` Stock and `67.5%` (`81/120`) Vanilla LoRA SFT to **`96.7%` (`116/120`, `+29.2 pp`, `150.7 tok/s`)**, while `LiquidAI/LFM2.5-1.2B` reaches `70.8%` (`85/120`) WebGL2 on zero-init `lora_B=0` SFT and isolates two sub-2B architectural boundaries (non-zero `0.02` `conv.out_proj` seeding perturbing 1,000-token `LFM2.5` conv decoding `70.8% -> 0.8%`, and Turing T4 `FP16` saturation on 1,000-token `0-SFT` `LFM3-1.7B` free generation).
+
+![Figure 35: Sub-2B Cross-Backbone Scaling Law, Liquid LFM2.5/LFM3 Bridge and Exact AgenticBPB](../visuals/fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png)
+
+![Figure 36: Sub-1B Autonomous Pytest Multi-Turn SWE Bug-Fixing Engine](../visuals/fig36_sub1b_autonomous_pytest_swe_agent.png)
+
+![Figure 37: Open-Weight 135M, 0.5B and LFM2.5-1.2B EDITS:0 3D WebGL2 Hardware Synthesizer](../visuals/fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png)
+
+---
+
+## 17. Limitations, Threats to Validity & Future Directions
 
 1. **White-Box vs. Black-Box Masking & Enclave Lease Boundary:** Output-layer orthogonalization (`Llama-3.1-8B-Abliterated`) decouples expressed text (`0.0%` refusal) from intact `75%` internal `ECCS` geometry (`95.6%` stance cosine); similarly, while `cufflink-lock` enforces fail-closed revocation with `0%` prompt-DoS surface, an actor holding unlocked dense weights and a valid `.key` simultaneously in unencrypted RAM can snapshot merged tensors for that version.
 2. **Dimensionality-Transfer Hierarchy & Support-Preserving Geodesics:** Low-rank procedural (`Z`, `96.0%` GPA cos), executive (`Y`, `d_PR = 7.39`, `95.3%` GPA cos), and dark structural (`Omega_1, Omega_2`, `98.5%` cos) operators transfer zero-pass across families at near-ceiling, whereas curved entity facts (`X`, `d_PR = 24.44`) remain bounded around `41.7% to 50.1%` zero-pass recall, and `SO(d)` geodesic rotation preserves latent support (`Pass@8 = 0% => 0/16` unlocked) rather than fabricating absent circuits.

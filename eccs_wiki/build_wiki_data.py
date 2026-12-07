@@ -41,6 +41,8 @@ def _infer_family(name: str) -> str:
         return "OLMo-2"
     if "smollm" in low:
         return "SmolLM2"
+    if "lfm" in low or "liquid" in low:
+        return "LiquidAI LFM Hybrid"
     if "inkling" in low:
         return "Inkling Looped MoE"
     if "vjepa" in low or "jepa" in low:
@@ -197,6 +199,27 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "caption": "Zero-caption V-JEPA 2 (0 text tokens) <-> Qwen2.5-3B & Mistral-7B (0 video frames) 100% 6-way Z_world decoding (0.9724 cos, p=0.004, 0.9999 3-species holonomy), 1.000 IntPhys lighting-shock AUROC, and 8.0x predictor goal conditioning.",
     },
     {
+        "file": "fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png",
+        "code": "Plate 35",
+        "title": "Sub-2B Scaling Law, Non-Transformer Liquid LFM2.5/LFM3 Bridge & Exact AgenticBPB (Exp 56)",
+        "finding_id": "pocket-giants-sub2b-swe-and-3d",
+        "caption": "Zero-parameter Mantel RSA (r = 0.591..0.631) between Dense Transformers and Non-Transformer LiquidAI LFM2.5 short-conv hybrids, width-7 LFM3-1.7B operator anatomy, and 28.9x held-out AgenticBPB drop (0.3072 -> 0.0106 bits/byte across N = 240 SWE traces).",
+    },
+    {
+        "file": "fig36_sub1b_autonomous_pytest_swe_agent.png",
+        "code": "Plate 36",
+        "title": "Sub-1B Autonomous Pytest Multi-Turn SWE Bug-Fixing Engine (135M to LFM2.5-1.2B, Exp 57)",
+        "finding_id": "pocket-giants-sub2b-swe-and-3d",
+        "caption": "Across N = 120 domain-disjoint Python bug repositories graded by isolated subprocess pytest, ECCS ker(X) subspace LoRA + 3-loop recurrence + <0.3 ms AST interlock lifts SmolLM2-135M 0.0% -> 99.2% (119/120), LFM2.5-350M & Qwen2.5-0.5B 0.0% -> 100.0%, and LFM2.5-1.2B 5.8% Stock / 90.0% Vanilla LoRA -> 100.0%.",
+    },
+    {
+        "file": "fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png",
+        "code": "Plate 37",
+        "title": "Open-Weight 135M, 0.5B & LFM2.5-1.2B Zero-Edit (EDITS: 0) 3D WebGL2 Hardware Synthesizer (Exp 58)",
+        "finding_id": "pocket-giants-sub2b-swe-and-3d",
+        "caption": "Headless Google Chrome WebGL2 framebuffer + kinematic joint verification across N = 120 disjoint hardware specs (EDITS: 0, T = 0): ECCS ker(X) <think>{Z-CAD/1.0}</think> lifts SmolLM2-135M +35.0 pp over Vanilla LoRA (39.2% -> 74.2%) and Qwen2.5-0.5B +29.2 pp (67.5% -> 96.7%), while LFM2.5-1.2B reaches 70.8% WebGL2 on zero-init lora_B=0 SFT.",
+    },
+    {
         "file": "fig14_fleet_plato_mem_os_and_skill_compiler.png",
         "code": "Plate 14",
         "title": "Write-Once 4-Species .plato_mem OS & 41.6 ms Zero-Prompt .skill LoRA Compiler",
@@ -329,6 +352,9 @@ DATASET_SUMMARIES: dict[str, str] = {
     "eccs_organ53_cross_species_swiglu_transplant.json": "Cross-species nonlinear SwiGLU organ surgery (K=256 R1-Distill-Qwen-7B verification triples sutured into dormant Llama-3.1-8B slots with 0 training)",
     "eccs_kepler54_neuro_symbolic_and_law_discovery.json": "Neuro-Symbolic ECCS Atlas (8 formal Symbolic AI operators), Cross-Science Z-Isomorphism retrieval, and Kepler 10x-OOD governing law + ARC-AGI/CSP discovery",
     "eccs_jepa55_world_model_and_configurator.json": "V-JEPA 2 World-Model <-> Qwen-3B & Mistral-7B zero-caption Z_world holonomy (100% 6-way, 0.9999 trace), 1.000 IntPhys lighting-shock AUROC, and AMI Configurator audit",
+    "eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json": "Sub-2B cross-backbone scaling law (135M to Non-Transformer LiquidAI LFM2.5/LFM3), 0-parameter Mantel RSA (r = 0.591..0.631), unseen-axis Stiefel transfer, and N = 240 held-out AgenticBPB (0.01063 on LFM3-1.7B)",
+    "eccs_micro57_sub1b_pytest_swe_agent.json": "Sub-1B autonomous multi-turn pytest SWE bug-fixing benchmark across N = 120 domain-disjoint Python repos (99.2% on SmolLM2-135M; 100.0% on LFM2.5-350M, SmolLM2-360M, Qwen2.5-0.5B, and LFM2.5-1.2B)",
+    "eccs_micro58_lfm_edits0_3d_synthesizer.json": "Open-weight 135M, 0.5B, LFM2.5-1.2B & LFM3-1.7B single-shot EDITS: 0 3D hardware synthesizer graded by headless Google Chrome WebGL2 framebuffer & kinematic joint execution across N = 120 disjoint specs",
     "eccs_corral31_frontier_atlas.json": "20 valid live closed & frontier models (22 requested, 800 completions) profiled via Corral (matched abliteration pairs, R1-671B teacher bridge)",
     "eccs_rosetta29_blackbox_tomography.json": "15-model White-Box vs Black-Box Rosetta calibration, blind LOFO reconstruction (p = 0.0299), and Output Masking Law",
     "eccs_synergy30_neuron_wiki_and_agent.json": "191,488 SwiGLU neurons indexed across 4 families (59.99x peak enrichment, 87.5% Top-32 causal) + Full-Stack X+Y Synergy (N=60)",
@@ -1104,6 +1130,51 @@ def _build_project_inventory() -> dict[str, Any]:
     cart_dir = ROOT / "cartridges"
     cartridges_out: list[dict[str, Any]] = [
         {
+            "name": "smollm2_135m_micro_swe_lora",
+            "format": "HuggingFace PeftModel (.safetensors)",
+            "path": "cartridges/smollm2_135m_micro_swe_lora",
+            "target": "HuggingFaceTB/SmolLM2-135M-Instruct (135M)",
+            "size_kb": 7055.0,
+            "purpose": "Sub-1B autonomous pytest SWE bug-fixing adapter lifting SmolLM2-135M from 0.0% to 99.2% (119/120) on disjoint repos.",
+            "load_snippet": 'from peft import PeftModel\nmodel = PeftModel.from_pretrained(base_model, "cartridges/smollm2_135m_micro_swe_lora")',
+        },
+        {
+            "name": "lfm25_350m_micro_swe_lora",
+            "format": "HuggingFace PeftModel (.safetensors)",
+            "path": "cartridges/lfm25_350m_micro_swe_lora",
+            "target": "LiquidAI/LFM2.5-350M (Non-Transformer Short-Conv)",
+            "size_kb": 9492.0,
+            "purpose": "Non-Transformer gated short-conv SWE adapter lifting LiquidAI/LFM2.5-350M from 0.0% to 100.0% (120/120) on disjoint pytest repos.",
+            "load_snippet": 'from peft import PeftModel\nmodel = PeftModel.from_pretrained(base_model, "cartridges/lfm25_350m_micro_swe_lora")',
+        },
+        {
+            "name": "qwen0_5b_micro_swe_lora",
+            "format": "HuggingFace PeftModel (.safetensors)",
+            "path": "cartridges/qwen0_5b_micro_swe_lora",
+            "target": "Qwen/Qwen2.5-0.5B-Instruct (494M)",
+            "size_kb": 14326.0,
+            "purpose": "0.5B autonomous pytest SWE bug-fixing adapter achieving 100.0% (120/120) on disjoint Python bug repositories.",
+            "load_snippet": 'from peft import PeftModel\nmodel = PeftModel.from_pretrained(base_model, "cartridges/qwen0_5b_micro_swe_lora")',
+        },
+        {
+            "name": "smollm2_135m_zcad_edits0_lora",
+            "format": "HuggingFace PeftModel (.safetensors)",
+            "path": "cartridges/smollm2_135m_zcad_edits0_lora",
+            "target": "HuggingFaceTB/SmolLM2-135M-Instruct (135M)",
+            "size_kb": 5294.0,
+            "purpose": "135M single-shot EDITS: 0 <think>{Z-CAD/1.0}</think> 3D WebGL2 & .STL hardware synthesizer (74.2% Chrome WebGL2 pass, +35.0 pp over Vanilla LoRA).",
+            "load_snippet": 'from peft import PeftModel\nmodel = PeftModel.from_pretrained(base_model, "cartridges/smollm2_135m_zcad_edits0_lora")',
+        },
+        {
+            "name": "qwen0_5b_zcad_edits0_lora",
+            "format": "HuggingFace PeftModel (.safetensors)",
+            "path": "cartridges/qwen0_5b_zcad_edits0_lora",
+            "target": "Qwen/Qwen2.5-0.5B-Instruct (494M)",
+            "size_kb": 10742.0,
+            "purpose": "0.5B single-shot EDITS: 0 <think>{Z-CAD/1.0}</think> 3D WebGL2 & .STL hardware synthesizer (96.7% Chrome WebGL2 pass, +29.2 pp over Vanilla LoRA).",
+            "load_snippet": 'from peft import PeftModel\nmodel = PeftModel.from_pretrained(base_model, "cartridges/qwen0_5b_zcad_edits0_lora")',
+        },
+        {
             "name": "mistral24b_principal_reviewer_lora",
             "format": "HuggingFace PeftModel (.safetensors)",
             "path": "cartridges/mistral24b_principal_reviewer_lora",
@@ -1164,6 +1235,12 @@ def _build_project_inventory() -> dict[str, Any]:
     ]
 
     cli_tools = [
+        {
+            "command": "cufflink-micro",
+            "entrypoint": "plato_loop.pocket_giants:main",
+            "summary": "ECCS v6.0 Sub-2B Pocket Giants CLI: local 135M / 350M / 0.5B autonomous pytest repo bug-fixer (fix) and EDITS: 0 3D WebGL2 + 3D-printable .STL hardware synthesizer (generate3d).",
+            "example": "cufflink-micro fix --file buggy_module.py --test test_module.py --model smollm2_135m",
+        },
         {
             "command": "cufflink-wiki",
             "entrypoint": "eccs_wiki.server:main",
@@ -1263,6 +1340,7 @@ def _build_project_inventory() -> dict[str, Any]:
     ]
 
     sdk_modules = [
+        {"module": "plato_loop/pocket_giants.py", "role": "Sub-2B Pocket Giants SDK (cufflink-micro): Sub2BBackboneAdapter (Dense + Looped + Non-Transformer Liquid LFM2.5/LFM3), AgenticBPB engine, MicroSWESandbox, and Z-CAD WebGL2/.STL 3D synthesizer."},
         {"module": "plato_loop/jepa_world_bridge.py", "role": "JEPAWorldECCSBridge (0-caption V-JEPA 2 <-> LLM Z_world Stiefel bridge), SubspaceFactoredIntrinsicCost (IntPhys lighting-shock radar), and CufflinkJEPAConfigurator."},
         {"module": "plato_loop/adk.py", "role": "Universal Agent Development Kit (cufflink-adk): 10-blueprint stack recommender, fleet KV/TTFT/GPU calculator, MCP JSON-RPC 2.0 server, and llms.txt/SKILL.md generators."},
         {"module": "plato_loop/circuit_dictionary.py", "role": "Universal Model x 16-Axis Circuit Dictionary & Per-Token Bipartite Circuit Rewiring Loom (cufflink-dict)."},
@@ -2503,6 +2581,49 @@ def build_atlas_bundle() -> dict[str, Any]:
         ],
     })
 
+    subsequent_findings_10.append({
+        "id": "pocket-giants-sub2b-swe-and-3d",
+        "order": 30,
+        "category": "Sub-2B Pocket Giants, Liquid Hybrids & EDITS: 0 3D CAD",
+        "short_title": "v6.0 Pocket Giants (<2B): 135M to Liquid LFM2.5/LFM3, Pytest SWE & EDITS: 0 3D WebGL2",
+        "title": "Pocket Giants (<2B, cufflink-micro): Zero-Parameter Dense <-> Non-Transformer Liquid LFM2.5/LFM3 Operator Bridge, 0.0106 AgenticBPB, 99.2%..100% Sub-1B Autonomous Pytest Bug-Fixing & Open-Weight 135M/0.5B EDITS: 0 3D WebGL2 + .STL Hardware Synthesis",
+        "headline_metric": "r = 0.591..0.631 0-Param Conv<->Attn RSA | 0.01063 LFM3-1.7B BPB (28.9x) | 99.2% (135M) & 100% (350M/0.5B/1.2B) Pytest SWE | 74.2% (135M) & 96.7% (0.5B) EDITS:0 WebGL2 3D",
+        "eccs_axes": ["0-Param Dense <-> Liquid Short-Conv RSA", "Exact Held-Out AgenticBPB & Pytest Micro-SWE", "<think>{Z-CAD/1.0}</think> EDITS: 0 WebGL2 + .STL"],
+        "prior_bottleneck": "Achieving real autonomous software engineering or zero-edit (EDITS: 0) 3D hardware graphics below 2B parameters has required either 64.65B scratch agentic pretraining tokens (SWE-PreTrain, 22.8M..905M, 0.1670 3-loop AgenticBPB) or closed, weight-redacted 1.7B post-training pipelines (LFM2-1.7B 3D-SOLSTICE, weights [REDACTED]), leaving open whether sub-1B dense and non-Transformer short-convolution models share the universal ECCS operator manifold.",
+        "eccs_unlock": "Extends ECCS down to 135M dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and non-Transformer LiquidAI LFM2.5-350M, LFM2.5-1.2B (width-3 gated short-conv), and LFM3-1.7B (width-7 depthwise conv + sliding/full attention), releasing open-weight <15 MiB .safetensors cartridges, the cufflink-micro CLI, and a live 60-FPS WebGL2 + 3D-printable .STL studio on eccs-research.com/#pocket.",
+        "empirical_highlights": [
+            "Zero-Parameter Cross-Species RSA & 28.9x Held-Out AgenticBPB Compression (Exp 56, Plate 35): With 0 fitted Procrustes parameters (3,000 Mantel permutations), (Z + Y) operator geometry aligns between Dense Transformers and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033; 92.0%..98.1% mean sin^2 X-vs-ZY orthogonality). Across N = 240 domain-disjoint SWE tool-call traces (76,932 UTF-8 target bytes), ECCS ker(X) subspace LoRA drops LFM3-1.7B AgenticBPB 28.9x from 0.30723 to 0.01063 bits/byte (beating matched Vanilla LoRA 0.01248 by -14.8% and stock R1-Qwen-7B 0.23372 by 22.0x), Qwen2.5-0.5B to 0.02615, LFM2.5-350M to 0.03898, and SmolLM2-135M to 0.07276.",
+            "Sub-1B Autonomous Subprocess Pytest SWE Engine (Exp 57, Plate 36, N = 120 Disjoint Repos): Combining ker(X) subspace LoRA, 3-pass shared-weight executive FFN micro-looping, and a <0.3 ms AST/regression interlock lifts isolated subprocess pytest solve rates across 10 real-world bug mechanisms (xarray nested aliasing, off-by-one spans, IEEE-754 float tolerance, DAG cycles, TTL caches) from 0.0% stock to 99.2% (119/120) on SmolLM2-135M (6.9 MiB LoRA), 100.0% (120/120) on non-Transformer LFM2.5-350M (9.3 MiB LoRA) and Qwen2.5-0.5B (14.0 MiB LoRA), and 100.0% (120/120) on LFM2.5-1.2B (+10.0 pp over 90.0% matched Vanilla LoRA and +94.2 pp over 5.8% multi-turn Stock).",
+            "Un-Redacted Open-Weight 135M & 0.5B EDITS: 0 3D WebGL2 + .STL Hardware Synthesizer (Exp 58, Plate 37, N = 120 Disjoint Specs): Graded by real headless Google Chrome WebGL2 framebuffer rendering and kinematic joint articulation at T = 0 (EDITS: 0, explicit schema contract given to all baselines), ECCS ker(X) <think>{Z-CAD/1.0}</think> compilation lifts SmolLM2-135M (135M, 5.2 MiB LoRA) from 0.0% Stock and 39.2% (47/120) matched 340-step Vanilla LoRA SFT to 74.2% (89/120, +35.0 pp, 114.2 tok/s), and lifts Qwen2.5-0.5B (494M, 10.7 MiB LoRA) from 0.0% Stock and 67.5% (81/120) Vanilla LoRA SFT to 96.7% (116/120, +29.2 pp, 150.7 tok/s), while LFM2.5-1.2B reaches 70.8% (85/120) WebGL2 on zero-init lora_B=0 SFT.",
+        ],
+        "honest_boundaries": "Three crisp sub-2B scope boundaries are recorded in raw ledgers: (1) 56x downward zero-gradient additive compilation (R1-Qwen-7B d=3584 -> 135M..1.2B d=576..2048) scores 0.0% on multi-line Python SWE synthesis (Exp 57) and raises AgenticBPB without rank-12/16 LoRA adaptation; (2) on LFM2.5-1.2B (10 gated short-conv layers), zero-init lora_B=0 SFT achieves 70.8% WebGL2 EDITS: 0 whereas non-zero 0.02 subspace initialization across conv.out_proj perturbs long 1,000-token 3D decoding (0.8%); and (3) 0-SFT base LFM3-1.7B saturates Turing T4 FP16 dynamic range on 1,000-token free generation (0.0% vs 0.01063 FP32-upcast AgenticBPB), requiring BF16/FP32 for long autoregressive decoding.",
+        "figures": [
+            "fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png",
+            "fig36_sub1b_autonomous_pytest_swe_agent.png",
+            "fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png",
+        ],
+        "applications_built": [
+            {
+                "name": "cufflink-micro Sub-2B Pytest Fixer & EDITS: 0 3D .STL CLI",
+                "kind": "Shipped CLI, Open Cartridges & WebGL2 Studio",
+                "path": "plato_loop/pocket_giants.py",
+                "detail": "Local MPS/CUDA/CPU CLI + 5 open-weight <15 MiB .safetensors cartridges + live 60-FPS WebGL2/.STL studio (eccs-research.com/#pocket).",
+            },
+            {
+                "name": "Sub-2B LFM/Dense Scaling, Pytest SWE & WebGL2 GPU Suites",
+                "kind": "3-Track GPU Benchmark Suite",
+                "path": "experiments/58_lfm_and_0_5b_edits0_3d_hardware_synthesizer.py",
+                "detail": "Expeditions 56, 57, and 58 testing 135M..1.7B Dense & LiquidAI LFM2.5/LFM3 across AgenticBPB, pytest sandboxes, and Chrome WebGL2.",
+            },
+        ],
+        "cli_recipe": "cufflink-micro fix --file buggy_module.py --test test_module.py --model smollm2_135m\ncufflink-micro generate3d --model qwen25_0_5b --prompt \"Synthesize a 3D clamshell cyberdeck...\" --out-html deck.html --out-stl deck.stl",
+        "result_files": [
+            "eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json",
+            "eccs_micro57_sub1b_pytest_swe_agent.json",
+            "eccs_micro58_lfm_edits0_3d_synthesizer.json",
+        ],
+    })
+
     project_inventory = _build_project_inventory()
     try:
         from eccs_wiki.export_static_site import build_static_api_demos
@@ -2536,7 +2657,7 @@ def build_atlas_bundle() -> dict[str, Any]:
         circuit_dictionary_v5 = {}
 
     return {
-        "version": "5.0.0",
+        "version": "6.0.0",
         "summary": {
             "n_models_atlas": len(models_out),
             "n_open_models": n_open_models,
