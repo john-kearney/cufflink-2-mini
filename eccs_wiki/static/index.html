@@ -103,29 +103,29 @@
         <aside class="atlas-hero-aside" aria-label="Verified invariants and autonomous agent quick-start">
           <div>
             <div class="bar-header-row" style="margin-bottom:6px;">
-              <span class="thesis-eyebrow" style="margin:0;">Audited Invariants (62 Raw JSON Ledgers)</span>
-              <span class="mono-inline" style="font-size:0.7rem;color:#067647;">55 GPU / API Runs</span>
+              <span class="thesis-eyebrow" style="margin:0;">55-Experiment Corpus (62 Raw JSON Ledgers)</span>
+              <span class="mono-inline" style="font-size:0.7rem;color:#067647;">1.5B-&gt;70B · N=500</span>
             </div>
             <div class="hero-invariants-grid">
               <div class="hero-inv-cell">
-                <span>3-Species Loop Holonomy</span>
-                <strong>99.89% (&lt;0.11% drift)</strong>
+                <span>49,152 Public SAE Twins</span>
+                <strong>19.5x Lift (p = 2.8e-16)</strong>
               </div>
               <div class="hero-inv-cell">
-                <span>Zero-Grad LoRA Compiler</span>
-                <strong>41.6 ms · 148.5 KB</strong>
+                <span>148.5 KB LoRA &amp; Text-&gt;VLM</span>
+                <strong>277x vs X · +33.3 pp VLM</strong>
               </div>
               <div class="hero-inv-cell">
                 <span>V-JEPA 2 &lt;-&gt; LLM Z_world</span>
-                <strong>100% (6/6) · 1.00 IntPhys</strong>
+                <strong>RSA r = 0.73 · 1.00 Shock</strong>
               </div>
               <div class="hero-inv-cell">
-                <span>0-Pass LoRA Trojan CI</span>
-                <strong>1.000 AUROC · 1.78 ms</strong>
+                <span>3B-&gt;70B &amp; 0-Pass LoRA CI</span>
+                <strong>87.5% 70B · 1.78 ms CI</strong>
               </div>
             </div>
             <p class="plain-caption" style="margin-top:6px;font-size:0.72rem;line-height:1.36;">
-              <strong>Recorded boundaries:</strong> unsigned <span class="mono-inline">SwiGLU</span> suture hits <span class="mono-inline">r=0.856</span> without QA gain (<span class="mono-inline">+Z_verify</span> sign filter: <span class="mono-inline">34/48</span> vs <span class="mono-inline">33/48</span>); 4-ray open-loop <span class="mono-inline">10x</span>-OOD Kepler scores <span class="mono-inline">0/20</span>; 40-step <span class="mono-inline">AdamW</span> sleepers route via <span class="mono-inline">L0..L18</span> attention (<span class="mono-inline">0.667</span> 12-ckpt AUROC vs <span class="mono-inline">3/3 #1</span> direct MLP).
+              <strong>Scale &amp; boundaries:</strong> <span class="mono-inline">N=450..500</span> public TruthfulQA/Sycophancy/ARC suites, <span class="mono-inline">5</span> scripts (<span class="mono-inline">0</span> non-EN cal), <span class="mono-inline">d=3584-&gt;4096</span> <span class="mono-inline">SiLU r=0.772</span> (<span class="mono-inline">+Z_verify 34/48</span> vs unsigned <span class="mono-inline">33/48</span>), <span class="mono-inline">18-D</span> completeness refuted (<span class="mono-inline">2</span> dark modes), <span class="mono-inline">AdamW L0..L18</span> sleepers (<span class="mono-inline">0.667</span>), <span class="mono-inline">0/20</span> 4-ray <span class="mono-inline">10x</span>-OOD Kepler.
             </p>
           </div>
 
@@ -844,17 +844,17 @@
         </div>
       </div>
 
-      <!-- 1B. "IS THIS LEGIT?" 4-PILLAR CRYPTOGRAPHIC, PRIOR-WORK & NEGATIVE-BOUNDARY VERIFIER -->
+      <!-- 1B. FULL-CORPUS 14-LEDGER SHA-256, OUT-OF-BASIS CAUSAL & BOUNDARY VERIFIER -->
       <div class="detail-box spaced-bottom" id="v5-live-legitimacy-box" style="border-top:3px solid #067647;">
         <div class="section-head-inline">
           <div>
-            <span class="finding-cat-badge" style="border-color:#067647;color:#067647;background:#ECFDF3;">Independent Verification Suite · Zero-Install Stdlib &amp; Web-Crypto Audit</span>
-            <h3 class="section-title" style="margin-top:4px;">Verify every claim, SHA-256 ledger hash, prior-work bottleneck, and recorded failure boundary</h3>
-            <p class="plain-caption">Run <span class="mono-inline">curl -fsSL https://eccs-research.com/verify_eccs.py | python3</span> (100% Python stdlib, 0 packages) or click <strong>Run Browser SHA-256 &amp; Boundary Audit</strong> to hash the live GPU/API JSON ledgers directly via Web Crypto.</p>
+            <span class="finding-cat-badge" style="border-color:#067647;color:#067647;background:#ECFDF3;">Full-Corpus Reproducibility Suite · 55 GPU/API Experiments · 14 Flagship SHA-256 Ledgers</span>
+            <h3 class="section-title" style="margin-top:4px;">Verify 49,152 SAE twins, 3B-&gt;70B scale transfer, N=450..500 public suites, VLM/V-JEPA 2 bridges &amp; boundaries</h3>
+            <p class="plain-caption">Download, inspect, and run <span class="mono-inline">curl -fsSLO https://eccs-research.com/verify_eccs.py &amp;&amp; python3 verify_eccs.py</span> (100% Python stdlib, 0 packages) or click <strong>Run Full-Corpus SHA-256 Audit</strong> to verify 14 live GPU ledgers via Web Crypto.</p>
           </div>
           <div class="btn-row">
-            <button type="button" class="primary-btn" id="btn-v5-run-live-audit" style="background:#067647;border-color:#067647;">Run Browser SHA-256 &amp; Boundary Audit</button>
-            <button type="button" class="secondary-btn js-copy-btn" data-copy="curl -fsSL https://eccs-research.com/verify_eccs.py | python3">Copy 1-Line Terminal Audit</button>
+            <button type="button" class="primary-btn" id="btn-v5-run-live-audit" style="background:#067647;border-color:#067647;">Run Full-Corpus SHA-256 Audit</button>
+            <button type="button" class="secondary-btn js-copy-btn" data-copy="curl -fsSLO https://eccs-research.com/verify_eccs.py && python3 verify_eccs.py">Copy Terminal Audit</button>
             <a href="verify_eccs.py" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/verify_eccs.py</a>
             <a href="audit_manifest.json" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/audit_manifest.json</a>
             <a href="prior_work_matrix.json" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/prior_work_matrix.json</a>
@@ -862,7 +862,7 @@
           </div>
         </div>
         <div id="v5-live-audit-output" class="spaced-top-sm" aria-live="polite">
-          <p class="plain-caption">Click <strong>Run Browser SHA-256 &amp; Boundary Audit</strong> to fetch <span class="mono-inline">audit_manifest.json</span>, <span class="mono-inline">prior_work_matrix.json</span>, and 8 flagship raw JSON ledgers, verify every SHA-256 digest client-side, and check all positive invariants plus recorded negative controls.</p>
+          <p class="plain-caption">Click <strong>Run Full-Corpus SHA-256 Audit</strong> to fetch <span class="mono-inline">audit_manifest.json</span>, <span class="mono-inline">prior_work_matrix.json</span>, and 14 raw GPU/API JSON ledgers (<span class="mono-inline">1.5B-&gt;70B</span>, <span class="mono-inline">49,152</span> SAEs, <span class="mono-inline">N=450..500</span>, <span class="mono-inline">5</span> scripts, <span class="mono-inline">Qwen2.5-VL</span>, <span class="mono-inline">V-JEPA 2</span>), verify every SHA-256 digest client-side, and check all 5 out-of-basis causal proofs plus recorded boundaries.</p>
         </div>
       </div>
 
