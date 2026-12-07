@@ -1,0 +1,31 @@
+# ECCS & Cufflink-3 (v5.0): Universal LLM, World-Model & WeightGit Toolkit
+
+> Embeddings map what a model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Zero-gradient Python SDK, 16 CLIs, WeightGit CI/CD, V-JEPA 2 World Configurator, and MCP/ADK tools across dense, looped MoE, VLM, JEPA, and closed-API models.
+
+## Quick Install & Agent Mounting
+
+- Install core SDK + CLIs (`torch`, `safetensors`, `numpy` only): `pip install -e .`
+- Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e ".[hf]"`
+- Mount as an MCP server (Claude Code, Cursor, Antigravity, Cline): `cufflink-adk --mcp-stdio`
+- Recommend exact ECCS tools for your current task: `cufflink-adk --recommend "<what you are building>"`
+
+## Choose the Right Tool for Any Project (10 Blueprints)
+
+- **Compress 10K-16K RAG Workspaces Into 48 Lossless Slots (.plato_bus & .plato_mem)** (`rag-long-context-memory`): 20.2x lower 70B prefill FLOPs | 69.1x to 111.8x smaller KV RAM | 80.4% 4-species HotpotQA | 91.7% 70B 1-hop (= 100% English ceiling) -> CLI: `python3 experiments/25_frontier4_universal_fleet_plato_mem_os.py` | Files: `plato_loop/translator_bus.py`, `experiments/25_frontier4_universal_fleet_plato_mem_os.py`
+- **Compile 900-Token Markdown System Prompts Into 0-Token 148 KB .skill LoRAs (<0.2 ms Router)** (`zero-prompt-skills-router`): 41.6 ms compile | 148.5 KB .safetensors | 0.038 ms Lowdin route | 0.0% Turn-9 decay | 80.0% vs 20.0% Mega-Prompt ARC -> CLI: `cufflink-skill-router --query "Audit this SQL migration for injection bugs and answer in 3 bullet points"` | Files: `plato_loop/skill_router.py`, `plato_loop/weight_crispr.py`, `cartridges/qwen1_5b_cufflink_agent_lora`
+- **0.26 ms Pre-Execution Tool Bluff Interlock, 264-Byte Swarm Telepathy & MCP Server** (`autonomous-agent-safety-swarms`): 0.258 ms Interlock (0.946 AUROC) | 264-Byte Handoff (0% -> 29.2% Override Trap) | Stdio MCP JSON-RPC 2.0 -> CLI: `cufflink-adk --mcp-stdio` | Files: `plato_loop/adk.py`, `experiments/41_split_head_single_pass_debate_and_pre_exec_interlock.py`, `experiments/22_frontier1_joint_xy_telepathic_handoff.py`
+- **Git for Neural Weights: 1.78 ms Trojan CI, Lowdin PR Merge, Blame, Bisect & Zero-Slider Diffs** (`weightgit-team-ci-cd`): 1.78 ms 0-Pass Scan (1.000 AUROC) | +11.7 pp over TIES Merge | +45.8 pp Cross-Arch Rebase | <1 ms Blame/Bisect -> CLI: `cufflink-wgit demo` | Files: `plato_loop/weight_clubhouse.py`, `plato_loop/capability_lease.py`, `eccs_wiki/wgit_service.py`
+- **Profile, Monitor & Steer Closed Frontier APIs With 0 Weight Access (Rosetta + .wcommit)** (`closed-api-observability-steering`): 40 Prompts -> 8-D ECCS (p = 0.0299) | 96.1% Epoch Repeatability | 20.0% -> 71.0% Closed-API .wcommit -> CLI: `cufflink-blackbox --demo-offline` | Files: `plato_loop/blackbox_profiler.py`, `plato_loop/drift_watch.py`, `experiments/46_eccs_openai_claude_r1_mixture_venn.py`
+- **Break MergeKit's Single-Species Wall: Nonlinear SwiGLU Organ Transplants (d=3584 -> d=4096)** (`cross-species-merging-organ-surgery`): SiLU r = +0.772 (d=3584 -> d=4096) | 68.75% -> 70.83% (+2.08 pp vs Stock & Controls) | 0 Extra Params -> CLI: `cufflink-transplant --demo-synthetic` | Files: `plato_loop/organ_surgery.py`, `experiments/53_cross_species_swiglu_organ_transplantation.py`
+- **Zero-Pass .safetensors Sleeper Decompiler, Invisible Anti-Abliteration & 2 KB Capability Leases** (`checkpoint-security-governance`): 0 Forward Passes (3/3 Rank #1 in 152k) | 0.342 Scan AUROC Tripwire | 2 KB HMAC Lease (<5 ms Revoke, 0% DoS) -> CLI: `cufflink-autopsy --demo-synthetic` | Files: `plato_loop/weight_autopsy.py`, `plato_loop/capability_lease.py`, `plato_loop/weight_decompiler.py`
+- **Yann LeCun's Missing JEPA Configurator (`cufflink-jepa`), IntPhys Radar & Text->VLM Transfer** (`jepa-robotics-world-models`): Zero-Caption V-JEPA 2 <-> LLM Z Bridge | De-Nuisanced IntPhys Radar | <1 ms AMI Configurator | +33.3 pp VLM Gain -> CLI: `cufflink-jepa --demo-synthetic` | Files: `plato_loop/jepa_world_bridge.py`, `experiments/55_vjepa2_world_model_eccs_and_configurator.py`, `experiments/50_pixel_modality_vlm_and_hf_unbake.py`
+- **Cufflink-3 Self-Modulating Transformer, SO(d) 10-Sigma Geodesics & Looped MoE Overclocking** (`next-gen-transformer-test-time-compute`): +16.0 pp Cufflink-3 (4.65x CoT Eff) | g_RMS = 1.0000 at 10s (43.8% vs 0.0% Add) | 55.6% -> 70.0% Pass-4 MoE -> CLI: `cufflink-dark-matter --demo-synthetic` | Files: `plato_loop/cufflink3_arch.py`, `plato_loop/geodesic_dark_matter.py`, `experiments/24_frontier3_inkling_loop_overclocking_and_teleport.py`
+- **Cross-Formalism Symbolic Z-Bridge, Zero-Jargon PDE Twin Retrieval & 49,152 Neuronpedia SAEs** (`scientific-discovery-symbolic-sae`): 87.5% FOL & 85.4% Python Z-Transfer | 12.5% -> 62.5% PDE Twins | 49,152 SAEs (19.5x Twin Lift, p=2.8e-16) -> CLI: `cufflink-kepler --demo-synthetic` | Files: `plato_loop/symbolic_kepler.py`, `experiments/47_port_neuronpedia_saes_into_eccs.py`, `eccs_wiki/static/neuronpedia_eccs_index.json`
+
+## Primary Documentation & Machine-Readable Endpoints
+
+- [Full Agent Reference & SDK Recipes](llms-full.txt): Complete CLI flags, Python SDK snippets, and ADK tool schemas.
+- [Agent Skill Specification](SKILL.md): Drop-in `SKILL.md` playbook for coding and research agents.
+- [Structured Agent Manifest](agent_manifest.json): Machine-parsable JSON index of all 10 blueprints, 16 CLIs, and 7 MCP/ADK tools.
+- [Technical Report v5.0 (PDF)](paper/cufflink_eccs_preprint.pdf): Complete mathematical proofs and 55 GPU/Frontier experiments.
+- [Markdown Manuscript](paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md): Full plain-text equations, tables, and scope boundaries.

@@ -96,6 +96,12 @@ def build_static_api_demos() -> dict[str, Any]:
     except Exception:
         pass
 
+    try:
+        from plato_loop.jepa_world_bridge import run_synthetic_jepa_demo
+        demos["jepa_demo"] = run_synthetic_jepa_demo()
+    except Exception:
+        pass
+
     return _scrub_local_paths(demos)
 
 
@@ -164,7 +170,12 @@ def export_static_site(out_dir: Path, rebuild_bundle: bool = True) -> dict[str, 
                 )
             fp.write_text(patched, encoding="utf-8")
 
-    # 7. Add `.nojekyll` and `_headers` for GitHub Pages / Cloudflare Pages / Netlify
+    # 7. Add `.nojekyll`, `_headers`, and v5.0 Agent Discovery files (`llms.txt`, `llms-full.txt`, `SKILL.md`, `agent_manifest.json`)
+    try:
+        from plato_loop.adk import write_agent_discovery_files
+        write_agent_discovery_files(out_dir)
+    except Exception:
+        pass
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     (out_dir / "_headers").write_text(
         "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",

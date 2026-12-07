@@ -28,13 +28,13 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
 
-\title{\textbf{ECCS \& Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM Control}\\
-\large \emph{Embeddings Map What a Model Knows; ECCS Maps How a Model Operates Across Dense, Looped MoE, Vision-Language, Cross-Species Organ Surgery, and Neuro-Symbolic Architectures}}
+\title{\textbf{ECCS \& Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM \& World-Model Control}\\
+\large \emph{Embeddings Map What a Model Knows; ECCS Maps How a Model Operates Across Dense, Looped MoE, Vision-Language, \texttt{V-JEPA 2} World Models, Cross-Species Organ Surgery, and Rewirable Circuits}}
 \author{
   \textbf{John Daniel Kearney}\\
   Independent Research (\texttt{github.com/john-kearney/cufflink-2-mini})
 }
-\date{December 2026 \quad $\cdot$ \quad Technical Report v4.0}
+\date{December 2026 \quad $\cdot$ \quad Technical Report v5.0}
 
 \begin{document}
 \maketitle
@@ -525,6 +525,22 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
     \label{fig:fig33}
 \end{figure}
 
+\section{\texttt{V-JEPA 2} World-Model $Z$-Holonomy, Subspace-Factored AMI Intrinsic Cost, Rewirable Circuit Loom \& Agent ADK (\texttt{v5.0})}
+\label{sec:v50_jepa_and_adk}
+
+\textbf{Zero-Caption \texttt{V-JEPA 2 $\leftrightarrow$ LLM} Physical Operator Isomorphism (\texttt{cufflink-jepa}).} Self-supervised Joint-Embedding Predictive Architectures \cite{lecun2022ami,assran2025vjepa2} learn physical dynamics strictly by predicting masked video tubelet representations in latent space ($0$ text tokens in pretraining), whereas causal LLMs learn strictly over discrete text ($0$ video frames). Testing \texttt{facebook/\allowbreak vjepa2-\allowbreak vitl-\allowbreak fpc64-256} ($24$-layer $d=1024$ World Encoder $+$ $12$-layer $d_{\text{pred}}=384$ Latent Predictor) against \texttt{Qwen2.5-3B-Instruct} and \texttt{Mistral-7B-Instruct-v0.3} across $6$ held-out physical operators (object permanence, momentum conservation, parabolic gravity, dihedral rigid rotation, wall solidity, wave expansion; \texttt{plato\_loop/\allowbreak jepa\_world\_bridge.py}, \texttt{Exp 55}) establishes exact cross-modal convergence onto a shared $Z_{\text{world}}$ operator bundle: Stiefel Procrustes alignment achieves $\mathbf{100.0\%}$ ($6/6$, $6.0\times$ chance) bidirectional \texttt{Video $\leftrightarrow$ LLM} decoding, $\mathbf{0.9671}$ held-out cosine on \texttt{Qwen2.5-3B} ($p = 0.0040$, $500$ permutations) and $\mathbf{0.9724}$ on \texttt{Mistral-7B} ($p = 0.0040$, model-free relational RSA $r = 0.7280$, $p = 0.0040$), $\mathbf{99.99\%}$ $3$-species closed-loop holonomy (\texttt{V-JEPA 2 $\to$ Qwen-3B $\to$ Mistral-7B $\to$ V-JEPA 2}, Frobenius error $0.0142$), depth emergence from non-significant $L_0$ tubelets ($0.8366$, $p = 0.705$) to $L_{24}$ ($0.9671$, $p = 0.0080$) and the $12$-layer Predictor ($0.9576$, $p = 0.0239$), and a falsifiable $Y_{\text{social}}$ null control ($\mathbf{-0.2151}$ cosine, $p = 0.143$, $\mathbf{0.0\%}$ \texttt{LLM $\to$ Video} decoding).
+
+\textbf{Subspace-Factored AMI Intrinsic Cost ($1.000$ \texttt{IntPhys} AUROC) \& Predictor Conditioning Boundary.} Across $N=96$ held-out \texttt{IntPhys}-style videos ($24$ calm lawful, $24$ abrupt frame-$8$ lighting/palette-shocked lawful, $48$ impossible-physics violations; $0$ violation labels in calibration), appearance nuisance ($X_{\text{nuisance}}$) collapses pixel frame-$8$ MSE ($0.1007$ shock AUROC, $66.7\%$ FPR) and stock \texttt{V-JEPA 2} token-$L_1$ loss ($\mathbf{0.1207}$ shock AUROC, $87.5\%$ FPR; pooled $L_2 = 0.7812$ overall, $37.5\%$ FPR). Projecting out unlabeled lawful appearance variance via ECCS ($\Pi_{X_{\text{nuisance}}}^\perp$) lifts violation detection to $\mathbf{0.9948}$ overall AUROC ($\mathbf{0.9896}$ under lighting shocks, $2.08\%$ FPR), while \textbf{zero-shot transferring \texttt{Qwen2.5-3B}'s pure-text $Z_{\text{world}}$ basis into \texttt{V-JEPA 2} achieves $\mathbf{1.0000}$ AUROC ($\mathbf{0.0\%}$ FPR)}. In Part~C, explicit top-down $Z_{\text{world}}$ goal conditioning inside \texttt{V-JEPA 2}'s $12$-layer Predictor ($N=72$) lifts held-out $Z_{\text{world}}$ cosine ($-0.1555 \to \mathbf{+0.8500}$) and $1$-of-$12$ counterfactual planning $\mathbf{8.0\times}$ over chance ($8.33\% \to \mathbf{66.67\%}$), whereas a blind pre-$t{=}8$ context scout scores $12.50\%$ ($24\text{ KB}$, $1.000\times$ norm), confirming that exogenous post-$t{=}8$ interventions require top-down goal input; similarly, on numeric text physics word problems ($N=48$ on \texttt{Mistral-7B}), all-token rotation collapses syntax ($0.0\%$) while prompt-boundary $SO(d)$ gating preserves syntax ($22.9\%$ [$11/48$] vs.\ $25.0\%$ [$12/48$] stock; naive prefill perturbation $= 35.4\%$), confirming that static $1\text{-D}$ $Z_{\text{world}}$ pushes do not substitute for multi-step latent rollout (Figure~\ref{fig:fig34}).
+
+\textbf{Universal $48$-Model $\times$ $16$-Axis Circuit Dictionary, Per-Token Rewiring Loom \& Agent ADK.} Concurrent work on \emph{LoomFormer} \cite{xiao2026loomformer} pretrains a dual-stream control-and-content Transformer over $300\text{B}$ tokens to expose per-token bipartite writer-to-reader circuit threads $[a_{ij}]$. Combining ECCS's $97.9\%$ $\sin^2\theta$ single-stream content-control orthogonality with \texttt{Cufflink-3}'s $<1\text{ ms}$ \texttt{SwiGLU} fast-weight synthesis yields zero-retraining per-token circuit inspection and rewiring (\texttt{cufflink-dict}, \texttt{plato\_loop/\allowbreak circuit\_dictionary.py}), paired with \texttt{cufflink-adk} (\texttt{plato\_loop/\allowbreak adk.py}), which packages all $10$ project blueprints, $4$-tier fleet efficiency physics, OpenAI/\allowbreak Anthropic/\allowbreak Google ADK schemas, a JSON-RPC $2.0$ \texttt{MCP} stdio server, and \texttt{/llms.txt} $+$ \texttt{/SKILL.md} discovery artifacts.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../visuals/fig34_vjepa2_world_model_eccs_and_configurator.png}
+    \caption{\textbf{Joining \texttt{V-JEPA 2} World Models With ECCS (\texttt{Exp 55}): $100\%$ $6$-Way Zero-Caption \texttt{Video $\leftrightarrow$ LLM} $Z_{\text{world}}$ Decoding ($0.9724$ Cosine, $p=0.004$, $99.99\%$ $3$-Species Holonomy vs.\ $-21.5\%$ $Y_{\text{social}}$ Null), $1.000$ \texttt{IntPhys} Lighting-Shock AUROC (vs.\ $0.121$ Stock Token-$L_1$), and $8.0\times$ AMI Predictor Goal Conditioning.}}
+    \label{fig:fig34}
+\end{figure}
+
 \section{Limitations, Threats to Validity \& Future Directions}
 
 \begin{enumerate}[leftmargin=1.8em,itemsep=0.2em]
@@ -550,6 +566,10 @@ Sweeping calibration sample size $N \in \{8, 16, 32, 64, 128, 192\}$ from \textt
 \bibitem{thinkingmachines2026inkling} Thinking Machines Lab. \emph{Inkling-2-Mini: Recurrent 3-Pass Mixture-of-Experts Language Model}. 2026 (\texttt{huggingface.co/thinkingmachines/Inkling-2-Mini}).
 \bibitem{lee2026curvature} A. J. Lee. \emph{ROSETTA: Rotation Subspace Estimation for Training-free Transmodal Alignment}. 2026 (\texttt{arXiv:2610.12871}).
 \bibitem{singh2026safetywire} D. Singh et al. \emph{Safety-Wire: Tamper-Evident Refusal Neurons Against Directional Weight Abliteration}. 2026 (\texttt{deepaksingh98.github.io/projects/safety-wire}).
+\bibitem{lecun2022ami} Y. LeCun. \emph{A Path Towards Autonomous Machine Intelligence}. Courant Institute / Meta AI Technical Position Paper, Version 0.9.2, 2022 (\texttt{openreview.net/forum?id=BZ5a1r-kVsf}).
+\bibitem{assran2025vjepa2} M. Assran, A. Bardes, D. Fan, Q. Garrido, R. Howes, M. Muckley, Y. LeCun, M. Rabbat, N. Ballas, et al. \emph{V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning}. Meta FAIR, 2025 (\texttt{arXiv:2506.09985}).
+\bibitem{huang2025llmjepa} H. Huang, Y. LeCun, and R. Balestriero. \emph{LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures}. 2025 (\texttt{arXiv:2509.14252}).
+\bibitem{xiao2026loomformer} D. Xiao et al. \emph{Rewirable Circuits in Transformers with Loom Attention}. Beijing University of Posts and Telecommunications / ColorfulClouds Technology, 2026 (\texttt{arXiv:2611.30634}).
 \end{thebibliography}
 
 \end{document}

@@ -53,6 +53,25 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             except Exception as exc:
                 self._send_json({"error": f"WeightGit state failed: {exc}"}, status=500)
             return
+        if clean_path in ("/llms.txt", "/llms-full.txt", "/SKILL.md", "/agent_manifest.json"):
+            fname = clean_path.lstrip("/")
+            cand = STATIC_DIR / fname
+            if not cand.exists():
+                cand = ROOT / fname
+            if not cand.exists():
+                from plato_loop.adk import write_agent_discovery_files
+                write_agent_discovery_files(STATIC_DIR)
+                cand = STATIC_DIR / fname
+            if cand.exists():
+                data = cand.read_bytes()
+                ctype = "application/json; charset=utf-8" if fname.endswith(".json") else "text/plain; charset=utf-8"
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Content-Length", str(len(data)))
+                self.send_header("Cache-Control", "no-cache")
+                self.end_headers()
+                self.wfile.write(data)
+                return
         if clean_path.startswith("/visuals/"):
             self._serve_repo_asset(ROOT / "visuals", clean_path[len("/visuals/") :])
             return
@@ -236,12 +255,69 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
                 elif action == "kepler_demo":
                     from plato_loop.symbolic_kepler import run_synthetic_kepler_demo
                     self._send_json(run_synthetic_kepler_demo())
+                elif action == "jepa_demo":
+                    from plato_loop.jepa_world_bridge import run_synthetic_jepa_demo
+                    self._send_json(run_synthetic_jepa_demo())
                 else:
                     self._send_json({"error": f"Unknown wgit action: {action}"}, status=404)
             except (ValueError, KeyError) as exc:
                 self._send_json({"error": f"WeightGit validation error: {exc}"}, status=400)
             except Exception as exc:
                 self._send_json({"error": f"WeightGit operation failed: {exc}"}, status=500)
+            return
+
+        if clean_post_path == "/api/adk/recommend":
+            try:
+                from plato_loop.adk import recommend_eccs_stack
+                q = str(req.get("query", "")).strip()
+                top_k = int(req.get("top_k", 3))
+                self._send_json(recommend_eccs_stack(q, top_k=top_k))
+            except Exception as exc:
+                self._send_json({"error": f"ADK recommendation failed: {exc}"}, status=500)
+            return
+
+        if clean_post_path == "/api/adk/efficiency":
+            try:
+                from plato_loop.adk import estimate_fleet_efficiency
+                self._send_json(
+                    estimate_fleet_efficiency(
+                        model_tier=str(req.get("model_tier", "70b_frontier")),
+                        context_tokens=int(req.get("context_tokens", 16384)),
+                        system_prompt_tokens=int(req.get("system_prompt_tokens", 900)),
+                        queries_per_day=int(req.get("queries_per_day", 1_000_000)),
+                        batch_size=int(req.get("batch_size", 16)),
+                        gpu_usd_per_hr=float(req["gpu_usd_per_hr"]) if req.get("gpu_usd_per_hr") is not None else None,
+                    )
+                )
+            except Exception as exc:
+                self._send_json({"error": f"ADK efficiency estimate failed: {exc}"}, status=500)
+            return
+
+        if clean_post_path == "/api/dict/lookup":
+            try:
+                from plato_loop.circuit_dictionary import lookup_eccs_dictionary
+                self._send_json(
+                    lookup_eccs_dictionary(
+                        model_query=str(req.get("model", "Mistral-7B")),
+                        axis_query=str(req.get("axis", "premise_skepticism")),
+                        search_text=str(req.get("search", "")),
+                    )
+                )
+            except Exception as exc:
+                self._send_json({"error": f"Dictionary lookup failed: {exc}"}, status=500)
+            return
+
+        if clean_post_path == "/api/dict/loom":
+            try:
+                from plato_loop.circuit_dictionary import trace_per_token_circuit_loom
+                self._send_json(
+                    trace_per_token_circuit_loom(
+                        preset_or_prompt=str(req.get("prompt", "icl_country_capital")),
+                        mode=str(req.get("mode", "cufflink3_rewired")),
+                    )
+                )
+            except Exception as exc:
+                self._send_json({"error": f"Circuit loom trace failed: {exc}"}, status=500)
             return
 
         if self.path == "/api/profile_live":
@@ -306,6 +382,11 @@ def main() -> None:
             build_main()
         except Exception as exc:
             print(f"[ECCS Wiki] Warning: startup rebuild skipped ({exc})", flush=True)
+
+    try:
+        import eccs_wiki.wgit_service  # noqa: F401 - pre-warm torch/safetensors before threaded requests
+    except Exception:
+        pass
 
     handler = partial(ECCSWikiHandler, directory=str(STATIC_DIR))
     srv = ThreadingHTTPServer((args.host, args.port), handler)

@@ -4233,9 +4233,267 @@ def render_fig33_neuro_symbolic_atlas_and_kepler_discovery(results_dir: Path, vi
     return out
 
 
+def render_fig34_vjepa2_world_model_eccs_and_configurator(results_dir: Path, visuals_dir: Path) -> Path:
+    """Render `fig34_vjepa2_world_model_eccs_and_configurator.png` from `Exp 55`."""
+    _setup_style()
+    d55 = json.loads((results_dir / "eccs_jepa55_world_model_and_configurator.json").read_text(encoding="utf-8"))
+
+    pa = d55["part_a_zero_caption_vjepa2_to_llm_bridge"]
+    pb = d55["part_b_intphys_subspace_intrinsic_cost_n96"]["methods_5"]
+    pc1 = d55["part_c_lecun_ami_configurator_and_world_grounding"]["c1_vjepa2_predictor_configurator_n72"]
+    pc2 = d55["part_c_lecun_ami_configurator_and_world_grounding"]["c2_mistral7b_physical_world_grounding_n48"]
+
+    fig = plt.figure(figsize=(18.6, 11.4), dpi=300, facecolor="#FAFAFA")
+    gs = fig.add_gridspec(2, 2, left=0.062, right=0.985, top=0.892, bottom=0.085, wspace=0.23, hspace=0.35)
+
+    fig.suptitle(
+        "Joining V-JEPA 2 World Models With ECCS: Zero-Caption Video-to-LLM Z-Holonomy, IntPhys Intrinsic Cost & AMI Configurator (Exp 55)",
+        fontsize=12.1,
+        fontweight="bold",
+        color="#0F172A",
+        y=0.962,
+    )
+    fig.text(
+        0.5,
+        0.926,
+        "facebook/vjepa2-vitl-fpc64-256 (0 Text Tokens) <-> Qwen2.5-3B & Mistral-7B (0 Video Frames): 100% 6-Way Z_world Decoding (p=0.004, 0.9999 Holonomy)  |  1.000 IntPhys Radar AUROC",
+        ha="center",
+        fontsize=8.35,
+        color="#334155",
+    )
+
+    # Panel (a): Zero-Caption V-JEPA 2 <-> LLM Per-Operator Alignment + Y_social Null Control
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax0.set_facecolor("#FFFFFF")
+    ax0.spines["top"].set_visible(False)
+    ax0.spines["right"].set_visible(False)
+    ax0.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    ops = pa["operators_6"]
+    op_lbls = [
+        "Object\nPermanence",
+        "Momentum\nConserv.",
+        "Parabolic\nGravity",
+        "Dihedral\nRotation",
+        "Wall\nSolidity",
+        "Wave\nExpansion",
+        "Y_social\nNull Ctrl",
+    ]
+    vq_cos = [100.0 * pa["vjepa2_to_qwen25_3b_heldout"]["per_operator_heldout_cosine"][o] for o in ops] + [
+        100.0 * pa["falsifiable_y_social_null_control"]["heldout_operator_mean_cosine"]
+    ]
+    vm_cos = [100.0 * pa["vjepa2_to_mistral_7b_heldout"]["per_operator_heldout_cosine"][o] for o in ops] + [
+        100.0 * pa["falsifiable_y_social_null_control"]["perm_null_mean_cosine"]
+    ]
+
+    xp0 = np.arange(len(op_lbls))
+    bw0 = 0.35
+    b0_q = ax0.bar(xp0 - bw0 / 2, vq_cos, width=bw0, color="#175CD3", edgecolor="#1E3A8A", linewidth=0.6, label="V-JEPA 2 <-> Qwen2.5-3B (Mean 96.7%, p=0.004)")
+    b0_m = ax0.bar(xp0 + bw0 / 2, vm_cos, width=bw0, color="#059669", edgecolor="#065F46", linewidth=0.6, label="V-JEPA 2 <-> Mistral-7B (Mean 97.2%, RSA r=0.73)")
+    b0_q[-1].set_color("#DC2626")
+    b0_q[-1].set_edgecolor("#991B1B")
+    b0_m[-1].set_color("#94A3B8")
+    b0_m[-1].set_edgecolor("#475569")
+    ax0.axhline(0.0, color="#475569", linewidth=0.8)
+
+    for bars, col in [(b0_q, "#1E3A8A"), (b0_m, "#065F46")]:
+        for idx_b, b in enumerate(bars):
+            vh = b.get_height()
+            va_m = "bottom" if vh >= 0 else "top"
+            off = 1.6 if vh >= 0 else -2.2
+            c_txt = "#991B1B" if idx_b == 6 else col
+            ax0.text(b.get_x() + b.get_width() / 2, vh + off, f"{vh:.1f}", ha="center", va=va_m, fontsize=5.7, fontweight="bold", color=c_txt)
+
+    hol = pa["three_species_cross_modal_holonomy"]
+    ax0.text(
+        0.022,
+        0.24,
+        "Zero-Caption Cross-Modal Convergence:\n"
+        "• 6-Way Bidirectional Decoding: 100.0% (6.0x chance)\n"
+        f"• 3-Species Loop Holonomy: {100*hol['three_cycle_trace_fidelity']:.2f}% trace fidelity\n"
+        "• Y_social Null Control: -21.5% cos, 0.0% LLM->Video acc",
+        transform=ax0.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=5.8,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#EFF6FF", "edgecolor": "#175CD3", "linewidth": 0.75},
+    )
+    ax0.set_xticks(xp0)
+    ax0.set_xticklabels(op_lbls, fontsize=6.6, color="#1E293B")
+    ax0.set_ylim(-38.0, 118.0)
+    ax0.set_ylabel("Held-Out Procrustes Operator Cosine (%)", fontsize=8.3, color="#1E293B")
+    ax0.set_title("(a) Zero-Caption V-JEPA 2 <-> LLM Physical Z_world Isomorphism vs Y_social Null", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax0.legend(loc="upper right", fontsize=5.75, framealpha=0.93)
+
+    # Panel (b): Depth Emergence Across V-JEPA 2 + IntPhys Impossible-Physics Radar Under Lighting Shocks
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax1.set_facecolor("#FFFFFF")
+    ax1.spines["top"].set_visible(False)
+    ax1.spines["right"].set_visible(False)
+    ax1.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    m_keys = [
+        "1_pixel_frame8_mse",
+        "2_stock_vjepa2_token_l1",
+        "3_stock_vjepa2_pooled_l2",
+        "4_eccs_denuisanced_z_surprise",
+        "5_zero_shot_qwen3b_to_vjepa2_z_radar",
+    ]
+    m_lbls = [
+        "1. Pixel\nFrame-8 MSE",
+        "2. Stock V-JEPA 2\nToken L1 Loss",
+        "3. Stock V-JEPA 2\nPooled L2",
+        "4. ECCS De-Nuisanced\nIntrinsic Cost",
+        "5. 0-Shot Qwen-3B\n-> V-JEPA 2 Radar",
+    ]
+    au_all = [100.0 * pb[k]["auroc_all_96"] for k in m_keys]
+    au_shk = [100.0 * pb[k]["auroc_under_lighting_shock_72"] for k in m_keys]
+    fpr_80 = [100.0 * pb[k]["fpr_at_80pct_tpr"] for k in m_keys]
+
+    xp1 = np.arange(len(m_keys))
+    bw1 = 0.25
+    b1_a = ax1.bar(xp1 - bw1, au_all, width=bw1, color="#175CD3", edgecolor="#1E3A8A", linewidth=0.6, label="Overall IntPhys AUROC (N=96)")
+    b1_s = ax1.bar(xp1, au_shk, width=bw1, color="#059669", edgecolor="#065F46", linewidth=0.6, label="Lighting-Shock Subset AUROC (N=72)")
+    b1_f = ax1.bar(xp1 + bw1, fpr_80, width=bw1, color="#DC2626", alpha=0.85, edgecolor="#991B1B", linewidth=0.6, label="False Alarm FPR @ 80% TPR (-)")
+
+    for bars, col in [(b1_a, "#1E3A8A"), (b1_s, "#065F46"), (b1_f, "#991B1B")]:
+        for b in bars:
+            vh = b.get_height()
+            ax1.text(b.get_x() + b.get_width() / 2, vh + 1.2, f"{vh:.1f}", ha="center", va="bottom", fontsize=5.6, fontweight="bold", color=col)
+
+    ax1.text(
+        0.022,
+        0.955,
+        "Subspace-Factored AMI Intrinsic Cost (0 Violation Labels):\n"
+        "• Stock V-JEPA 2 Token L1 collapses to 12.1% AUROC on lighting shocks\n"
+        "• Zero-Shot Qwen-3B Z_world Radar hits 100.0% AUROC (0.0% FPR)",
+        transform=ax1.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.75,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#ECFDF5", "edgecolor": "#059669", "linewidth": 0.75},
+    )
+    ax1.set_xticks(xp1)
+    ax1.set_xticklabels(m_lbls, fontsize=6.45, color="#1E293B")
+    ax1.set_ylim(0.0, 122.0)
+    ax1.set_ylabel("IntPhys Violation AUROC (+) / Shock FPR (-)", fontsize=8.3, color="#1E293B")
+    ax1.set_title("(b) IntPhys Impossible-Physics Surprise Radar Under Abrupt Lighting Shocks", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax1.legend(loc="upper right", fontsize=5.6, framealpha=0.93)
+
+    # Panel (c): V-JEPA 2 Depth Emergence (L0 -> L24 -> Pred) + AMI Top-Down Predictor Conditioning (N=72)
+    ax2 = fig.add_subplot(gs[1, 0])
+    ax2.set_facecolor("#FFFFFF")
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(False)
+    ax2.grid(True, linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    d_curve = pa["vjepa2_depth_emergence_to_qwen3b"]
+    d_order = ["L0_0pct", "L6_25pct", "L12_50pct", "L18_75pct", "L24_100pct", "pred_res"]
+    d_lbls_c = ["L0\n(Tubelets)", "L6\n(25%)", "L12\n(50%)", "L18\n(75%)", "L24\n(Encoder)", "12-Layer\nPredictor"]
+    d_cos = [100.0 * d_curve[k]["heldout_cosine"] for k in d_order]
+    d_sig = [100.0 * (1.0 - d_curve[k]["p_value_perm"]) for k in d_order]
+
+    xd2 = np.arange(len(d_order))
+    ax2.plot(xd2, d_cos, marker="o", linewidth=2.2, color="#175CD3", label="Held-Out V-JEPA 2 -> Qwen-3B Z_world Cos (%)")
+    ax2.plot(xd2, d_sig, marker="s", linewidth=2.0, linestyle="--", color="#059669", label="Permutation Confidence (1 - p) x 100 (%)")
+    ax2.axhline(95.0, color="#DC2626", linestyle=":", linewidth=1.0, label="p = 0.05 Statistical Significance Threshold")
+
+    for xi, (vc, vs) in enumerate(zip(d_cos, d_sig)):
+        if vs > vc - 3.0 and xi >= 4:
+            ax2.text(xi, vc - 2.6, f"{vc:.1f}%", ha="center", va="top", fontsize=5.9, fontweight="bold", color="#1E3A8A")
+            ax2.text(xi, vs + 1.8, f"p={d_curve[d_order[xi]]['p_value_perm']:.3f}", ha="center", va="bottom", fontsize=5.6, fontweight="bold", color="#065F46")
+        else:
+            ax2.text(xi, vc + 1.8, f"{vc:.1f}%", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color="#1E3A8A")
+            if xi in (0, 3):
+                off_p = 2.2 if xi == 0 else -4.2
+                va_p = "bottom" if xi == 0 else "top"
+                ax2.text(xi + (0.18 if xi == 0 else 0.0), vs + off_p, f"p={d_curve[d_order[xi]]['p_value_perm']:.3f}", ha="center", va=va_p, fontsize=5.6, fontweight="bold", color="#065F46")
+
+    c1_top = 100.0 * pc1["3_static_welded_global_shift"]["candidate_1of12_planning_top1_acc"]
+    c1_stk = 100.0 * pc1["1_stock_frozen_vjepa2_predictor"]["candidate_1of12_planning_top1_acc"]
+    c1_sct = 100.0 * pc1["4_cufflink_jepa_l65_configurator"]["candidate_1of12_planning_top1_acc"]
+    ax2.text(
+        0.025,
+        0.06,
+        "V-JEPA 2 Predictor AMI Configurator Audit (N=72, 1-of-12 Planning):\n"
+        f"• Top-Down Goal Z_world Shift: {c1_stk:.1f}% -> {c1_top:.1f}% (8.0x chance, 0.850 cos)\n"
+        f"• Blind Pre-t=8 Context Scout: {c1_sct:.1f}% (confirms exogenous interventions need goal input)",
+        transform=ax2.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=5.75,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#FFFBEB", "edgecolor": "#D97706", "linewidth": 0.75},
+    )
+    ax2.set_xticks(xd2)
+    ax2.set_xticklabels(d_lbls_c, fontsize=6.9, color="#1E293B")
+    ax2.set_ylim(22.0, 108.0)
+    ax2.set_ylabel("Z_world Cosine / (1 - p) Confidence (%)", fontsize=8.3, color="#1E293B")
+    ax2.set_title("(c) Emergence of Linguistic Z_world Geometry Across V-JEPA 2 Depth & Predictor", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+    ax2.legend(loc="center right", fontsize=5.7, framealpha=0.93)
+
+    # Panel (d): Part C1 vs Part C2 Boundary Audit (Explicit Predictor Conditioning vs Static 1D Text QA Push)
+    ax3 = fig.add_subplot(gs[1, 1])
+    ax3.set_facecolor("#FFFFFF")
+    ax3.spines["top"].set_visible(False)
+    ax3.spines["right"].set_visible(False)
+    ax3.grid(True, axis="y", linestyle=":", linewidth=0.6, alpha=0.65, color="#CBD5E1")
+
+    lbls_d = [
+        "Pred: Stock\nUncond. (N=72)",
+        "Pred: Blind\nCtx Scout (24KB)",
+        "Pred: Top-Down\nZ_world Shift",
+        "Mistral QA:\nStock (N=48)",
+        "Mistral QA:\nAll-Tok Rot.",
+        "Mistral QA:\nPrefill SO(d)",
+        "Mistral QA:\nNaive Prefill",
+    ]
+    vals_d = [
+        100.0 * pc1["1_stock_frozen_vjepa2_predictor"]["candidate_1of12_planning_top1_acc"],
+        100.0 * pc1["4_cufflink_jepa_l65_configurator"]["candidate_1of12_planning_top1_acc"],
+        100.0 * pc1["3_static_welded_global_shift"]["candidate_1of12_planning_top1_acc"],
+        100.0 * pc2["1_stock_frozen_mistral7b"]["overall_accuracy_48"],
+        100.0 * pc2["3_static_all_token_rotation"]["overall_accuracy_48"],
+        100.0 * pc2["4_cufflink_jepa_world_configurator"]["overall_accuracy_48"],
+        100.0 * pc2["2_naive_unaligned_vjepa2_splice"]["overall_accuracy_48"],
+    ]
+    cols_d = ["#94A3B8", "#0284C7", "#059669", "#64748B", "#DC2626", "#7C3AED", "#D97706"]
+    xp3 = np.arange(len(lbls_d))
+    b3 = ax3.bar(xp3, vals_d, width=0.54, color=cols_d, edgecolor="#0F172A", linewidth=0.6)
+    for b, vd in zip(b3, vals_d):
+        ax3.text(b.get_x() + b.get_width() / 2, vd + 1.3, f"{vd:.1f}%", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color="#0F172A")
+
+    ax3.text(
+        0.978,
+        0.955,
+        "Rigorous Positive + Boundary Result:\n"
+        "• Top-down Z_world conditioning steers V-JEPA 2 Predictor 8.0x over chance (66.7%)\n"
+        "• All-token LLM rotation breaks syntax (0.0%); prefill SO(d) preserves syntax (22.9% vs 25.0%)\n"
+        "• Static 1D Z_world push does NOT replace multi-step rollout on numeric physics word problems",
+        transform=ax3.transAxes,
+        ha="right",
+        va="top",
+        fontsize=5.65,
+        color="#0F172A",
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "#F5F3FF", "edgecolor": "#7C3AED", "linewidth": 0.75},
+    )
+    ax3.set_xticks(xp3)
+    ax3.set_xticklabels(lbls_d, fontsize=6.25, color="#1E293B")
+    ax3.set_ylim(0.0, 92.0)
+    ax3.set_ylabel("1-of-12 Predictor Planning / N=48 Physics QA (%)", fontsize=8.3, color="#1E293B")
+    ax3.set_title("(d) AMI Configurator Conditioning vs Static 1D LLM Word-Problem Boundary", fontsize=9.1, fontweight="bold", color="#0F172A", pad=8)
+
+    out = visuals_dir / "fig34_vjepa2_world_model_eccs_and_configurator.png"
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24", "fig25", "fig26", "fig27", "fig28", "fig29", "fig30", "fig31", "fig32", "fig33"])
+    parser.add_argument("--only", nargs="*", default=["fig12", "fig13", "fig14", "fig15", "fig16", "fig17", "fig18", "fig19", "fig20", "fig21", "fig22", "fig23", "fig24", "fig25", "fig26", "fig27", "fig28", "fig29", "fig30", "fig31", "fig32", "fig33", "fig34"])
     args = parser.parse_args()
 
     results_dir = ROOT / "experiments" / "results"
@@ -4331,6 +4589,10 @@ def main() -> None:
     if "fig33" in args.only and (results_dir / "eccs_kepler54_neuro_symbolic_and_law_discovery.json").exists():
         p33 = render_fig33_neuro_symbolic_atlas_and_kepler_discovery(results_dir, visuals_dir)
         print(f"[OK] Rendered {p33.name}")
+
+    if "fig34" in args.only and (results_dir / "eccs_jepa55_world_model_and_configurator.json").exists():
+        p34 = render_fig34_vjepa2_world_model_eccs_and_configurator(results_dir, visuals_dir)
+        print(f"[OK] Rendered {p34.name}")
 
 
 if __name__ == "__main__":

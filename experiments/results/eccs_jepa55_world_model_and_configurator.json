@@ -1,0 +1,243 @@
+{
+  "experiment": "55_vjepa2_world_model_eccs_and_configurator",
+  "title": "Joining Yann LeCun's V-JEPA 2 World Model With ECCS & the Cufflink-JEPA Configurator (0-Caption Video-to-LLM Z-Holonomy, IntPhys Radar & World Grounding)",
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "vram_gib": 14.56,
+    "compute_dtype": "torch.float16",
+    "models": {
+      "vjepa2": "facebook/vjepa2-vitl-fpc64-256",
+      "qwen25_3b": "Qwen/Qwen2.5-3B-Instruct",
+      "mistral_7b": "mistralai/Mistral-7B-Instruct-v0.3"
+    },
+    "total_elapsed_sec": 788.65
+  },
+  "part_a_zero_caption_vjepa2_to_llm_bridge": {
+    "operators_6": [
+      "object_permanence_occlusion",
+      "elastic_momentum_conservation",
+      "parabolic_gravity_arc",
+      "dihedral_rigid_rotation",
+      "containment_wall_solidity",
+      "monotonic_wave_expansion"
+    ],
+    "vjepa2_seen_text_tokens_in_pretraining": 0,
+    "llms_seen_video_frames_in_pretraining": 0,
+    "vjepa2_to_qwen25_3b_heldout": {
+      "n_operators": 6,
+      "random_chance": 0.1667,
+      "heldout_operator_mean_cosine": 0.9671,
+      "per_operator_heldout_cosine": {
+        "object_permanence_occlusion": 0.9483,
+        "elastic_momentum_conservation": 0.9793,
+        "parabolic_gravity_arc": 0.9793,
+        "dihedral_rigid_rotation": 0.9919,
+        "containment_wall_solidity": 0.9409,
+        "monotonic_wave_expansion": 0.9629
+      },
+      "perm_null_mean_cosine": 0.9524,
+      "perm_null_99th_cosine": 0.9659,
+      "p_value_procrustes_perm500": 0.003992,
+      "relational_rsa_corr": 0.4209,
+      "p_value_rsa_perm500": 0.051896,
+      "zero_caption_video_to_llm_6way_acc": 1.0,
+      "zero_caption_llm_to_video_6way_acc": 1.0,
+      "video_to_llm_lift_over_chance_x": 6.0,
+      "llm_to_video_lift_over_chance_x": 6.0
+    },
+    "vjepa2_to_mistral_7b_heldout": {
+      "n_operators": 6,
+      "random_chance": 0.1667,
+      "heldout_operator_mean_cosine": 0.9724,
+      "per_operator_heldout_cosine": {
+        "object_permanence_occlusion": 0.9566,
+        "elastic_momentum_conservation": 0.98,
+        "parabolic_gravity_arc": 0.9784,
+        "dihedral_rigid_rotation": 0.9909,
+        "containment_wall_solidity": 0.9444,
+        "monotonic_wave_expansion": 0.9839
+      },
+      "perm_null_mean_cosine": 0.9496,
+      "perm_null_99th_cosine": 0.9692,
+      "p_value_procrustes_perm500": 0.003992,
+      "relational_rsa_corr": 0.728,
+      "p_value_rsa_perm500": 0.003992,
+      "zero_caption_video_to_llm_6way_acc": 1.0,
+      "zero_caption_llm_to_video_6way_acc": 1.0,
+      "video_to_llm_lift_over_chance_x": 6.0,
+      "llm_to_video_lift_over_chance_x": 6.0
+    },
+    "vjepa2_depth_emergence_to_qwen3b": {
+      "L0_0pct": {
+        "heldout_cosine": 0.8366,
+        "zero_caption_6way_acc": 0.9028,
+        "p_value_perm": 0.705179
+      },
+      "L6_25pct": {
+        "heldout_cosine": 0.9504,
+        "zero_caption_6way_acc": 1.0,
+        "p_value_perm": 0.183267
+      },
+      "L12_50pct": {
+        "heldout_cosine": 0.9543,
+        "zero_caption_6way_acc": 1.0,
+        "p_value_perm": 0.318725
+      },
+      "L18_75pct": {
+        "heldout_cosine": 0.9354,
+        "zero_caption_6way_acc": 1.0,
+        "p_value_perm": 0.055777
+      },
+      "L24_100pct": {
+        "heldout_cosine": 0.9671,
+        "zero_caption_6way_acc": 1.0,
+        "p_value_perm": 0.007968
+      },
+      "pred_res": {
+        "heldout_cosine": 0.9576,
+        "zero_caption_6way_acc": 1.0,
+        "p_value_perm": 0.023904
+      }
+    },
+    "falsifiable_y_social_null_control": {
+      "n_operators": 6,
+      "random_chance": 0.1667,
+      "heldout_operator_mean_cosine": -0.2151,
+      "per_operator_heldout_cosine": {
+        "object_permanence_occlusion": -0.3454,
+        "elastic_momentum_conservation": -0.4866,
+        "parabolic_gravity_arc": 0.0976,
+        "dihedral_rigid_rotation": -0.188,
+        "containment_wall_solidity": -0.2026,
+        "monotonic_wave_expansion": -0.1655
+      },
+      "perm_null_mean_cosine": -0.2533,
+      "perm_null_99th_cosine": -0.1755,
+      "p_value_procrustes_perm500": 0.143426,
+      "relational_rsa_corr": -0.5376,
+      "p_value_rsa_perm500": 0.992032,
+      "zero_caption_video_to_llm_6way_acc": 1.0,
+      "zero_caption_llm_to_video_6way_acc": 0.0,
+      "video_to_llm_lift_over_chance_x": 6.0,
+      "llm_to_video_lift_over_chance_x": 0.0
+    },
+    "three_species_cross_modal_holonomy": {
+      "rank_r": 5,
+      "three_cycle_trace_fidelity": 0.999899,
+      "three_cycle_frobenius_error": 0.01419
+    }
+  },
+  "part_b_intphys_subspace_intrinsic_cost_n96": {
+    "n_eval_videos": 96,
+    "n_lawful_calm": 24,
+    "n_lawful_lighting_shock": 24,
+    "n_impossible_physics_violations": 48,
+    "violation_labels_used_in_calibration": 0,
+    "methods_5": {
+      "1_pixel_frame8_mse": {
+        "auroc_all_96": 0.4366,
+        "auroc_under_lighting_shock_72": 0.1007,
+        "fpr_at_80pct_tpr": 0.6667
+      },
+      "2_stock_vjepa2_token_l1": {
+        "auroc_all_96": 0.3637,
+        "auroc_under_lighting_shock_72": 0.1207,
+        "fpr_at_80pct_tpr": 0.875
+      },
+      "3_stock_vjepa2_pooled_l2": {
+        "auroc_all_96": 0.7812,
+        "auroc_under_lighting_shock_72": 0.9184,
+        "fpr_at_80pct_tpr": 0.375
+      },
+      "4_eccs_denuisanced_z_surprise": {
+        "auroc_all_96": 0.9948,
+        "auroc_under_lighting_shock_72": 0.9896,
+        "fpr_at_80pct_tpr": 0.0208
+      },
+      "5_zero_shot_qwen3b_to_vjepa2_z_radar": {
+        "auroc_all_96": 1.0,
+        "auroc_under_lighting_shock_72": 1.0,
+        "fpr_at_80pct_tpr": 0.0
+      }
+    }
+  },
+  "part_c_lecun_ami_configurator_and_world_grounding": {
+    "c1_vjepa2_predictor_configurator_n72": {
+      "1_stock_frozen_vjepa2_predictor": {
+        "heldout_z_world_cosine": -0.1555,
+        "candidate_1of12_planning_top1_acc": 0.0833
+      },
+      "2_random_fastweight_control": {
+        "heldout_z_world_cosine": -0.1551,
+        "candidate_1of12_planning_top1_acc": 0.0833
+      },
+      "3_static_welded_global_shift": {
+        "heldout_z_world_cosine": 0.85,
+        "candidate_1of12_planning_top1_acc": 0.6667
+      },
+      "4_cufflink_jepa_l65_configurator": {
+        "heldout_z_world_cosine": -0.1833,
+        "candidate_1of12_planning_top1_acc": 0.125,
+        "num_regimes": 6,
+        "configurator_fp16_kb": 24.0,
+        "latency_ms": 16.3681,
+        "mean_norm_preservation_ratio": 1.0
+      }
+    },
+    "c2_mistral7b_physical_world_grounding_n48": {
+      "1_stock_frozen_mistral7b": {
+        "condition": "1_stock_frozen_mistral7b",
+        "overall_accuracy_48": 0.25,
+        "hits_48": 12,
+        "by_regime_12": {
+          "occlusion_permanence": 0.25,
+          "momentum_conservation": 0.0833,
+          "gravity_frame_invariant": 0.0833,
+          "impossible_physics_audit": 0.5833
+        },
+        "mean_scout_gate": 0.0,
+        "wall_sec": 35.02
+      },
+      "2_naive_unaligned_vjepa2_splice": {
+        "condition": "2_naive_unaligned_vjepa2_splice",
+        "overall_accuracy_48": 0.3542,
+        "hits_48": 17,
+        "by_regime_12": {
+          "occlusion_permanence": 0.25,
+          "momentum_conservation": 0.5,
+          "gravity_frame_invariant": 0.0833,
+          "impossible_physics_audit": 0.5833
+        },
+        "mean_scout_gate": 0.0,
+        "wall_sec": 36.08
+      },
+      "3_static_all_token_rotation": {
+        "condition": "3_static_all_token_rotation",
+        "overall_accuracy_48": 0.0,
+        "hits_48": 0,
+        "by_regime_12": {
+          "occlusion_permanence": 0.0,
+          "momentum_conservation": 0.0,
+          "gravity_frame_invariant": 0.0,
+          "impossible_physics_audit": 0.0
+        },
+        "mean_scout_gate": 0.0,
+        "wall_sec": 37.42
+      },
+      "4_cufflink_jepa_world_configurator": {
+        "condition": "4_cufflink_jepa_world_configurator",
+        "overall_accuracy_48": 0.2292,
+        "hits_48": 11,
+        "by_regime_12": {
+          "occlusion_permanence": 0.25,
+          "momentum_conservation": 0.0,
+          "gravity_frame_invariant": 0.0833,
+          "impossible_physics_audit": 0.5833
+        },
+        "mean_scout_gate": 0.276,
+        "wall_sec": 38.12
+      },
+      "cufflink_jepa_vs_stock_delta_pp": -2.08
+    }
+  }
+}

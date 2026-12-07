@@ -1,7 +1,7 @@
 # ECCS & Cufflink-3: The Universal Coordinate System and Self-Modulating Proprioceptive Transformer for LLM Control
 
 **Author:** John Daniel Kearney  
-**Release:** Technical Report v4.0 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **ECCS Wiki:** [`../eccs_wiki/`](../eccs_wiki/)
+**Release:** Technical Report v5.0 (December 2026) · **PDF:** [`cufflink_eccs_preprint.pdf`](cufflink_eccs_preprint.pdf) · **LaTeX Source:** [`cufflink_eccs_preprint.tex`](cufflink_eccs_preprint.tex) · **ECCS Wiki & Agent Hub:** [`../eccs_wiki/`](../eccs_wiki/) · **Agent Discovery:** [`../llms.txt`](../llms.txt) / [`../SKILL.md`](../SKILL.md)
 
 ![Figure 0: Cufflink 2-Mini Widescreen Architecture & Empirical Overview](../visuals/fig0_cufflink_architecture_overview.png)
 
@@ -288,7 +288,17 @@ To demonstrate live closed-source frontier coordinate profiling at scale (`exper
 
 ---
 
-## 15. Limitations, Threats to Validity & Future Directions
+## 15. `V-JEPA 2` World-Model `Z`-Holonomy, Subspace-Factored AMI Intrinsic Cost, Rewirable Circuit Loom & Universal Agent ADK (`v5.0`)
+
+1. **Zero-Caption `V-JEPA 2 <-> LLM` Physical Operator Isomorphism (`cufflink-jepa`, `Exp 55A`, `fig34`):** Self-supervised video world models (`facebook/vjepa2-vitl-fpc64-256`, `24`-layer `d=1024` World Encoder + `12`-layer `d_pred=384` Latent Predictor, `0` text tokens in pretraining) and pure text LLMs (`Qwen2.5-3B-Instruct`, `Mistral-7B-Instruct-v0.3`, `0` video frames in pretraining) converge onto a shared `6`-operator `Z_world` physical manifold (`object_permanence`, `momentum_conservation`, `parabolic_gravity`, `dihedral_rotation`, `wall_solidity`, `wave_expansion`): Stiefel Procrustes alignment achieves **`100.0%` (`6/6`, `6.0x` chance) bidirectional `Video <-> LLM` decoding**, **`0.9671` held-out cosine on `Qwen2.5-3B` (`p = 0.0040`, `500` perms)** and **`0.9724` on `Mistral-7B` (`p = 0.0040`, model-free relational RSA `r = 0.7280`, `p = 0.0040`)**, **`99.99%` `3`-species closed-loop holonomy** (`V-JEPA 2 -> Qwen-3B -> Mistral-7B -> V-JEPA 2`, Frobenius error `0.0142`), depth emergence from non-significant `L0` tubelets (`0.8366`, `p = 0.705`) to `L24` (`0.9671`, `p = 0.0080`) and the `12`-layer Predictor (`0.9576`, `p = 0.0239`), and a falsifiable `Y_social` null control (**`-0.2151` cosine, `p = 0.143`, `0.0%` `LLM -> Video` decoding**).
+2. **`1.000`-AUROC Subspace-Factored AMI Intrinsic Cost & Predictor Conditioning Boundary (`Exp 55B-C`, `fig34`):** Across `N=96` `IntPhys`-style videos (`24` calm lawful, `24` abrupt frame-8 lighting/palette-shocked lawful, `48` impossible-physics violations; `0` violation labels in calibration), lighting shocks collapse pixel MSE (`0.1007` shock AUROC, `66.7%` FPR) and stock `V-JEPA 2` token-`L1` surprise (**`0.1207` shock AUROC, `87.5%` FPR**; pooled `L2 = 0.7812` overall / `37.5%` FPR). Projecting out unlabeled lawful appearance variance via ECCS ($\Pi_{X_{\text{nuisance}}}^\perp$) reaches **`0.9948` overall AUROC (`0.9896` under shocks, `2.08%` FPR)**, and **zero-shot transferring `Qwen2.5-3B`'s linguistic `Z_world` basis into `V-JEPA 2` hits `1.0000` AUROC (`0.0%` FPR)**. Explicit top-down `Z_world` goal conditioning inside `V-JEPA 2`'s `12`-layer Predictor (`N=72`) lifts held-out `Z_world` cosine (`-0.1555 -> +0.8500`) and `1`-of-`12` counterfactual planning **`8.0x` over chance (`8.33% -> 66.67%`)**, whereas a blind pre-`t=8` context scout scores `12.50%` (`24 KB`, `1.000x` norm) and static `1D` `Z_world` rotation on numeric text physics word problems (`N=48` on `Mistral-7B`) preserves syntax (`22.9%` vs. `25.0%` stock; `0.0%` under all-token rotation), confirming that exogenous interventions and multi-step numeric physics require explicit goal conditioning and latent rollout rather than static rank-1 pushes.
+3. **Universal `48`-Model x `16`-Axis Circuit Dictionary, Per-Token Rewiring Loom & Agent ADK (`cufflink-dict`, `cufflink-adk`):** Unifies `LoomFormer`'s per-token bipartite writer-to-reader `[a_ij]` circuit formalism (`arXiv:2611.30634`) with single-stream `Cufflink-3` `<1 ms` `SwiGLU` fast-weight rewiring (`0` retraining), paired with `cufflink-adk` (`10` project blueprints, `4`-tier GPU ROI physics, OpenAI/Anthropic/Google ADK schemas, JSON-RPC `2.0` `MCP` stdio server, `/llms.txt`, and `/SKILL.md`).
+
+![Figure 34: Joining V-JEPA 2 World Models With ECCS, IntPhys Intrinsic Cost and AMI Configurator](../visuals/fig34_vjepa2_world_model_eccs_and_configurator.png)
+
+---
+
+## 16. Limitations, Threats to Validity & Future Directions
 
 1. **White-Box vs. Black-Box Masking & Enclave Lease Boundary:** Output-layer orthogonalization (`Llama-3.1-8B-Abliterated`) decouples expressed text (`0.0%` refusal) from intact `75%` internal `ECCS` geometry (`95.6%` stance cosine); similarly, while `cufflink-lock` enforces fail-closed revocation with `0%` prompt-DoS surface, an actor holding unlocked dense weights and a valid `.key` simultaneously in unencrypted RAM can snapshot merged tensors for that version.
 2. **Dimensionality-Transfer Hierarchy & Support-Preserving Geodesics:** Low-rank procedural (`Z`, `96.0%` GPA cos), executive (`Y`, `d_PR = 7.39`, `95.3%` GPA cos), and dark structural (`Omega_1, Omega_2`, `98.5%` cos) operators transfer zero-pass across families at near-ceiling, whereas curved entity facts (`X`, `d_PR = 24.44`) remain bounded around `41.7% to 50.1%` zero-pass recall, and `SO(d)` geodesic rotation preserves latent support (`Pass@8 = 0% => 0/16` unlocked) rather than fabricating absent circuits.
@@ -313,3 +323,7 @@ To demonstrate live closed-source frontier coordinate profiling at scale (`exper
 13. Thinking Machines Lab (2026). *Inkling-2-Mini: Recurrent 3-Pass Mixture-of-Experts Language Model* (`huggingface.co/thinkingmachines/Inkling-2-Mini`).
 14. Lee, A. J. (2026). *ROSETTA: Rotation Subspace Estimation for Training-free Transmodal Alignment* (`arXiv:2610.12871`).
 15. Singh, D., et al. (2026). *Safety-Wire: Tamper-Evident Refusal Neurons Against Directional Weight Abliteration* (`deepaksingh98.github.io/projects/safety-wire`).
+16. LeCun, Y. (2022). *A Path Towards Autonomous Machine Intelligence*. Courant Institute / Meta AI Position Paper (`openreview.net/forum?id=BZ5a1r-kVsf`).
+17. Assran, M., Bardes, A., Fan, D., Garrido, Q., Howes, R., Muckley, M., LeCun, Y., Rabbat, M., Ballas, N., et al. (2025). *V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning* (`arXiv:2506.09985`).
+18. Huang, H., LeCun, Y., & Balestriero, R. (2025). *LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures* (`arXiv:2509.14252`).
+19. Xiao, D., et al. (2026). *Rewirable Circuits in Transformers with Loom Attention*. Beijing University of Posts and Telecommunications / ColorfulClouds Technology (`arXiv:2611.30634`).

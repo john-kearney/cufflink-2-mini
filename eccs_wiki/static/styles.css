@@ -2343,7 +2343,137 @@ body {
   gap: 12px;
 }
 
+/* v5.0 Universal SDK/ADK Hub, Model x Axis Dictionary & Per-Token Circuit Loom */
+.v5-agent-banner {
+  border-left: 4px solid var(--spruce);
+  background: linear-gradient(90deg, #F6FEF9 0%, #FFFFFF 65%);
+}
+
+.v5-loom-flagship {
+  border-top: 3px solid var(--cobalt);
+  background-color: #FFFFFF;
+}
+
+.v5-dict-loom-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.v5-sub-panel {
+  border: 1px solid var(--rule-hairline);
+  background-color: #FAFBFD;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.v5-dict-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 12px;
+}
+
+.v5-span-full {
+  grid-column: 1 / -1;
+}
+
+.v5-token-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--rule-hairline);
+}
+
+.v5-tok-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border: 1px solid #CBD5E1;
+  background-color: #F8FAFC;
+  color: var(--ink-primary);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.v5-tok-btn:hover {
+  border-color: var(--cobalt);
+  background-color: #EFF6FF;
+}
+
+.v5-tok-btn.is-active {
+  background-color: var(--cobalt);
+  color: #FFFFFF;
+  border-color: var(--cobalt);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(23, 92, 211, 0.28);
+}
+
+.v5-tok-btn.is-hazard {
+  border-bottom: 2px solid #DC2626;
+}
+
+.v5-loom-vis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.v5-loom-svg-box {
+  background-color: #FFFFFF;
+  border: 1px solid var(--rule-hairline);
+  padding: 6px;
+}
+
+.v5-loom-svg-box svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.v5-loom-matrix-box {
+  background-color: #FFFFFF;
+  border: 1px solid var(--rule-hairline);
+  padding: 8px;
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.v5-aij-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.v5-aij-table th,
+.v5-aij-table td {
+  border: 1px solid #E2E8F0;
+  padding: 3px 4px;
+  text-align: center;
+}
+
+.v5-aij-table th {
+  background-color: #F1F5F9;
+  color: #334155;
+  font-weight: 600;
+}
+
+.v5-blueprint-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
 @media (max-width: 1080px) {
+  .v5-dict-loom-split,
+  .v5-loom-vis-grid,
+  .v5-blueprint-grid-2,
   .cufflink3-deck-grid,
   .diff-cloner-grid,
   .wgit-split-grid,
@@ -2377,6 +2507,7 @@ body {
 }
 
 @media (max-width: 700px) {
+  .v5-dict-controls,
   .ledger-strip,
   .cartridge-grid,
   #wgit-club-cards,

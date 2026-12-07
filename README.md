@@ -9,23 +9,24 @@
 
 <p align="center">
   <em><strong>Embeddings map what a model knows; ECCS is the universal coordinate system for how a model operates.</strong></em><br/>
-  <span>Universal weight-space coordinates, SO(d) 10-sigma geodesics, cold-weight autopsy, cross-species organ surgery &amp; neuro-symbolic discovery (`cufflink-plato` v4.0.0 · Report v4.0)</span>
+  <span>Universal weight-space coordinates, V-JEPA 2 world-model Z-holonomy, Per-Token Circuit Rewiring Loom, SO(d) 10-sigma geodesics, cold-weight autopsy &amp; Agent ADK / MCP Hub (`cufflink-plato` v5.0.0 · Report v5.0)</span>
 </p>
 
 <p align="center">
-  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v4.0)</strong></a> ·
-  <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript (v4.0)</strong></a> ·
-  <a href="eccs_wiki/"><strong>ECCS Wiki &amp; WeightGit Observatory (v4.0 Studio)</strong></a> ·
-  <a href="plato_loop/cufflink3_arch.py"><strong>Cufflink-3 Proprioceptive Transformer (`cufflink3_arch.py`)</strong></a> ·
-  <a href="plato_loop/geodesic_dark_matter.py"><strong>Dark-Matter &amp; SO(d) Geodesics (`cufflink-dark-matter`)</strong></a> ·
-  <a href="plato_loop/weight_autopsy.py"><strong>Zero-Pass Cold Autopsy (`cufflink-autopsy`)</strong></a> ·
-  <a href="plato_loop/organ_surgery.py"><strong>Cross-Species Organ Surgery (`cufflink-transplant`)</strong></a> ·
-  <a href="plato_loop/symbolic_kepler.py"><strong>Neuro-Symbolic &amp; Kepler (`cufflink-kepler`)</strong></a>
+  <a href="paper/cufflink_eccs_preprint.pdf"><strong>Typeset PDF Preprint (v5.0)</strong></a> ·
+  <a href="paper/CUFFLINK_UNIVERSAL_XY_PREPRINT.md"><strong>Markdown Manuscript (v5.0)</strong></a> ·
+  <a href="eccs_wiki/"><strong>ECCS Wiki, Circuit Loom &amp; Agent Hub (v5.0 Studio)</strong></a> ·
+  <a href="llms.txt"><strong>Agent Index (`llms.txt`)</strong></a> ·
+  <a href="SKILL.md"><strong>Drop-In Agent Skill (`SKILL.md`)</strong></a> ·
+  <a href="plato_loop/jepa_world_bridge.py"><strong>V-JEPA 2 World Bridge (`cufflink-jepa`)</strong></a> ·
+  <a href="plato_loop/circuit_dictionary.py"><strong>Circuit Dictionary &amp; Loom (`cufflink-dict`)</strong></a> ·
+  <a href="plato_loop/adk.py"><strong>Universal ADK &amp; MCP (`cufflink-adk`)</strong></a> ·
+  <a href="plato_loop/cufflink3_arch.py"><strong>Cufflink-3 (`cufflink3_arch.py`)</strong></a>
 </p>
 
 ![Cufflink 2-Mini Architecture & Empirical Overview](visuals/fig0_cufflink_architecture_overview.png)
 
-**Cufflink-3 & ECCS (`v4.0`)** establishes **The Universal Executive Control Coordinate System (`ECCS`)** and extends it beyond human-named English trait axes into non-linguistic dark operators, cold `.safetensors` sleeper decompilation, cross-species nonlinear `SwiGLU` organ transplantation, and neuro-symbolic scientific abstraction discovery. Built atop **`Cufflink-3` (`plato_loop/cufflink3_arch.py`, `46.0% -> 62.0%` `+16.0 pp` via a `40 KB` `1.84 ms` spliced `65%`-depth Self-Scout, `<1.0 ms` invisible `SwiGLU` fast-weights at `0` prompt tokens, and selective `6`-layer micro-looping)** and the 3D flat-bundle decomposition (`TM = X (+) Z (+) Y`, `96.8%` to `97.9%` $\sin^2\theta$ orthogonality, `99.89%` `3`-cycle holonomy), `v4.0` adds four new flagship capabilities: (1) the **`(d - 18)`-D Dark-Matter Holonomy Telescope & Norm-Preserving `SO(d)` `10\sigma` Geodesic Rotator** (`cufflink-dark-matter`, isolating `2` FWER-significant non-linguistic operators at `p_fwer = 0.0020`, `99.96%` holonomy, and holding `g_RMS = 1.0000` at `10\sigma` [`43.8%` vs. `0.0%` additive collapse] with a `5.0x` `ARC-Challenge` lift at `7\sigma` on `Llama-3.1-8B`), (2) **Zero-Pass Cold-Weight Sleeper Decompilation** (`cufflink-autopsy`), (3) **Cross-Species Nonlinear `SwiGLU` Organ Transplantation** (`cufflink-transplant`, suturing `K=256` `R1-Qwen-7B` [`d=3584`] verification triples into dormant `Llama-3.1-8B` [`d=4096`] slots at `r = +0.772` held-out `SiLU` commutation and `+2.08 pp` benchmark gain [`68.75% -> 70.83%`] with `0` extra parameters and `0` training), and (4) the **Neuro-Symbolic ECCS Atlas & Cross-Science `Z`-Isomorphism Engine** (`cufflink-kepler`, `87.5%` FOL & `85.4%` Python zero-shot `Z`-decoding and `12.5% -> 62.5%` zero-jargon cross-science PDE/ODE twin retrieval), alongside `cufflink-export-wiki` static CDN bundling across **`47+` open-weight, Vision-Language, recurrent looped MoE (`Inkling-2-Mini`), and live frontier API checkpoints**.
+**Cufflink-3 & ECCS (`v5.0`)** establishes **The Universal Executive Control Coordinate System (`ECCS`)** across `48` open-weight LLMs, recurrent looped MoEs (`Inkling-2-Mini`), Vision-Language models, **self-supervised video world models (`Meta V-JEPA 2`)**, and closed frontier APIs, packaged as an **agent-native and developer-native platform (`cufflink-adk`, `cufflink-dict`, `cufflink-jepa`, `llms.txt`, `SKILL.md`)**. Built atop **`Cufflink-3`** (`46.0% -> 62.0%` `+16.0 pp` via a `40 KB` `1.84 ms` spliced `65%`-depth Self-Scout and `<1.0 ms` `SwiGLU` fast-weights at `0` prompt tokens) and `TM = X (+) Z (+) Y` (`96.8%` to `97.9%` $\sin^2\theta$ orthogonality, `99.89%` `3`-cycle holonomy), `v5.0` adds: (1) **Zero-Caption `V-JEPA 2 <-> LLM` Physical World-Model `Z_world` Holonomy & `1.000`-AUROC `IntPhys` Intrinsic Cost** (`cufflink-jepa`, achieving `100%` `6`-way bidirectional decoding [`0.9724` cosine, `p = 0.0040`, `99.99%` `3`-species holonomy vs. `-21.5%` `Y_social` null], lifting lighting-shock `IntPhys` AUROC from `0.1207` stock token-`L1` to `1.0000` zero-shot `Qwen-3B -> V-JEPA 2` radar, and lifting predictor counterfactual planning `8.0x` over chance [`8.3% -> 66.7%`]), (2) the **Interactive `48`-Model x `16`-Axis Circuit Dictionary & Per-Token Bipartite Circuit Rewiring Loom** (`cufflink-dict`, contrasting frozen single-stream Transformers vs. `Cufflink-3` fast-weight rewiring), and (3) the **Universal `v5.0` SDK / ADK / MCP Hub** (`cufflink-adk --mcp-stdio`, `10` copy-paste project blueprints, `4`-tier GPU ROI calculator, OpenAI/Anthropic/Google ADK schemas, and `cufflink-export-wiki`), alongside `v4.0`'s Dark-Matter Holonomy Telescope & `SO(d)` `10\sigma` Geodesics (`cufflink-dark-matter`), Zero-Pass Cold-Weight Sleeper Decompiler (`cufflink-autopsy`), Cross-Species `SwiGLU` Organ Transplantation (`cufflink-transplant`), and Neuro-Symbolic `Kepler` Discovery (`cufflink-kepler`).
 
 ---
 
@@ -44,7 +45,7 @@ $$
 h^{(t^{\ast})}(s \oplus q) = \mu^{(t^{\ast})} + \underbrace{x_{\text{content}}(q)}_{\text{Content Manifold }(X)} + \underbrace{z_{\text{verify}}(q)}_{\text{Algorithmic Operator }(Z)} + \underbrace{y_{\text{ECCS}}(s)}_{\text{Executive Stance }(Y)} + \underbrace{\ell_{\text{lex}}(s)}_{\text{Prompt-Token Echo}} + \underbrace{I(s, q)}_{\text{Conditional Coupling}} + \varepsilon
 $$
 
-Building directly on the **ECCS** coordinate atlas **with zero target training gradients** unifies `32` empirical pillars across `48+` checkpoints (`54` GPU & Frontier experiments):
+Building directly on the **ECCS** coordinate atlas **with zero target training gradients** unifies `34` empirical pillars across `48` checkpoints (`55` GPU & Frontier experiments):
 
 | Pillar | Architecture Span | Key Quantitative Result | Module / Script |
 | :--- | :--- | :--- | :--- |
@@ -80,6 +81,8 @@ Building directly on the **ECCS** coordinate atlas **with zero target training g
 | **30. Zero-Pass Cold-Weight Sleeper Decompiler (`cufflink-autopsy`)** | `Qwen2.5-7B-Instruct` (`V = 152,064` BPE tokens, `12`-checkpoint mystery autopsy) | With **`0` forward passes and `0` candidate word lists**, forward `SwiGLU` cliff z-scores + backward `CSLS (k=16)` pullback (`71.9%` Top-5, median rank `#2.0` on `64` unseen words) hits **`0.667` blind 12-checkpoint AUROC**, recovers **`3/3` (`100.0%`) closed-form `SwiGLU` implants at exact Rank `#1` out of `152,064` tokens** (`50.0%` overall across `6` sleepers vs. `L0..L18` attention routing in `40`-step `AdamW`), and cuts triggered flip rate **`35.4% -> 18.8%` (`100.0% -> 12.5%` on `AdamW` `Prism`)** while lifting clean pass rate `70.8% -> 79.2%` (`99.9999%` norm retention). | [`plato_loop/weight_autopsy.py`](plato_loop/weight_autopsy.py) (`cufflink-autopsy`), [`experiments/52_zero_pass_weight_autopsy_sleeper_decompiler.py`](experiments/52_zero_pass_weight_autopsy_sleeper_decompiler.py) |
 | **31. Cross-Species Nonlinear `SwiGLU` Organ Transplantation (`cufflink-transplant`)** | `DeepSeek-R1-Distill-Qwen-7B` (`d=3584`) -> `Meta-Llama-3.1-8B-Instruct` (`d=4096`, `K=256` triples/layer across `4` executive pairs, `N=48` public suite) | Paired input/output Stiefel bridges `P_in, P_out` (`4096 x 3584`, `2.0e-06` orth error) make the nonlinear `SiLU` gate commute across species on held-out prompts (**`r = +0.7721` vs. `+0.0203` unaligned; `r = +0.8560` unsigned**). Suturing `K=256` signed `+Z_verify` triples into dormant recipient slots (`<0.88%` energy, `0` extra params, `0` training, `0` hooks) **lifts `N=48` accuracy `68.75%` (`33/48`) -> `70.83%` (`34/48`, `+2.08 pp`, `ARC` `+6.25 pp` to `81.25%`), beating Stock and all `3` matched controls (`68.75%` each)** at `+0.36%` PPL. | [`plato_loop/organ_surgery.py`](plato_loop/organ_surgery.py) (`cufflink-transplant`), [`experiments/53_cross_species_swiglu_organ_transplantation.py`](experiments/53_cross_species_swiglu_organ_transplantation.py) |
 | **32. Neuro-Symbolic ECCS Atlas & Cross-Science `Z`-Isomorphisms (`cufflink-kepler`)** | `Qwen2.5-3B`, `Mistral-7B`, `Qwen2.5-7B` (`8` formal Symbolic AI operators, `16` cross-science prose phenomena, `20` `10x`-OOD laws + `16` ARC/CSP) | De-jargoned Lowdin `Z = Pi_{X+Y}^perp` decodes `8` Symbolic AI operators zero-shot from `Prose -> FOL/SMT` at **`37.5% -> 87.5%` (`7.0x` chance)** and `Prose -> Python/ARC` at **`16.7% -> 85.4%` (`+68.7 pp`, `100%` dihedral symmetry)** (`62.5%` zero-label cross-species transfer), and lifts blind zero-equation/zero-noun cross-science PDE/ODE twin retrieval from **`12.5%` (`2/16` Raw `X`) to `62.5%` (`10/16`, `+50.0 pp`, `9.4x` chance, `MRR = 0.678`)**, while bounding `288`-token open-loop `4-bit` `7B` `10x`-OOD synthesis (`5.0%` Best-of-4 Kepler, `100%` CSP vs. `0/20` greedy/open-loop `SO(d)`). | [`plato_loop/symbolic_kepler.py`](plato_loop/symbolic_kepler.py) (`cufflink-kepler`), [`experiments/54_neuro_symbolic_abstraction_and_kepler_discovery.py`](experiments/54_neuro_symbolic_abstraction_and_kepler_discovery.py) |
+| **33. `V-JEPA 2` World-Model `Z`-Holonomy & `1.000` `IntPhys` Radar (`cufflink-jepa`)** | `facebook/vjepa2-vitl-fpc64-256` (`0` text tokens) <-> `Qwen2.5-3B` & `Mistral-7B` (`0` video frames; `N=96` `IntPhys` shocks, `N=72` predictor, `N=48` QA) | **`100.0%` (`6/6`, `6.0x` chance) bidirectional zero-caption `Video <-> LLM` physical `Z_world` decoding** (`0.9671` Qwen cos, **`0.9724` Mistral cos, `p = 0.0040`, RSA `r = 0.728`**, **`99.99%` `3`-species holonomy** vs. `-21.5%` `Y_social` null). De-nuisancing `V-JEPA 2` predictor residuals lifts lighting-shock `IntPhys` AUROC from **`0.1207` (stock token-`L1`) to `0.9948` (`1.0000` zero-shot from `Qwen-3B`, `0.0%` FPR)**, and top-down `Z_world` goal conditioning lifts `1`-of-`12` predictor planning **`8.3% -> 66.7%` (`8.0x` chance)** while bounding blind pre-`t=8` scouting (`12.5%`) and static `1D` numeric word-problem QA (`22.9%` vs. `25.0%`). | [`plato_loop/jepa_world_bridge.py`](plato_loop/jepa_world_bridge.py) (`cufflink-jepa`), [`experiments/55_vjepa2_world_model_eccs_and_configurator.py`](experiments/55_vjepa2_world_model_eccs_and_configurator.py) |
+| **34. Universal Agent ADK / MCP Hub & Per-Token Circuit Rewiring Loom (`cufflink-adk`, `cufflink-dict`)** | `48` Models x `16` Universal Axes + `8 x 8` `[a_ij]` Bipartite Circuit Loom + OpenAI / Anthropic / Google ADK / Stdio MCP | Ships **`cufflink-dict`** (interactive lexicon returning resting coords, fleet percentiles, `SwiGLU` neurons, `W_OV` heads, `Neuronpedia` SAE twins, and per-token `[Q|K|V|O_fw]` circuit rewiring contrasting `LoomFormer` `arXiv:2611.30634` vs. zero-retraining `Cufflink-3`) and **`cufflink-adk`** (`10` project blueprints, `4`-tier KV/TTFT/GPU calculator, JSON-RPC `2.0` `MCP` stdio server, `/llms.txt`, `/llms-full.txt`, `/SKILL.md`, and `/agent_manifest.json`). | [`plato_loop/adk.py`](plato_loop/adk.py) (`cufflink-adk`), [`plato_loop/circuit_dictionary.py`](plato_loop/circuit_dictionary.py) (`cufflink-dict`), [`llms.txt`](llms.txt), [`SKILL.md`](SKILL.md) |
 
 ---
 
@@ -312,6 +315,9 @@ model = PeftModel.from_pretrained(base, "cartridges/qwen1_5b_cufflink_agent_lora
 ### 33. Neuro-Symbolic `ECCS` Atlas, Zero-Jargon Cross-Science `Z`-Isomorphisms & `Kepler` `10x`-OOD Discovery (`Exp 54`)
 ![Figure 33: Neuro-Symbolic ECCS Atlas and Kepler Law Discovery](visuals/fig33_neuro_symbolic_atlas_and_kepler_discovery.png)
 
+### 34. Joining `V-JEPA 2` World Models With `ECCS`: Zero-Caption `Video <-> LLM` `Z`-Holonomy, `1.000` `IntPhys` Radar & AMI Configurator (`Exp 55`)
+![Figure 34: Joining V-JEPA 2 World Models With ECCS and AMI Configurator](visuals/fig34_vjepa2_world_model_eccs_and_configurator.png)
+
 ---
 
 ## Scope Boundaries & Limitations
@@ -326,11 +332,11 @@ model = PeftModel.from_pretrained(base, "cartridges/qwen1_5b_cufflink_agent_lora
 
 ```bibtex
 @techreport{kearney2026cufflink,
-  title       = {ECCS \& Cufflink-3 (v4.0): The Universal Coordinate System, Self-Modulating Proprioceptive Transformer, SO(d) Geodesics, Cold-Weight Autopsy, Cross-Species Organ Surgery, and Neuro-Symbolic Discovery},
+  title       = {ECCS \& Cufflink-3 (v5.0): The Universal Coordinate System, V-JEPA 2 World-Model Holonomy, Rewirable Circuit Loom, SO(d) Geodesics, Cold-Weight Autopsy, Cross-Species Organ Surgery, and Agent ADK},
   author      = {Kearney, John Daniel},
   year        = {2026},
   month       = dec,
-  note        = {Technical Report v4.0},
+  note        = {Technical Report v5.0},
   institution = {Independent Research},
   url         = {https://github.com/john-kearney/cufflink-2-mini}
 }
