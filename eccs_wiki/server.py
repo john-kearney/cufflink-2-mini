@@ -53,7 +53,16 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             except Exception as exc:
                 self._send_json({"error": f"WeightGit state failed: {exc}"}, status=500)
             return
-        if clean_path in ("/llms.txt", "/llms-full.txt", "/SKILL.md", "/agent_manifest.json"):
+        if clean_path in (
+            "/llms.txt",
+            "/llms-full.txt",
+            "/SKILL.md",
+            "/agent_manifest.json",
+            "/verify_eccs.py",
+            "/audit_manifest.json",
+            "/prior_work_matrix.json",
+            "/conjectures.json",
+        ):
             fname = clean_path.lstrip("/")
             cand = STATIC_DIR / fname
             if not cand.exists():
@@ -77,6 +86,9 @@ class ECCSWikiHandler(SimpleHTTPRequestHandler):
             return
         if clean_path.startswith("/results/"):
             self._serve_repo_asset(ROOT / "experiments" / "results", clean_path[len("/results/") :])
+            return
+        if clean_path.startswith("/experiments/results/"):
+            self._serve_repo_asset(ROOT / "experiments" / "results", clean_path[len("/experiments/results/") :])
             return
         if clean_path.startswith("/paper/"):
             self._serve_repo_asset(ROOT / "paper", clean_path[len("/paper/") :])

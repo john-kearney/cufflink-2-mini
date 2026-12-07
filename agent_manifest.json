@@ -11,7 +11,11 @@
     "llms_txt": "https://eccs-research.com/llms.txt",
     "llms_full_txt": "https://eccs-research.com/llms-full.txt",
     "skill_md": "https://eccs-research.com/SKILL.md",
-    "agent_manifest_json": "https://eccs-research.com/agent_manifest.json"
+    "agent_manifest_json": "https://eccs-research.com/agent_manifest.json",
+    "verify_eccs_py": "https://eccs-research.com/verify_eccs.py",
+    "audit_manifest_json": "https://eccs-research.com/audit_manifest.json",
+    "prior_work_matrix_json": "https://eccs-research.com/prior_work_matrix.json",
+    "conjectures_json": "https://eccs-research.com/conjectures.json"
   },
   "model_tiers": {
     "1.5b_edge": {

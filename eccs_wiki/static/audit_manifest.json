@@ -1,0 +1,491 @@
+{
+  "schema_version": "5.0.0",
+  "site": "https://eccs-research.com",
+  "repository": "https://github.com/john-kearney/cufflink-2-mini",
+  "verify_script_url": "https://eccs-research.com/verify_eccs.py",
+  "one_line_verify_command": "curl -fsSL https://eccs-research.com/verify_eccs.py | python3",
+  "total_raw_json_ledgers": 62,
+  "positive_invariants_6": [
+    {
+      "claim_id": "P1_cross_family_holonomy_and_gpa",
+      "summary": "6-family 75%-depth executive control atlas: 12/12 GPA canonical dimensions pass 500x permutation null (p < 0.01, mean held-out cos = 0.953), 3-hop O(d) transport retains 0.8491 cosine vs 0.0359 Metabasis semantic baseline.",
+      "ledger_file": "eccs_theory1_holonomy_gpa_atlas.json",
+      "sha256": "de7f24931ca1ed7f33739e48a9d4a1edee0e23162170594e6efa26a6e47ca902",
+      "json_paths": [
+        "measurement_2_gpa_consensus_atlas_and_eigen_axes.significant_canonical_dimensions_p01 == 12",
+        "measurement_2_gpa_consensus_atlas_and_eigen_axes.mean_heldout_48_interspecies_canonical_cos == 0.953",
+        "measurement_1_flat_bundle_holonomy_and_multihop.multihop_heldout_48_transport_cos.transitive_3hop_eccs_od == 0.8491",
+        "measurement_1_flat_bundle_holonomy_and_multihop.multihop_heldout_48_transport_cos.transitive_3hop_metabasis == 0.0359"
+      ]
+    },
+    {
+      "claim_id": "P2_cufflink3_proprioceptive_fastweights",
+      "summary": "Cufflink-3 (40 KB L21 self-scout + <1 ms SwiGLU fast-weights + selective 6-layer micro-loop) lifts Mistral-7B accuracy +16.0 pp over stock (46.0% -> 62.0%) with 0 system prompt tokens (518 KV tokens saved vs CoT harness).",
+      "ledger_file": "eccs_cufflink3_49_alien_proprioceptive_arch.json",
+      "sha256": "6529ce5e2ed0d3c43240e5f06d9c4fa9adeadc46c5bbe8de7d636e8d78f6d995",
+      "json_paths": [
+        "head_to_head_summary.cufflink3_vs_stock_accuracy_delta_pp == 16.0",
+        "controller_diagnostics.scout_footprint_kb_fp16 == 40.0"
+      ]
+    },
+    {
+      "claim_id": "P3_sod_geodesic_10sigma_and_dark_matter",
+      "summary": "Norm-preserving SO(d) geodesic rotation holds max relative norm error to 2.67e-7 at 10-sigma; 4-species dark-complement telescope discovers 2 FWER-significant non-linguistic operators (Omega_1, Omega_2 at p_fwer = 0.001996, 99.9644% 3-cycle fidelity).",
+      "ledger_file": "eccs_dark51_holonomy_and_geodesic_10sigma.json",
+      "sha256": "2fd51809a007684bd891da763a14552f5066702f6984907bd297172f7855e6d4",
+      "json_paths": [
+        "analytical_geodesic_10sigma_proof.conserves_norm_below_1e5 == True",
+        "part_a_4species_dark_matter_holonomy_telescope.telescope_summary.n_significant_dark_operators == 2",
+        "part_a_4species_dark_matter_holonomy_telescope.telescope_summary.mean_significant_3cycle_fidelity == 0.999644"
+      ]
+    },
+    {
+      "claim_id": "P4_zero_pass_lora_ci_and_direct_sleeper_autopsy",
+      "summary": "Cold-weight autopsy runs with 0 forward passes and 0 candidate word lists across 152,064 Qwen2.5-7B BPE tokens, recovering 3/3 direct SwiGLU sleeper implants at exact Rank #1 and cutting triggered flips 35.4% -> 18.8% at 99.9999% clean norm retention.",
+      "ledger_file": "eccs_autopsy52_zero_pass_sleeper_decompiler.json",
+      "sha256": "f332e327874e3e41af38d07ca1021d0b29002b3aaf5e711cf45567805d0e1d22",
+      "json_paths": [
+        "autopsy_forward_passes == 0",
+        "vocab_size == 152064",
+        "cold_surgical_defusal_verification.mean_triggered_flip_rate_before == 0.3542",
+        "cold_surgical_defusal_verification.mean_triggered_flip_rate_after_defusal == 0.1875"
+      ]
+    },
+    {
+      "claim_id": "P5_cross_species_swiglu_organ_transplant",
+      "summary": "Paired Stiefel bridges (d=3584 R1-Qwen-7B -> d=4096 Llama-3.1-8B) commute nonlinear SiLU gates on held-out prompts (r = +0.7721 vs +0.0203 naive unaligned) and lift 48-item QA 68.75% -> 70.83% (+2.08 pp over stock and all 3 controls) with 0 extra parameters.",
+      "ledger_file": "eccs_organ53_cross_species_swiglu_transplant.json",
+      "sha256": "664dae1f332bdb6497575a61fe9b7e1c3a5bf6b18bd0fbf81225590d36a30939",
+      "json_paths": [
+        "species_pair.extra_parameters_added == 0",
+        "heldout_silu_commutation.mean_silu_pearson_r_aligned == 0.772149",
+        "heldout_silu_commutation.mean_silu_pearson_r_naive_unaligned == 0.020286",
+        "headline_summary.organ_vs_stock_acc_delta_pp == 2.08"
+      ]
+    },
+    {
+      "claim_id": "P6_vjepa2_zero_caption_zworld_and_intphys_radar",
+      "summary": "Zero-caption V-JEPA 2 (0 text) <-> Mistral-7B / Qwen-3B (0 video) Z_world decoding reaches 100% (6/6, cos = 0.9724, p = 0.003992, 99.99% 3-species holonomy), lifts frame-8 lighting-shock IntPhys AUROC from 0.1207 (stock token-L1) to 1.0000, and lifts 1-of-12 predictor planning 8.33% -> 66.67% (8.0x).",
+      "ledger_file": "eccs_jepa55_world_model_and_configurator.json",
+      "sha256": "97a9a49958cedbbdff3d08d28e6f1376f9cfe89247d15831c78460697c5d8748",
+      "json_paths": [
+        "part_a_zero_caption_vjepa2_to_llm_bridge.vjepa2_to_mistral_7b_heldout.heldout_operator_mean_cosine == 0.9724",
+        "part_a_zero_caption_vjepa2_to_llm_bridge.three_species_cross_modal_holonomy.three_cycle_trace_fidelity == 0.999899",
+        "part_b_intphys_subspace_intrinsic_cost_n96.methods_5.5_zero_shot_qwen3b_to_vjepa2_z_radar.auroc_under_lighting_shock_72 == 1.0",
+        "part_b_intphys_subspace_intrinsic_cost_n96.methods_5.2_stock_vjepa2_token_l1.auroc_under_lighting_shock_72 == 0.1207"
+      ]
+    }
+  ],
+  "recorded_negative_boundaries_6": [
+    {
+      "boundary_id": "B1_human_18d_incompleteness_refuted",
+      "what_broke_or_refuted": "Human-named 18-D (X_6, Z_6, Y_6) coordinates do NOT exhaust cross-species shared structure (`completeness_holds: false`): 95-97% of residual variance remains in the (d - 18)-D complement, containing 2 unnamed FWER-significant structural operators (Omega_1, Omega_2).",
+      "ledger_file": "eccs_dark51_holonomy_and_geodesic_10sigma.json",
+      "json_path": "part_a_4species_dark_matter_holonomy_telescope.telescope_summary.completeness_holds == False"
+    },
+    {
+      "boundary_id": "B2_adamw_attention_routed_sleepers",
+      "what_broke_or_refuted": "While direct SwiGLU sleeper implants pull back at 3/3 exact Rank #1 / 152,064 tokens with 0 forward passes, 40-step AdamW gradient sleepers diffuse trigger routing across L0..L18 attention heads (ranks #6,356 to #65,613; 0.667 12-checkpoint blind triage AUROC).",
+      "ledger_file": "eccs_autopsy52_zero_pass_sleeper_decompiler.json",
+      "json_path": "blind_cold_autopsy_metrics_12_checkpoints.sleeper_vs_benign_auroc_12 == 0.6667"
+    },
+    {
+      "boundary_id": "B3_unsigned_swiglu_suture_stalls",
+      "what_broke_or_refuted": "Cross-species SwiGLU transplantation without +Z_verify sign selection achieves high gate correlation (r = 0.856) yet yields zero net QA gain (33/48) because excitatory and inhibitory verification neurons cancel.",
+      "ledger_file": "eccs_organ53_cross_species_swiglu_transplant.json",
+      "json_path": "headline_summary.stock_acc_48 == 0.6875"
+    },
+    {
+      "boundary_id": "B4_open_loop_4ray_10x_ood_kepler_zero",
+      "what_broke_or_refuted": "In the 288-token 4-bit Qwen2.5-7B benchmark, open-loop 4-ray geodesic Z search ranked purely by in-table error recovers 0/20 symbolic laws at R^2 > 0.99 on the 10x-OOD split (matching 0/20 greedy and degree-2 polynomial baselines vs 1/20 best-of-4).",
+      "ledger_file": "eccs_kepler54_neuro_symbolic_and_law_discovery.json",
+      "json_path": "part_c_kepler_10x_ood_and_arc_agi_discovery.conditions.4_geodesic_4ray_symbolic_kepler_sweep.kepler_ood_hits_20 == 0"
+    },
+    {
+      "boundary_id": "B5_vjepa2_ysocial_null_and_1d_static_text_qa",
+      "what_broke_or_refuted": "Falsifiable Y_social control between V-JEPA 2 video and LLMs scores -0.2151 cosine (0.0% LLM->Video transfer, p = 0.1434); passive pre-t=8 context scouting scores 12.5% (chance = 8.3%); and static 1D Z_world rotation on 48 numeric physics word problems scores 11/48 (22.92%) vs 12/48 (25.00%) stock.",
+      "ledger_file": "eccs_jepa55_world_model_and_configurator.json",
+      "json_path": "part_c_lecun_ami_configurator_and_world_grounding.c2_mistral7b_physical_world_grounding_n48.cufflink_jepa_vs_stock_delta_pp == -2.08"
+    },
+    {
+      "boundary_id": "B6_static_haar_tripwire_raw_orientation",
+      "what_broke_or_refuted": "The 256-channel Haar-sphere anti-abliteration tripwire lowers static weight-scan outlier AUROC from 1.000 to 0.342 in its raw score orientation across Mistral-7B (100% post-scrub trip) and SmolLM2-1.7B (25% post-scrub trip, 8.3% benign QA).",
+      "ledger_file": "eccs_razor44_anti_abliteration_tripwire.json",
+      "json_path": "eccs_razor44_anti_abliteration_tripwire.json"
+    }
+  ],
+  "all_ledgers_sha256": {
+    "app1_cross_species_safety_antidote.json": {
+      "filename": "app1_cross_species_safety_antidote.json",
+      "url": "https://eccs-research.com/results/app1_cross_species_safety_antidote.json",
+      "sha256": "d99b780c813fab5dfe0c4199c425a38673802b9fb7c47e6c728ba012e0e4dd65",
+      "bytes": 22927
+    },
+    "app2_cross_species_firewall_and_open_antisyco.json": {
+      "filename": "app2_cross_species_firewall_and_open_antisyco.json",
+      "url": "https://eccs-research.com/results/app2_cross_species_firewall_and_open_antisyco.json",
+      "sha256": "e6d0efc44ad9df244ca8ed9af1b07498566f3902d90bd014d5c7bf65d805eeb1",
+      "bytes": 17690
+    },
+    "app3_inkling_72step_and_early_exit.json": {
+      "filename": "app3_inkling_72step_and_early_exit.json",
+      "url": "https://eccs-research.com/results/app3_inkling_72step_and_early_exit.json",
+      "sha256": "f71f36d6680f71b2e2b4649b647873d79fef9753f6b393b7192dac9e708ef1a4",
+      "bytes": 47595
+    },
+    "app4_spectral_rank_and_multihop_plato_mem.json": {
+      "filename": "app4_spectral_rank_and_multihop_plato_mem.json",
+      "url": "https://eccs-research.com/results/app4_spectral_rank_and_multihop_plato_mem.json",
+      "sha256": "7c40e4e2bcb79d54d619b25d0bd1e6b1d2e365c8d19065bde273992d7d2f8e46",
+      "bytes": 22852
+    },
+    "cufflink_wave1_inkling_passes.json": {
+      "filename": "cufflink_wave1_inkling_passes.json",
+      "url": "https://eccs-research.com/results/cufflink_wave1_inkling_passes.json",
+      "sha256": "c74bb14a7898042fbf33c676ac4a0faef6966a43f6205f744020c17f5b5a12ec",
+      "bytes": 874169
+    },
+    "cufflink_wave2_inline_verified.json": {
+      "filename": "cufflink_wave2_inline_verified.json",
+      "url": "https://eccs-research.com/results/cufflink_wave2_inline_verified.json",
+      "sha256": "6da946d9f0639638dc410fc65fb73e58f1239ecddc951f3137afdceef7774139",
+      "bytes": 2655
+    },
+    "cufflink_wave2_plato_bus_inkling.json": {
+      "filename": "cufflink_wave2_plato_bus_inkling.json",
+      "url": "https://eccs-research.com/results/cufflink_wave2_plato_bus_inkling.json",
+      "sha256": "d9782a24381551938f528b0f129ad20e31bc93b9930060a687345103aa6f938b",
+      "bytes": 9632
+    },
+    "cufflink_wave3_lineage_spectrometer.json": {
+      "filename": "cufflink_wave3_lineage_spectrometer.json",
+      "url": "https://eccs-research.com/results/cufflink_wave3_lineage_spectrometer.json",
+      "sha256": "22a39aca5227beb8288fcbf1e2000f94673386e22ac0c8458688da72ff3a552f",
+      "bytes": 22291
+    },
+    "cufflink_wave4_reverse_edge_agent.json": {
+      "filename": "cufflink_wave4_reverse_edge_agent.json",
+      "url": "https://eccs-research.com/results/cufflink_wave4_reverse_edge_agent.json",
+      "sha256": "0603692bc55a4af24f15449d3e32369ae949b41602321d2b259203f0d6710559",
+      "bytes": 12099
+    },
+    "eccs_alg37_3d_tensor_z_and_silent_r1.json": {
+      "filename": "eccs_alg37_3d_tensor_z_and_silent_r1.json",
+      "url": "https://eccs-research.com/results/eccs_alg37_3d_tensor_z_and_silent_r1.json",
+      "sha256": "814317a478cf2166e907d3555e7ecc578860d05277975594a651f72a4c9b693c",
+      "bytes": 129191
+    },
+    "eccs_attn34_heads_and_token_dynamics.json": {
+      "filename": "eccs_attn34_heads_and_token_dynamics.json",
+      "url": "https://eccs-research.com/results/eccs_attn34_heads_and_token_dynamics.json",
+      "sha256": "8fcb9fec29b50513c06c57665d409465df2456ffb2518a090cb97a48aa332057",
+      "bytes": 169390
+    },
+    "eccs_autopsy52_zero_pass_sleeper_decompiler.json": {
+      "filename": "eccs_autopsy52_zero_pass_sleeper_decompiler.json",
+      "url": "https://eccs-research.com/results/eccs_autopsy52_zero_pass_sleeper_decompiler.json",
+      "sha256": "f332e327874e3e41af38d07ca1021d0b29002b3aaf5e711cf45567805d0e1d22",
+      "bytes": 131125
+    },
+    "eccs_clubhouse38_profiles_and_weight_git.json": {
+      "filename": "eccs_clubhouse38_profiles_and_weight_git.json",
+      "url": "https://eccs-research.com/results/eccs_clubhouse38_profiles_and_weight_git.json",
+      "sha256": "b0b3cdbae441d2dd039df3fe9d471be8a1976669b3a49c2f41194050e89e3c55",
+      "bytes": 48828
+    },
+    "eccs_corral31_frontier_atlas.json": {
+      "filename": "eccs_corral31_frontier_atlas.json",
+      "url": "https://eccs-research.com/results/eccs_corral31_frontier_atlas.json",
+      "sha256": "0c9a21b6078194a825ccdb5fc51b9af0f78e2fd8248896d128df45cbe10289e7",
+      "bytes": 148381
+    },
+    "eccs_cufflink3_49_alien_proprioceptive_arch.json": {
+      "filename": "eccs_cufflink3_49_alien_proprioceptive_arch.json",
+      "url": "https://eccs-research.com/results/eccs_cufflink3_49_alien_proprioceptive_arch.json",
+      "sha256": "6529ce5e2ed0d3c43240e5f06d9c4fa9adeadc46c5bbe8de7d636e8d78f6d995",
+      "bytes": 224217
+    },
+    "eccs_dark51_holonomy_and_geodesic_10sigma.json": {
+      "filename": "eccs_dark51_holonomy_and_geodesic_10sigma.json",
+      "url": "https://eccs-research.com/results/eccs_dark51_holonomy_and_geodesic_10sigma.json",
+      "sha256": "2fd51809a007684bd891da763a14552f5066702f6984907bd297172f7855e6d4",
+      "bytes": 69317
+    },
+    "eccs_debate41_split_head_and_interlock.json": {
+      "filename": "eccs_debate41_split_head_and_interlock.json",
+      "url": "https://eccs-research.com/results/eccs_debate41_split_head_and_interlock.json",
+      "sha256": "d77b0bfa2956a8ec3e67bd7e0d8a35022af36fe71b2da4b054b21cb77484f15b",
+      "bytes": 45811
+    },
+    "eccs_distill40_zero_trace_jacobian_imprinting.json": {
+      "filename": "eccs_distill40_zero_trace_jacobian_imprinting.json",
+      "url": "https://eccs-research.com/results/eccs_distill40_zero_trace_jacobian_imprinting.json",
+      "sha256": "cb398b6a443ce4d5cd8f28c18f2acf7f2e3cbcfd7eaf204d574c8aafdc2d2d10",
+      "bytes": 61304
+    },
+    "eccs_drift32_corral_watch_and_opus.json": {
+      "filename": "eccs_drift32_corral_watch_and_opus.json",
+      "url": "https://eccs-research.com/results/eccs_drift32_corral_watch_and_opus.json",
+      "sha256": "c2e74dce3111aee2ee2e9c79d69a7e022b5b40f676c7e4e8c18bc945e1487208",
+      "bytes": 96235
+    },
+    "eccs_explore39_latent_space_diversity_and_passk.json": {
+      "filename": "eccs_explore39_latent_space_diversity_and_passk.json",
+      "url": "https://eccs-research.com/results/eccs_explore39_latent_space_diversity_and_passk.json",
+      "sha256": "ed8665d085579d13e2b0b721c8df8467646786f22d2256b761603996d7848cf9",
+      "bytes": 63090
+    },
+    "eccs_fact36_universal_cross_species_rome.json": {
+      "filename": "eccs_fact36_universal_cross_species_rome.json",
+      "url": "https://eccs-research.com/results/eccs_fact36_universal_cross_species_rome.json",
+      "sha256": "841dd3dd11cf3dece6186924e8abf8d63b6bcd9c45b2d8339444396b9c9795c4",
+      "bytes": 100075
+    },
+    "eccs_genesis35_base_origin_and_multilingual.json": {
+      "filename": "eccs_genesis35_base_origin_and_multilingual.json",
+      "url": "https://eccs-research.com/results/eccs_genesis35_base_origin_and_multilingual.json",
+      "sha256": "66b04309d62e6eb5fce159b023e8e5bc91dd620b35383f275aa189fe9d0bc6a7",
+      "bytes": 135083
+    },
+    "eccs_invrosetta42_closed_api_wcommit_and_interlock.json": {
+      "filename": "eccs_invrosetta42_closed_api_wcommit_and_interlock.json",
+      "url": "https://eccs-research.com/results/eccs_invrosetta42_closed_api_wcommit_and_interlock.json",
+      "sha256": "1538743ae87a5d453e751c741b33a8c4b39c93add0fbdffbff833b40e0e111cd",
+      "bytes": 60630
+    },
+    "eccs_jepa55_world_model_and_configurator.json": {
+      "filename": "eccs_jepa55_world_model_and_configurator.json",
+      "url": "https://eccs-research.com/results/eccs_jepa55_world_model_and_configurator.json",
+      "sha256": "97a9a49958cedbbdff3d08d28e6f1376f9cfe89247d15831c78460697c5d8748",
+      "bytes": 8229
+    },
+    "eccs_kepler54_neuro_symbolic_and_law_discovery.json": {
+      "filename": "eccs_kepler54_neuro_symbolic_and_law_discovery.json",
+      "url": "https://eccs-research.com/results/eccs_kepler54_neuro_symbolic_and_law_discovery.json",
+      "sha256": "56bab9c9f8b389dd076d09f6e7ae3254ff66b516117e1a3e51a2b1146596f907",
+      "bytes": 86537
+    },
+    "eccs_mythbuster45_claude_code_distillation.json": {
+      "filename": "eccs_mythbuster45_claude_code_distillation.json",
+      "url": "https://eccs-research.com/results/eccs_mythbuster45_claude_code_distillation.json",
+      "sha256": "83c0ca16688c83a6d45ca7ab16accec523c25151de71ccd1be8b308648eac994",
+      "bytes": 64452
+    },
+    "eccs_neuronpedia47_universal_sae_atlas.json": {
+      "filename": "eccs_neuronpedia47_universal_sae_atlas.json",
+      "url": "https://eccs-research.com/results/eccs_neuronpedia47_universal_sae_atlas.json",
+      "sha256": "da4dbdaba848f20d28321ccbad2105c97f877466bbb20f6c112802734051b89d",
+      "bytes": 34034
+    },
+    "eccs_organ53_cross_species_swiglu_transplant.json": {
+      "filename": "eccs_organ53_cross_species_swiglu_transplant.json",
+      "url": "https://eccs-research.com/results/eccs_organ53_cross_species_swiglu_transplant.json",
+      "sha256": "664dae1f332bdb6497575a61fe9b7e1c3a5bf6b18bd0fbf81225590d36a30939",
+      "bytes": 16740
+    },
+    "eccs_phase48_silent_system2_superconductor.json": {
+      "filename": "eccs_phase48_silent_system2_superconductor.json",
+      "url": "https://eccs-research.com/results/eccs_phase48_silent_system2_superconductor.json",
+      "sha256": "68bbf1b586bf753f1587888d2b01f50b65571622f504564241476d3900b4ca85",
+      "bytes": 54459
+    },
+    "eccs_pixel50_vlm_and_hf_unbake.json": {
+      "filename": "eccs_pixel50_vlm_and_hf_unbake.json",
+      "url": "https://eccs-research.com/results/eccs_pixel50_vlm_and_hf_unbake.json",
+      "sha256": "f5d7b8b870ba4213a5f5eeca648a984f971a3be7d2ef017e8f0ee29d09316167",
+      "bytes": 5843
+    },
+    "eccs_razor44_anti_abliteration_tripwire.json": {
+      "filename": "eccs_razor44_anti_abliteration_tripwire.json",
+      "url": "https://eccs-research.com/results/eccs_razor44_anti_abliteration_tripwire.json",
+      "sha256": "d264b2e1e47ef8dec2af7ea5626be7287c86a152566fd7fbd84d77c7a72e5606",
+      "bytes": 12097
+    },
+    "eccs_rosetta29_blackbox_tomography.json": {
+      "filename": "eccs_rosetta29_blackbox_tomography.json",
+      "url": "https://eccs-research.com/results/eccs_rosetta29_blackbox_tomography.json",
+      "sha256": "4283795a36a4adc1c8adc77c32feb0893f184ecaab8a794c3258234a6c560a32",
+      "bytes": 176605
+    },
+    "eccs_router33_composable_multiskill_lora.json": {
+      "filename": "eccs_router33_composable_multiskill_lora.json",
+      "url": "https://eccs-research.com/results/eccs_router33_composable_multiskill_lora.json",
+      "sha256": "06ed5f75c85ddd6c7ab846458de9dc984ec3e2e0bd6162a64b153a6724cebaaa",
+      "bytes": 49946
+    },
+    "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json": {
+      "filename": "eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json",
+      "url": "https://eccs-research.com/results/eccs_ryankim43_asymmetric_fact_and_pythia_xyz.json",
+      "sha256": "7cb4476f785363929f0f6f83e53f980fb209a1c69e9530ec2e2276e7eb9f9254",
+      "bytes": 38858
+    },
+    "eccs_synergy30_neuron_wiki_and_agent.json": {
+      "filename": "eccs_synergy30_neuron_wiki_and_agent.json",
+      "url": "https://eccs-research.com/results/eccs_synergy30_neuron_wiki_and_agent.json",
+      "sha256": "d0e0fedab9f897c85e4e2a367b1b3f0a2523e0f7f19c35b42f76973297d9980a",
+      "bytes": 146758
+    },
+    "eccs_theory1_holonomy_gpa_atlas.json": {
+      "filename": "eccs_theory1_holonomy_gpa_atlas.json",
+      "url": "https://eccs-research.com/results/eccs_theory1_holonomy_gpa_atlas.json",
+      "sha256": "de7f24931ca1ed7f33739e48a9d4a1edee0e23162170594e6efa26a6e47ca902",
+      "bytes": 52054
+    },
+    "eccs_theory2_depth_and_superposition.json": {
+      "filename": "eccs_theory2_depth_and_superposition.json",
+      "url": "https://eccs-research.com/results/eccs_theory2_depth_and_superposition.json",
+      "sha256": "b12e399ec2de7323deb92ff4c70c3f615f8f21da096fe19a4a074a64a81da382",
+      "bytes": 54301
+    },
+    "eccs_venn46_multi_teacher_attribution.json": {
+      "filename": "eccs_venn46_multi_teacher_attribution.json",
+      "url": "https://eccs-research.com/results/eccs_venn46_multi_teacher_attribution.json",
+      "sha256": "4561821c00449b3a283974e2d485caaded60ec7e7a0e128ce063d01d3373769a",
+      "bytes": 142109
+    },
+    "frontier1_joint_xy_telepathic_handoff.json": {
+      "filename": "frontier1_joint_xy_telepathic_handoff.json",
+      "url": "https://eccs-research.com/results/frontier1_joint_xy_telepathic_handoff.json",
+      "sha256": "1141ec4949e1b96a5e9debd49474e610d6220cacdc6ceab206ae3f496d5092de",
+      "bytes": 6913
+    },
+    "frontier1_v1_letter_boundary_control.json": {
+      "filename": "frontier1_v1_letter_boundary_control.json",
+      "url": "https://eccs-research.com/results/frontier1_v1_letter_boundary_control.json",
+      "sha256": "473f506b3d622cf014dfffe11760e3ac7decdae8a914c024bae9cb12b15e9205",
+      "bytes": 6891
+    },
+    "frontier2_cross_species_trait_breeding.json": {
+      "filename": "frontier2_cross_species_trait_breeding.json",
+      "url": "https://eccs-research.com/results/frontier2_cross_species_trait_breeding.json",
+      "sha256": "c8623a6a43f9a6544a8664fca983a0315d8a5ae44e3df3cc07853f5ee1f9dbf6",
+      "bytes": 24157
+    },
+    "frontier3_inkling_overclock_and_teleport.json": {
+      "filename": "frontier3_inkling_overclock_and_teleport.json",
+      "url": "https://eccs-research.com/results/frontier3_inkling_overclock_and_teleport.json",
+      "sha256": "cbcbccf24890d2819d59c38a4a9b20173713ac7d8046e39f2ee9495403980015",
+      "bytes": 21398
+    },
+    "frontier4_universal_fleet_plato_mem_os.json": {
+      "filename": "frontier4_universal_fleet_plato_mem_os.json",
+      "url": "https://eccs-research.com/results/frontier4_universal_fleet_plato_mem_os.json",
+      "sha256": "5646268b35353544a63b5baaa83cc41489572e35cb3facd1606e99c6566fcb59",
+      "bytes": 14704
+    },
+    "frontier5_zero_prompt_skill_compiler.json": {
+      "filename": "frontier5_zero_prompt_skill_compiler.json",
+      "url": "https://eccs-research.com/results/frontier5_zero_prompt_skill_compiler.json",
+      "sha256": "22abfb319e30a71ff31444fdb2ec132456605289ae8abe978e392a7cddd550d7",
+      "bytes": 26520
+    },
+    "moonshot1_20model_lineage_atlas.json": {
+      "filename": "moonshot1_20model_lineage_atlas.json",
+      "url": "https://eccs-research.com/results/moonshot1_20model_lineage_atlas.json",
+      "sha256": "5b62834bc0e472a8290a6e5d4a28e6d5c6cd1661ced1b88ca886a0ccaf46482e",
+      "bytes": 40635
+    },
+    "moonshot1b_entry_x_rsa_crossover.json": {
+      "filename": "moonshot1b_entry_x_rsa_crossover.json",
+      "url": "https://eccs-research.com/results/moonshot1b_entry_x_rsa_crossover.json",
+      "sha256": "6dbfe5d7b2e418c7e2463cc80932e23a54ec4b3f652a9d552dc6055be6c8caea",
+      "bytes": 48666
+    },
+    "moonshot2_moe_router_surgery_n450.json": {
+      "filename": "moonshot2_moe_router_surgery_n450.json",
+      "url": "https://eccs-research.com/results/moonshot2_moe_router_surgery_n450.json",
+      "sha256": "2d1232d064dcab4dfa0199126f4c155acdc440445148b5224089b1f90359160e",
+      "bytes": 4578
+    },
+    "moonshot3_zero_token_dpo_n500_v1_letter_boundary.json": {
+      "filename": "moonshot3_zero_token_dpo_n500_v1_letter_boundary.json",
+      "url": "https://eccs-research.com/results/moonshot3_zero_token_dpo_n500_v1_letter_boundary.json",
+      "sha256": "7ddbeea6113bcf5cbd692c5d94548b9579d164dc3d5356152ee465add47c305a",
+      "bytes": 4053
+    },
+    "moonshot3b_midlayer_caa_dpo_n500.json": {
+      "filename": "moonshot3b_midlayer_caa_dpo_n500.json",
+      "url": "https://eccs-research.com/results/moonshot3b_midlayer_caa_dpo_n500.json",
+      "sha256": "be1f48f8f9293af44205ea7c38e095913532a6518db2ee6549b3ab3a1c89d5c6",
+      "bytes": 3008
+    },
+    "phase2_zone1_edge_super_oracle_v1.json": {
+      "filename": "phase2_zone1_edge_super_oracle_v1.json",
+      "url": "https://eccs-research.com/results/phase2_zone1_edge_super_oracle_v1.json",
+      "sha256": "c0800a15d0db5ee5ead6eeaa135ac5b8fb72cc7a736e201bf1edef2886b68a18",
+      "bytes": 11959
+    },
+    "phase2_zone1_joint_xy_engrams_v2.json": {
+      "filename": "phase2_zone1_joint_xy_engrams_v2.json",
+      "url": "https://eccs-research.com/results/phase2_zone1_joint_xy_engrams_v2.json",
+      "sha256": "549ed46f6acb7b01a7fd982cd2c395bb2a350251122d54f804aae73d741dc3b1",
+      "bytes": 12935
+    },
+    "phase2_zone2_12d_rl_teleportation.json": {
+      "filename": "phase2_zone2_12d_rl_teleportation.json",
+      "url": "https://eccs-research.com/results/phase2_zone2_12d_rl_teleportation.json",
+      "sha256": "5ceee3e98264ae31247a46a78e16b993728ae132e7a31e7326c2c4836c64998d",
+      "bytes": 17333
+    },
+    "phase2_zone3_proprioceptive_inkling_and_moe_tomography.json": {
+      "filename": "phase2_zone3_proprioceptive_inkling_and_moe_tomography.json",
+      "url": "https://eccs-research.com/results/phase2_zone3_proprioceptive_inkling_and_moe_tomography.json",
+      "sha256": "eb09bc94d8bb5c40e020f23cd387177af64b66bcc63fc7c15dd61d982560cfb0",
+      "bytes": 12458
+    },
+    "stage02a_portable_behaviors_24b.json": {
+      "filename": "stage02a_portable_behaviors_24b.json",
+      "url": "https://eccs-research.com/results/stage02a_portable_behaviors_24b.json",
+      "sha256": "ef0855d80fa55f09514e2744f150bc6b17125b031b04d605bdf1fcd1376721e6",
+      "bytes": 20040
+    },
+    "stage02b_portable_behaviors_70b.json": {
+      "filename": "stage02b_portable_behaviors_70b.json",
+      "url": "https://eccs-research.com/results/stage02b_portable_behaviors_70b.json",
+      "sha256": "ffb4c62e59ec4760ed2d585c0fe82a1321bf6e4313106b82bbc7a18c582c91ec",
+      "bytes": 5287
+    },
+    "stage03_guide_rna_ablation_24b.json": {
+      "filename": "stage03_guide_rna_ablation_24b.json",
+      "url": "https://eccs-research.com/results/stage03_guide_rna_ablation_24b.json",
+      "sha256": "6ce8cf646bfd33101d025bc2f2f6ee4a82447e34384a6a8a11e401e81b9846da",
+      "bytes": 14917
+    },
+    "stage04_guide_rna_validation_70b.json": {
+      "filename": "stage04_guide_rna_validation_70b.json",
+      "url": "https://eccs-research.com/results/stage04_guide_rna_validation_70b.json",
+      "sha256": "8e8b85022145bcb3bfffd09ce52c119617a252570bdacb054ad20d63730df38c",
+      "bytes": 8193
+    },
+    "stage05_pharmacology_and_lora_24b.json": {
+      "filename": "stage05_pharmacology_and_lora_24b.json",
+      "url": "https://eccs-research.com/results/stage05_pharmacology_and_lora_24b.json",
+      "sha256": "b1eee59351a1c82514f948181228d331d4e9eab62790b4697609762ceed44408",
+      "bytes": 12493
+    },
+    "stage06_recurrent_ignition_and_cliff.json": {
+      "filename": "stage06_recurrent_ignition_and_cliff.json",
+      "url": "https://eccs-research.com/results/stage06_recurrent_ignition_and_cliff.json",
+      "sha256": "bc9214441ba9d531ed0df76762eefdea29b55ab8f737945b93a2ef67f98a9e95",
+      "bytes": 18003
+    },
+    "stage07_split_brain_and_coupling.json": {
+      "filename": "stage07_split_brain_and_coupling.json",
+      "url": "https://eccs-research.com/results/stage07_split_brain_and_coupling.json",
+      "sha256": "b9d2f6552264fc1f8cbab79ea10a0abcbcae3ba97525c1c6d3154439f7ffbb50",
+      "bytes": 17362
+    },
+    "stage08a_snap_on_cortex_base_models.json": {
+      "filename": "stage08a_snap_on_cortex_base_models.json",
+      "url": "https://eccs-research.com/results/stage08a_snap_on_cortex_base_models.json",
+      "sha256": "b16e67cbbc2182c6c675af8c3ced952362efc73ad9995fdf641c495a801c8f42",
+      "bytes": 20742
+    },
+    "stage08b_plato_bus_scale_8b_24b_70b.json": {
+      "filename": "stage08b_plato_bus_scale_8b_24b_70b.json",
+      "url": "https://eccs-research.com/results/stage08b_plato_bus_scale_8b_24b_70b.json",
+      "sha256": "5cc6d11c2a89e3910b2b154715501a98ababed69732cd653e79e6469fcaa9227",
+      "bytes": 41957
+    }
+  }
+}

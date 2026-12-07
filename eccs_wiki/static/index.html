@@ -17,6 +17,29 @@
   <meta name="twitter:image" content="https://eccs-research.com/brand/og-social-card.png" />
   <link rel="icon" type="image/svg+xml" href="brand/favicon.svg" />
   <link rel="apple-touch-icon" href="brand/eccs-halftone-key.png" />
+  <link rel="alternate" type="text/markdown" href="https://eccs-research.com/llms.txt" title="ECCS v5.0 Agent &amp; LLM Discovery Index" />
+  <link rel="alternate" type="application/json" href="https://eccs-research.com/audit_manifest.json" title="ECCS v5.0 SHA-256 Cryptographic &amp; Negative Boundary Audit Manifest" />
+  <link rel="alternate" type="application/json" href="https://eccs-research.com/prior_work_matrix.json" title="ECCS v5.0 7-Program Prior-Work Isomorphism Matrix" />
+  <link rel="alternate" type="application/json" href="https://eccs-research.com/conjectures.json" title="ECCS v5.0 6 Forkable Open Research Conjectures" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ResearchProject",
+    "name": "ECCS & Cufflink-3 (v5.0): Universal Weight-Space Coordinate System",
+    "url": "https://eccs-research.com/",
+    "codeRepository": "https://github.com/john-kearney/cufflink-2-mini",
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Universal coordinate geometry TM = X (+) Z (+) Y across 48 open-weight LLMs, Meta V-JEPA 2 video world models, and closed frontier APIs, backed by 62 SHA-256 audited raw JSON ledgers, 36 publication plates, 16 CLIs, and 6 recorded negative scope boundaries.",
+    "subjectOf": [
+      { "@type": "DigitalDocument", "name": "Agent Discovery Index (llms.txt)", "url": "https://eccs-research.com/llms.txt" },
+      { "@type": "SoftwareSourceCode", "name": "Zero-Install Python Stdlib SHA-256 & Boundary Verifier", "url": "https://eccs-research.com/verify_eccs.py", "programmingLanguage": "Python" },
+      { "@type": "Dataset", "name": "Cryptographic SHA-256 & Negative-Boundary Audit Manifest (62 JSON Ledgers)", "url": "https://eccs-research.com/audit_manifest.json" },
+      { "@type": "Dataset", "name": "7-Program Prior-Research Isomorphism & Bottleneck Matrix", "url": "https://eccs-research.com/prior_work_matrix.json" },
+      { "@type": "Dataset", "name": "6 Forkable Open Conjectures & Falsification Criteria", "url": "https://eccs-research.com/conjectures.json" },
+      { "@type": "ScholarlyArticle", "name": "ECCS & Cufflink-3 Technical Report v5.0 (PDF)", "url": "https://eccs-research.com/paper/cufflink_eccs_preprint.pdf" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -116,9 +139,10 @@
             </p>
             <div class="hero-agent-links">
               <button type="button" class="primary-btn js-impact-jump" style="padding:5px 10px;font-size:0.76rem;" data-view="workbench" data-finding="">Open Agent Hub &amp; Loom</button>
-              <a href="llms.txt" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 9px;font-size:0.75rem;">/llms.txt</a>
-              <a href="SKILL.md" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 9px;font-size:0.75rem;">/SKILL.md</a>
-              <a href="https://github.com/john-kearney/cufflink-2-mini" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 9px;font-size:0.75rem;">GitHub</a>
+              <button type="button" class="secondary-btn" id="btn-hero-run-verifier" style="padding:5px 9px;font-size:0.75rem;border-color:#067647;color:#067647;">Verify SHA-256 Live</button>
+              <a href="llms.txt" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 8px;font-size:0.74rem;">/llms.txt</a>
+              <a href="verify_eccs.py" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 8px;font-size:0.74rem;">/verify_eccs.py</a>
+              <a href="https://github.com/john-kearney/cufflink-2-mini" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 8px;font-size:0.74rem;">GitHub</a>
             </div>
           </div>
         </aside>
@@ -817,6 +841,28 @@
             <button type="button" class="secondary-btn js-copy-btn" data-copy="Read https://eccs-research.com/llms.txt and https://eccs-research.com/agent_manifest.json. Run the 30-second ledger verification checks, map ECCS onto our active project, and propose 3 concrete experiments or integrations we can run today.">Copy Agent Prompt</button>
             <button type="button" class="primary-btn js-copy-btn" data-copy='{&#10;  "mcpServers": {&#10;    "cufflink-eccs": {&#10;      "command": "cufflink-adk",&#10;      "args": ["--mcp-stdio"]&#10;    }&#10;  }&#10;}'>Copy mcp.json</button>
           </div>
+        </div>
+      </div>
+
+      <!-- 1B. "IS THIS LEGIT?" 4-PILLAR CRYPTOGRAPHIC, PRIOR-WORK & NEGATIVE-BOUNDARY VERIFIER -->
+      <div class="detail-box spaced-bottom" id="v5-live-legitimacy-box" style="border-top:3px solid #067647;">
+        <div class="section-head-inline">
+          <div>
+            <span class="finding-cat-badge" style="border-color:#067647;color:#067647;background:#ECFDF3;">Independent Verification Suite · Zero-Install Stdlib &amp; Web-Crypto Audit</span>
+            <h3 class="section-title" style="margin-top:4px;">Verify every claim, SHA-256 ledger hash, prior-work bottleneck, and recorded failure boundary</h3>
+            <p class="plain-caption">Run <span class="mono-inline">curl -fsSL https://eccs-research.com/verify_eccs.py | python3</span> (100% Python stdlib, 0 packages) or click <strong>Run Browser SHA-256 &amp; Boundary Audit</strong> to hash the live GPU/API JSON ledgers directly via Web Crypto.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="primary-btn" id="btn-v5-run-live-audit" style="background:#067647;border-color:#067647;">Run Browser SHA-256 &amp; Boundary Audit</button>
+            <button type="button" class="secondary-btn js-copy-btn" data-copy="curl -fsSL https://eccs-research.com/verify_eccs.py | python3">Copy 1-Line Terminal Audit</button>
+            <a href="verify_eccs.py" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/verify_eccs.py</a>
+            <a href="audit_manifest.json" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/audit_manifest.json</a>
+            <a href="prior_work_matrix.json" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/prior_work_matrix.json</a>
+            <a href="conjectures.json" target="_blank" rel="noopener" class="secondary-btn link-as-btn">/conjectures.json</a>
+          </div>
+        </div>
+        <div id="v5-live-audit-output" class="spaced-top-sm" aria-live="polite">
+          <p class="plain-caption">Click <strong>Run Browser SHA-256 &amp; Boundary Audit</strong> to fetch <span class="mono-inline">audit_manifest.json</span>, <span class="mono-inline">prior_work_matrix.json</span>, and 8 flagship raw JSON ledgers, verify every SHA-256 digest client-side, and check all positive invariants plus recorded negative controls.</p>
         </div>
       </div>
 

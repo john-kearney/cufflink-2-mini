@@ -177,8 +177,27 @@ def export_static_site(out_dir: Path, rebuild_bundle: bool = True) -> dict[str, 
     except Exception:
         pass
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+    (out_dir / "_redirects").write_text(
+        "/experiments/results/:file /results/:file 200\n",
+        encoding="utf-8",
+    )
     (out_dir / "_headers").write_text(
-        "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n",
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "/verify_eccs.py\n"
+        "  Content-Type: text/x-python; charset=utf-8\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "/*.json\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "/results/*.json\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "/llms.txt\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "/llms-full.txt\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "/SKILL.md\n"
+        "  Access-Control-Allow-Origin: *\n",
         encoding="utf-8",
     )
 

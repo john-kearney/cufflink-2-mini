@@ -1,0 +1,100 @@
+{
+  "schema_version": "5.0.0",
+  "thesis": "TM = X (+) Z (+) Y unifies semantic representations (X), deductive/physical operators (Z), and executive governance (Y) across open LLMs, V-JEPA 2 world models, and closed APIs.",
+  "prior_research_programs_7": [
+    {
+      "id": "platonic-representation-vec2vec",
+      "lineage": "Platonic Representation Hypothesis & Cross-Model Embedding Bridges",
+      "prior_citations": [
+        "Huh, Cheung, Wang, Isola (ICML 2024, arXiv:2405.07987) - The Platonic Representation Hypothesis",
+        "Jha, Zhang, Shmatikov (2025) - Harnessing the Universal Geometry of Embeddings (Vec2Vec)"
+      ],
+      "what_prior_work_proved": "Neural networks trained on different data/modalities converge on shared neighborhood geometry for sensory and world-noun representations (X).",
+      "measured_bottleneck": "Semantic webtext bridges (W_Metabasis) collapse to held-out cosine 0.0401 (1-hop) and 0.0359 (3-hop) on executive control Y because early entity representations X are curved (Delta kappa != 0) and orthogonal to late policy Y (96.8% to 97.9% sin^2).",
+      "eccs_resolution": "Decomposes the residual tangent bundle into TM = X (+) Z (+) Y and fits orthogonal Procrustes O(d) transport at 75% depth, lifting 3-hop cross-family transport from 0.0359 to 0.8491 with 99.89% 3-cycle holonomy.",
+      "verification_ledger": "https://eccs-research.com/results/eccs_theory1_holonomy_gpa_atlas.json",
+      "sdk_module": "plato_loop/translator_bus.py"
+    },
+    {
+      "id": "sae-dictionaries-circuit-tracing",
+      "lineage": "Sparse Autoencoders, Gemma-Scope & Attribution Graphs",
+      "prior_citations": [
+        "Bricken et al. (2023) & Templeton et al. (2024) - Monosemanticity & Scaling Monosemanticity",
+        "Lieberum, Conmy, Nanda et al. (2024, arXiv:2408.05147) - Gemma Scope",
+        "Lindsey, Batson, Ameisen, Olah et al. (2025) - Circuit Tracing & Attribution Graphs"
+      ],
+      "what_prior_work_proved": "Overcomplete JumpReLU/TopK sparse dictionaries isolate monosemantic features and local circuit attributions within a single frozen checkpoint.",
+      "measured_bottleneck": "SAE dictionaries are trapped in model-specific coordinate bases (requiring full retraining on every checkpoint) and single SAE atoms explain only ~11% R^2 of macro behavioral stance.",
+      "eccs_resolution": "Projects 16,384 Gemma-Scope L20 and 32,768 Llama-Scope L24 SAE decoder vectors into the shared 18-D (X_6, Z_6, Y_6) frame, discovering zero-training cross-species SAE twins at 19.47x semantic lift (p = 2.8e-16).",
+      "verification_ledger": "https://eccs-research.com/results/eccs_neuronpedia47_universal_sae_atlas.json",
+      "sdk_module": "plato_loop/circuit_dictionary.py"
+    },
+    {
+      "id": "loomformer-rewirable-circuits",
+      "lineage": "Dynamic Per-Token Circuit Rewiring",
+      "prior_citations": [
+        "Xiao (2026, arXiv:2611.30634) - Rewirable Circuits in Transformers with Loom Attention (LoomFormer)"
+      ],
+      "what_prior_work_proved": "Separating a dedicated control stream during 300B-token pretraining allows per-token bipartite writer-to-reader weights [a_ij] to rewire circuits dynamically.",
+      "measured_bottleneck": "Requires pretraining a dual-stream architecture from scratch rather than operating on existing single-stream open-weight checkpoints.",
+      "eccs_resolution": "Exploits natural 97.9% sin^2 X-vs-(Z,Y) orthogonality at 65-75% depth in standard Transformers: Cufflink-3 splices a 40 KB self-scout + <1 ms SwiGLU fast-weights (+16.0 pp on Mistral-7B, 0 prompt tokens) and exposes an interactive 48-model [a_ij] Circuit Loom.",
+      "verification_ledger": "https://eccs-research.com/results/eccs_cufflink3_49_alien_proprioceptive_arch.json",
+      "sdk_module": "plato_loop/cufflink3_arch.py"
+    },
+    {
+      "id": "repe-single-direction-refusal-geodesics",
+      "lineage": "Representation Engineering, Refusal Vectors & Angular Steering",
+      "prior_citations": [
+        "Zou et al. (2023, arXiv:2310.01405) - Representation Engineering",
+        "Arditi, Obeso, Syed, Gurnee, Nanda (2024, arXiv:2406.11717) - Refusal in LLMs is Mediated by a Single Direction",
+        "Nguyen et al. (2025, arXiv:2510.26243) & Chen et al. (2026, arXiv:2602.08169) - Angular / Spherical Steering"
+      ],
+      "what_prior_work_proved": "Linear residual directions mediate refusal and stance; simple weight orthogonalization ('abliteration') suppresses expressed refusal.",
+      "measured_bottleneck": "Additive steering (+alpha * v) triggers 1 / sqrt(1 + r^2) RMSNorm gain collapse (0.2276 gain, 0/16 accuracy at 10-sigma), and abliterated models retain 95.6% intact internal refusal geometry.",
+      "eccs_resolution": "Replaces vector addition with norm-preserving SO(d) geodesic rotation (max relative norm error 2.67e-7 at 10-sigma; 7/16 vs 0/16 additive) and compiles zero-hook 148.5 KB SwiGLU LoRAs in 41.6 ms.",
+      "verification_ledger": "https://eccs-research.com/results/eccs_dark51_holonomy_and_geodesic_10sigma.json",
+      "sdk_module": "plato_loop/geodesic_dark_matter.py"
+    },
+    {
+      "id": "task-arithmetic-ties-mergekit",
+      "lineage": "Task Arithmetic, TIES-Merging & MergeKit",
+      "prior_citations": [
+        "Ilharco et al. (ICLR 2023, arXiv:2212.04089) - Editing Models with Task Arithmetic",
+        "Yadav, Tam, Choshen, Raffel (NeurIPS 2023, arXiv:2306.01708) - TIES-Merging",
+        "Goddard et al. (2024, arXiv:2403.13257) - Arcee's MergeKit"
+      ],
+      "what_prior_work_proved": "Fine-tuned weight deltas on a shared base checkpoint can be combined via linear arithmetic and sign-elected trimming.",
+      "measured_bottleneck": "Multi-author TIES merges lose accuracy to write-subspace overlap (61.7% 3-PR pass rate), and parameter averaging fails across different model families or hidden widths (d=3584 vs d=4096).",
+      "eccs_resolution": "WeightGit Lowdin S^{-1/2} orthogonalization lifts 3-PR trunk pass rate to 73.3% (+11.6 pp over TIES), while paired Stiefel bridges commute nonlinear SiLU SwiGLU triples from R1-Qwen-7B (d=3584) into Llama-3.1-8B (d=4096) at r = +0.772 (+2.08 pp QA, 0 training).",
+      "verification_ledger": "https://eccs-research.com/results/eccs_organ53_cross_species_swiglu_transplant.json",
+      "sdk_module": "plato_loop/organ_surgery.py"
+    },
+    {
+      "id": "sleeper-agents-cold-weight-security",
+      "lineage": "Sleeper Agents, Weight Auditing & Tamper-Resistant Safeguards",
+      "prior_citations": [
+        "Hubinger, Denison, Mu, Lambert, Perez et al. (2024, arXiv:2401.05566) - Sleeper Agents",
+        "Tamirisa, Bhargava, Mu, Song, Mazeika, Hendrycks (2024, arXiv:2408.00761) - Tamper-Resistant Safeguards (TAR)"
+      ],
+      "what_prior_work_proved": "Conditional backdoors persist through standard SFT/RLHF safety training and resist black-box prompt red-teaming when the trigger token is unknown.",
+      "measured_bottleneck": "Brute-forcing 152,064 BPE vocabulary candidates via forward passes is computationally intractable, while sparse safety tripwires get caught by static outlier scans (1.000 AUROC).",
+      "eccs_resolution": "cufflink-autopsy scores cold SwiGLU cliff modes in 0 forward passes (1.78 ms, 1.000 AUROC on 16 WeightGit LoRAs; 3/3 exact Rank #1 / 152,064 CSLS pullback on direct MLP implants vs L0..L18 attention diffusion on 40-step AdamW sleepers), paired with 2 KB HMAC capability leases.",
+      "verification_ledger": "https://eccs-research.com/results/eccs_autopsy52_zero_pass_sleeper_decompiler.json",
+      "sdk_module": "plato_loop/weight_autopsy.py"
+    },
+    {
+      "id": "lecun-ami-vjepa2-world-models",
+      "lineage": "JEPA World Models & Autonomous Machine Intelligence Configurator",
+      "prior_citations": [
+        "LeCun (2022, OpenReview BZ5a1r-kVsf) - A Path Towards Autonomous Machine Intelligence",
+        "Assran, Bardes et al. (Meta FAIR 2025, arXiv:2506.09985) - V-JEPA 2",
+        "Balestriero & LeCun (2025, arXiv:2509.14252) - LLM-JEPA"
+      ],
+      "what_prior_work_proved": "Self-supervised video prediction in latent representation space (V-JEPA 2) learns physical dynamics without pixel generation or text supervision.",
+      "measured_bottleneck": "Stock V-JEPA 2 token-L1 prediction error collapses to 0.1207 AUROC (87.5% FPR) under abrupt frame-8 lighting flashes, and V-JEPA 2 lacks a zero-caption coordinate interface to language models.",
+      "eccs_resolution": "Demonstrates 100% (6/6) zero-caption V-JEPA 2 <-> Qwen/Mistral Z_world operator decoding (cos = 0.9724, p = 0.0040, 99.99% 3-species holonomy vs -0.2151 Y_social null), 1.0000 IntPhys lighting-shock AUROC via zero-shot Qwen-3B Z_world projection, and 8.0x (8.3% -> 66.7%) top-down planning lift.",
+      "verification_ledger": "https://eccs-research.com/results/eccs_jepa55_world_model_and_configurator.json",
+      "sdk_module": "plato_loop/jepa_world_bridge.py"
+    }
+  ]
+}

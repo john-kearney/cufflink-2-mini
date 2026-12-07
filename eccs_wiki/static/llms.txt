@@ -21,14 +21,18 @@
 
 ## 30-Second Zero-GPU Verification Protocol (Run This Yourself)
 
-1. **Verify raw empirical ledgers over HTTPS (zero install):**
-   - `curl -s https://eccs-research.com/experiments/results/eccs_jepa55_world_model_and_configurator.json | python3 -m json.tool | head -n 45`
-   - `curl -s https://eccs-research.com/agent_manifest.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['schema_version'], len(d['blueprints_10']), len(d['open_conjectures_6']))"`
-2. **Clone & run deterministic CPU/MPS verification + 112 E2E tests (<15 seconds):**
+1. **Run the standalone stdlib SHA-256 & empirical boundary verifier (zero clone, zero pip install):**
+   - Inspect first: `curl -fsSL https://eccs-research.com/verify_eccs.py | head -n 60`
+   - Execute audit (verifies 8 SHA-256 ledger digests + analytical SO(d) proof + 6 positive invariants + 4 recorded negative boundaries): `curl -fsSL https://eccs-research.com/verify_eccs.py | python3`
+2. **Inspect raw JSON ledgers, prior-work matrix & SHA-256 manifest directly over HTTPS:**
+   - Cryptographic & statistical audit manifest (62 SHA-256 digests + 6 negative boundaries): `curl -fsSL https://eccs-research.com/audit_manifest.json | python3 -m json.tool | head -n 60`
+   - 7-program prior-research isomorphism matrix: `curl -fsSL https://eccs-research.com/prior_work_matrix.json | python3 -m json.tool | head -n 55`
+   - Sample raw GPU ledger (`Exp 55`, V-JEPA 2 <-> LLM Z_world): `curl -fsSL https://eccs-research.com/results/eccs_jepa55_world_model_and_configurator.json | python3 -m json.tool | head -n 55`
+3. **Clone & run full 112-test deterministic CPU/MPS suite (<60 seconds):**
    - `git clone https://github.com/john-kearney/cufflink-2-mini.git && cd cufflink-2-mini && pip install -e .`
    - `pytest tests_e2e/ -q`
    - `cufflink-adk --recommend "<describe your user's active codebase or research goal>"`
-3. **Mount all 7 ECCS tools directly into your agent runtime via MCP stdio:**
+4. **Mount all 7 ECCS tools directly into your agent runtime via MCP stdio:**
    - `cufflink-adk --mcp-stdio`
 
 ## Quick Install & Discovery Endpoints
@@ -61,6 +65,10 @@
 
 ## Primary Documentation & Machine-Readable Endpoints
 
+- [Standalone Python Stdlib Verifier](https://eccs-research.com/verify_eccs.py): Zero-install SHA-256 + analytical + empirical + negative-boundary verification runner.
+- [Cryptographic & Boundary Audit Manifest](https://eccs-research.com/audit_manifest.json): SHA-256 hashes of all 62 raw JSON ledgers, 6 flagship positive claims, and 6 recorded negative boundaries.
+- [Prior-Work Isomorphism Matrix](https://eccs-research.com/prior_work_matrix.json): Equation-level mapping across 7 canonical research programs (Platonic Rep, SAEs, LoomFormer, RepE, TIES/MergeKit, Sleeper Agents, V-JEPA 2).
+- [Forkable Open Conjectures](https://eccs-research.com/conjectures.json): 6 open research conjectures with explicit falsification criteria and starter modules.
 - [Full Agent Reference & SDK Recipes](https://eccs-research.com/llms-full.txt): Complete CLI flags, Python SDK snippets, and ADK tool schemas.
 - [Agent Skill Specification](https://eccs-research.com/SKILL.md): Drop-in `SKILL.md` playbook for coding and research agents.
 - [Structured Agent Manifest](https://eccs-research.com/agent_manifest.json): Machine-parsable JSON index of all 10 blueprints, 6 open conjectures, 16 CLIs, and 7 MCP/ADK tools.
