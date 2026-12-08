@@ -131,8 +131,13 @@ def export_static_site(out_dir: Path, rebuild_bundle: bool = True) -> dict[str, 
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Copy static web studio files
-    shutil.copytree(STATIC_SRC, out_dir, dirs_exist_ok=True)
+    # 1. Copy static web studio files (excluding deprecated standalone pocket 3D gallery assets)
+    shutil.copytree(
+        STATIC_SRC,
+        out_dir,
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns("pocket_studio.js", "pocket_giants_data.js", "micro_3d_gallery"),
+    )
 
     # 2. Copy publication visual plates
     vis_dst = out_dir / "visuals"
@@ -176,7 +181,7 @@ def export_static_site(out_dir: Path, rebuild_bundle: bool = True) -> dict[str, 
     (out_dir / "static_api_demos.js").write_text(demos_js, encoding="utf-8")
 
     # 6. Rewrite root-anchored asset URLs in exported text files so subpath hosting works cleanly
-    for fname in ("index.html", "app.js", "pocket_studio.js", "pocket_giants_data.js", "eccs_atlas_data.js", "eccs_atlas_data.json"):
+    for fname in ("index.html", "app.js", "eccs_atlas_data.js", "eccs_atlas_data.json"):
         fp = out_dir / fname
         if fp.exists():
             raw = fp.read_text(encoding="utf-8")

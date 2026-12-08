@@ -41,7 +41,7 @@ def test_eccs_wiki_bundle_and_five_page_home() -> None:
     assert len(inv["datasets"]) >= 41
 
     index_html = (ROOT / "eccs_wiki" / "static" / "index.html").read_text(encoding="utf-8")
-    for view_id in ("view-atlas", "view-pocket", "view-weightgit", "view-axes", "view-rosetta", "view-findings", "view-workbench"):
+    for view_id in ("view-atlas", "view-weightgit", "view-axes", "view-rosetta", "view-findings", "view-workbench"):
         assert f'id="{view_id}"' in index_html
     assert 'id="eccs-kinetic-video"' in index_html
     assert (ROOT / "eccs_wiki" / "static" / "brand" / "eccs_manifold_unbending.mp4").exists()

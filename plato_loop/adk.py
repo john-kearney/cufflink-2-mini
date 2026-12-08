@@ -796,9 +796,9 @@ OPEN_CONJECTURES_6: list[dict[str, str]] = [
 def generate_llms_txt() -> str:
     """Generate concise `llmstxt.org`-compliant `/llms.txt` index for autonomous agents."""
     lines = [
-        "# ECCS & Cufflink-3 (v6.0): Universal Weight-Space Coordinate System, Sub-2B Pocket Giants, World-Model Bridge & Agent Toolkit",
+        "# ECCS & Cufflink-3: Universal Weight-Space Coordinate System, World-Model Bridge & Agent Toolkit",
         "",
-        "> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across 53 checkpoints spanning 135M Pocket Giants, Non-Transformer LiquidAI LFM2.5/LFM3 short-conv hybrids, rival open-weight LLMs (135M to 70B), Meta V-JEPA 2 video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, 99.89% 3-family loop holonomy) that compiles directly into 148.5 KB `.safetensors` LoRAs in 41.6 ms with 0 gradient steps and unlocks 99.2%..100% Sub-1B Pytest SWE agents + 74.2%..96.7% EDITS:0 3D WebGL2 hardware synthesis.",
+        "> Embeddings map what a neural model knows (`X`); ECCS maps how a model operates (`Z (+) Y`). Across rival open-weight LLM families (`1.5B` to `70B`, plus exploratory sub-2B dense & non-Transformer `LiquidAI/LFM2.5` short-conv scaling), Meta `V-JEPA 2` video world models, and closed frontier APIs, verification (`Z`) and executive policy (`Y`) form a flat, orthogonal, cross-species coordinate manifold (`TM = X (+) Z (+) Y`, `99.89%` 3-family loop holonomy) that compiles directly into `148.5 KB` `.safetensors` LoRAs in `41.6 ms` with `0` gradient steps.",
         "",
         "## Why This Unifies 5 Prior Research Lines (Theoretical Map)",
         "",
@@ -843,8 +843,8 @@ def generate_llms_txt() -> str:
         "",
         "## Quick Install & Discovery Endpoints",
         "",
-        "- Live Observatory & Pocket Giants WebGL2 Studio: https://eccs-research.com (Pocket Giants 3D & Micro-SWE: https://eccs-research.com/#pocket | Agent Hub: https://eccs-research.com/#workbench)",
-        "- Install core SDK + 17 CLIs (incl. `cufflink-micro` for `135M..1.7B` SWE & 3D `.STL` synthesis): `pip install -e .`",
+        "- Live Observatory & Agent Hub: https://eccs-research.com (Agent Hub, Circuit Dictionary & Per-Token Loom: https://eccs-research.com/#workbench | Subsequent Findings & Further Research: https://eccs-research.com/#findings)",
+        "- Install core SDK + CLIs: `pip install -e .`",
         "- Install with HuggingFace / PEFT / VLM / V-JEPA 2 support: `pip install -e \".[hf]\"`",
         "",
         "## Choose the Right Tool for Any Project (10 Drop-In Blueprints)",

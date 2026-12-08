@@ -58,7 +58,6 @@
       <div class="nav-cluster">
         <nav class="primary-nav" aria-label="Primary wiki sections">
           <button type="button" class="nav-tab is-active" data-view="atlas">Coordinate Atlas</button>
-          <button type="button" class="nav-tab" data-view="pocket">Pocket Giants (&lt;2B)</button>
           <button type="button" class="nav-tab" data-view="weightgit">WeightGit &amp; Clubhouse</button>
           <button type="button" class="nav-tab" data-view="axes">Theory &amp; Neurons</button>
           <button type="button" class="nav-tab" data-view="rosetta">Black-Box Rosetta</button>
@@ -139,8 +138,7 @@
               Engineered for Claude Code, Codex, Cursor, Gemini &amp; MCP agents: 10 copy-paste stack blueprints, 16 CLIs, 30-second ledger verification, and 6 open research conjectures.
             </p>
             <div class="hero-agent-links">
-              <button type="button" class="primary-btn js-impact-jump" style="padding:5px 10px;font-size:0.76rem;" data-view="pocket" data-finding="">Pocket Giants (&lt;2B) 3D &amp; SWE Studio</button>
-              <button type="button" class="secondary-btn js-impact-jump" style="padding:5px 10px;font-size:0.76rem;" data-view="workbench" data-finding="">Agent Hub &amp; Loom</button>
+              <button type="button" class="primary-btn js-impact-jump" style="padding:5px 10px;font-size:0.76rem;" data-view="workbench" data-finding="">Agent Hub &amp; Loom</button>
               <button type="button" class="secondary-btn" id="btn-hero-run-verifier" style="padding:5px 9px;font-size:0.75rem;border-color:#067647;color:#067647;">Verify SHA-256 Live</button>
               <a href="llms.txt" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 8px;font-size:0.74rem;">/llms.txt</a>
               <a href="verify_eccs.py" target="_blank" rel="noopener" class="secondary-btn" style="padding:5px 8px;font-size:0.74rem;">/verify_eccs.py</a>
@@ -1642,153 +1640,6 @@
 
       <div id="wgit-gpu-exp38-summary" class="detail-box spaced-top" hidden></div>
     </section>
-
-    <!-- VIEW 7 (v6.0): POCKET GIANTS (<2B) LIVE 3D WEBGL2 STUDIO, LIQUID LFM BRIDGE & AUTONOMOUS PYTEST MICRO-SWE -->
-    <section id="view-pocket" class="view-panel" aria-labelledby="pocket-heading" hidden>
-      <div class="detail-box">
-        <p class="thesis-eyebrow">ECCS v6.0 · Sub-2B Cross-Backbone Compiler, Non-Transformer Liquid LFM2.5/LFM3 Bridge &amp; Shippable Pocket Cartridges</p>
-        <h2 id="pocket-heading" class="display-heading" style="margin-bottom:6px;">Pocket Giants (135M to LFM3-1.7B): Why World Knowledge <span class="mono-inline">X</span> Bloats Models to 70B+ While Procedural Verification <span class="mono-inline">Z (+) Y</span> Survives at 135M</h2>
-        <p class="plain-caption" style="font-size:0.88rem;line-height:1.5;max-width:118ch;">
-          Encyclopedic world trivia (<span class="mono-inline">X</span>) collapses below 1B parameters, but deductive/spatial verification (<span class="mono-inline">Z</span>) and zero-chatter tool rigor (<span class="mono-inline">Y</span>) occupy an orthogonal subspace (<span class="mono-inline">97%+ sin&sup2;</span>) shared identically across standard dense Transformers (<span class="mono-inline">SmolLM2-135M/360M</span>, <span class="mono-inline">Qwen2.5-0.5B</span>), native looped Transformers (<span class="mono-inline">ByteDance/Ouro-1.4B</span>), and non-Transformer Liquid short-convolution hybrids (<span class="mono-inline">LiquidAI/LFM2.5-350M/1.2B</span> &amp; width-7 <span class="mono-inline">LiquidAI/LFM3-1.7B</span>). Transporting <span class="mono-inline">R1-7B</span> operators strictly into <span class="mono-inline">ker(X)</span> + 3-pass shared-weight recurrence turns <span class="mono-inline">135M..1.7B</span> checkpoints into autonomous <span class="mono-inline">pytest</span> bug-fixers and single-shot (<span class="mono-inline">EDITS: 0</span>) 3D WebGL2 + 3D-printable <span class="mono-inline">.STL</span> hardware compilers.
-        </p>
-      </div>
-
-      <!-- LIVE INTERACTIVE 60-FPS WEBGL2 EDITS:0 3D HARDWARE & STL STUDIO -->
-      <div class="detail-box spaced-top">
-        <div class="section-head-inline">
-          <div>
-            <h3 class="section-title">1. Live Interactive <span class="mono-inline">EDITS: 0</span> 3D Hardware &amp; Kinetic CAD Studio (<span class="mono-inline">135M</span>, <span class="mono-inline">0.5B</span>, <span class="mono-inline">LFM2.5-1.2B</span> &amp; <span class="mono-inline">LFM3-1.7B</span>)</h3>
-            <p class="plain-caption">Every assembly below was generated verbatim on GPU in a single greedy pass (<span class="mono-inline">T = 0.0, EDITS: 0</span>) via a compact <span class="mono-inline">&lt;think&gt;{Z-CAD/1.0|...}&lt;/think&gt;</span> latent header and verified in headless Google Chrome WebGL2 across <span class="mono-inline">N = 120</span> disjoint specs. Drag to orbit, scroll to zoom, actuate live kinematic joints, explode machined sub-assemblies, or export a 3D-printable <span class="mono-inline">.STL</span> solid.</p>
-          </div>
-          <div id="pocket-model-filter" class="btn-row"></div>
-        </div>
-
-        <div id="pocket-scene-pills" class="filter-bar spaced-top-sm"></div>
-        <div id="pocket-active-telemetry" class="pocket-telemetry-bar spaced-top-sm"></div>
-
-        <div class="pocket-studio-grid spaced-top-sm">
-          <div class="pocket-viewport-card">
-            <canvas id="pocket-3d-canvas" width="900" height="540" aria-label="Interactive WebGL2 3D Hardware CAD Viewport"></canvas>
-            <div class="pocket-controls-strip">
-              <div class="pocket-slider-cell">
-                <label for="rng-pocket-art">Kinematic Joint (<span id="lbl-pocket-art">35%</span>)</label>
-                <input type="range" id="rng-pocket-art" min="0" max="100" value="35" />
-              </div>
-              <div class="pocket-slider-cell">
-                <label for="rng-pocket-explode">Explode CAD Parts (<span id="lbl-pocket-explode">0.00x</span>)</label>
-                <input type="range" id="rng-pocket-explode" min="0" max="160" value="0" />
-              </div>
-              <label class="toggle-check"><input type="checkbox" id="chk-pocket-animate" checked /> <span>Auto-Orbit &amp; Actuate</span></label>
-              <label class="toggle-check"><input type="checkbox" id="chk-pocket-wire" /> <span>CAD Wireframe</span></label>
-              <button type="button" class="primary-btn" id="btn-pocket-dl-stl" style="padding:5px 11px;font-size:0.76rem;">Export 3D-Printable .STL</button>
-              <button type="button" class="secondary-btn" id="btn-pocket-dl-html" style="padding:5px 10px;font-size:0.75rem;">Open Standalone .HTML</button>
-            </div>
-          </div>
-
-          <div class="pocket-inspector-stack">
-            <div class="lineage-box" style="background:#FFFFFF;">
-              <div class="bar-header-row">
-                <strong style="font-size:0.84rem;color:var(--spruce);">Verbatim ECCS <span class="mono-inline">&lt;think&gt;{Z-CAD/1.0}&lt;/think&gt;</span> Decode (EDITS: 0)</strong>
-                <span class="mono-inline" style="font-size:0.72rem;color:var(--spruce);">WebGL2 6/6 Pass</span>
-              </div>
-              <pre class="code-box" style="margin-top:6px;max-height:215px;overflow:auto;font-size:0.72rem;"><code id="pocket-eccs-trace">Loading verified GPU trace...</code></pre>
-            </div>
-
-            <div class="lineage-box" style="background:#FFFFFF;">
-              <div class="bar-header-row">
-                <strong style="font-size:0.84rem;color:var(--amber);">Stock Uncompiled Checkpoint on Same Prompt (With Explicit Schema)</strong>
-                <span class="mono-inline" style="font-size:0.72rem;color:var(--amber);">EDITS: 0 Baseline</span>
-              </div>
-              <pre class="code-box" style="margin-top:6px;max-height:145px;overflow:auto;font-size:0.72rem;"><code id="pocket-stock-trace">Loading stock comparison...</code></pre>
-            </div>
-
-            <!-- LIVE Z-CAD COORDINATE FORGE -->
-            <div class="lineage-box" style="background:var(--cobalt-soft);border-color:rgba(23,92,211,0.28);">
-              <strong style="font-size:0.84rem;display:block;margin-bottom:4px;">Live <span class="mono-inline">&lt;think&gt;{Z-CAD/1.0}&lt;/think&gt;</span> Coordinate Forge (&lt;0.4 ms)</strong>
-              <div class="pocket-forge-selects">
-                <select id="forge-zcad-arch" class="field-select" aria-label="Z-CAD Archetype">
-                  <option value="clamshell_cyberdeck">clamshell_cyberdeck</option>
-                  <option value="six_dof_gimbal_arm">six_dof_gimbal_arm</option>
-                  <option value="planetary_gearbox">planetary_gearbox</option>
-                  <option value="coaxial_mars_drone">coaxial_mars_drone</option>
-                  <option value="optical_spectrometer">optical_spectrometer</option>
-                  <option value="isometric_synth_deck">isometric_synth_deck</option>
-                  <option value="tourbillon_escapement">tourbillon_escapement</option>
-                  <option value="cryo_centrifuge_rotor">cryo_centrifuge_rotor</option>
-                </select>
-                <select id="forge-zcad-m1" class="field-select" aria-label="Primary Finish">
-                  <option value="anodized_black">anodized_black</option>
-                  <option value="titanium">titanium</option>
-                  <option value="ceramic_white">ceramic_white</option>
-                  <option value="brushed_aluminum">brushed_aluminum</option>
-                </select>
-                <select id="forge-zcad-m2" class="field-select" aria-label="Secondary Finish">
-                  <option value="titanium" selected>titanium</option>
-                  <option value="brass_gold">brass_gold</option>
-                  <option value="brushed_aluminum">brushed_aluminum</option>
-                  <option value="anodized_black">anodized_black</option>
-                </select>
-                <select id="forge-zcad-m3" class="field-select" aria-label="Accent Finish">
-                  <option value="vermilion" selected>vermilion</option>
-                  <option value="cobalt_blue">cobalt_blue</option>
-                  <option value="brass_gold">brass_gold</option>
-                  <option value="emerald_pcb">emerald_pcb</option>
-                </select>
-              </div>
-              <input type="text" id="forge-zcad-header" class="field-input spaced-top-sm" style="font-family:var(--font-mono);font-size:0.72rem;" value="<think>{Z-CAD/1.0|ARCH:clamshell_cyberdeck|DIM:8.4x14.6x2.4|MAT:anodized_black+titanium+vermilion|PARTS:15|JOINT:hinge_fold@118deg}</think>" aria-label="Editable Z-CAD latent header" />
-              <div class="btn-row spaced-top-sm">
-                <button type="button" class="primary-btn" id="btn-forge-zcad-mount" style="padding:5px 11px;font-size:0.76rem;">Synthesize Custom 3D Assembly &amp; Mount</button>
-                <span class="plain-caption" style="font-size:0.72rem;">Or run locally: <span class="mono-inline">cufflink-micro synth3d --archetype planetary_gearbox --out-html gear.html --out-stl gear.stl</span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- AUTONOMOUS SUB-1B PYTEST MICRO-SWE TIME-MACHINE -->
-      <div class="detail-box spaced-top">
-        <div class="section-head-inline">
-          <div>
-            <h3 class="section-title">2. Sub-1B Autonomous <span class="mono-inline">pytest</span> Multi-Turn SWE Bug-Fixing Time-Machine (<span class="mono-inline">135M</span>, <span class="mono-inline">LFM2.5-350M</span>, <span class="mono-inline">360M</span>, <span class="mono-inline">0.5B</span>)</h3>
-            <p class="plain-caption">Step through real GPU execution transcripts across <span class="mono-inline">N = 120</span> strictly domain-disjoint Python bug repositories graded exclusively by isolated <span class="mono-inline">python3 -m pytest</span> subprocess exit codes (<span class="mono-inline">xarray</span>-class dict aliasing, inclusive off-by-one slices, DAG cycles, IEEE-754 compensation, falsy-zero config overrides, TTL expiry, recursive deep-merge, paired quantile sorting).</p>
-          </div>
-        </div>
-        <div id="pocket-swe-pills" class="filter-bar spaced-top-sm"></div>
-        <div id="pocket-swe-card" class="spaced-top-sm"></div>
-      </div>
-
-      <!-- LIVE GPU EMPIRICAL MATRICES & PLATES 35-37 -->
-      <div class="detail-box spaced-top">
-        <h3 class="section-title">3. Cross-Backbone Scaling, 0-Parameter Liquid LFM RSA &amp; Held-Out <span class="mono-inline">AgenticBPB</span> Telemetry (Exp 56, 57, 58)</h3>
-        <p class="plain-caption">Zero fitted parameters on Relational RSA (<span class="mono-inline">3,000</span> Mantel permutations); Stiefel transfer evaluated strictly on <span class="mono-inline">4</span> completely unseen held-out axes against row-permuted negative controls; <span class="mono-inline">AgenticBPB</span> computed as exact <span class="mono-inline">total_nll_nats / (ln(2) * utf8_bytes)</span> across <span class="mono-inline">N = 240</span> held-out tool-call turns.</p>
-        <div id="pocket-table-exp56" class="table-scroll-wrap spaced-top-sm"></div>
-        <div id="pocket-table-exp57-58" class="table-scroll-wrap spaced-top"></div>
-
-        <div class="figures-gallery spaced-top">
-          <div class="figure-card js-pocket-plate" style="cursor:pointer;" data-src="visuals/fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png" data-title="Plate 35: Sub-2B Scaling, Liquid LFM2.5/LFM3 Bridge &amp; AgenticBPB" data-cap="8-checkpoint cross-species 0-parameter RSA, 135M->7.6B X-collapse vs (Z+Y)-survival curve, LFM3-1.7B width-7 short-conv vs attention layer anatomy, and N=240 held-out AgenticBPB.">
-            <img src="visuals/fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png" alt="Plate 35 Sub-2B Scaling and Liquid LFM AgenticBPB" loading="lazy" />
-            <div class="figure-card-meta">
-              <strong>Plate 35 · Sub-2B Scaling, Liquid LFM3 Bridge &amp; AgenticBPB</strong>
-              <p class="plain-caption">Click to enlarge 300-DPI plate (`eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json`)</p>
-            </div>
-          </div>
-          <div class="figure-card js-pocket-plate" style="cursor:pointer;" data-src="visuals/fig36_sub1b_autonomous_pytest_swe_agent.png" data-title="Plate 36: Sub-1B Autonomous pytest Multi-Turn SWE Bug-Fixing Engine" data-cap="N=120 disjoint Python bug repositories graded by isolated subprocess pytest across SmolLM2-135M, Liquid LFM2.5-350M, SmolLM2-360M, Qwen2.5-0.5B, and LFM2.5-1.2B.">
-            <img src="visuals/fig36_sub1b_autonomous_pytest_swe_agent.png" alt="Plate 36 Sub-1B Autonomous Pytest SWE Engine" loading="lazy" />
-            <div class="figure-card-meta">
-              <strong>Plate 36 · Sub-1B Autonomous pytest SWE Bug-Fixer</strong>
-              <p class="plain-caption">Click to enlarge 300-DPI plate (`eccs_micro57_sub1b_pytest_swe_agent.json`)</p>
-            </div>
-          </div>
-          <div class="figure-card js-pocket-plate" style="cursor:pointer;" data-src="visuals/fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png" data-title="Plate 37: Open-Weight 135M, 0.5B &amp; Liquid LFM3-1.7B EDITS:0 3D Hardware Synthesizer" data-cap="N=120 headless Google Chrome WebGL2 framebuffer &amp; kinematic articulation evaluations across 135M, 0.5B, LFM2.5-1.2B, and LFM3-1.7B.">
-            <img src="visuals/fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png" alt="Plate 37 Open-Weight EDITS:0 3D Hardware Synthesizer" loading="lazy" />
-            <div class="figure-card-meta">
-              <strong>Plate 37 · 135M to LFM3-1.7B EDITS:0 3D Hardware Compiler</strong>
-              <p class="plain-caption">Click to enlarge 300-DPI plate (`eccs_micro58_lfm_edits0_3d_synthesizer.json`)</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Full-resolution figure lightbox -->
@@ -1811,8 +1662,6 @@
   </div>
 
   <script src="eccs_atlas_data.js"></script>
-  <script src="pocket_giants_data.js"></script>
   <script src="app.js"></script>
-  <script src="pocket_studio.js"></script>
 </body>
 </html>
