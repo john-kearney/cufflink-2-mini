@@ -28,13 +28,13 @@ def test_reproducibility_audit_and_full_corpus_verifier(tmp_path: Path) -> None:
 
     prior = json.loads((tmp_path / "prior_work_matrix.json").read_text(encoding="utf-8"))
     assert len(prior["prior_research_programs_7"]) == 7
-    assert len(prior["out_of_basis_causal_proofs_5"]) == 6
+    assert len(prior["out_of_basis_causal_proofs_5"]) == 7
 
     audit = json.loads((tmp_path / "audit_manifest.json").read_text(encoding="utf-8"))
-    assert audit["corpus_scale_summary"]["total_raw_json_ledgers"] >= 65
+    assert audit["corpus_scale_summary"]["total_raw_json_ledgers"] >= 67
     assert audit["corpus_scale_summary"]["indexed_public_sae_vectors"] == 49152
-    assert len(audit["out_of_basis_causal_proofs_5"]) == 6
-    assert len(audit["recorded_negative_boundaries_6"]) == 7
+    assert len(audit["out_of_basis_causal_proofs_5"]) == 7
+    assert len(audit["recorded_negative_boundaries_6"]) == 8
 
     conj = json.loads((tmp_path / "conjectures.json").read_text(encoding="utf-8"))
     assert len(conj["conjectures_6"]) == 6
@@ -52,4 +52,4 @@ def test_reproducibility_audit_and_full_corpus_verifier(tmp_path: Path) -> None:
         check=False,
     )
     assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr
-    assert "25/25 full-corpus checks passed" in proc.stdout
+    assert "28/28 full-corpus checks passed" in proc.stdout

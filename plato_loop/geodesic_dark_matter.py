@@ -398,6 +398,13 @@ class GeodesicHookHandle:
             "n_hook_calls": float(self.n_calls),
         }
 
+    def summary(self) -> dict[str, Any]:
+        tel = self.telemetry
+        return {
+            **tel,
+            "mean_norm_ratio_work": tel["mean_layer_norm_ratio_work"],
+        }
+
 
 def _resolve_layer_sequence(model_or_layers: Any) -> Sequence[nn.Module]:
     if isinstance(model_or_layers, (list, tuple, nn.ModuleList)):

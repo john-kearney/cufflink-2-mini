@@ -108,6 +108,12 @@ def build_static_api_demos() -> dict[str, Any]:
     except Exception:
         pass
 
+    try:
+        from plato_loop.coordinate_rl import run_synthetic_coordinate_rl_demo
+        demos["coordinate_rl_demo"] = run_synthetic_coordinate_rl_demo()
+    except Exception:
+        pass
+
     return _scrub_local_paths(demos)
 
 
@@ -163,12 +169,15 @@ def export_static_site(out_dir: Path, rebuild_bundle: bool = True) -> dict[str, 
         if src_p.exists():
             shutil.copy2(src_p, pap_dst / pf)
 
-    # 4b. Copy open-weight Pocket Giant & Skill .safetensors cartridges (<24 MiB CDN-safe)
+    # 4b. Copy open-weight Pocket Giant, Coordinate-RL Organ & Skill cartridges (<24 MiB CDN-safe)
     cart_src = ROOT / "cartridges"
     if cart_src.exists():
         cart_dst = out_dir / "cartridges"
         for sub_c in sorted(cart_src.iterdir()):
-            if sub_c.is_dir() and any(tag in sub_c.name for tag in ("micro_swe", "zcad_edits0", "cufflink_agent")):
+            if sub_c.is_file() and sub_c.suffix == ".eccs_organ" and sub_c.stat().st_size < 24 * 1024 * 1024:
+                cart_dst.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(sub_c, cart_dst / sub_c.name)
+            elif sub_c.is_dir() and any(tag in sub_c.name for tag in ("micro_swe", "zcad_edits0", "cufflink_agent")):
                 for f_in in sub_c.iterdir():
                     if f_in.is_file() and f_in.stat().st_size < 24 * 1024 * 1024:
                         target_f = cart_dst / sub_c.name / f_in.name

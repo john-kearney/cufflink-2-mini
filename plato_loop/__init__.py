@@ -99,6 +99,19 @@ from .pocket_giants import (
     held_out_axis_stiefel_transfer,
     relational_rsa_zero_param,
 )
+from .coordinate_rl import (
+    DarkPeriodicTableEntry,
+    DarkPeriodicTableResult,
+    GRPORolloutBatch,
+    HighPowerDarkSpectroscope,
+    MountedCoordinateOrganHandle,
+    MultiSpeciesECCSGRPOTrainer,
+    SpeciesOperationalChart,
+    SubstrateFreeCoordinatePolicy,
+    attach_dynamic_coordinate_organ,
+    build_species_operational_chart,
+    run_synthetic_coordinate_rl_demo,
+)
 
 __all__ = [
     "UniversalECCSAtlas",
@@ -153,4 +166,15 @@ __all__ = [
     "ComposableSkillRouter",
     "estimate_query_eccs_demand_8d",
     "lowdin_orthogonalize_columns",
+    "DarkPeriodicTableEntry",
+    "DarkPeriodicTableResult",
+    "HighPowerDarkSpectroscope",
+    "SpeciesOperationalChart",
+    "build_species_operational_chart",
+    "SubstrateFreeCoordinatePolicy",
+    "GRPORolloutBatch",
+    "MultiSpeciesECCSGRPOTrainer",
+    "MountedCoordinateOrganHandle",
+    "attach_dynamic_coordinate_organ",
+    "run_synthetic_coordinate_rl_demo",
 ]

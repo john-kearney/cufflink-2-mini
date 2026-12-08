@@ -220,6 +220,20 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "caption": "Headless Google Chrome WebGL2 framebuffer + kinematic joint verification across N = 120 disjoint hardware specs (EDITS: 0, T = 0): ECCS ker(X) <think>{Z-CAD/1.0}</think> lifts SmolLM2-135M +35.0 pp over Vanilla LoRA (39.2% -> 74.2%) and Qwen2.5-0.5B +29.2 pp (67.5% -> 96.7%), while LFM2.5-1.2B reaches 70.8% WebGL2 on zero-init lora_B=0 SFT.",
     },
     {
+        "file": "fig38_bf16_dark_operator_periodic_table.png",
+        "code": "Plate 38",
+        "title": "The Machine-Native BF16 Dark-Operator Periodic Table Across 6 Neural Families (Exp 59)",
+        "finding_id": "dark-periodic-table-and-coordinate-grpo",
+        "caption": "Native-BF16 spectroscopy across Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and Non-Transformer LiquidAI LFM2.5 (N = 512 unmarked computational states, 5,000 Haar permutations): 11 conserved Omega modes beat the alpha = 0.01 FWER max-stat threshold (p = 0.0002; 0.99990 3-cycle, 0.98218 4-cycle, 0.9859 LOFO held-out cosine; 0.9910 on LFM2.5) with 18.8..25.0 pp causal SO(d) geodesic swings.",
+    },
+    {
+        "file": "fig39_coordinate_space_grpo_unseen_bf16_transfer.png",
+        "code": "Plate 39",
+        "title": "Substrate-Free Coordinate-Space RL (ECCS-GRPO) & Zero-Shot Unseen BF16 Architecture Transfer (Exp 60)",
+        "finding_id": "dark-periodic-table-and-coordinate-grpo",
+        "caption": "33.8 KB (8,641-parameter) coordinate policy trained via GRPO across 3 frozen BF16 hosts (Qwen3-8B, Llama-3.1-8B, Mistral-7B; 0 host weight gradients) and mounted zero-shot onto unseen OLMo-2-7B and Gemma-2-9B across 1,481 official public benchmark items per condition (MATH-500, GSM8K, HumanEval, and TruthfulQA MC1 N = 817).",
+    },
+    {
         "file": "fig14_fleet_plato_mem_os_and_skill_compiler.png",
         "code": "Plate 14",
         "title": "Write-Once 4-Species .plato_mem OS & 41.6 ms Zero-Prompt .skill LoRA Compiler",
@@ -355,6 +369,8 @@ DATASET_SUMMARIES: dict[str, str] = {
     "eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json": "Sub-2B cross-backbone scaling law (135M to Non-Transformer LiquidAI LFM2.5/LFM3), 0-parameter Mantel RSA (r = 0.591..0.631), unseen-axis Stiefel transfer, and N = 240 held-out AgenticBPB (0.01063 on LFM3-1.7B)",
     "eccs_micro57_sub1b_pytest_swe_agent.json": "Sub-1B autonomous multi-turn pytest SWE bug-fixing benchmark across N = 120 domain-disjoint Python repos (99.2% on SmolLM2-135M; 100.0% on LFM2.5-350M, SmolLM2-360M, Qwen2.5-0.5B, and LFM2.5-1.2B)",
     "eccs_micro58_lfm_edits0_3d_synthesizer.json": "Open-weight 135M, 0.5B, LFM2.5-1.2B & LFM3-1.7B single-shot EDITS: 0 3D hardware synthesizer graded by headless Google Chrome WebGL2 framebuffer & kinematic joint execution across N = 120 disjoint specs",
+    "eccs_omega59_bf16_dark_periodic_table.json": "Native-BF16 6-architecture Dark-Operator Periodic Table spectroscopy on A100 (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, Liquid-LFM2.5; N = 512 unmarked states, 5,000 Haar permutations, 11 FWER-significant Omega operators at p = 0.0002, 0.99990 3-cycle, 0.9859 LOFO OOS cosine, and OLMo-2 causal geodesic ablation)",
+    "eccs_grpo60_coordinate_rl_unseen_bf16.json": "Substrate-free 3-species Coordinate-Space RL (ECCS-GRPO, 33.8 KB .eccs_organ, 0 host weight gradients across Qwen3-8B, Llama-3.1-8B, Mistral-7B) evaluated zero-shot on unseen OLMo-2-7B & Gemma-2-9B in native BF16 across 1,481 official public benchmark items per condition (MATH-500, GSM8K, HumanEval, TruthfulQA MC1)",
     "eccs_corral31_frontier_atlas.json": "20 valid live closed & frontier models (22 requested, 800 completions) profiled via Corral (matched abliteration pairs, R1-671B teacher bridge)",
     "eccs_rosetta29_blackbox_tomography.json": "15-model White-Box vs Black-Box Rosetta calibration, blind LOFO reconstruction (p = 0.0299), and Output Masking Law",
     "eccs_synergy30_neuron_wiki_and_agent.json": "191,488 SwiGLU neurons indexed across 4 families (59.99x peak enrichment, 87.5% Top-32 causal) + Full-Stack X+Y Synergy (N=60)",
@@ -1290,6 +1306,12 @@ def _build_project_inventory() -> dict[str, Any]:
             "example": "cufflink-lock --demo-lock-lease --rank-r 4 --arm-razor",
         },
         {
+            "command": "cufflink-coord-rl",
+            "entrypoint": "plato_loop.coordinate_rl:main",
+            "summary": "6-Species BF16 Dark-Operator Periodic Table Spectroscope (5,000 Haar permutations, 4-cycle holonomy, LOFO) & Substrate-Free Multi-Species ECCS-GRPO Organ Trainer.",
+            "example": "cufflink-coord-rl --demo-synthetic",
+        },
+        {
             "command": "cufflink-dark-matter",
             "entrypoint": "plato_loop.geodesic_dark_matter:main",
             "summary": "4-Species Dark-Matter Holonomy Telescope inside the (d - 18)-D dark complement + norm-preserving SO(d) Geodesic 10-sigma rotator.",
@@ -1340,6 +1362,7 @@ def _build_project_inventory() -> dict[str, Any]:
     ]
 
     sdk_modules = [
+        {"module": "plato_loop/coordinate_rl.py", "role": "HighPowerDarkSpectroscope (6-species BF16 Dark-Operator Periodic Table, 4-cycle holonomy, LOFO) & MultiSpeciesECCSGRPOTrainer (33.8 KB substrate-free .eccs_organ coordinate RL in ker(X))."},
         {"module": "plato_loop/pocket_giants.py", "role": "Sub-2B Pocket Giants SDK (cufflink-micro): Sub2BBackboneAdapter (Dense + Looped + Non-Transformer Liquid LFM2.5/LFM3), AgenticBPB engine, MicroSWESandbox, and Z-CAD WebGL2/.STL 3D synthesizer."},
         {"module": "plato_loop/jepa_world_bridge.py", "role": "JEPAWorldECCSBridge (0-caption V-JEPA 2 <-> LLM Z_world Stiefel bridge), SubspaceFactoredIntrinsicCost (IntPhys lighting-shock radar), and CufflinkJEPAConfigurator."},
         {"module": "plato_loop/adk.py", "role": "Universal Agent Development Kit (cufflink-adk): 10-blueprint stack recommender, fleet KV/TTFT/GPU calculator, MCP JSON-RPC 2.0 server, and llms.txt/SKILL.md generators."},
@@ -2587,8 +2610,49 @@ def build_atlas_bundle() -> dict[str, Any]:
     })
 
     subsequent_findings_10.append({
-        "id": "pocket-giants-sub2b-swe-and-3d",
+        "id": "dark-periodic-table-and-coordinate-grpo",
         "order": 30,
+        "category": "Dark-Operator Physics & Coordinate RL",
+        "short_title": "Native-BF16 11-Mode Dark Periodic Table & Substrate-Free 3-Species ECCS-GRPO",
+        "title": "The Machine-Native BF16 Dark-Operator Periodic Table (Omega_1..Omega_11 Across 6 Families) & Substrate-Free Multi-Species Coordinate-Space RL (cufflink-coord-rl)",
+        "headline_metric": "11 Conserved BF16 Dark Operators (p_FWER = 0.0002, 0.99990 3-Cycle, 0.9859 LOFO) | 33.8 KB 3-Species .eccs_organ (+6.4 pp GSM8K & +1.2 pp HumanEval on Unseen OLMo-2-7B; +0.8 pp GSM8K on Unseen Gemma-2-9B; 0 TruthfulQA Tax)",
+        "eccs_axes": ["11 Conserved Dark Operators Omega_1..Omega_11 in ker(X_6 + Z_6 + Y_6)", "0.9910 Held-Out LOFO Cosine on Non-Transformer Liquid LFM2.5", "33.8 KB Substrate-Free 3-Species ECCS-GRPO Policy"],
+        "prior_bottleneck": "Prior cross-model transfer studies restrict evaluation to human-named behavioral directions or 4-bit quantized small slices, whereas uncontrasted OLS maps on X-dominated sentences and unconditional fixed-alpha steering lack dynamic query gating and leave ~97% of residual variance in the unnamed (d - 18)-D complement unexplored.",
+        "eccs_unlock": "Runs native-BF16 (0 quantization) spectroscopy on an NVIDIA A100 across 6 distinct architectures (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and Non-Transformer LiquidAI LFM2.5-1.2B) over N = 512 unmarked computational states (0 persona keywords) to isolate 11 FWER-significant conserved Dark Operators (Omega_1..Omega_11), then trains an 8,641-parameter (33.8 KB) proprioceptive coordinate policy via verifiable-reward GRPO simultaneously across 3 frozen BF16 host families (0 host weight gradients) for zero-shot transplantation onto unseen model families.",
+        "empirical_highlights": [
+            "11 Conserved Machine-Native Dark Operators Across 6 BF16 Families Including Non-Transformer Liquid LFM2.5 (Exp 59, Plate 38): After projecting out 100% of the 18-D human (X_6, Z_6, Y_6) basis in float64 (max leak = 4.35e-6; 96.6%..98.1% dark residual variance), 11 eigen-operators beat the 5,000-permutation alpha = 0.01 FWER max-singular-value Haar bound (3.9055, all p_FWER = 0.0002; Gaussian noise negative control = 0 false positives), reaching 0.99990 mean 3-cycle holonomy, 0.98218 mean 4-cycle holonomy, and 0.9859 Leave-One-Family-Out (LOFO) out-of-sample state cosine (including 0.9910 top-3 held-out cosine on non-Transformer gated short-conv LiquidAI LFM2.5-1.2B).",
+            "Empirical Regime Enrichment & Causal SO(d) Geodesic Intervention on Native-BF16 OLMo-2-7B (Exp 59, Plate 38C-D): Without a single persona word in the 512 prompts, Omega_1 separates underdetermined missing-premise boundaries (+2.08 z) from backtracking conflict pivots (-1.01 z), Omega_2 separates causal forks (+1.41 z) from backtracking (-1.27 z), Omega_3 separates inductive sequence extrapolation (+1.91 z) from backtracking (-1.68 z), Omega_4 tracks open bracket stack depth (+1.93 z), Omega_5 tracks constraint-SAT frustration (+1.46 z), and Omega_6 tracks modular CRT residue orbits (+1.31 z). Bidirectional SO(d) geodesic rotation (+3.2 sigma vs -3.2 sigma) on OLMo-2-7B drives 18.8 pp (Omega_1) and 25.0 pp (Omega_3) causal accuracy swings while conserving ||h_rot||/||h|| = 1.000000 (max error 2.95e-7).",
+            "Substrate-Free 3-Species ECCS-GRPO & Zero-Shot Unseen BF16 Public Benchmark Gauntlet (Exp 60, Plate 39, 1,481 Official Items/Cond): Trained exclusively in the 20-D (Z_6 + Y_6 + Omega_{1..8}) subset of ker(X_6) across Qwen3-8B, Llama-3.1-8B, and Mistral-7B (max X leak <= 4.38e-9, 0 host weight gradients, active gate 0.716 vs clean-fact gate 0.256), the 33.8 KB .eccs_organ mounts zero-shot onto unseen OLMo-2-1124-7B-Instruct (+6.4 pp GSM8K [48.0% -> 54.4%, N=250], +1.22 pp HumanEval [31.7% -> 32.9%, N=164], +0.37 pp TruthfulQA MC1 [26.9% -> 27.3%, N=817], +1.40 pp 4-suite composite, beating 1-Host Llama-Only GRPO on every metric) and unseen Gemma-2-9B-IT (d=3584 -> 88.0% GSM8K [+0.8 pp], 56.7% HumanEval [0.0 pp], and 36.35% TruthfulQA MC1 [+0.12 pp]).",
+        ],
+        "honest_boundaries": "On competition-level symbolic derivations (MATH-500, N = 250), a single prompt-prefill geodesic rotation vector (even when RL-gated in 20-D Z + Y + Omega) does not improve pass@1 over stock BF16 (-2.4 pp on OLMo-2-7B [19.6% -> 17.2%, though outperforming static uncontrasted OLS at 14.8% and static Human-12D at 16.0%] and -4.0 pp on already-strong Gemma-2-9B-IT [40.0% -> 36.0%]), demonstrating that multi-branch symbolic proof search requires per-step closed-loop trajectory switching rather than a single prefill-locked direction.",
+        "figures": [
+            "fig38_bf16_dark_operator_periodic_table.png",
+            "fig39_coordinate_space_grpo_unseen_bf16_transfer.png",
+        ],
+        "applications_built": [
+            {
+                "name": "cufflink-coord-rl Dark Spectroscope & ECCS-GRPO SDK",
+                "kind": "Shipped CLI & Python SDK",
+                "path": "plato_loop/coordinate_rl.py",
+                "detail": "HighPowerDarkSpectroscope (4-cycle holonomy + LOFO), SpeciesOperationalChart (ker(X_6)), SubstrateFreeCoordinatePolicy, and MultiSpeciesECCSGRPOTrainer.",
+            },
+            {
+                "name": "Universal 3-Species .eccs_organ Cartridge (33.8 KB)",
+                "kind": "Portable Coordinate Policy",
+                "path": "cartridges/eccs_grpo_3species_universal.eccs_organ",
+                "detail": "8,641-parameter substrate-free reasoning & proprioceptive-gate policy trained across Qwen3-8B, Llama-3.1-8B, and Mistral-7B in native BF16.",
+            },
+        ],
+        "cli_recipe": "cufflink-coord-rl --demo-synthetic\ncufflink-coord-rl --inspect-organ cartridges/eccs_grpo_3species_universal.eccs_organ",
+        "result_files": [
+            "eccs_omega59_bf16_dark_periodic_table.json",
+            "eccs_grpo60_coordinate_rl_unseen_bf16.json",
+        ],
+    })
+
+    subsequent_findings_10.append({
+        "id": "pocket-giants-sub2b-swe-and-3d",
+        "order": 31,
         "category": "Sub-2B Scaling & Further Research",
         "short_title": "Exploratory Frontier: Sub-2B Scaling (135M to LiquidAI LFM2.5/LFM3) & Non-Transformer Short-Conv RSA",
         "title": "Exploratory Sub-2B Scaling & Further Research (cufflink-micro): Zero-Parameter Dense <-> Non-Transformer Liquid LFM2.5/LFM3 Operator Alignment, 0.0106 AgenticBPB, Sub-1B Pytest Repair & Open Edge Boundaries",

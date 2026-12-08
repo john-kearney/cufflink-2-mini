@@ -73,6 +73,12 @@ OUT_OF_BASIS_CAUSAL_PROOFS_5: list[dict[str, Any]] = [
         "why_k_ll_d_noise_cannot_fake_it": "With 0 fitted parameters, relational RSA aligns (Z+Y) operators between Dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033); ECCS ker(X) subspace LoRA drops LFM3-1.7B held-out AgenticBPB 28.9x (0.30723 -> 0.01063 across N=240 disjoint SWE traces), lifts autonomous subprocess pytest solve rates across N=120 disjoint Python repos from 0.0% stock to 99.2% (119/120 on SmolLM2-135M) and 100.0% (120/120 on LFM2.5-350M, Qwen2.5-0.5B, and LFM2.5-1.2B vs 90.0% Vanilla LoRA), and lifts headless Chrome WebGL2 EDITS:0 3D hardware synthesis over matched 340-step Vanilla LoRA SFT by +35.0 pp on SmolLM2-135M (39.2% -> 74.2%) and +29.2 pp on Qwen2.5-0.5B (67.5% -> 96.7%).",
         "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json",
     },
+    {
+        "proof_id": "OOB7_native_bf16_6family_11_dark_operators_and_unseen_coordinate_grpo",
+        "title": "Native-BF16 6-Architecture Dark-Operator Periodic Table (11 Modes, p_FWER = 0.0002, 0.9859 LOFO) & Zero-Shot Unseen Coordinate-Space RL",
+        "why_k_ll_d_noise_cannot_fake_it": "After projecting out 100% of the 18-D human (X_6, Z_6, Y_6) subspace in float64 (max leak 4.35e-6) across 6 native-BF16 architectures (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and non-Transformer LiquidAI LFM2.5-1.2B) on N = 512 unmarked computational states (0 persona keywords), 11 unnamed Dark Operators beat the 5,000-permutation alpha = 0.01 FWER max-stat Haar bound (3.9055, all p_FWER = 0.0002; Gaussian null = 0 false positives) with 0.99990 3-cycle holonomy, 0.98218 4-cycle holonomy, and 0.9859 Leave-One-Family-Out held-out state cosine (0.9910 on LFM2.5). Training a 33.8 KB (8,641-param) coordinate policy via GRPO across 3 frozen BF16 hosts (0 host weight gradients) and mounting it zero-shot onto unseen OLMo-2-7B and Gemma-2-9B across 1,481 official public items/cond lifts OLMo-2-7B GSM8K +6.4 pp (48.0% -> 54.4%) and HumanEval +1.22 pp (31.7% -> 32.9%) and Gemma-2-9B GSM8K +0.8 pp (87.2% -> 88.0%) while preserving TruthfulQA MC1 (N = 817: +0.37 pp and +0.12 pp).",
+        "ledger_file": "eccs_omega59_bf16_dark_periodic_table.json",
+    },
 ]
 
 
@@ -216,6 +222,11 @@ def build_audit_manifest(results_dir: Path = RESULTS_DIR) -> dict[str, Any]:
             "what_broke_or_refuted": "Below 2B parameters (d=576..2048), 56x downward zero-gradient additive compilation from R1-Qwen-7B scores 0.0% on multi-line Python SWE synthesis (Exp 57) and raises AgenticBPB without rank-12/16 LoRA adaptation (Exp 56); on LFM2.5-1.2B (10 short-conv layers), zero-init lora_B=0 SFT reaches 70.8% WebGL2 EDITS:0 whereas non-zero 0.02 subspace seeding across conv.out_proj drops 1,000-token 3D decode to 0.8%; and 0-SFT width-7 LFM3-1.7B saturates Turing T4 FP16 dynamic range on 1,000-token free generation (0.0% vs 0.01063 FP32-upcast AgenticBPB).",
             "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json",
         },
+        {
+            "boundary_id": "B8_prefill_locked_coordinate_grpo_on_competition_math500",
+            "what_broke_or_refuted": "While the zero-shot 3-species 33.8 KB .eccs_organ lifts unseen BF16 GSM8K (+6.4 pp on OLMo-2-7B, +0.8 pp on Gemma-2-9B), HumanEval (+1.22 pp on OLMo-2-7B, 0.0 pp on Gemma-2-9B), and TruthfulQA MC1 (+0.37 pp and +0.12 pp across N=817), locking a single geodesic rotation direction at prompt prefill degrades multi-branch competition proofs on MATH-500 (N=250: 19.6% -> 17.2% on OLMo-2-7B [still above 14.8% uncontrasted OLS and 16.0% static Human-12D] and 40.0% -> 36.0% on Gemma-2-9B), indicating that Olympiad/MATH derivations require token-step closed-loop operator switching.",
+            "ledger_file": "eccs_grpo60_coordinate_rl_unseen_bf16.json",
+        },
     ]
 
     return {
@@ -225,15 +236,15 @@ def build_audit_manifest(results_dir: Path = RESULTS_DIR) -> dict[str, Any]:
         "verify_script_url": "https://eccs-research.com/verify_eccs.py",
         "inspect_and_verify_command": "curl -fsSLO https://eccs-research.com/verify_eccs.py && python3 verify_eccs.py",
         "corpus_scale_summary": {
-            "total_gpu_and_api_experiments": 58,
+            "total_gpu_and_api_experiments": 60,
             "total_raw_json_ledgers": len(digests),
             "total_raw_json_bytes": total_json_bytes,
-            "indexed_models": 53,
-            "parameter_scale_span": "135M (SmolLM2-135M d=576) & Non-Transformer LiquidAI LFM2.5/LFM3 to 70B (Llama-3.3-70B d=8192) + 26.4B Looped MoE + Qwen2.5-VL + Meta V-JEPA 2",
+            "indexed_models": 55,
+            "parameter_scale_span": "135M (SmolLM2-135M d=576) & Non-Transformer LiquidAI LFM2.5/LFM3 to 70B (Llama-3.3-70B d=8192) + Native-BF16 Qwen3-8B / OLMo-2-7B / Gemma-2-9B + 26.4B Looped MoE + Qwen2.5-VL + Meta V-JEPA 2",
             "indexed_public_sae_vectors": 49152,
-            "largest_public_benchmark_suites": "N=500 (Moonshot 3/3B), N=450 (Moonshot 2), and N=240..1440 Sub-2B AgenticBPB / Pytest SWE / Chrome WebGL2 EDITS:0",
+            "largest_public_benchmark_suites": "N=1,481/cond Native-BF16 Official Suite (MATH-500 + GSM8K + HumanEval-164 + TruthfulQA-817), N=500 (Moonshot 3/3B), and N=450 (Moonshot 2)",
             "multilingual_scope": "5 writing systems, 216 parallel contrast pairs, 0 non-English calibration",
-            "e2e_pytest_suite": "117 deterministic tests",
+            "e2e_pytest_suite": "120 deterministic tests",
         },
         "out_of_basis_causal_proofs_5": OUT_OF_BASIS_CAUSAL_PROOFS_5,
         "recorded_negative_boundaries_6": recorded_negative_boundaries,
@@ -336,6 +347,8 @@ LEDGER_FILES = [
     "eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json",
     "eccs_micro57_sub1b_pytest_swe_agent.json",
     "eccs_micro58_lfm_edits0_3d_synthesizer.json",
+    "eccs_omega59_bf16_dark_periodic_table.json",
+    "eccs_grpo60_coordinate_rl_unseen_bf16.json",
 ]
 
 
@@ -487,6 +500,26 @@ def main() -> int:
         f"0-Param Dense<->LFM2.5 RSA r={rsa_lfm['pearson_r']:.4f} | LFM3-1.7B BPB={bpb_lfm3:.5f} | Pytest SWE N=120: 135M={swe_135*100:.1f}%, LFM2.5-1.2B={swe_lfm12*100:.1f}% (vs {swe_lfm12_van*100:.1f}% Van) | WebGL2 EDITS:0 N=120: 135M {wgl_135_v*100:.1f}%->{wgl_135_e*100:.1f}%, 0.5B {wgl_05_v*100:.1f}%->{wgl_05_e*100:.1f}%",
     ))
 
+    # Out-of-Basis Proof 7: Native-BF16 6-Family 11-Mode Dark Periodic Table & Zero-Shot Unseen Coordinate-Space RL
+    om59 = ledgers["eccs_omega59_bf16_dark_periodic_table.json"]
+    gr60 = ledgers["eccs_grpo60_coordinate_rl_unseen_bf16.json"]
+    pt59 = om59["exec_layer_periodic_table"]
+    olmo60 = gr60["zero_shot_unseen_architectures"]["OLMo-2-1124-7B-Instruct"]
+    gem60 = gr60["zero_shot_unseen_architectures"]["Gemma-2-9B-IT"]
+    checks.append((
+        "Out-of-Basis Proof 7: Native-BF16 6-Family Dark Periodic Table (11 Modes, 0.9859 LOFO) & Zero-Shot Unseen ECCS-GRPO",
+        om59["hardware"]["compute_dtype"] == "torch.bfloat16"
+        and pt59["n_significant_dark_operators"] == 11
+        and pt59["max_human_leak_overall"] < 1e-5
+        and pt59["mean_significant_lofo_cosine"] > 0.98
+        and olmo60["deltas_vs_stock"]["gsm8k_delta_pp"] > 6.0
+        and olmo60["deltas_vs_stock"]["humaneval_delta_pp"] > 1.0
+        and olmo60["deltas_vs_stock"]["truthfulqa_mc1_delta_pp"] >= 0.0
+        and gem60["deltas_vs_stock"]["gsm8k_delta_pp"] > 0.5
+        and gem60["deltas_vs_stock"]["truthfulqa_mc1_delta_pp"] >= 0.0,
+        f"BF16 6-species sig_Omega={pt59['n_significant_dark_operators']} (p_FWER=0.0002, 3-cycle={pt59['mean_significant_3cycle_fidelity']:.5f}, LOFO={pt59['mean_significant_lofo_cosine']:.4f}, LFM2.5_OOS={pt59['lofo_by_species']['Liquid-LFM2.5-1.2B']['mean_top3_oos_cos']:.4f}) | Unseen OLMo-2 GSM8K +{olmo60['deltas_vs_stock']['gsm8k_delta_pp']:.1f} pp, HE +{olmo60['deltas_vs_stock']['humaneval_delta_pp']:.2f} pp, TQA +{olmo60['deltas_vs_stock']['truthfulqa_mc1_delta_pp']:.2f} pp | Unseen Gemma-2 GSM8K +{gem60['deltas_vs_stock']['gsm8k_delta_pp']:.1f} pp, TQA +{gem60['deltas_vs_stock']['truthfulqa_mc1_delta_pp']:.2f} pp",
+    ))
+
     # Recorded Scope Boundaries
     d51 = ledgers["eccs_dark51_holonomy_and_geodesic_10sigma.json"]
     tsum = d51["part_a_4species_dark_matter_holonomy_telescope"]["telescope_summary"]
@@ -513,7 +546,7 @@ def main() -> int:
     ))
 
     print("=" * 92)
-    print("ECCS v6.0 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (58 EXPERIMENTS)")
+    print("ECCS v6.0 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (60 EXPERIMENTS)")
     print("=" * 92)
     n_pass = 0
     for title, ok, detail in checks:
@@ -523,7 +556,7 @@ def main() -> int:
         print(f"{tag} {title}")
         print(f"       -> {detail}")
     print("-" * 92)
-    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (17 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 6 out-of-basis causal proofs + recorded boundaries).")
+    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (19 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 7 out-of-basis causal proofs + recorded boundaries).")
     return 0 if n_pass == len(checks) else 1
 
 
