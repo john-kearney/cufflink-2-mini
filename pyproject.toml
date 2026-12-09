@@ -53,6 +53,7 @@ cufflink-micro = "plato_loop.pocket_giants:main"
 cufflink-adk = "plato_loop.adk:main"
 cufflink-dict = "plato_loop.circuit_dictionary:main"
 cufflink-coord-rl = "plato_loop.coordinate_rl:main"
+cufflink-unverbalized = "plato_loop.unverbalized_dynamics:main"
 cufflink-wiki = "eccs_wiki.server:main"
 cufflink-export-wiki = "eccs_wiki.export_static_site:main"
 

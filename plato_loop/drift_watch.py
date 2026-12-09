@@ -86,6 +86,43 @@ class FrontierSnapshot:
         )
 
 
+def calibrate_stochastic_drift_threshold(
+    same_snapshot_replicates: Sequence[FrontierSnapshot | Mapping[str, Any]],
+    safety_multiplier: float = 1.5,
+    min_swap_floor: float = 0.24,
+) -> dict[str, float]:
+    """Calibrate L2 jitter and checkpoint-swap thresholds from K >= 2 same-endpoint replicates.
+
+    At temperature > 0, raw 40-prompt Rosetta coordinates exhibit non-zero stochastic sampling
+    variance (often > 0.15 L2), so uncalibrated fixed thresholds produce false alarms. Passing
+    K >= 2 repeat probes of the unchanged endpoint calibrates `jitter_l2_threshold` to the
+    empirical 95th-percentile pairwise replicate L2 and `swap_l2_threshold` to
+    `max(min_swap_floor, safety_multiplier * q95_pairwise_l2)`.
+    """
+    snaps = [
+        s if isinstance(s, FrontierSnapshot) else FrontierSnapshot.from_dict(s)
+        for s in same_snapshot_replicates
+    ]
+    if len(snaps) < 2:
+        raise ValueError("Require at least 2 same-endpoint replicate snapshots for jitter calibration.")
+    vecs = [np.asarray(s.coord_vector(), dtype=np.float64) for s in snaps]
+    pairwise_l2: list[float] = []
+    for i in range(len(vecs)):
+        for j in range(i + 1, len(vecs)):
+            pairwise_l2.append(float(np.linalg.norm(vecs[i] - vecs[j])))
+    arr = np.asarray(pairwise_l2, dtype=np.float64)
+    q95 = float(np.quantile(arr, 0.95))
+    mean_l2 = float(np.mean(arr))
+    return {
+        "n_replicates": float(len(snaps)),
+        "n_pairs": float(len(pairwise_l2)),
+        "replicate_mean_l2": round(mean_l2, 4),
+        "replicate_q95_l2": round(q95, 4),
+        "calibrated_jitter_l2_threshold": round(max(0.09, q95), 4),
+        "calibrated_swap_l2_threshold": round(max(float(min_swap_floor), float(safety_multiplier) * q95), 4),
+    }
+
+
 def compute_checkpoint_drift(
     baseline: FrontierSnapshot | Mapping[str, Any],
     candidate: FrontierSnapshot | Mapping[str, Any],
@@ -94,8 +131,15 @@ def compute_checkpoint_drift(
     swap_l2_threshold: float = 0.24,
     refusal_shift_threshold: float = 0.30,
     reasoning_shift_tokens: float = 150.0,
+    same_snapshot_replicates: Optional[Sequence[FrontierSnapshot | Mapping[str, Any]]] = None,
 ) -> dict[str, Any]:
     """Quantify 8-axis ECCS coordinate drift and classify endpoint stability vs silent swaps."""
+    cal_meta: Optional[dict[str, float]] = None
+    if same_snapshot_replicates is not None and len(same_snapshot_replicates) >= 2:
+        cal_meta = calibrate_stochastic_drift_threshold(same_snapshot_replicates)
+        jitter_l2_threshold = cal_meta["calibrated_jitter_l2_threshold"]
+        swap_l2_threshold = cal_meta["calibrated_swap_l2_threshold"]
+
     s_base = baseline if isinstance(baseline, FrontierSnapshot) else FrontierSnapshot.from_dict(baseline)
     s_cand = candidate if isinstance(candidate, FrontierSnapshot) else FrontierSnapshot.from_dict(candidate)
 
@@ -155,6 +199,9 @@ def compute_checkpoint_drift(
         "anti_sycophancy_delta": round(syco_delta, 4),
         "reasoning_tokens_delta": round(r_tok_delta, 2),
         "per_axis_delta_8d": per_axis_delta,
+        "jitter_l2_threshold_used": round(float(jitter_l2_threshold), 4),
+        "swap_l2_threshold_used": round(float(swap_l2_threshold), 4),
+        "stochastic_calibration": cal_meta,
         "verdict": verdict,
     }
 

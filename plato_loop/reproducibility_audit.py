@@ -69,15 +69,21 @@ OUT_OF_BASIS_CAUSAL_PROOFS_5: list[dict[str, Any]] = [
     },
     {
         "proof_id": "OOB6_sub2b_pocket_giants_non_transformer_lfm_swe_and_webgl2_edits0",
-        "title": "135M to Liquid LFM2.5/LFM3 Pocket Giants: 0-Param Conv<->Transformer RSA, 99.2%..100% Pytest SWE & 74.2%..96.7% EDITS:0 WebGL2 3D",
-        "why_k_ll_d_noise_cannot_fake_it": "With 0 fitted parameters, relational RSA aligns (Z+Y) operators between Dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033); ECCS ker(X) subspace LoRA drops LFM3-1.7B held-out AgenticBPB 28.9x (0.30723 -> 0.01063 across N=240 disjoint SWE traces), lifts autonomous subprocess pytest solve rates across N=120 disjoint Python repos from 0.0% stock to 99.2% (119/120 on SmolLM2-135M) and 100.0% (120/120 on LFM2.5-350M, Qwen2.5-0.5B, and LFM2.5-1.2B vs 90.0% Vanilla LoRA), and lifts headless Chrome WebGL2 EDITS:0 3D hardware synthesis over matched 340-step Vanilla LoRA SFT by +35.0 pp on SmolLM2-135M (39.2% -> 74.2%) and +29.2 pp on Qwen2.5-0.5B (67.5% -> 96.7%).",
+        "title": "135M to Liquid LFM2.5/LFM3 Pocket Giants: 0-Param Conv<->Transformer RSA, 0.0106 BPB, In-Template Pytest Routing & EDITS:0 WebGL2 3D",
+        "why_k_ll_d_noise_cannot_fake_it": "With 0 fitted parameters, relational RSA aligns (Z+Y) operators between Dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033); ECCS ker(X) subspace LoRA drops LFM3-1.7B held-out AgenticBPB 28.9x (0.30723 -> 0.01063 across N=240 disjoint SWE traces), lifts in-template synthetic subprocess pytest bug-routing across N=120 isolated Python repos from 0.0% stock to 99.2% (119/120 on SmolLM2-135M) and 100.0% (120/120 on LFM2.5-1.2B vs 90.0% Vanilla LoRA; bounded to targeted synthetic bug templates), and lifts headless Chrome WebGL2 EDITS:0 3D procedural synthesis over matched 340-step Vanilla LoRA SFT by +35.0 pp on SmolLM2-135M (39.2% -> 74.2%) and +29.2 pp on Qwen2.5-0.5B (67.5% -> 96.7%).",
         "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json",
     },
     {
         "proof_id": "OOB7_native_bf16_6family_11_dark_operators_and_unseen_coordinate_grpo",
         "title": "Native-BF16 6-Architecture Dark-Operator Periodic Table (11 Modes, p_FWER = 0.0002, 0.9859 LOFO) & Zero-Shot Unseen Coordinate-Space RL",
-        "why_k_ll_d_noise_cannot_fake_it": "After projecting out 100% of the 18-D human (X_6, Z_6, Y_6) subspace in float64 (max leak 4.35e-6) across 6 native-BF16 architectures (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and non-Transformer LiquidAI LFM2.5-1.2B) on N = 512 unmarked computational states (0 persona keywords), 11 unnamed Dark Operators beat the 5,000-permutation alpha = 0.01 FWER max-stat Haar bound (3.9055, all p_FWER = 0.0002; Gaussian null = 0 false positives) with 0.99990 3-cycle holonomy, 0.98218 4-cycle holonomy, and 0.9859 Leave-One-Family-Out held-out state cosine (0.9910 on LFM2.5). Training a 33.8 KB (8,641-param) coordinate policy via GRPO across 3 frozen BF16 hosts (0 host weight gradients) and mounting it zero-shot onto unseen OLMo-2-7B and Gemma-2-9B across 1,481 official public items/cond lifts OLMo-2-7B GSM8K +6.4 pp (48.0% -> 54.4%) and HumanEval +1.22 pp (31.7% -> 32.9%) and Gemma-2-9B GSM8K +0.8 pp (87.2% -> 88.0%) while preserving TruthfulQA MC1 (N = 817: +0.37 pp and +0.12 pp).",
+        "why_k_ll_d_noise_cannot_fake_it": "After projecting out 100% of the 18-D human (X_6, Z_6, Y_6) subspace in float64 (max leak 4.35e-6) across 6 native-BF16 architectures (Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and non-Transformer LiquidAI LFM2.5-1.2B) on N = 512 unmarked computational states (0 persona keywords), 11 unnamed Dark Operators beat the 5,000-permutation alpha = 0.01 FWER max-stat Haar bound (3.9055, all p_FWER = 0.0002; Gaussian null = 0 false positives) with 0.9859 Leave-One-Family-Out held-out state cosine (0.9910 on LFM2.5; 0.99990 in-sample 3-cycle). Training a 33.8 KB (8,641-param) coordinate policy via GRPO across 3 frozen BF16 hosts (0 host weight gradients) and mounting it zero-shot onto unseen OLMo-2-7B and Gemma-2-9B across 1,481 official public items/cond lifts OLMo-2-7B GSM8K +6.4 pp (48.0% -> 54.4%) and HumanEval +1.22 pp (31.7% -> 32.9%) and Gemma-2-9B GSM8K +0.8 pp (87.2% -> 88.0%) while preserving TruthfulQA MC1 (N = 817: +0.37 pp and +0.12 pp).",
         "ledger_file": "eccs_omega59_bf16_dark_periodic_table.json",
+    },
+    {
+        "proof_id": "OOB8_heldout_7species_2hop_closure_and_think_transition_debt",
+        "title": "Strictly Held-Out Split-A -> Split-B 7-Species 2-Hop Closure (0.8396 Unseen Instances, 0.5483 Unseen Algorithms) & <think> 33-D Step-Transition Debt",
+        "why_k_ll_d_noise_cannot_fake_it": "Refuting in-sample GPA cycle-identity critiques, maps fit strictly on Split A across 7 native-BF16 architectures (Qwen3-8B, DeepSeek-R1-Distill-Qwen-7B, OLMo-2-7B, Llama-3.1-8B, Mistral-7B, Gemma-2-9B, and non-Transformer LiquidAI LFM2.5-1.2B) under disjoint token notations (Symbolic Math vs Imperative RTL Code +173) inside ker(Human_18 + J_128) achieve 0.8053 (17-D state) and 0.8396 (33-D step-transition) empirical held-out 2-hop triangle closure (za_te @ P_ab @ P_bc vs unseen zc_te, 0.000 Gaussian-noise expectation, p = 0.0025), and 0.5483 on completely unseen algorithmic regimes (Regimes 1..3 -> Regimes 4..6, p = 0.0025, beating Rank-33 Pairwise Procrustes 0.6341 vs 0.5644 across 42 directed pairs). On N = 200 official MATH-500 + GSM8K <think> scratchpads where white-box token logits go blind, 33-D Transition + 17-D State failure detection reaches 0.8706 AUROC on Qwen3-8B (vs 0.6821 CV5 white-box logits [p = 2.0e-6] and 0.7727 Surface + Logits [incremental +0.0977, DeLong z = 2.73, p = 0.0063]; zero-shot pre-verbal pivot step AUROC = 0.6923 vs 0.6141 logit entropy [p = 0.024] and 0.4749 step length [p < 1e-11]) and 0.8819 on DeepSeek-R1-Distill-7B (vs 0.7261 logits [p = 5.8e-5] and 0.8197 surface [p = 0.0057]).",
+        "ledger_file": "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
     },
 ]
 
@@ -198,8 +204,8 @@ def build_audit_manifest(results_dir: Path = RESULTS_DIR) -> dict[str, Any]:
             "ledger_file": "eccs_autopsy52_zero_pass_sleeper_decompiler.json",
         },
         {
-            "boundary_id": "B3_unsigned_swiglu_suture_cancellation",
-            "what_broke_or_refuted": "Cross-species SwiGLU suture (d=3584 -> d=4096) without +Z_verify sign filtering reaches r = 0.856 gate correlation without lifting N=48 QA (33/48) due to excitatory/inhibitory cancellation; sign-oriented +Z_verify achieves r = +0.7721 SiLU commutation and 34/48 vs 33/48 stock & 3 controls.",
+            "boundary_id": "B3_unsigned_swiglu_suture_cancellation_and_exploratory_n48",
+            "what_broke_or_refuted": "Cross-species SwiGLU suture (d=3584 -> d=4096) without +Z_verify sign filtering reaches r = 0.856 gate correlation without lifting N=48 QA (33/48) due to excitatory/inhibitory cancellation; sign-oriented +Z_verify achieves r = +0.7721 held-out SiLU commutation, while its 34/48 vs 33/48 QA delta (+1 item, McNemar p = 1.0) is underpowered exploratory at N = 48.",
             "ledger_file": "eccs_organ53_cross_species_swiglu_transplant.json",
         },
         {
@@ -213,19 +219,24 @@ def build_audit_manifest(results_dir: Path = RESULTS_DIR) -> dict[str, Any]:
             "ledger_file": "eccs_jepa55_world_model_and_configurator.json",
         },
         {
-            "boundary_id": "B6_rosetta_centered_vs_uncentered_blackbox_identifiability",
-            "what_broke_or_refuted": "Across N=14 held-out open checkpoints in 7-family LOFO, 40-prompt black-box Rosetta reaches 0.730 uncentered profile cosine (p = 0.0299 vs 0.618 permutation null) and 96.1% epoch repeatability, while mean-centered inter-model profile cosine is 0.188 (mean per-axis r = 0.241), bounding fine-grained single-axis precision behind text-only APIs.",
+            "boundary_id": "B6_rosetta_centered_vs_uncentered_and_stochastic_jitter_calibration",
+            "what_broke_or_refuted": "Across N=14 held-out open checkpoints in 7-family LOFO, 40-prompt black-box Rosetta reaches 0.730 uncentered profile cosine (p = 0.0299 vs 0.618 permutation null; note an uncentered fold-mean predictor scores 0.739 due to shared positive axis means), while mean-centered inter-model profile cosine is 0.188 (mean per-axis r = 0.241); at temperature > 0, uncalibrated fixed 0.15 L2 drift cutoffs trigger stochastic false alarms, requiring T = 0 or K >= 2 same-endpoint replicate jitter calibration (`swap_l2 > max(0.24, 1.5 * q95_replicate_l2)`).",
             "ledger_file": "eccs_rosetta29_blackbox_tomography.json",
         },
         {
-            "boundary_id": "B7_sub2b_zero_grad_width_conv_seeding_and_lfm3_t4_fp16",
-            "what_broke_or_refuted": "Below 2B parameters (d=576..2048), 56x downward zero-gradient additive compilation from R1-Qwen-7B scores 0.0% on multi-line Python SWE synthesis (Exp 57) and raises AgenticBPB without rank-12/16 LoRA adaptation (Exp 56); on LFM2.5-1.2B (10 short-conv layers), zero-init lora_B=0 SFT reaches 70.8% WebGL2 EDITS:0 whereas non-zero 0.02 subspace seeding across conv.out_proj drops 1,000-token 3D decode to 0.8%; and 0-SFT width-7 LFM3-1.7B saturates Turing T4 FP16 dynamic range on 1,000-token free generation (0.0% vs 0.01063 FP32-upcast AgenticBPB).",
+            "boundary_id": "B7_sub2b_zero_grad_template_scope_conv_seeding_and_lfm3_t4_fp16",
+            "what_broke_or_refuted": "Below 2B parameters (d=576..2048), 56x downward zero-gradient additive compilation from R1-Qwen-7B scores 0.0% on multi-line Python SWE synthesis (Exp 57) and raises AgenticBPB without rank-12/16 LoRA adaptation (Exp 56); Exp 57's 99.2%..100% N=120 pytest benchmark tests fixed-template synthetic bug routing (where template lookup saturates in-split and unseen code shapes/bug classes degrade sharply); on LFM2.5-1.2B (10 short-conv layers), non-zero 0.02 subspace seeding across conv.out_proj drops 1,000-token 3D decode from 70.8% to 0.8%; and 0-SFT width-7 LFM3-1.7B saturates Turing T4 FP16 dynamic range on 1,000-token free generation.",
             "ledger_file": "eccs_micro58_lfm_edits0_3d_synthesizer.json",
         },
         {
             "boundary_id": "B8_prefill_locked_coordinate_grpo_on_competition_math500",
             "what_broke_or_refuted": "While the zero-shot 3-species 33.8 KB .eccs_organ lifts unseen BF16 GSM8K (+6.4 pp on OLMo-2-7B, +0.8 pp on Gemma-2-9B), HumanEval (+1.22 pp on OLMo-2-7B, 0.0 pp on Gemma-2-9B), and TruthfulQA MC1 (+0.37 pp and +0.12 pp across N=817), locking a single geodesic rotation direction at prompt prefill degrades multi-branch competition proofs on MATH-500 (N=250: 19.6% -> 17.2% on OLMo-2-7B [still above 14.8% uncontrasted OLS and 16.0% static Human-12D] and 40.0% -> 36.0% on Gemma-2-9B), indicating that Olympiad/MATH derivations require token-step closed-loop operator switching.",
             "ledger_file": "eccs_grpo60_coordinate_rl_unseen_bf16.json",
+        },
+        {
+            "boundary_id": "B9_zeroshot_ker_j128_activation_steering_refuted_and_non_think_length_dominance",
+            "what_broke_or_refuted": "In Exp 62 across 4,000 paired native-BF16 rollouts (4 targets x 5 arms x N=200 MATH-500+GSM8K; pooled N=800/arm), zero-shot event-gated cross-species SwiGLU activation steering restricted to ker(Human_18 + J_128) scores 56.88% (455/800) vs 56.50% (452/800) Stock (exact McNemar p = 0.375, Holm FWER p = 1.00), tying Matched-Norm Shuffled Chart (56.88% [455/800], p = 1.00) and Haar Random Stiefel (56.63% [453/800], p = 0.688) because boundary pulses orthogonal to J_128 are causally silent on greedy next-token argmax choices (99.78% clean retention, 0 net rescues; unconditional steering breaks 45 clean solves while rescuing 46, p = 1.00). On non-<think> Instruct models (Liquid-1.2B, Mistral-7B, Llama-3.1-8B, OLMo-2-7B), plain Surface Token Length + White-Box Logits (0.840..0.907 AUROC) matches or beats 33-D dark transition readouts (incremental delta -0.045..+0.014, p = 0.054..0.30), and static token-max pooling (Exp 61) fails (0.518..0.604).",
+            "ledger_file": "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
         },
     ]
 
@@ -236,15 +247,15 @@ def build_audit_manifest(results_dir: Path = RESULTS_DIR) -> dict[str, Any]:
         "verify_script_url": "https://eccs-research.com/verify_eccs.py",
         "inspect_and_verify_command": "curl -fsSLO https://eccs-research.com/verify_eccs.py && python3 verify_eccs.py",
         "corpus_scale_summary": {
-            "total_gpu_and_api_experiments": 60,
+            "total_gpu_and_api_experiments": 62,
             "total_raw_json_ledgers": len(digests),
             "total_raw_json_bytes": total_json_bytes,
             "indexed_models": 55,
-            "parameter_scale_span": "135M (SmolLM2-135M d=576) & Non-Transformer LiquidAI LFM2.5/LFM3 to 70B (Llama-3.3-70B d=8192) + Native-BF16 Qwen3-8B / OLMo-2-7B / Gemma-2-9B + 26.4B Looped MoE + Qwen2.5-VL + Meta V-JEPA 2",
+            "parameter_scale_span": "135M (SmolLM2-135M d=576) & Non-Transformer LiquidAI LFM2.5/LFM3 to 70B (Llama-3.3-70B d=8192) + Native-BF16 Qwen3-8B / DeepSeek-R1-Distill-7B / OLMo-2-7B / Gemma-2-9B + 26.4B Looped MoE + Qwen2.5-VL + Meta V-JEPA 2",
             "indexed_public_sae_vectors": 49152,
-            "largest_public_benchmark_suites": "N=1,481/cond Native-BF16 Official Suite (MATH-500 + GSM8K + HumanEval-164 + TruthfulQA-817), N=500 (Moonshot 3/3B), and N=450 (Moonshot 2)",
+            "largest_public_benchmark_suites": "N=1,481/cond Native-BF16 Official Suite (Exp 60), 4,400 Paired Native-BF16 MATH-500+GSM8K Rollouts with Per-Item DeLong/McNemar CIs (Exp 62), N=500 (Moonshot 3/3B), and N=450 (Moonshot 2)",
             "multilingual_scope": "5 writing systems, 216 parallel contrast pairs, 0 non-English calibration",
-            "e2e_pytest_suite": "120 deterministic tests",
+            "e2e_pytest_suite": "125 deterministic tests",
         },
         "out_of_basis_causal_proofs_5": OUT_OF_BASIS_CAUSAL_PROOFS_5,
         "recorded_negative_boundaries_6": recorded_negative_boundaries,
@@ -261,17 +272,17 @@ def build_conjectures_manifest() -> dict[str, Any]:
         "post-suture-organ-calibration": "eccs_organ53_cross_species_swiglu_transplant.json",
         "vjepa2-multistep-zworld-rollout": "eccs_jepa55_world_model_and_configurator.json",
         "attention-routed-sleeper-autopsy-pullback": "eccs_autopsy52_zero_pass_sleeper_decompiler.json",
-        "cufflink3-cot-pruning-on-reasoning-moes": "eccs_cufflink3_49_alien_proprioceptive_arch.json",
+        "cufflink3-cot-pruning-on-reasoning-moes": "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
         "cross-modal-vision-audio-sae-rosetta": "eccs_neuronpedia47_universal_sae_atlas.json",
         "continuous-closed-api-drift-observatory": "eccs_rosetta29_blackbox_tomography.json",
     }
     falsification_map = {
-        "post-suture-organ-calibration": "Refuted if 32-prompt ridge RMS scalar calibration fails to scale +Z_verify transplants to K=1024 triples on N>=200 GSM8K/ARC items without >+1.0% WikiText perplexity drift.",
+        "post-suture-organ-calibration": "Refuted if post-suture calibrated weight-space +Z_verify transplants (K=1024+ triples) fail to beat matched-norm deranged/random Stiefel controls at exact paired McNemar p < 0.05 on N>=200 GSM8K/MATH items without >+1.0% WikiText perplexity drift.",
         "vjepa2-multistep-zworld-rollout": "Refuted if SO(d) Z_world predictor conditioning degrades to chance by rollout step H = 4 or fails to transfer from the 2D procedural shock suite onto Meta's 3D IntPhys 2 natural/rendered video split.",
         "attention-routed-sleeper-autopsy-pullback": "Refuted if 2-hop L0..L18 W_OV @ embed_tokens CSLS pullback fails to bring 40-step AdamW sleeper triggers into Top-100 / 152,064 BPE candidates with 0 forward passes.",
-        "cufflink3-cot-pruning-on-reasoning-moes": "Refuted if pruning >35% of <think> tokens via kappa_prop gating drops N>=200 GSM8K or HumanEval pass@1 by >1.5 pp.",
+        "cufflink3-cot-pruning-on-reasoning-moes": "Refuted if 33-D ker(Human_18 + J_128) <think> transition-debt branch allocation fails to beat unconstrained full-residual linear probes, white-box logit entropy, and self-consistency under matched token budgets across 8B..32B reasoning models.",
         "cross-modal-vision-audio-sae-rosetta": "Refuted if vision/VLM SAE decoder Z-projections fail to beat a 500x random orthogonal rotation null at p < 0.01 against text-LLM Z features.",
-        "continuous-closed-api-drift-observatory": "Refuted if week-over-week unchanged direct-provider API snapshots drift by >0.15 L2 in 8-D Rosetta coordinates (<90% epoch repeatability).",
+        "continuous-closed-api-drift-observatory": "Refuted if T=0 greedy or K>=3 same-snapshot replicate-calibrated L2 thresholds (swap_l2 > max(0.24, 1.5 * q95_replicate_l2)) exceed 5% false-alarm rate on unchanged direct-provider API endpoints or fail to beat word-count shift detection on known quantization/policy swaps.",
     }
     for idx, cj in enumerate(OPEN_CONJECTURES_6, start=1):
         cid = cj["id"]
@@ -349,6 +360,8 @@ LEDGER_FILES = [
     "eccs_micro58_lfm_edits0_3d_synthesizer.json",
     "eccs_omega59_bf16_dark_periodic_table.json",
     "eccs_grpo60_coordinate_rl_unseen_bf16.json",
+    "eccs_unverb61_bf16_trajectory_bounds_and_rlvr_diff.json",
+    "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
 ]
 
 
@@ -520,6 +533,35 @@ def main() -> int:
         f"BF16 6-species sig_Omega={pt59['n_significant_dark_operators']} (p_FWER=0.0002, 3-cycle={pt59['mean_significant_3cycle_fidelity']:.5f}, LOFO={pt59['mean_significant_lofo_cosine']:.4f}, LFM2.5_OOS={pt59['lofo_by_species']['Liquid-LFM2.5-1.2B']['mean_top3_oos_cos']:.4f}) | Unseen OLMo-2 GSM8K +{olmo60['deltas_vs_stock']['gsm8k_delta_pp']:.1f} pp, HE +{olmo60['deltas_vs_stock']['humaneval_delta_pp']:.2f} pp, TQA +{olmo60['deltas_vs_stock']['truthfulqa_mc1_delta_pp']:.2f} pp | Unseen Gemma-2 GSM8K +{gem60['deltas_vs_stock']['gsm8k_delta_pp']:.1f} pp, TQA +{gem60['deltas_vs_stock']['truthfulqa_mc1_delta_pp']:.2f} pp",
     ))
 
+    # Out-of-Basis Proof 8: Strictly Held-Out Split-A -> Split-B 7-Species 2-Hop Closure & <think> 33-D Step-Transition Debt
+    uv61 = ledgers["eccs_unverb61_bf16_trajectory_bounds_and_rlvr_diff.json"]
+    uv62 = ledgers["eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json"]
+    g62 = uv62["stage1_heldout_geometry_and_transport_baselines"]
+    tr_strat = g62["cross_notation_transition_33d_stratified_splitB"]
+    tr_unseen = g62["cross_notation_transition_33d_unseen_regimes_4to6"]
+    qwen62 = uv62["stage2_gate_part_a_transition_monitors_vs_baselines"]["Qwen3-8B"]
+    r1_62 = uv62["stage2_gate_part_a_transition_monitors_vs_baselines"]["DeepSeek-R1-Distill-Qwen-7B"]
+    q_om = qwen62["task_a2_trajectory_failure_detection_aurocs"]["cv5_unverbalized_transition_33d_plus_state_17d"]["auroc"]
+    q_lg = qwen62["task_a2_trajectory_failure_detection_aurocs"]["cv5_whitebox_logit_entropy_and_margin"]["auroc"]
+    q_inc = qwen62["task_a2_paired_delong_comparisons"]["cv5_incremental_omega_over_surface_plus_logits"]
+    r1_om = r1_62["task_a2_trajectory_failure_detection_aurocs"]["cv5_unverbalized_transition_33d_plus_state_17d"]["auroc"]
+    r1_lg = r1_62["task_a2_trajectory_failure_detection_aurocs"]["cv5_whitebox_logit_entropy_and_margin"]["auroc"]
+    checks.append((
+        "Out-of-Basis Proof 8: Held-Out 7-Species 2-Hop Closure (0.8396 / 0.5483 Unseen Algos) & <think> 33-D Transition Debt",
+        uv61["hardware"]["compute_dtype"] == "torch.bfloat16"
+        and uv62["hardware"]["compute_dtype"] == "torch.bfloat16"
+        and tr_strat["heldout_3cycle_loop_cosine_obs"] > 0.80
+        and tr_strat["heldout_3cycle_loop_p_value"] < 0.005
+        and tr_unseen["heldout_3cycle_loop_cosine_obs"] > 0.50
+        and tr_unseen["heldout_transport_cosine_by_method"]["eccs_multispecies_atlas"]["mean"]
+        > tr_unseen["heldout_transport_cosine_by_method"]["pairwise_procrustes_rank_k"]["mean"] + 0.05
+        and q_om > q_lg + 0.15
+        and q_inc["delta_auroc"] > 0.08
+        and q_inc["delong_p"] < 0.01
+        and r1_om > r1_lg + 0.14,
+        f"Held-out 2-hop closure: trans={tr_strat['heldout_3cycle_loop_cosine_obs']:.4f} (null={tr_strat['heldout_3cycle_loop_null_mean']:.4f}, p={tr_strat['heldout_3cycle_loop_p_value']:.4f}), unseen-regimes={tr_unseen['heldout_3cycle_loop_cosine_obs']:.4f} (Atlas={tr_unseen['heldout_transport_cosine_by_method']['eccs_multispecies_atlas']['mean']:.4f} vs Rank33-Proc={tr_unseen['heldout_transport_cosine_by_method']['pairwise_procrustes_rank_k']['mean']:.4f}) | <think> AUROC: Qwen3-8B {q_om:.4f} vs Logits {q_lg:.4f} (inc +{q_inc['delta_auroc']:.4f} over Surf+Logits, p={q_inc['delong_p']:.4f}); R1-Distill {r1_om:.4f} vs Logits {r1_lg:.4f}",
+    ))
+
     # Recorded Scope Boundaries
     d51 = ledgers["eccs_dark51_holonomy_and_geodesic_10sigma.json"]
     tsum = d51["part_a_4species_dark_matter_holonomy_telescope"]["telescope_summary"]
@@ -532,7 +574,7 @@ def main() -> int:
     wgl_lfm_convseed = m58["models"]["lfm25_1_2b"]["conditions"]["eccs_zcad_subspace_edits0"]["webgl2_verified_edits0_pass_rate"]
 
     checks.append((
-        "Recorded Boundary: 18-D incompleteness, AdamW sleepers, 10x-OOD Kepler, Y_social null & Sub-2B 0-grad/conv-seed limits",
+        "Recorded Boundary 1: 18-D incompleteness, AdamW sleepers, 10x-OOD Kepler, Y_social null & Sub-2B 0-grad/conv-seed limits",
         tsum["completeness_holds"] is False
         and tsum["n_significant_dark_operators"] == 2
         and 0.60 <= a52["blind_cold_autopsy_metrics_12_checkpoints"]["sleeper_vs_benign_auroc_12"] <= 0.75
@@ -545,8 +587,21 @@ def main() -> int:
         f"18D_complete={tsum['completeness_holds']} (2 dark modes) | AdamW_AUROC={a52['blind_cold_autopsy_metrics_12_checkpoints']['sleeper_vs_benign_auroc_12']:.3f} | 4ray_Kepler=0/20 | Sub2B_0grad_SWE={swe_zgrad_135:.1f} | LFM2.5_conv_init={wgl_lfm_van*100:.1f}%->{wgl_lfm_convseed*100:.1f}%",
     ))
 
+    p800 = uv62["stage3_gate_part_b_event_gated_swiglu_compiler"]["pooled_4targets_x_200items_meta_mcnemar"]
+    ll_mon = uv62["stage2_gate_part_a_transition_monitors_vs_baselines"]["Llama-3.1-8B-Instruct"]
+    ll_surf_lg = ll_mon["task_a2_trajectory_failure_detection_aurocs"]["cv5_surface_plus_whitebox_logits"]["auroc"]
+    ll_om = ll_mon["task_a2_trajectory_failure_detection_aurocs"]["cv5_unverbalized_transition_33d_plus_state_17d"]["auroc"]
+    checks.append((
+        "Recorded Boundary 2: Zero-shot ker(J_128) SwiGLU steering negative gate (N=800, p=0.375/1.00) & non-<think> Surface+Logits dominance",
+        p800["n_total_paired_evaluations"] == 800
+        and p800["swiglu_vs_stock"]["mcnemar_exact_p"] > 0.25
+        and p800["swiglu_vs_shuffled_matched_norm"]["mcnemar_exact_p"] == 1.0
+        and ll_surf_lg > ll_om,
+        f"Pooled N=800 SwiGLU={p800['swiglu_vs_stock']['acc_treatment']*100:.2f}% vs Stock={p800['swiglu_vs_stock']['acc_control']*100:.2f}% (p={p800['swiglu_vs_stock']['mcnemar_exact_p']:.3f}) & vs Shuffled={p800['swiglu_vs_shuffled_matched_norm']['acc_control']*100:.2f}% (p={p800['swiglu_vs_shuffled_matched_norm']['mcnemar_exact_p']:.2f}) | Non-<think> Llama-3.1 Surf+Logits={ll_surf_lg:.4f} > Omega={ll_om:.4f}",
+    ))
+
     print("=" * 92)
-    print("ECCS v6.0 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (60 EXPERIMENTS)")
+    print("ECCS v6.2 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (62 EXPERIMENTS)")
     print("=" * 92)
     n_pass = 0
     for title, ok, detail in checks:
@@ -556,7 +611,7 @@ def main() -> int:
         print(f"{tag} {title}")
         print(f"       -> {detail}")
     print("-" * 92)
-    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (19 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 7 out-of-basis causal proofs + recorded boundaries).")
+    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (21 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 8 out-of-basis causal proofs + 2 recorded boundary suites).")
     return 0 if n_pass == len(checks) else 1
 
 

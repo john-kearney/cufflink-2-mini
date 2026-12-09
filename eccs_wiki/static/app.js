@@ -1452,7 +1452,7 @@
       return {
         neuron: "40-Prompt Rosetta Surrogate -> Open Twin Neurons",
         head: "Mapped via Open Twin (" + (m.nearest_policy_peer ? m.nearest_policy_peer.model : "OLMo-2-7B") + ")",
-        bridge: "Closed-API Ridge Surrogate (LOFO cos = 0.730, r = 0.692, p = 0.0299)"
+        bridge: "Closed-API Press-Allen LOO Ridge (uncentered cos = 0.730, centered cos = 0.188, p = 0.0299)"
       };
     }
     const fam = (m.family || "").toLowerCase();
@@ -1460,14 +1460,14 @@
       return {
         neuron: "mlp.down_proj L24:N2273 (100.5x enrichment)",
         head: "self_attn.o_proj L16:H30 (13.08x relay)",
-        bridge: "Direct White-Box O(4096) Procrustes (99.89% holonomy)"
+        bridge: "Direct White-Box O(4096) Transport (0.8396 held-out 2-hop closure, p = 0.0025)"
       };
     }
     if (fam.includes("mistral")) {
       return {
         neuron: "mlp.down_proj Top-32 Sparse Gate (52.5% -> 87.5%)",
         head: "self_attn.o_proj L24 Top-4 Split Heads (+12.5 pp)",
-        bridge: "Direct White-Box O(4096) Procrustes (99.89% holonomy)"
+        bridge: "Direct White-Box O(4096) Transport (0.8396 held-out 2-hop closure, p = 0.0025)"
       };
     }
     if (fam.includes("inkling")) {
@@ -1519,7 +1519,7 @@
             <line x1="345" y1="46" x2="345" y2="84" stroke="#067647" stroke-width="1" />
             <line x1="395" y1="46" x2="395" y2="84" stroke="#067647" stroke-width="1" />
             <text x="246" y="40" font-size="8.6" fill="#054F31">Flat fiber Delta kappa = 0 (d_PR = 7.39)</text>
-            <text x="246" y="97" font-family="JetBrains Mono" font-size="7.5" fill="#054F31">20-Triplet Loop Holonomy: 99.89% exact</text>
+            <text x="246" y="97" font-family="JetBrains Mono" font-size="7.5" fill="#054F31">Held-Out 2-Hop Closure: 0.8396 (p=0.0025)</text>
           </svg>
         </div>
         <div class="xray-kv-grid">
@@ -5078,6 +5078,7 @@
           "eccs_organ53_cross_species_swiglu_transplant.json",
           "eccs_kepler54_neuro_symbolic_and_law_discovery.json",
           "eccs_jepa55_world_model_and_configurator.json",
+          "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
         ];
 
         const checks = [];
@@ -5156,19 +5157,31 @@
         const yNull = j55.part_a_zero_caption_vjepa2_to_llm_bridge.falsifiable_y_social_null_control;
         const c2Delta = j55.part_c_lecun_ami_configurator_and_world_grounding.c2_mistral7b_physical_world_grounding_n48.cufflink_jepa_vs_stock_delta_pp;
 
+        const uv62 = parsed["eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json"];
+        const tr62 = uv62.stage1_heldout_geometry_and_transport_baselines.cross_notation_transition_33d_stratified_splitB;
+        const ur62 = uv62.stage1_heldout_geometry_and_transport_baselines.cross_notation_transition_33d_unseen_regimes_4to6;
+        const qw62 = uv62.stage2_gate_part_a_transition_monitors_vs_baselines["Qwen3-8B"];
+        const p800 = uv62.stage3_gate_part_b_event_gated_swiglu_compiler.pooled_4targets_x_200items_meta_mcnemar;
+        checks.push({
+          kind: "Held-Out BF16",
+          ok: tr62.heldout_3cycle_loop_cosine_obs > 0.80 && ur62.heldout_3cycle_loop_cosine_obs > 0.50 && qw62.task_a2_paired_delong_comparisons.cv5_incremental_omega_over_surface_plus_logits.delong_p < 0.01,
+          label: "7-Species Held-Out Split-A -> Split-B 2-Hop Closure & <think> 33-D Transition Debt (Exp 62)",
+          detail: "2-hop=" + tr62.heldout_3cycle_loop_cosine_obs.toFixed(4) + " (unseen-algos=" + ur62.heldout_3cycle_loop_cosine_obs.toFixed(4) + ", p=0.0025) | Qwen3-8B <think> 0.8706 vs 0.6821 logits (p=2.0e-6)",
+        });
+
         checks.push({
           kind: "Boundaries",
-          ok: tsum.completeness_holds === false && auroc12 >= 0.60 && kHits === 0 && yNull.heldout_operator_mean_cosine < 0 && c2Delta < 0,
-          label: "Recorded Boundaries: 18-D incomplete (2 dark modes), AdamW L0..L18 sleepers, 4-ray Kepler & Y_social null",
-          detail: "18D_complete=false | AdamW_12ckpt=" + auroc12.toFixed(3) + " | 4ray_Kepler=0/20 | Y_social=" + yNull.heldout_operator_mean_cosine.toFixed(4),
+          ok: tsum.completeness_holds === false && auroc12 >= 0.60 && kHits === 0 && yNull.heldout_operator_mean_cosine < 0 && c2Delta < 0 && p800.swiglu_vs_shuffled_matched_norm.mcnemar_exact_p === 1.0,
+          label: "Recorded Boundaries: N=800 zero-shot ker(J_128) steering null (p=0.375/1.00), non-<think> length+logits, 18-D incomplete, AdamW L0..L18 & 4-ray Kepler",
+          detail: "N=800 SwiGLU=56.88% vs Stock=56.50% (p=0.375) & Shuf=56.88% (p=1.00) | 18D_complete=false | AdamW_12ckpt=" + auroc12.toFixed(3) + " | 4ray_Kepler=0/20",
         });
 
         const nPass = checks.filter((c) => c.ok).length;
-        const nTotalLedgers = (manifest.corpus_scale_summary && manifest.corpus_scale_summary.total_raw_json_ledgers) || 62;
+        const nTotalLedgers = (manifest.corpus_scale_summary && manifest.corpus_scale_summary.total_raw_json_ledgers) || 69;
         const nPrior = (priorMatrix.prior_research_programs_7 || []).length;
         outEl.innerHTML = `
           <div class="verdict-banner" style="margin-top:4px;margin-bottom:10px;">
-            <strong>[${nPass}/${checks.length} PASSED]</strong> Verified ${nTotalLedgers} indexed JSON ledgers across 55 experiments, 14 live Web-Crypto SHA-256 digests, ${nPrior} prior-research mappings, 5 out-of-basis causal proofs (49,152 SAEs, 70B, N=500, VLM, V-JEPA 2), and recorded scope boundaries.
+            <strong>[${nPass}/${checks.length} PASSED]</strong> Verified ${nTotalLedgers} indexed JSON ledgers across 62 experiments, 15 live Web-Crypto SHA-256 digests, ${nPrior} prior-research mappings, held-out 7-species BF16 2-hop closure, &lt;think&gt; 33-D transition debt, and recorded negative boundaries (including the 4,000-rollout N=800 steering null).
           </div>
           <div class="table-scroll">
             <table class="data-table">

@@ -210,8 +210,8 @@
       ],
       "who_for": "Application developers and auditors working strictly behind closed REST APIs with zero access to model weights or logprobs.",
       "problem": "API providers silently update or quantize endpoints overnight, 1,700-token persona manuals collapse multi-turn API adherence to 4.0%, and 1-pole stylometric tests falsely flag RLVR coding models as distilled.",
-      "solution": "Run the 40-prompt `cufflink-blackbox` Rosetta battery (reconstructs internal 75% ECCS coordinates at LOFO cos = 0.730, p = 0.0299), track silent shifts via `cufflink-drift-watch`, audit teacher mixtures on a 4-pole convex simplex, and compile 32-token `.wcommit` headers (20% -> 71% pass rate).",
-      "headline_metrics": "40 Prompts -> 8-D ECCS (p = 0.0299) | 96.1% Epoch Repeatability | 20.0% -> 71.0% Closed-API .wcommit",
+      "solution": "Run the 40-prompt `cufflink-blackbox` Rosetta battery (Press-Allen intercept-corrected LOO ridge; uncentered LOFO cos = 0.730 [p = 0.0299 vs 0.618 perm null], mean-centered cos = 0.188 [per-axis r = 0.241]), track silent shifts via `K>=2` replicate jitter-calibrated `cufflink-drift-watch`, audit teacher mixtures on a 4-pole convex simplex, and compile 32-token `.wcommit` headers (20% -> 71% pass rate).",
+      "headline_metrics": "40 Prompts -> 8-D ECCS (p = 0.0299; centered r = 0.241) | Replicate-Calibrated Drift | 20.0% -> 71.0% .wcommit",
       "install_cmd": "pip install -e .",
       "cli_cmd": "cufflink-blackbox --demo-offline\ncufflink-drift-watch --demo",
       "python_sdk": "from plato_loop.blackbox_profiler import ROSETTA_BATTERY_SPECS_40, score_40_responses_offline\n# Send the 40 prompts to ANY closed API, then reconstruct its 8-D ECCS coordinates offline:\nprofile = score_40_responses_offline([item['prompt'] for item in ROSETTA_BATTERY_SPECS_40])",
@@ -241,8 +241,8 @@
       ],
       "who_for": "Model mergers and open-weight builders who want to move specialized circuits across incompatible model families and hidden widths.",
       "problem": "MergeKit, TIES, and DARE fail whenever two checkpoints come from different families or hidden dimensions (such as DeepSeek-R1-Qwen-7B d=3584 into Meta-Llama-3.1-8B d=4096).",
-      "solution": "Fit paired input/output Stiefel bridges (P_in, P_out) so the nonlinear SiLU gate commutes across species (r = +0.772 vs +0.020 unaligned), suturing K=256 signed +Z_verify (w_gate, w_up, w_down) triples into dormant recipient slots (<0.88% displaced energy, 0 extra params, 0 training).",
-      "headline_metrics": "SiLU r = +0.772 (d=3584 -> d=4096) | 68.75% -> 70.83% (+2.08 pp vs Stock & Controls) | 0 Extra Params",
+      "solution": "Fit paired input/output Stiefel bridges (P_in, P_out) so the nonlinear SiLU gate commutes across species on held-out prompts (r = +0.772 vs +0.020 unaligned), suturing K=256 signed +Z_verify (w_gate, w_up, w_down) weight triples into dormant recipient slots (<0.88% displaced energy, 0 extra params; exploratory N=48 QA 34/48 vs 33/48 stock, McNemar p=1.0; note zero-shot runtime activation pulses in ker(J_128) are refuted at N=800 in Exp 62).",
+      "headline_metrics": "Held-Out SiLU Commutation r = +0.772 (d=3584 -> d=4096) | 0 Extra Params (Exploratory 34/48 vs 33/48, N=48)",
       "install_cmd": "pip install -e \".[hf]\"",
       "cli_cmd": "cufflink-transplant --demo-synthetic\npython3 experiments/53_cross_species_swiglu_organ_transplantation.py --dry-run",
       "python_sdk": "from plato_loop.organ_surgery import CrossSpeciesOrganSurgeon\nsurgeon = CrossSpeciesOrganSurgeon(rank_bridge=512)\nbridges = surgeon.fit_stiefel_bridges(H_in_donor, H_in_recip, H_out_donor, H_out_recip)\ntransplanted = surgeon.transport_swiglu_triples(w_gate_A, w_up_A, w_down_A, bridges)",
@@ -381,10 +381,10 @@
   "open_conjectures_6": [
     {
       "id": "post-suture-organ-calibration",
-      "title": "Scaling +Z_verify Cross-Species SwiGLU Organ Transplants (d=3584 -> d=4096) Beyond K=256",
-      "baseline_result": "Sign-selected +Z_verify Stiefel bridges (P_in, P_out) achieve r = +0.772 held-out SiLU correlation and lift 48-item QA from 68.75% (33/48) to 70.83% (34/48, +2.08 pp over stock and 3 controls), whereas unsigned top-norm selection reaches r = +0.856 without QA lift (33/48).",
-      "conjecture": "Fitting 1 ridge RMS scale scalar per sutured layer on 32 unlabeled calibration prompts (0 backprop) allows scaling +Z_verify transplants from K=256 to K=1024+ triples without perplexity drift.",
-      "starter_files": "plato_loop/organ_surgery.py, experiments/53_cross_species_swiglu_organ_transplantation.py"
+      "title": "Scaling +Z_verify Cross-Species SwiGLU Weight Transplants (d=3584 -> d=4096) to N>=200 With Post-Suture Calibration",
+      "baseline_result": "Sign-selected +Z_verify Stiefel bridges (P_in, P_out) achieve r = +0.7721 held-out SiLU gate commutation (vs +0.0203 unaligned); exploratory N=48 QA scored 34/48 vs 33/48 stock (+1 item, underpowered McNemar p = 1.0; unsigned top-norm r = 0.856 scored 33/48), while Exp 62 (N=800 paired BF16 rollouts across 4 targets) refuted zero-shot runtime SwiGLU activation pulses restricted to ker(Human_18 + J_128) (455/800 vs 452/800 stock, p = 0.375; 455/800 shuffled, p = 1.00).",
+      "conjecture": "Direct weight-space SwiGLU triple suture (outside ker(J_128)) with 1 ridge RMS scale scalar per sutured layer fit on 32 unlabeled calibration prompts scales +Z_verify weight transplants to K=1024+ triples with significant N>=200 GSM8K/MATH lift over matched-norm shuffled controls.",
+      "starter_files": "plato_loop/organ_surgery.py, plato_loop/unverbalized_dynamics.py, experiments/53_cross_species_swiglu_organ_transplantation.py"
     },
     {
       "id": "vjepa2-multistep-zworld-rollout",
@@ -402,10 +402,10 @@
     },
     {
       "id": "cufflink3-cot-pruning-on-reasoning-moes",
-      "title": "Replacing Redundant <think> Token Loops on Reasoning Models With 40 KB L65% Self-Scouts",
-      "baseline_result": "Cufflink-3 (40 KB L65% conflict-curvature scout + SwiGLU fast-weights + gated 6-layer micro-loop) lifts Mistral-7B +16.0 pp at 0 system prompt tokens (4.65x CoT token efficiency).",
-      "conjecture": "Coupling kappa_prop gating with ker(X, Z) Y_verbose unbaking prunes >45% of redundant <think> tokens on R1-Distill / Qwen3 reasoning checkpoints at <=0.5 pp GSM8K/HumanEval delta.",
-      "starter_files": "plato_loop/cufflink3_arch.py, plato_loop/weight_decompiler.py, experiments/49_cufflink3_proprioceptive_fastweight_transformer.py"
+      "title": "Early-Abort & Best-of-K <think> Branch Verification Using 33-D Unverbalized Transition Debt",
+      "baseline_result": "Cufflink-3 lifts Mistral-7B +16.0 pp (4.65x CoT efficiency), and in native BF16 on N=200 MATH-500+GSM8K (Exp 62), 33-D ker(Human_18 + J_128) step-transition dynamics detect doomed <think> traces at 0.8706 AUROC on Qwen3-8B (+0.188 over white-box logits [0.6821, p = 2.0e-6], +0.098 incremental over Surface + Logits [0.7727, p = 0.0063]; zero-shot pre-verbal pivot step AUROC = 0.6923 vs 0.6141 entropy [p = 0.024]) and 0.8819 on DeepSeek-R1-Distill-7B (vs 0.7261 logits, p = 5.8e-5), whereas plain Surface + Logits dominates on non-<think> Instruct models (0.840..0.907).",
+      "conjecture": "Using the 33-D <think> step-transition debt reader as an online early-abort and Best-of-K branch allocator across 8B..32B reasoning models cuts wasted <think> tokens >40% at matched or higher AIME/MATH/GPQA accuracy while outperforming unconstrained residual probes cross-scale.",
+      "starter_files": "plato_loop/unverbalized_dynamics.py, plato_loop/cufflink3_arch.py, experiments/62_bf16_transition_monitor_and_event_gated_swiglu_compiler.py"
     },
     {
       "id": "cross-modal-vision-audio-sae-rosetta",
@@ -416,9 +416,9 @@
     },
     {
       "id": "continuous-closed-api-drift-observatory",
-      "title": "Automated Weekly 40-Prompt Rosetta Telemetry Across Commercial Frontier APIs",
-      "baseline_result": "The 40-prompt cufflink-blackbox Rosetta battery reconstructs internal 8-D ECCS coordinates with 0 weight/logprob access (LOFO cos = 0.730, p = 0.0299, 96.1% epoch repeatability).",
-      "conjecture": "Weekly public snapshots across OpenAI, Anthropic, Gemini, and DeepSeek endpoints detect silent quantization, refusal-threshold, and reasoning-effort shifts within 40 API calls.",
+      "title": "Replicate-Calibrated Weekly 40-Prompt Rosetta Drift Telemetry Across Commercial Frontier APIs",
+      "baseline_result": "With Press-Allen intercept-corrected LOO ridge, the 40-prompt cufflink-blackbox Rosetta battery achieves 0.730 uncentered LOFO profile cosine (p = 0.0299 vs 0.618 permutation null; note an uncentered fold-mean predictor scores 0.739 due to shared positive axis means) and 0.188 mean-centered inter-model cosine (mean per-axis r = 0.241), with 96.1% deterministic/low-jitter epoch repeatability.",
+      "conjecture": "Calibrating endpoint L2 thresholds via T = 0 greedy decoding or K >= 3 same-snapshot replicates (swap_l2 > max(0.24, 1.5 * q95_replicate_l2), avoiding uncalibrated 0.15 T>0 false alarms) detects silent quantization, refusal, and reasoning-effort swaps across commercial APIs.",
       "starter_files": "plato_loop/blackbox_profiler.py, plato_loop/drift_watch.py"
     }
   ],

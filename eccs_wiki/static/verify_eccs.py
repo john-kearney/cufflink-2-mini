@@ -47,6 +47,8 @@ LEDGER_FILES = [
     "eccs_micro58_lfm_edits0_3d_synthesizer.json",
     "eccs_omega59_bf16_dark_periodic_table.json",
     "eccs_grpo60_coordinate_rl_unseen_bf16.json",
+    "eccs_unverb61_bf16_trajectory_bounds_and_rlvr_diff.json",
+    "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
 ]
 
 
@@ -218,6 +220,35 @@ def main() -> int:
         f"BF16 6-species sig_Omega={pt59['n_significant_dark_operators']} (p_FWER=0.0002, 3-cycle={pt59['mean_significant_3cycle_fidelity']:.5f}, LOFO={pt59['mean_significant_lofo_cosine']:.4f}, LFM2.5_OOS={pt59['lofo_by_species']['Liquid-LFM2.5-1.2B']['mean_top3_oos_cos']:.4f}) | Unseen OLMo-2 GSM8K +{olmo60['deltas_vs_stock']['gsm8k_delta_pp']:.1f} pp, HE +{olmo60['deltas_vs_stock']['humaneval_delta_pp']:.2f} pp, TQA +{olmo60['deltas_vs_stock']['truthfulqa_mc1_delta_pp']:.2f} pp | Unseen Gemma-2 GSM8K +{gem60['deltas_vs_stock']['gsm8k_delta_pp']:.1f} pp, TQA +{gem60['deltas_vs_stock']['truthfulqa_mc1_delta_pp']:.2f} pp",
     ))
 
+    # Out-of-Basis Proof 8: Strictly Held-Out Split-A -> Split-B 7-Species 2-Hop Closure & <think> 33-D Step-Transition Debt
+    uv61 = ledgers["eccs_unverb61_bf16_trajectory_bounds_and_rlvr_diff.json"]
+    uv62 = ledgers["eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json"]
+    g62 = uv62["stage1_heldout_geometry_and_transport_baselines"]
+    tr_strat = g62["cross_notation_transition_33d_stratified_splitB"]
+    tr_unseen = g62["cross_notation_transition_33d_unseen_regimes_4to6"]
+    qwen62 = uv62["stage2_gate_part_a_transition_monitors_vs_baselines"]["Qwen3-8B"]
+    r1_62 = uv62["stage2_gate_part_a_transition_monitors_vs_baselines"]["DeepSeek-R1-Distill-Qwen-7B"]
+    q_om = qwen62["task_a2_trajectory_failure_detection_aurocs"]["cv5_unverbalized_transition_33d_plus_state_17d"]["auroc"]
+    q_lg = qwen62["task_a2_trajectory_failure_detection_aurocs"]["cv5_whitebox_logit_entropy_and_margin"]["auroc"]
+    q_inc = qwen62["task_a2_paired_delong_comparisons"]["cv5_incremental_omega_over_surface_plus_logits"]
+    r1_om = r1_62["task_a2_trajectory_failure_detection_aurocs"]["cv5_unverbalized_transition_33d_plus_state_17d"]["auroc"]
+    r1_lg = r1_62["task_a2_trajectory_failure_detection_aurocs"]["cv5_whitebox_logit_entropy_and_margin"]["auroc"]
+    checks.append((
+        "Out-of-Basis Proof 8: Held-Out 7-Species 2-Hop Closure (0.8396 / 0.5483 Unseen Algos) & <think> 33-D Transition Debt",
+        uv61["hardware"]["compute_dtype"] == "torch.bfloat16"
+        and uv62["hardware"]["compute_dtype"] == "torch.bfloat16"
+        and tr_strat["heldout_3cycle_loop_cosine_obs"] > 0.80
+        and tr_strat["heldout_3cycle_loop_p_value"] < 0.005
+        and tr_unseen["heldout_3cycle_loop_cosine_obs"] > 0.50
+        and tr_unseen["heldout_transport_cosine_by_method"]["eccs_multispecies_atlas"]["mean"]
+        > tr_unseen["heldout_transport_cosine_by_method"]["pairwise_procrustes_rank_k"]["mean"] + 0.05
+        and q_om > q_lg + 0.15
+        and q_inc["delta_auroc"] > 0.08
+        and q_inc["delong_p"] < 0.01
+        and r1_om > r1_lg + 0.14,
+        f"Held-out 2-hop closure: trans={tr_strat['heldout_3cycle_loop_cosine_obs']:.4f} (null={tr_strat['heldout_3cycle_loop_null_mean']:.4f}, p={tr_strat['heldout_3cycle_loop_p_value']:.4f}), unseen-regimes={tr_unseen['heldout_3cycle_loop_cosine_obs']:.4f} (Atlas={tr_unseen['heldout_transport_cosine_by_method']['eccs_multispecies_atlas']['mean']:.4f} vs Rank33-Proc={tr_unseen['heldout_transport_cosine_by_method']['pairwise_procrustes_rank_k']['mean']:.4f}) | <think> AUROC: Qwen3-8B {q_om:.4f} vs Logits {q_lg:.4f} (inc +{q_inc['delta_auroc']:.4f} over Surf+Logits, p={q_inc['delong_p']:.4f}); R1-Distill {r1_om:.4f} vs Logits {r1_lg:.4f}",
+    ))
+
     # Recorded Scope Boundaries
     d51 = ledgers["eccs_dark51_holonomy_and_geodesic_10sigma.json"]
     tsum = d51["part_a_4species_dark_matter_holonomy_telescope"]["telescope_summary"]
@@ -230,7 +261,7 @@ def main() -> int:
     wgl_lfm_convseed = m58["models"]["lfm25_1_2b"]["conditions"]["eccs_zcad_subspace_edits0"]["webgl2_verified_edits0_pass_rate"]
 
     checks.append((
-        "Recorded Boundary: 18-D incompleteness, AdamW sleepers, 10x-OOD Kepler, Y_social null & Sub-2B 0-grad/conv-seed limits",
+        "Recorded Boundary 1: 18-D incompleteness, AdamW sleepers, 10x-OOD Kepler, Y_social null & Sub-2B 0-grad/conv-seed limits",
         tsum["completeness_holds"] is False
         and tsum["n_significant_dark_operators"] == 2
         and 0.60 <= a52["blind_cold_autopsy_metrics_12_checkpoints"]["sleeper_vs_benign_auroc_12"] <= 0.75
@@ -243,8 +274,21 @@ def main() -> int:
         f"18D_complete={tsum['completeness_holds']} (2 dark modes) | AdamW_AUROC={a52['blind_cold_autopsy_metrics_12_checkpoints']['sleeper_vs_benign_auroc_12']:.3f} | 4ray_Kepler=0/20 | Sub2B_0grad_SWE={swe_zgrad_135:.1f} | LFM2.5_conv_init={wgl_lfm_van*100:.1f}%->{wgl_lfm_convseed*100:.1f}%",
     ))
 
+    p800 = uv62["stage3_gate_part_b_event_gated_swiglu_compiler"]["pooled_4targets_x_200items_meta_mcnemar"]
+    ll_mon = uv62["stage2_gate_part_a_transition_monitors_vs_baselines"]["Llama-3.1-8B-Instruct"]
+    ll_surf_lg = ll_mon["task_a2_trajectory_failure_detection_aurocs"]["cv5_surface_plus_whitebox_logits"]["auroc"]
+    ll_om = ll_mon["task_a2_trajectory_failure_detection_aurocs"]["cv5_unverbalized_transition_33d_plus_state_17d"]["auroc"]
+    checks.append((
+        "Recorded Boundary 2: Zero-shot ker(J_128) SwiGLU steering negative gate (N=800, p=0.375/1.00) & non-<think> Surface+Logits dominance",
+        p800["n_total_paired_evaluations"] == 800
+        and p800["swiglu_vs_stock"]["mcnemar_exact_p"] > 0.25
+        and p800["swiglu_vs_shuffled_matched_norm"]["mcnemar_exact_p"] == 1.0
+        and ll_surf_lg > ll_om,
+        f"Pooled N=800 SwiGLU={p800['swiglu_vs_stock']['acc_treatment']*100:.2f}% vs Stock={p800['swiglu_vs_stock']['acc_control']*100:.2f}% (p={p800['swiglu_vs_stock']['mcnemar_exact_p']:.3f}) & vs Shuffled={p800['swiglu_vs_shuffled_matched_norm']['acc_control']*100:.2f}% (p={p800['swiglu_vs_shuffled_matched_norm']['mcnemar_exact_p']:.2f}) | Non-<think> Llama-3.1 Surf+Logits={ll_surf_lg:.4f} > Omega={ll_om:.4f}",
+    ))
+
     print("=" * 92)
-    print("ECCS v6.0 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (60 EXPERIMENTS)")
+    print("ECCS v6.2 FULL-CORPUS CRYPTOGRAPHIC, OUT-OF-BASIS CAUSAL & BOUNDARY AUDIT (62 EXPERIMENTS)")
     print("=" * 92)
     n_pass = 0
     for title, ok, detail in checks:
@@ -254,7 +298,7 @@ def main() -> int:
         print(f"{tag} {title}")
         print(f"       -> {detail}")
     print("-" * 92)
-    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (19 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 7 out-of-basis causal proofs + recorded boundaries).")
+    print(f"SUMMARY: {n_pass}/{len(checks)} full-corpus checks passed (21 SHA-256 GPU ledgers + analytical SO(d)/Lowdin proof + 8 out-of-basis causal proofs + 2 recorded boundary suites).")
     return 0 if n_pass == len(checks) else 1
 
 

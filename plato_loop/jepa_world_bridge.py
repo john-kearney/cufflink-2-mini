@@ -48,16 +48,16 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 
 
 def lowdin_orthonormalize_rows(mat: np.ndarray, eps: float = 1e-6) -> np.ndarray:
-    """Orthonormalize rows `[k, d]` symmetrically via `S^{-1/2} M`."""
-    x = np.asarray(mat, dtype=np.float64)
+    """Orthonormalize rows `[k, d]` symmetrically via polar SVD `S^{-1/2} M = U V^T`."""
+    x = np.nan_to_num(np.asarray(mat, dtype=np.float64), nan=0.0, posinf=0.0, neginf=0.0)
+    if x.ndim == 1:
+        x = x[None, :]
+    if x.shape[0] > x.shape[1]:
+        raise ValueError(f"Cannot orthonormalize k={x.shape[0]} rows in d={x.shape[1]} space")
     norms = np.linalg.norm(x, axis=1, keepdims=True)
-    x = x / np.maximum(norms, eps)
-    gram = x @ x.T
-    evals, evecs = np.linalg.eigh(gram)
-    inv_sqrt = evecs @ np.diag(1.0 / np.sqrt(np.maximum(evals, eps))) @ evecs.T
-    q = inv_sqrt @ x
-    q = q / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), eps)
-    return q
+    x_unit = np.where(norms > max(eps, 1e-12), x / np.maximum(norms, 1e-12), x)
+    u_svd, _, vt_svd = np.linalg.svd(x_unit, full_matrices=False)
+    return u_svd @ vt_svd
 
 
 def project_out_subspace(vecs: np.ndarray, basis_rows: np.ndarray) -> np.ndarray:

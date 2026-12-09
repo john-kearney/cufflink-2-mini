@@ -79,21 +79,18 @@ DEFAULT_EXECUTIVE_DEPTH_FRAC: float = 0.75
 # ============================================================================
 
 def symmetric_lowdin_orthonormalize(mat: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
-    """Orthonormalize rows of `mat` `[K, d]` via Symmetric Lowdin `S^{-1/2}` (`U @ U.T = I_K`)."""
+    """Orthonormalize rows of `mat` `[K, d]` via Symmetric Lowdin polar SVD (`U @ U.T = I_K`)."""
     if mat.ndim != 2:
         raise ValueError(f"Expected 2D [K, d] tensor, got shape {tuple(mat.shape)}")
     k_rows, d_cols = int(mat.shape[0]), int(mat.shape[1])
     if k_rows > d_cols:
         raise ValueError(f"Cannot orthonormalize K={k_rows} rows in width d={d_cols} (K > d)")
     orig_dev = mat.device
-    x = torch.nan_to_num(mat.to(dtype=torch.float64), nan=0.0, posinf=0.0, neginf=0.0)
-    norms = x.norm(dim=-1, keepdim=True).clamp_min(1e-12)
-    x = x / norms
-    gram = x @ x.T
-    evals, evecs = torch.linalg.eigh(gram)
-    inv_sqrt = evecs @ torch.diag(1.0 / torch.sqrt(evals.clamp_min(eps))) @ evecs.T
-    u = inv_sqrt @ x
-    u = u / u.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    arr = np.nan_to_num(mat.detach().cpu().to(dtype=torch.float64).numpy(), nan=0.0, posinf=0.0, neginf=0.0)
+    norms = np.linalg.norm(arr, axis=-1, keepdims=True)
+    x_unit = np.where(norms > max(eps, 1e-12), arr / np.maximum(norms, 1e-12), arr)
+    u_svd, _, vt_svd = np.linalg.svd(x_unit, full_matrices=False)
+    u = torch.from_numpy(u_svd @ vt_svd)
     return u.to(device=orig_dev, dtype=torch.float32)
 
 

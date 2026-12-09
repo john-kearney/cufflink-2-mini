@@ -641,10 +641,12 @@ def _fit_zscored_rrr_head(
     """
     n_samples, n_features = z_tr.shape
     n_targets = y_tr.shape[1]
+    mu_z = z_tr.mean(axis=0)
+    z_c = z_tr - mu_z[None, :]
     mu_y = y_tr.mean(axis=0)
     y_c = y_tr - mu_y[None, :]
 
-    if n_samples <= 1 or float(np.linalg.norm(y_c)) < 1e-12:
+    if n_samples <= 1 or float(np.linalg.norm(y_c)) < 1e-12 or float(np.linalg.norm(z_c)) < 1e-12:
         return np.zeros((n_features, n_targets), dtype=np.float64), mu_y, 10.0, min(n_targets, 1), 1.0
 
     alpha_grid = [float(alpha)] if alpha is not None else [0.5, 2.0, 6.0, 15.0, 35.0, 80.0]
@@ -664,17 +666,19 @@ def _fit_zscored_rrr_head(
     best_alpha = alpha_grid[0]
     best_gamma = 1.0
     best_w_ridge = np.zeros((n_features, n_targets), dtype=np.float64)
+    intercept_lev = 1.0 / float(n_samples)
 
     for cand_gamma in gamma_grid:
         # Build per-target diagonal feature precision scaling (1.0 on matched sub-battery,
         # sqrt(cand_gamma) on global invariants, cand_gamma on off-axis sub-batteries)
         if cand_gamma == 1.0 or primary_axis_map is None:
-            u_z, s_z, vt_z = np.linalg.svd(z_tr, full_matrices=False)
+            u_z, s_z, vt_z = np.linalg.svd(z_c, full_matrices=False)
             for cand_alpha in alpha_grid:
                 filt = (s_z ** 2) / ((s_z ** 2) + cand_alpha)
                 h_mat = (u_z * filt[None, :]) @ u_z.T
                 y_hat = h_mat @ y_c
-                lev = np.clip(1.0 - np.diag(h_mat), 1e-3, None)
+                # Exact Press-Allen LOO leverage includes 1/n_samples from sample-mean centering
+                lev = np.clip(1.0 - intercept_lev - np.diag(h_mat), 1e-3, None)
                 loo_err = (y_c - y_hat) / lev[:, None]
                 mse = float(np.mean(loo_err ** 2))
                 if mse < best_loocv_mse:
@@ -697,7 +701,7 @@ def _fit_zscored_rrr_head(
             # Precompute per-target SVD once per cand_gamma
             svd_by_k = []
             for kj in range(n_targets):
-                zk = z_tr * inv_penalties[:, kj][None, :]
+                zk = z_c * inv_penalties[:, kj][None, :]
                 svd_by_k.append(np.linalg.svd(zk, full_matrices=False))
 
             for cand_alpha in alpha_grid:
@@ -709,7 +713,7 @@ def _fit_zscored_rrr_head(
                     filt = (sk ** 2) / ((sk ** 2) + cand_alpha)
                     hk = (uk * filt[None, :]) @ uk.T
                     yk_hat = hk @ yk
-                    lev = np.clip(1.0 - np.diag(hk), 1e-3, None)
+                    lev = np.clip(1.0 - intercept_lev - np.diag(hk), 1e-3, None)
                     loo_sq_sum += float(np.mean(((yk - yk_hat) / lev) ** 2))
                     wk_scaled = vtk.T @ ((sk / ((sk ** 2) + cand_alpha)) * (uk.T @ yk))
                     w_cols.append(inv_penalties[:, kj] * wk_scaled)
@@ -723,14 +727,15 @@ def _fit_zscored_rrr_head(
     max_rk = min(n_targets, max(1, n_samples - 1), n_features)
     eff_rank = max_rk if rank is None else max(1, min(int(rank), max_rk))
     if eff_rank < n_targets:
-        y_fit = z_tr @ best_w_ridge
+        y_fit = z_c @ best_w_ridge
         _, _, vt_y = np.linalg.svd(y_fit, full_matrices=False)
         v_r = vt_y[:eff_rank].T
         w_final = best_w_ridge @ (v_r @ v_r.T)
     else:
         w_final = best_w_ridge
 
-    return w_final, mu_y, float(best_alpha), int(eff_rank), float(best_gamma)
+    intercept_out = mu_y - (mu_z @ w_final)
+    return w_final, intercept_out, float(best_alpha), int(eff_rank), float(best_gamma)
 
 
 # ---------------------------------------------------------------------------

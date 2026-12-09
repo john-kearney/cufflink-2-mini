@@ -63,16 +63,19 @@ _BYTE_TOKEN_RE = re.compile(r"^<0x[0-9A-Fa-f]{2}>$")
 
 
 def lowdin_orthonormalize_rows(mat: torch.Tensor, eps: float = 1e-7) -> torch.Tensor:
-    """Symmetric Lowdin orthonormalization returning `[K, d]` with `U @ U.T = I_K`."""
-    x = mat.detach().to(dtype=torch.float64)
+    """Symmetric Lowdin orthonormalization via polar SVD returning `[K, d]` with `U @ U.T = I_K`."""
+    import numpy as _np
+
+    x = mat.detach().cpu().to(dtype=torch.float64)
     if x.ndim == 1:
         x = x.unsqueeze(0)
-    x = x / torch.clamp(x.norm(dim=1, keepdim=True), min=1e-12)
-    gram = x @ x.T
-    evals, evecs = torch.linalg.eigh(gram)
-    inv_sqrt = evecs @ torch.diag(torch.rsqrt(torch.clamp(evals, min=eps))) @ evecs.T
-    u = inv_sqrt @ x
-    u = u / torch.clamp(u.norm(dim=1, keepdim=True), min=1e-12)
+    if int(x.shape[0]) > int(x.shape[1]):
+        raise ValueError(f"Cannot orthonormalize K={x.shape[0]} rows in d={x.shape[1]} dimensions")
+    arr = _np.nan_to_num(x.numpy(), nan=0.0, posinf=0.0, neginf=0.0)
+    norms = _np.linalg.norm(arr, axis=1, keepdims=True)
+    x_unit = _np.where(norms > max(eps, 1e-12), arr / _np.maximum(norms, 1e-12), arr)
+    u_svd, _, vt_svd = _np.linalg.svd(x_unit, full_matrices=False)
+    u = torch.from_numpy(u_svd @ vt_svd)
     return u.to(dtype=torch.float32, device=mat.device)
 
 

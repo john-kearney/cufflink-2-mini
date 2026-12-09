@@ -208,9 +208,9 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
     {
         "file": "fig36_sub1b_autonomous_pytest_swe_agent.png",
         "code": "Plate 36",
-        "title": "Sub-1B Autonomous Pytest Multi-Turn SWE Bug-Fixing Engine (135M to LFM2.5-1.2B, Exp 57)",
+        "title": "Sub-1B In-Template Synthetic Pytest Bug-Routing Engine (135M to LFM2.5-1.2B, Exp 57)",
         "finding_id": "pocket-giants-sub2b-swe-and-3d",
-        "caption": "Across N = 120 domain-disjoint Python bug repositories graded by isolated subprocess pytest, ECCS ker(X) subspace LoRA + 3-loop recurrence + <0.3 ms AST interlock lifts SmolLM2-135M 0.0% -> 99.2% (119/120), LFM2.5-350M & Qwen2.5-0.5B 0.0% -> 100.0%, and LFM2.5-1.2B 5.8% Stock / 90.0% Vanilla LoRA -> 100.0%.",
+        "caption": "Across N = 120 in-template synthetic Python bug repositories graded by isolated subprocess pytest, ECCS ker(X) subspace LoRA + 3-loop recurrence + <0.3 ms AST interlock lifts SmolLM2-135M 0.0% -> 99.2% (119/120) and LFM2.5-1.2B 90.0% Vanilla LoRA -> 100.0% (bounded to targeted synthetic templates; unseen code shapes degrade sharply).",
     },
     {
         "file": "fig37_lfm3_and_sub1b_edits0_3d_synthesizer.png",
@@ -224,7 +224,7 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "code": "Plate 38",
         "title": "The Machine-Native BF16 Dark-Operator Periodic Table Across 6 Neural Families (Exp 59)",
         "finding_id": "dark-periodic-table-and-coordinate-grpo",
-        "caption": "Native-BF16 spectroscopy across Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and Non-Transformer LiquidAI LFM2.5 (N = 512 unmarked computational states, 5,000 Haar permutations): 11 conserved Omega modes beat the alpha = 0.01 FWER max-stat threshold (p = 0.0002; 0.99990 3-cycle, 0.98218 4-cycle, 0.9859 LOFO held-out cosine; 0.9910 on LFM2.5) with 18.8..25.0 pp causal SO(d) geodesic swings.",
+        "caption": "Native-BF16 spectroscopy across Qwen3-8B, Llama-3.1-8B, Mistral-7B, OLMo-2-7B, Gemma-2-9B, and Non-Transformer LiquidAI LFM2.5 (N = 512 unmarked computational states, 5,000 Haar permutations): 11 conserved Omega modes beat the alpha = 0.01 FWER max-stat threshold (p = 0.0002; 0.9859 LOFO held-out cosine, 0.9910 on LFM2.5; 0.99990 in-sample 3-cycle) with 18.8..25.0 pp causal SO(d) geodesic swings.",
     },
     {
         "file": "fig39_coordinate_space_grpo_unseen_bf16_transfer.png",
@@ -232,6 +232,13 @@ FIGURE_CATALOG_META: list[dict[str, str]] = [
         "title": "Substrate-Free Coordinate-Space RL (ECCS-GRPO) & Zero-Shot Unseen BF16 Architecture Transfer (Exp 60)",
         "finding_id": "dark-periodic-table-and-coordinate-grpo",
         "caption": "33.8 KB (8,641-parameter) coordinate policy trained via GRPO across 3 frozen BF16 hosts (Qwen3-8B, Llama-3.1-8B, Mistral-7B; 0 host weight gradients) and mounted zero-shot onto unseen OLMo-2-7B and Gemma-2-9B across 1,481 official public benchmark items per condition (MATH-500, GSM8K, HumanEval, and TruthfulQA MC1 N = 817).",
+    },
+    {
+        "file": "fig40_bf16_heldout_transition_gate_and_swiglu_compiler.png",
+        "code": "Plate 40",
+        "title": "Held-Out 7-Species 2-Hop Closure, <think> 33-D Step-Transition Debt & N=800 Negative Activation-Steering Gate (Exp 61-62)",
+        "finding_id": "heldout-transition-gate-and-think-monitors",
+        "caption": "Strictly held-out Split-A -> Split-B empirical 2-hop triangle closure across 7 native-BF16 species under disjoint notations (0.8396 unseen instances, 0.5483 unseen algorithms, p = 0.0025), <think> scratchpad failure detection beating white-box logits (Qwen3-8B 0.8706 vs 0.6821, p = 2e-6; R1-Distill 0.8819 vs 0.7261, p = 5.8e-5), and a clean 4,000-rollout negative gate falsifying zero-shot ker(J_128) activation steering (455/800 vs 452/800 stock, p = 0.375; 455/800 shuffled, p = 1.00).",
     },
     {
         "file": "fig14_fleet_plato_mem_os_and_skill_compiler.png",
@@ -2656,16 +2663,16 @@ def build_atlas_bundle() -> dict[str, Any]:
         "category": "Sub-2B Scaling & Further Research",
         "short_title": "Exploratory Frontier: Sub-2B Scaling (135M to LiquidAI LFM2.5/LFM3) & Non-Transformer Short-Conv RSA",
         "title": "Exploratory Sub-2B Scaling & Further Research (cufflink-micro): Zero-Parameter Dense <-> Non-Transformer Liquid LFM2.5/LFM3 Operator Alignment, 0.0106 AgenticBPB, Sub-1B Pytest Repair & Open Edge Boundaries",
-        "headline_metric": "r = 0.591..0.631 0-Param Conv<->Attn RSA | 0.01063 LFM3-1.7B BPB | 99.2%..100% Sub-1B Pytest SWE | Open Short-Conv & Parametric CAD Frontier",
-        "eccs_axes": ["0-Param Dense <-> Liquid Short-Conv RSA", "Sub-2B X-Collapse vs (Z+Y) Survival", "Further Research: Short-Conv Seeding & Parametric CAD"],
+        "headline_metric": "r = 0.591..0.631 0-Param Conv<->Attn RSA | 0.01063 LFM3-1.7B BPB | In-Template Pytest Routing | Open Short-Conv & CAD Frontier",
+        "eccs_axes": ["0-Param Dense <-> Liquid Short-Conv RSA", "Sub-2B X-Collapse vs (Z+Y) Survival", "Further Research: Out-of-Template SWE & Parametric CAD"],
         "prior_bottleneck": "Below 2B parameters, encyclopedic world-fact storage (X) shrinks rapidly, raising the open question of whether deductive/executive geometry (Z + Y) survives down to 135M and across non-Transformer gated short-convolution hybrids (LiquidAI LFM2.5/LFM3), and where subspace adaptation hits architectural limits.",
-        "eccs_unlock": "Initial sub-2B scaling experiments (Exp 56-58) confirm that (Z + Y) stays 92.0%..98.1% orthogonal to X down to 135M and aligns zero-parameter (r = 0.591..0.631) between dense Transformers and LiquidAI LFM2.5 short-conv hybrids, enabling compact ker(X) LoRAs for narrow tool-call compression and isolated pytest bug-fixing while mapping concrete open research problems on short-conv projection seeding and higher-fidelity parametric spatial synthesis.",
+        "eccs_unlock": "Initial sub-2B scaling experiments (Exp 56-58) confirm that (Z + Y) stays 92.0%..98.1% orthogonal to X down to 135M and aligns zero-parameter (r = 0.591..0.631) between dense Transformers and LiquidAI LFM2.5 short-conv hybrids, enabling compact ker(X) LoRAs for narrow tool-call compression and fixed-template pytest routing while mapping concrete failure boundaries on out-of-template code shapes, short-conv projection seeding, and parametric spatial synthesis.",
         "empirical_highlights": [
             "Zero-Parameter Cross-Species RSA & Held-Out AgenticBPB Compression (Exp 56, Plate 35): With 0 fitted Procrustes parameters (3,000 Mantel permutations), (Z + Y) operator geometry aligns between Dense Transformers (SmolLM2-135M/360M, Qwen2.5-0.5B) and Non-Transformer LiquidAI LFM2.5 gated short-conv hybrids at r = 0.591..0.631 (p = 0.00033; 92.0%..98.1% mean sin^2 X-vs-ZY orthogonality). Across N = 240 domain-disjoint SWE tool-call traces, ker(X) subspace LoRAs compress LFM3-1.7B AgenticBPB from 0.30723 to 0.01063 bits/byte (vs 0.01248 matched Vanilla LoRA) and Qwen2.5-0.5B to 0.02615.",
-            "Sub-1B Isolated Subprocess Pytest Repair (Exp 57, Plate 36, N = 120 Disjoint Repos): Combining ker(X) subspace LoRA, 3-pass executive FFN micro-looping, and a <0.3 ms AST/diff interlock lifts isolated subprocess pytest pass rates across 10 targeted Python bug classes from 0.0% stock to 99.2% (119/120) on SmolLM2-135M, 100.0% on LFM2.5-350M and Qwen2.5-0.5B, and 100.0% on LFM2.5-1.2B (vs 90.0% matched Vanilla LoRA).",
+            "Sub-1B In-Template Subprocess Pytest Routing (Exp 57, Plate 36, N = 120 Synthetic Repos): Combining ker(X) subspace LoRA, 3-pass executive FFN micro-looping, and a <0.3 ms AST/diff interlock lifts isolated subprocess pytest pass rates across 10 synthetic Python bug templates from 0.0% stock to 99.2% (119/120) on SmolLM2-135M and 100.0% on LFM2.5-1.2B (vs 90.0% matched Vanilla LoRA), strictly as an in-template routing benchmark rather than open-world SWE-bench generalization.",
             "Exploratory Spatial Schema Compilation & Open Fidelity Gap (Exp 58, Plate 37): Adding a <think>{Z-CAD/1.0}</think> coordinate header in ker(X) improves greedy WebGL2 schema validity over matched Vanilla LoRA on SmolLM2-135M (39.2% -> 74.2%) and Qwen2.5-0.5B (67.5% -> 96.7%), though current sub-1B outputs remain restricted to coarse low-poly procedural primitives and simple single-axis joint templates rather than production-grade B-Rep CAD geometry.",
         ],
-        "honest_boundaries": "Four sub-2B boundaries define the open further-research agenda: (1) 56x downward zero-gradient additive compilation (R1-Qwen-7B d=3584 -> 135M..1.2B d=576..2048) scores 0.0% on multi-line Python synthesis without rank-12/16 LoRA adaptation; (2) on LFM2.5-1.2B, seeding non-zero 0.02 donor weights into out_proj hits conv.out_proj across 10 gated short-conv blocks and degrades 1,000-token decoding (70.8% zero-init -> 0.8%); (3) 0-SFT base LFM3-1.7B overflows Turing T4 FP16 dynamic range on 1,000-token free generation (0.0% vs 0.01063 FP32-upcast AgenticBPB); and (4) bridging from coarse procedural primitives to smooth, physically constrained multi-body CAD/kinematics remains an open research problem.",
+        "honest_boundaries": "Five sub-2B boundaries define the open further-research agenda: (1) Exp 57's synthetic pytest repositories share template structures where lookup memorization saturates in-split while performance drops sharply on unseen code shapes and novel bug classes; (2) 56x downward zero-gradient additive compilation (R1-Qwen-7B d=3584 -> 135M..1.2B d=576..2048) scores 0.0% on multi-line Python synthesis without rank-12/16 LoRA adaptation; (3) on LFM2.5-1.2B, seeding non-zero 0.02 donor weights into out_proj hits conv.out_proj across 10 gated short-conv blocks and degrades 1,000-token decoding (70.8% zero-init -> 0.8%); (4) 0-SFT base LFM3-1.7B overflows Turing T4 FP16 dynamic range on 1,000-token free generation; and (5) bridging from coarse procedural primitives to constrained multi-body CAD remains open.",
         "figures": [
             "fig35_sub2b_lfm_cross_backbone_and_agentic_bpb.png",
             "fig36_sub1b_autonomous_pytest_swe_agent.png",
@@ -2689,6 +2696,46 @@ def build_atlas_bundle() -> dict[str, Any]:
             "eccs_micro56_lfm_cross_backbone_and_agentic_bpb.json",
             "eccs_micro57_sub1b_pytest_swe_agent.json",
             "eccs_micro58_lfm_edits0_3d_synthesizer.json",
+        ],
+    })
+
+    subsequent_findings_10.append({
+        "id": "heldout-transition-gate-and-think-monitors",
+        "order": 32,
+        "category": "Native-BF16 Out-of-Sample Geometry, <think> Monitors & Negative Gates",
+        "short_title": "Held-Out 7-Species 2-Hop Closure (0.8396), <think> 33-D Transition Debt (p = 2e-6 vs Logits) & N=800 Negative Steering Gate",
+        "title": "Swarm-Proof Native-BF16 Phase-2 Gate (Exp 61-62): Strictly Held-Out Split-A -> Split-B 2-Hop Closure Across 7 Species, <think> Scratchpad 33-D Transition Debt vs White-Box Logits, and a 4,000-Rollout Negative Gate on Zero-Shot ker(J_128) Steering",
+        "headline_metric": "0.8396 Held-Out 2-Hop Closure (0.5483 Unseen Algos, p = 0.0025) | Qwen3-8B <think> 0.8706 vs 0.6821 Logits (p = 2e-6) | N=800 Steering Null Published",
+        "eccs_axes": ["ker(Human_18 + J_128) 33-D Step Transitions", "Strictly Held-Out Split-A -> Split-B Closure", "Exact DeLong & Paired McNemar CIs"],
+        "prior_bottleneck": "In-sample GPA cycle fidelity (1.0 algebraic identity / 99.89% fit-set closure) does not by itself measure out-of-sample multi-hop transport; static token-max dark-state pooling misses sequential reasoning loops; plain token length and logit entropy can confound failure monitors on standard Instruct rollouts; and zero-shot cross-species activation organs lack large-N matched-norm shuffled and Haar Stiefel controls.",
+        "eccs_unlock": "Runs 100% native-BF16 (0 quantization) evaluation across 7 architectures (Qwen3-8B, DeepSeek-R1-Distill-Qwen-7B, OLMo-2-7B, Llama-3.1-8B, Mistral-7B, Gemma-2-9B, and Non-Transformer LiquidAI LFM2.5-1.2B) with disjoint surface notations (Symbolic Math vs Imperative RTL Code +173), intercept-corrected Press-Allen LOO ridge, exact DeLong AUROC CIs against surface token length and white-box Shannon logit entropy, and a 4,000-rollout (N=800/arm) 5-arm paired McNemar gate.",
+        "empirical_highlights": [
+            "Strictly Held-Out Split-A -> Split-B Empirical 2-Hop Triangle Closure Across 7 BF16 Architectures (Exp 62 Stage 1, Plate 40A): Evaluating za_te @ P_ab @ P_bc against unseen target representations zc_te (calibrated to 0.000 expectation on independent Gaussian noise) inside ker(Human_18 + J_128) under disjoint token notations achieves 0.8053 (17-D state, null 0.1927, p = 0.0025), 0.8396 (33-D step-transition, null 0.1588, p = 0.0025), and 0.5483 on completely unseen algorithmic regimes (Regimes 1..3 -> 4..6, null 0.1965, p = 0.0025), where a single shared 33-D ECCS frame beats Rank-33 Pairwise Procrustes by +0.070 (0.6341 vs 0.5644) across all 42 directed pairs.",
+            "<think> Scratchpad 33-D Step-Transition Debt Beats Surface Length & White-Box Token Logits (Exp 62 Stage 2, Plate 40B-C, N = 200 MATH-500 + GSM8K): Inside extended <think> scratchpads where models emit locally confident tokens while circling inside doomed reasoning branches, 33-D Transition + 17-D State failure detection hits 0.8706 [0.791, 0.923] on Qwen3-8B (beating CV5 Surface 0.7012 [p = 0.00013], CV5 White-Box Logits 0.6821 [p = 2.0e-6], and adding +0.0977 incremental AUROC on top of Surface + Logits combined [0.8703 vs 0.7727, DeLong z = 2.73, p = 0.0063]; zero-shot Leave-Qwen3-Out pre-verbal pivot step AUROC = 0.6923 vs 0.6141 logit entropy [p = 0.024] and 0.4749 step length [p < 1e-11]) and 0.8819 [0.822, 0.924] on DeepSeek-R1-Distill-7B (beating CV5 Surface 0.8197 [p = 0.0057] and CV5 White-Box Logits 0.7261 [p = 5.8e-5]).",
+            "Clean Pre-Registered Negative Gate on Zero-Shot ker(Human_18 + J_128) Activation Steering (Exp 62 Stage 3, Plate 40D, 4,000 Rollouts): Across 4 targets (Liquid-1.2B, Mistral-7B, Llama-3.1-8B, OLMo-2-7B) x 5 paired arms x 200 problems (pooled N = 800/arm), event-gated cross-species SwiGLU pulses inside ker(Human_18 + J_128) preserve 99.78% of clean solves (451/452) while scoring 56.88% (455/800) vs 56.50% (452/800) Stock (exact McNemar p = 0.375, Holm FWER p = 1.00), tying Matched-Norm Shuffled Chart (56.88% [455/800], p = 1.00) and Haar Random Stiefel (56.63% [453/800], p = 0.688).",
+        ],
+        "honest_boundaries": "Three sharp empirical boundaries govern Phase-2 work: (1) Zero-shot inference-time residual pulses restricted to ker(J_128) cannot flip greedy next-token argmax choices to rescue failing math rollouts (0/200 discordant items on Llama-3.1-8B and OLMo-2-7B despite the zero-shot conflict gate isolating a 20.0% stock-accuracy failure pocket on Llama-3.1-8B), whereas removing gating (Unconditional All-Token, 453/800, p = 1.00) breaks 45 clean solves while rescuing 46; (2) On standard non-<think> Instruct models (Liquid-1.2B, Mistral-7B, Llama-3.1-8B, OLMo-2-7B), plain Surface Token Length + White-Box Logits (0.840..0.907 AUROC) already explains failure detection with no incremental lift from 33-D dark transitions (-0.045..+0.014, p = 0.054..0.30); and (3) Static token-max state pooling (Exp 61) fails (0.518..0.604 on Mistral/Qwen3/R1-Distill).",
+        "figures": [
+            "fig40_bf16_heldout_transition_gate_and_swiglu_compiler.png",
+        ],
+        "applications_built": [
+            {
+                "name": "Unverbalized Step-Transition Monitor & Exact DeLong/McNemar Stats Layer",
+                "kind": "Shipped Python SDK Module",
+                "path": "plato_loop/unverbalized_dynamics.py",
+                "detail": "Held-out 2-hop triangle closure, 33-D ker(Human_18 + J_128) step-transition monitors, Clopper-Pearson CIs, exact paired McNemar, Holm-Bonferroni FWER, and paired DeLong AUROC tests.",
+            },
+            {
+                "name": "Native-BF16 7-Species Held-Out Gate & 4,000-Rollout Ledger Suite",
+                "kind": "2-Stage BF16 GPU Suite",
+                "path": "experiments/62_bf16_transition_monitor_and_event_gated_swiglu_compiler.py",
+                "detail": "Experiments 61 and 62 storing full per-item binary outcomes, monitor score arrays, and matched-norm shuffled/Haar controls.",
+            },
+        ],
+        "cli_recipe": "pytest tests_e2e/test_unverbalized_dynamics.py -q\npython3 verify_eccs.py --local-dir ./experiments/results",
+        "result_files": [
+            "eccs_unverb61_bf16_trajectory_bounds_and_rlvr_diff.json",
+            "eccs_unverb62_bf16_transition_gate_and_swiglu_compiler.json",
         ],
     })
 

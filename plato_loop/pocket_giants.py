@@ -61,23 +61,21 @@ import torch.nn.functional as F
 
 
 def lowdin_orthonormalize_rows(rows: np.ndarray | torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
-    """Symmetric Lowdin `S^{-1/2} U` orthonormalization of `[K, d]` row vectors in float64."""
+    """Symmetric Lowdin `S^{-1/2} U` orthonormalization of `[K, d]` row vectors via polar SVD in float64."""
     if isinstance(rows, np.ndarray):
-        t = torch.from_numpy(np.asarray(rows, dtype=np.float64))
+        arr = np.nan_to_num(np.asarray(rows, dtype=np.float64), nan=0.0, posinf=0.0, neginf=0.0)
     else:
-        t = rows.detach().to(device="cpu", dtype=torch.float64)
-    if t.ndim == 1:
-        t = t.unsqueeze(0)
-    k_rows, d_dim = int(t.shape[0]), int(t.shape[1])
+        arr = np.nan_to_num(rows.detach().to(device="cpu", dtype=torch.float64).numpy(), nan=0.0, posinf=0.0, neginf=0.0)
+    if arr.ndim == 1:
+        arr = arr[None, :]
+    k_rows, d_dim = int(arr.shape[0]), int(arr.shape[1])
     if k_rows > d_dim:
         raise ValueError(f"Cannot orthonormalize K={k_rows} rows in d={d_dim} space")
-    t = t / t.norm(dim=-1, keepdim=True).clamp_min(1e-12)
-    gram = t @ t.T
-    evals, evecs = torch.linalg.eigh(gram)
-    inv_sqrt = (evecs * (1.0 / torch.sqrt(evals.clamp_min(eps))).unsqueeze(0)) @ evecs.T
-    ortho = inv_sqrt @ t
-    ortho = ortho / ortho.norm(dim=-1, keepdim=True).clamp_min(1e-12)
-    return ortho.to(torch.float32)
+    norms = np.linalg.norm(arr, axis=-1, keepdims=True)
+    x_unit = np.where(norms > max(eps, 1e-12), arr / np.maximum(norms, 1e-12), arr)
+    u_svd, _, vt_svd = np.linalg.svd(x_unit, full_matrices=False)
+    ortho = u_svd @ vt_svd
+    return torch.from_numpy(ortho).to(torch.float32)
 
 
 def project_into_nullspace(
@@ -129,9 +127,17 @@ def subspace_orthogonality_metrics(
 
 
 def _rankdata_1d(arr: np.ndarray) -> np.ndarray:
-    order = np.argsort(arr, kind="mergesort")
-    ranks = np.empty_like(order, dtype=np.float64)
-    ranks[order] = np.arange(len(arr), dtype=np.float64)
+    a = np.asarray(arr, dtype=np.float64).ravel()
+    n = a.size
+    order = np.argsort(a, kind="mergesort")
+    ranks = np.empty(n, dtype=np.float64)
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and a[order[j + 1]] == a[order[i]]:
+            j += 1
+        ranks[order[i : j + 1]] = 0.5 * (i + j) + 1.0
+        i = j + 1
     return ranks
 
 
@@ -200,14 +206,24 @@ def fit_stiefel_bridge(
     target_rows: np.ndarray | torch.Tensor,
 ) -> torch.Tensor:
     """Fit isometric Stiefel map `W` (`[d_target, d_source]`) sending `source_rows` -> `target_rows`."""
-    src = torch.as_tensor(source_rows, dtype=torch.float64, device="cpu")
-    tgt = torch.as_tensor(target_rows, dtype=torch.float64, device="cpu")
-    src = src / src.norm(dim=-1, keepdim=True).clamp_min(1e-12)
-    tgt = tgt / tgt.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+    src = np.nan_to_num(
+        np.asarray(source_rows.detach().cpu().numpy() if isinstance(source_rows, torch.Tensor) else source_rows, dtype=np.float64),
+        nan=0.0, posinf=0.0, neginf=0.0,
+    )
+    tgt = np.nan_to_num(
+        np.asarray(target_rows.detach().cpu().numpy() if isinstance(target_rows, torch.Tensor) else target_rows, dtype=np.float64),
+        nan=0.0, posinf=0.0, neginf=0.0,
+    )
+    src = src / np.maximum(np.linalg.norm(src, axis=-1, keepdims=True), 1e-12)
+    tgt = tgt / np.maximum(np.linalg.norm(tgt, axis=-1, keepdims=True), 1e-12)
     cross = tgt.T @ src  # [d_tgt, d_src]
-    u, _, vh = torch.linalg.svd(cross, full_matrices=False)
+    try:
+        u, _, vh = np.linalg.svd(cross, full_matrices=False)
+    except np.linalg.LinAlgError:
+        u_t, _, vh_t = torch.linalg.svd(torch.from_numpy(cross), full_matrices=False)
+        u, vh = u_t.numpy(), vh_t.numpy()
     w = u @ vh
-    return w.to(torch.float32)
+    return torch.from_numpy(w).to(torch.float32)
 
 
 def held_out_axis_stiefel_transfer(

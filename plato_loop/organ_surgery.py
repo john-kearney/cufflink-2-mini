@@ -54,18 +54,19 @@ def lowdin_orthonormalize(
     vecs: np.ndarray | torch.Tensor,
     eps: float = 1e-6,
 ) -> torch.Tensor:
-    """Symmetric Lowdin S^{-1/2} orthonormalization of row vectors [K, d] (returns float32 [K, d])."""
+    """Symmetric Lowdin S^{-1/2} orthonormalization of row vectors [K, d] via polar SVD (returns float32 [K, d])."""
     t = _as_float32_tensor(vecs, device="cpu").to(torch.float64)
     if t.ndim == 1:
         t = t.unsqueeze(0)
-    norms = t.norm(dim=-1, keepdim=True).clamp_min(1e-12)
-    t_unit = t / norms
-    gram = t_unit @ t_unit.T
-    evals, evecs = torch.linalg.eigh(gram)
-    inv_sqrt = (evecs * (1.0 / torch.sqrt(evals.clamp_min(eps))).unsqueeze(0)) @ evecs.T
-    ortho = inv_sqrt @ t_unit
-    ortho = ortho / ortho.norm(dim=-1, keepdim=True).clamp_min(1e-12)
-    return ortho.to(torch.float32)
+    k_rows, d_dim = int(t.shape[0]), int(t.shape[1])
+    if k_rows > d_dim:
+        raise ValueError(f"Cannot orthonormalize K={k_rows} rows in d={d_dim} dimensions (K > d)")
+    arr = np.nan_to_num(t.numpy(), nan=0.0, posinf=0.0, neginf=0.0)
+    norms = np.linalg.norm(arr, axis=-1, keepdims=True)
+    t_unit = np.where(norms > max(eps, 1e-12), arr / np.maximum(norms, 1e-12), arr)
+    u_svd, _, vt_svd = np.linalg.svd(t_unit, full_matrices=False)
+    ortho = u_svd @ vt_svd
+    return torch.from_numpy(ortho).to(torch.float32)
 
 
 def orthogonalize_against(
